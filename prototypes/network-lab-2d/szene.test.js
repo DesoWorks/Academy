@@ -141,3 +141,21 @@ test("die sichtbare Seite nennt die Ursache nicht und ruft nichts Echtes auf", f
   assert.equal(/unterbrochen|sitzt nicht|kein Link|Link aus|link-mira-down/i.test(html), false);
   assert.equal(html.includes("physisch"), false);
 });
+
+test("Trefferflächen trennen Gerät, Ports und Beschriftung", function () {
+  const html = fs.readFileSync(path.join(hier, "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(hier, "lab.css"), "utf8");
+  assert.match(html, /id="hot-mira"[^>]*>\s*<\/button>/);
+  assert.match(html, /id="hot-switch"[^>]*>\s*<\/button>/);
+  assert.match(html, /id="ziel-port12"/);
+  assert.match(html, /id="ziel-port14"/);
+  assert.match(html, /class="name mira-name"[^>]*>Mira-01</);
+  assert.match(html, /class="name port-name"[^>]*>Port 12</);
+  assert.match(html, /class="name port-name"[^>]*>Port 14</);
+  assert.match(css, /\.hot-switch\s*\{[^}]*height:\s*8%/);
+  assert.match(css, /\.hot-mira\s*\{[^}]*height:\s*34%/);
+  assert.match(css, /\.hot-dose\s*\{[^}]*left:\s*48\.2%/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /data-bewegung="aus"/);
+  assert.equal(fs.readFileSync(path.join(hier, "szene.js"), "utf8").includes("function stecke"), true);
+});

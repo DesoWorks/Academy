@@ -8,7 +8,7 @@
   <link rel="icon" href="../../modules/it-systemintegration/web/assets/desoworks/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../modules/it-systemintegration/web/css/styles.css">
   <link rel="stylesheet" href="../../src/renderer/design-tokens.css">
-  <link rel="stylesheet" href="lab.css?v=5">
+  <link rel="stylesheet" href="lab.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#raum">Direkt zur Werkstatt</a>
@@ -17,112 +17,180 @@
       <header class="leiste">
         <p class="marke">DesoWorks Academy · Lernfeld 3 · Prototyp</p>
         <h1>Mira kann den Dienst nicht erreichen</h1>
-        <p class="hinweis">Fiktive Werkstatt. Nichts davon spricht mit Windows oder dem echten Netz.</p>
       </header>
-      <div class="raum" id="raum" data-gesehen="nein" data-kabel="schein" data-test="">
-        <svg class="plan" viewBox="0 0 1080 640" role="img" aria-label="Werkstatt mit Arbeitsplatz, Dose, Switch und Server">
-          <rect class="wand" width="1080" height="520"/>
-          <rect class="boden" y="520" width="1080" height="120"/>
-          <rect class="sockel" y="508" width="1080" height="12"/>
+      <div class="raum" id="raum" data-gesehen="nein" data-kabel="schein" data-test="" data-p12="nicht geprüft" data-p14="nicht geprüft" data-impuls="" data-falsch="">
+        <svg class="plan" viewBox="0 0 1100 640" role="img" aria-label="Werkstatt mit Arbeitsplatz, Dose, Switch und Server">
+          <defs>
+            <pattern id="lochraster" width="14" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="7" cy="8" r="1.5" fill="var(--farbe-text)"/>
+            </pattern>
+          </defs>
+          <rect class="wand" width="1100" height="430"/>
+          <rect class="wand-schatten" y="360" width="1100" height="70"/>
+          <rect class="boden" y="430" width="1100" height="210"/>
+          <rect class="sockel" y="418" width="1100" height="14"/>
           <g class="fenster" aria-hidden="true">
-            <rect x="590" y="36" width="110" height="78"/>
-            <path d="M645 36 V114 M590 75 H700"/>
+            <rect x="600" y="28" width="86" height="58" rx="2"/>
+            <path d="M643 28 V86 M600 57 H686"/>
           </g>
-          <g class="tisch">
-            <rect x="28" y="430" width="360" height="18" rx="2"/>
-            <rect x="48" y="448" width="14" height="72"/>
-            <rect x="354" y="448" width="14" height="72"/>
-            <rect class="tastatur" x="70" y="416" width="110" height="12" rx="2"/>
+
+          <ellipse class="schatten" cx="210" cy="512" rx="188" ry="16"/>
+          <polygon class="tisch-seite" points="24,348 400,348 422,376 4,376"/>
+          <polygon class="tisch-front" points="4,376 422,376 422,400 4,400"/>
+          <rect class="bein" x="36" y="400" width="16" height="78"/>
+          <rect class="bein" x="372" y="400" width="16" height="78"/>
+
+          <g class="monitor" aria-hidden="true">
+            <rect class="seite" x="64" y="156" width="188" height="132" rx="6"/>
+            <rect class="gehaeuse" x="52" y="146" width="188" height="132" rx="6"/>
+            <rect class="schirm" x="64" y="158" width="164" height="96" rx="2"/>
+            <rect class="schirm-leiste" x="64" y="158" width="164" height="14"/>
+            <text class="schirm-text" x="76" y="196">Auftragskarte</text>
+            <text class="schirm-text status" id="schirm-status" x="76" y="222">nicht erreichbar</text>
+            <path class="erfolg-zeichen" d="M78 214 l 12 12 l 22 -24"/>
+            <rect class="hals" x="128" y="278" width="28" height="22"/>
+            <rect class="monitor-fuss" x="96" y="300" width="96" height="10" rx="2"/>
           </g>
-          <g class="monitor">
-            <rect class="gehaeuse" x="48" y="236" width="168" height="148" rx="8"/>
-            <rect class="schirm" x="60" y="248" width="144" height="104"/>
-            <text class="schirm-text" x="72" y="278">Auftragskarte</text>
-            <text class="schirm-text status" id="schirm-status" x="72" y="306">nicht erreichbar</text>
-            <rect x="114" y="384" width="36" height="28"/>
-            <rect x="92" y="412" width="80" height="8" rx="1"/>
+          <rect class="tastatur" x="58" y="332" width="118" height="16" rx="2"/>
+          <rect class="maus" x="188" y="334" width="22" height="14" rx="6"/>
+
+          <g class="tower" aria-hidden="true">
+            <rect class="seite" x="292" y="176" width="78" height="168" rx="4"/>
+            <rect class="gehaeuse" x="278" y="168" width="78" height="168" rx="4"/>
+            <rect class="schlitz" x="292" y="186" width="50" height="5"/>
+            <rect class="schlitz" x="292" y="198" width="50" height="5"/>
+            <rect class="schlitz" x="292" y="210" width="50" height="5"/>
+            <rect class="usb" x="292" y="236" width="22" height="8" rx="1"/>
+            <rect class="usb" x="320" y="236" width="22" height="8" rx="1"/>
+            <circle class="led-punkt led-pc" cx="304" cy="308" r="5"/>
+            <rect class="nic" x="348" y="228" width="16" height="14" rx="1"/>
           </g>
-          <g class="tower">
-            <rect class="gehaeuse" x="248" y="278" width="78" height="152" rx="4"/>
-            <rect class="schlitz" x="262" y="294" width="50" height="6"/>
-            <rect class="schlitz" x="262" y="308" width="50" height="6"/>
-            <rect class="schlitz" x="262" y="322" width="50" height="6"/>
-            <rect class="port" x="318" y="348" width="16" height="14"/>
-            <circle class="led-punkt" cx="268" cy="404" r="5"/>
-            <text class="led" id="led-pc" x="278" y="408">an</text>
+
+          <path id="kabel-lauf" class="kabel kabel-sitz" d="M364 236 C 430 248, 500 236, 534 230"/>
+          <path class="kabel-glanz kabel-sitz" d="M364 232 C 430 244, 500 232, 534 226"/>
+          <path class="kabel kabel-lose" d="M364 236 C 410 252, 440 246, 462 242"/>
+          <path class="kabel-glanz kabel-lose" d="M364 232 C 410 248, 438 242, 460 238"/>
+          <path class="kabel kabel-hand" d="M364 236 C 400 220, 430 196, 456 188"/>
+          <path class="kabel-glanz kabel-hand" d="M364 232 C 400 216, 428 192, 454 184"/>
+          <path id="kabel-luecke" class="luecke" d="M470 240 C 486 236, 500 232, 512 230"/>
+
+          <g class="stecker-grafik stecker-sitz" aria-hidden="true">
+            <rect x="528" y="216" width="22" height="26" rx="2"/>
+            <rect x="533" y="210" width="12" height="8" rx="1"/>
           </g>
-          <path id="kabel-lauf" class="kabel" d="M334 355 C 380 372, 420 348, 468 322"/>
-          <path id="kabel-luecke" class="luecke" d="M440 338 C 452 330, 460 324, 468 322"/>
-          <g id="stecker" class="stecker">
-            <rect x="456" y="308" width="24" height="16" rx="2"/>
-            <rect x="476" y="312" width="8" height="8"/>
+          <g class="stecker-grafik stecker-lose" aria-hidden="true">
+            <rect x="458" y="228" width="22" height="28" rx="2"/>
+            <rect x="464" y="222" width="10" height="8" rx="1"/>
           </g>
-          <g class="dose">
-            <rect class="platte" x="468" y="248" width="90" height="150" rx="3"/>
-            <circle class="schraube" cx="484" cy="264" r="3"/>
-            <circle class="schraube" cx="542" cy="264" r="3"/>
-            <circle class="schraube" cx="484" cy="382" r="3"/>
-            <circle class="schraube" cx="542" cy="382" r="3"/>
-            <text class="name" x="488" y="300">D-12</text>
-            <rect class="port" id="ziel-dose" x="486" y="310" width="48" height="26" rx="2"/>
-            <text class="led" id="led-dose" x="478" y="360">nicht geprüft</text>
+          <g class="stecker-grafik stecker-hand" aria-hidden="true">
+            <rect x="448" y="164" width="22" height="28" rx="2"/>
+            <rect x="454" y="158" width="10" height="8" rx="1"/>
           </g>
-          <rect class="rohr" x="558" y="316" width="168" height="14" rx="2"/>
-          <g class="rack">
-            <rect class="rahmen" x="728" y="148" width="292" height="360" rx="4"/>
-            <rect class="holm" x="742" y="164" width="10" height="328"/>
-            <rect class="holm" x="996" y="164" width="10" height="328"/>
-            <text class="name rack-name" x="756" y="184">SW-EG · Werkstatt-Nord</text>
-            <rect class="switch-front" x="762" y="198" width="220" height="128" rx="3"/>
-            <g class="ports" id="ports">
-              <rect class="port" x="778" y="228" width="22" height="14"/>
-              <rect class="port" x="808" y="228" width="22" height="14"/>
-              <rect class="port ziel-port" id="ziel-port12" x="778" y="258" width="22" height="14"/>
-              <rect class="port" x="808" y="258" width="22" height="14"/>
-              <rect class="port ziel-port" id="ziel-port14" x="848" y="258" width="22" height="14"/>
-              <rect class="port" x="878" y="258" width="22" height="14"/>
-            </g>
-            <text class="name" x="774" y="288">12</text>
-            <text class="name" x="844" y="288">14</text>
-            <text class="led" id="led-p12" x="774" y="348">12: nicht geprüft</text>
-            <text class="led" id="led-p14" x="774" y="368">14: nicht geprüft</text>
-            <rect class="server" x="762" y="384" width="220" height="104" rx="3"/>
-            <text class="name server-name" x="776" y="424">Auftragskarte</text>
-            <text class="led" id="led-dienst" x="776" y="452">10.20.30.80</text>
-            <circle class="led-punkt" cx="946" cy="420" r="5"/>
+
+          <g class="dose" aria-hidden="true">
+            <rect class="platte" x="492" y="148" width="92" height="168" rx="3"/>
+            <circle class="schraube" cx="506" cy="164" r="3"/>
+            <circle class="schraube" cx="570" cy="164" r="3"/>
+            <circle class="schraube" cx="506" cy="300" r="3"/>
+            <circle class="schraube" cx="570" cy="300" r="3"/>
+            <rect class="buchse" x="514" y="214" width="48" height="32" rx="2"/>
+            <path class="buchse-kerbe" d="M522 214 h10 l-2 6 h-6 z"/>
+            <circle class="led-punkt led-dose-punkt" cx="538" cy="268" r="5"/>
+            <text class="name dose-name" x="514" y="196">D-12</text>
           </g>
-          <text class="name geraet-name" x="48" y="556">Mira-01</text>
-          <text class="name geraet-name" x="748" y="556">Rack</text>
+          <text class="led" id="led-dose" x="492" y="348">nicht geprüft</text>
+          <text class="name mira-name" x="150" y="468">Mira-01</text>
+          <text class="hand-hinweis" x="392" y="140">Kabelende</text>
+
+          <rect class="rohr" x="584" y="226" width="130" height="12" rx="2"/>
+
+          <ellipse class="schatten" cx="860" cy="520" rx="170" ry="16"/>
+          <polygon class="rack-seite" points="1036,86 1062,104 1062,492 1036,474"/>
+          <rect class="rahmen" x="688" y="72" width="348" height="408" rx="4"/>
+          <rect class="holm" x="704" y="92" width="16" height="368" fill="url(#lochraster)"/>
+          <rect class="holm" x="1004" y="92" width="16" height="368" fill="url(#lochraster)"/>
+          <text class="name rack-kopf" x="732" y="104">SW-EG</text>
+          
+
+          <g class="switch-front" aria-hidden="true">
+            <rect class="gehaeuse" x="732" y="118" width="276" height="132" rx="3"/>
+            <rect class="ohr" x="740" y="128" width="10" height="10"/>
+            <rect class="ohr" x="990" y="128" width="10" height="10"/>
+            <rect class="schlitz" x="748" y="148" width="36" height="4"/>
+            <rect class="schlitz" x="748" y="156" width="36" height="4"/>
+            <rect class="port klein" x="800" y="150" width="18" height="10"/>
+            <rect class="port klein" x="822" y="150" width="18" height="10"/>
+            <rect class="port klein" x="844" y="150" width="18" height="10"/>
+            <rect class="buchse port12-form" x="748" y="186" width="52" height="28" rx="2"/>
+            <path d="M756 186 h12 l-2 5 h-8 z"/>
+            <rect class="buchse port14-form" x="908" y="186" width="52" height="28" rx="2"/>
+            <path d="M940 186 h12 l-2 5 h-8 z"/>
+            <circle class="led-punkt led-p12-punkt" cx="770" cy="232" r="4"/>
+            <circle class="led-punkt led-p14-punkt" cx="930" cy="232" r="4"/>
+            <path class="kabel-p14" d="M934 214 H990"/>
+          </g>
+
+          <g class="server" aria-hidden="true">
+            <rect class="gehaeuse" x="732" y="300" width="276" height="112" rx="3"/>
+            <rect class="laufwerk" x="748" y="318" width="78" height="28" rx="2"/>
+            <rect class="laufwerk" x="836" y="318" width="78" height="28" rx="2"/>
+            <rect class="laufwerk" x="748" y="356" width="78" height="28" rx="2"/>
+            <circle class="led-punkt led-dienst-punkt" cx="972" cy="332" r="5"/>
+            <text class="name server-ip" x="836" y="378">10.20.30.80</text>
+          </g>
+          <text class="name port-name" x="748" y="174">Port 12</text>
+          <text class="name port-name" x="920" y="174">Port 14</text>
+          <rect class="status-chip" x="740" y="250" width="210" height="46" rx="3"/>
+          <text class="led" id="led-p12" x="748" y="268">12: nicht geprüft</text>
+          <text class="led" id="led-p14" x="748" y="288">14: nicht geprüft</text>
+          <text class="name dienst-name" x="748" y="452">Auftragskarte</text>
         </svg>
-        <button type="button" class="hot" id="hot-mira" data-id="mira" style="left:3%;top:36%;width:32%;height:32%">Mira-01</button>
-        <button type="button" class="hot" id="hot-kabel" data-id="kabel" style="left:31%;top:50%;width:12%;height:10%">Kabel</button>
-        <button type="button" class="hot" id="hot-dose" data-id="dose" style="left:43%;top:38%;width:9%;height:24%">Dose D-12</button>
-        <button type="button" class="hot" id="hot-switch" data-id="switch" style="left:68%;top:22%;width:26%;height:22%">Switch</button>
-        <button type="button" class="hot" id="hot-dienst" data-id="dienst" style="left:68%;top:46%;width:26%;height:24%">Server</button>
+
+        <button type="button" class="hot hot-mira" id="hot-mira" data-id="mira" aria-label="Mira-01"></button>
+        <button type="button" class="hot hot-kabel" id="hot-kabel" data-id="kabel" aria-label="Patchkabel"></button>
+        <button type="button" class="hot hot-stecker" id="stecker" aria-label="Kabelende"></button>
+        <button type="button" class="hot hot-dose" id="hot-dose" data-id="dose" aria-label="Dose D-12"></button>
+        <button type="button" class="hot hot-switch" id="hot-switch" data-id="switch" aria-label="Switch SW-EG"></button>
+        <button type="button" class="hot hot-port" id="ziel-port12" aria-label="Port 12"></button>
+        <button type="button" class="hot hot-port" id="ziel-port14" aria-label="Port 14"></button>
+        <button type="button" class="hot hot-dienst" id="hot-dienst" data-id="dienst" aria-label="Auftragskarte"></button>
       </div>
     </div>
     <aside class="feld" id="feld" aria-labelledby="feld-titel">
       <div class="feld-kopf">
-        <label>Darstellung
-          <select id="darstellung">
-            <option value="hell">Hell</option>
-            <option value="dunkel">Dunkel</option>
-            <option value="kontrast">Kontrast</option>
-          </select>
-        </label>
+        <p class="fiktiv">Fiktive Werkstatt. Kein echtes Netz, kein Windows.</p>
+        <div class="schalter">
+          <label>Darstellung
+            <select id="darstellung">
+              <option value="hell">Hell</option>
+              <option value="dunkel">Dunkel</option>
+              <option value="kontrast">Kontrast</option>
+            </select>
+          </label>
+          <label class="bewegung-wahl">
+            <input type="checkbox" id="bewegung" checked>
+            Bewegung
+          </label>
+        </div>
       </div>
       <p class="lage" id="lage">Auftrag</p>
       <h2 id="feld-titel">Mira-01</h2>
       <p class="meldung" id="meldung" aria-live="polite"></p>
       <p class="begriff" id="begriff" hidden></p>
       <div class="aktionen" id="aktionen"></div>
+      <ol class="fortschritt" id="fortschritt" aria-label="Fortschritt">
+        <li id="schritt-untersucht" data-stand="offen">Geprüft</li>
+        <li id="schritt-befund" data-stand="offen">Befund</li>
+        <li id="schritt-kabel" data-stand="offen">Kabel</li>
+        <li id="schritt-test" data-stand="offen">Test</li>
+      </ol>
       <section class="rueckblick" id="rueckblick" hidden>
         <h3 id="rueck-titel"></h3>
         <p id="rueck-ursache"></p>
         <ul id="rueck-weg"></ul>
         <p id="rueck-loesung"></p>
       </section>
-      <p class="bedienung">Klicke ein Gerät oder drücke Enter. Pfeiltasten wechseln das Gerät. Das Kabelende lässt sich ziehen, sobald der Link fehlt.</p>
+      <p class="bedienung" id="bedienung">Klicke ein Gerät oder nutze die Pfeiltasten.</p>
     </aside>
   </div>
   <script src="../../modules/it-systemintegration/web/js/lf3-diagnose-kern.js"></script>

@@ -1,0 +1,244 @@
+{
+  "url": "file:///D:/Desoworks/Workspace/Academy/prototypes/network-lab-2d/index.html",
+  "kaesten": [
+    {
+      "sel": "#hot-mira",
+      "x": 43,
+      "y": 211,
+      "w": 308,
+      "h": 203,
+      "text": ""
+    },
+    null,
+    {
+      "sel": "#hot-dose",
+      "x": 495,
+      "y": 223,
+      "w": 58,
+      "h": 132,
+      "text": ""
+    },
+    null,
+    {
+      "sel": "#led-dose",
+      "x": 460,
+      "y": 390,
+      "w": 103,
+      "h": 17,
+      "text": "nicht geprüft"
+    },
+    {
+      "sel": "#hot-switch",
+      "x": 681,
+      "y": 185,
+      "w": 261,
+      "h": 48,
+      "text": ""
+    },
+    {
+      "sel": "#ziel-port12",
+      "x": 695,
+      "y": 254,
+      "w": 53,
+      "h": 36,
+      "text": ""
+    },
+    {
+      "sel": "#ziel-port14",
+      "x": 845,
+      "y": 254,
+      "w": 53,
+      "h": 36,
+      "text": ""
+    },
+    null,
+    null,
+    {
+      "sel": "#led-p12",
+      "x": 699,
+      "y": 315,
+      "w": 133,
+      "h": 17,
+      "text": "12: nicht geprüft"
+    },
+    {
+      "sel": "#led-p14",
+      "x": 699,
+      "y": 334,
+      "w": 133,
+      "h": 17,
+      "text": "14: nicht geprüft"
+    },
+    {
+      "sel": "#hot-dienst",
+      "x": 681,
+      "y": 357,
+      "w": 261,
+      "h": 90,
+      "text": ""
+    },
+    null,
+    {
+      "sel": "#stecker",
+      "x": 458,
+      "y": 276,
+      "w": 33,
+      "h": 36,
+      "text": ""
+    }
+  ],
+  "treffer": [
+    {
+      "a": "#hot-mira",
+      "b": ".schild-mira",
+      "kreuz": null
+    },
+    {
+      "a": "#hot-dose",
+      "b": ".schild-dose",
+      "kreuz": null
+    },
+    {
+      "a": "#hot-dose",
+      "b": "#led-dose",
+      "kreuz": false
+    },
+    {
+      "a": "#hot-switch",
+      "b": ".schild-p12",
+      "kreuz": null
+    },
+    {
+      "a": "#hot-switch",
+      "b": ".schild-p14",
+      "kreuz": null
+    },
+    {
+      "a": "#ziel-port12",
+      "b": ".schild-p12",
+      "kreuz": null
+    },
+    {
+      "a": "#ziel-port14",
+      "b": ".schild-p14",
+      "kreuz": null
+    },
+    {
+      "a": "#ziel-port12",
+      "b": "#led-p12",
+      "kreuz": false
+    },
+    {
+      "a": "#ziel-port14",
+      "b": "#led-p14",
+      "kreuz": false
+    },
+    {
+      "a": "#hot-dienst",
+      "b": ".schild-dienst",
+      "kreuz": null
+    },
+    {
+      "a": "#hot-switch",
+      "b": "#hot-dienst",
+      "kreuz": false
+    },
+    {
+      "a": "#ziel-port12",
+      "b": "#ziel-port14",
+      "kreuz": false
+    }
+  ],
+  "abgeschnitten": true,
+  "protokoll": [
+    {
+      "schritt": "start",
+      "meldung": "Mira meldet: Der Dienst ist nicht erreichbar. Die Zeichnung nennt die Ursache nicht.",
+      "gesehen": "nein",
+      "kabel": "schein",
+      "test": "",
+      "led": "nicht geprüft",
+      "schirm": "nicht erreichbar",
+      "titel": "Mira-01",
+      "haupt": "Einstellungen lesen"
+    },
+    {
+      "schritt": "einstellungen",
+      "meldung": "Mira-01: 10.20.30.21/255.255.255.0, Gateway 10.20.30.1, DNS 10.20.30.53. Adresse und Maske passen zum vorgesehenen Netz 10.20.30.0/24.",
+      "gesehen": "nein",
+      "kabel": "schein",
+      "test": "",
+      "led": "nicht geprüft",
+      "schirm": "nicht erreichbar",
+      "titel": "Mira-01",
+      "haupt": "Einstellungen lesen"
+    },
+    {
+      "schritt": "dose",
+      "meldung": "An Dose D-12 ist kein Link. Der Stecker sitzt nicht ganz.",
+      "gesehen": "ja",
+      "kabel": "schein",
+      "test": "",
+      "led": "Link aus",
+      "schirm": "nicht erreichbar",
+      "titel": "Dose D-12",
+      "haupt": "Link prüfen"
+    },
+    {
+      "schritt": "hand",
+      "meldung": "Kabelende in der Hand. Stecke es an den Anschluss, an dem der Link fehlt.",
+      "gesehen": "ja",
+      "kabel": "hand",
+      "test": "",
+      "led": "Link aus",
+      "schirm": "nicht erreichbar",
+      "titel": "Patchkabel",
+      "haupt": "Link prüfen"
+    },
+    {
+      "schritt": "falscher-port",
+      "meldung": "Port 14 gehört Mira-02 und hat bereits Link. Dort steckt ein anderes Kabel. Dein Ende gehört nicht dorthin.",
+      "gesehen": "ja",
+      "kabel": "hand",
+      "test": "",
+      "led": "Link aus",
+      "schirm": "nicht erreichbar",
+      "titel": "Switch SW-EG",
+      "haupt": "Ports ansehen"
+    },
+    {
+      "schritt": "gesteckt",
+      "meldung": "Der Stecker sitzt in Dose D-12. Starte den Verbindungstest, ob der Dienst jetzt antwortet.",
+      "gesehen": "ja",
+      "kabel": "gesteckt",
+      "test": "",
+      "led": "steckt, nicht geprüft",
+      "schirm": "nicht erreichbar",
+      "titel": "Dose D-12",
+      "haupt": "Verbindungstest"
+    },
+    {
+      "schritt": "test",
+      "meldung": "Verbindung steht. Mira erreicht 10.20.30.80. Der Dienst antwortet, weil Dose D-12 jetzt Link hat.",
+      "gesehen": "ja",
+      "kabel": "gesteckt",
+      "test": "ok",
+      "led": "Link an",
+      "schirm": "Dienst erreichbar",
+      "titel": "Mira-01",
+      "haupt": ""
+    },
+    {
+      "schritt": "pfeil",
+      "meldung": "Verbindung steht. Mira erreicht 10.20.30.80. Der Dienst antwortet, weil Dose D-12 jetzt Link hat.",
+      "gesehen": "ja",
+      "kabel": "gesteckt",
+      "test": "ok",
+      "led": "Link an",
+      "schirm": "Dienst erreichbar",
+      "titel": "Auftragskarte",
+      "haupt": ""
+    }
+  ],
+  "netz": []
+}

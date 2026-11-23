@@ -1,45 +1,42 @@
-/* Werkstattzeichnung. Farben kommen aus dem Academy-Theme. */
+/* Werkstattzeichnung. Nur Academy-Farbtokens, keine eigene Palette. */
 body {
   margin: 0;
   background: var(--farbe-hintergrund);
   color: var(--farbe-text);
+  font-family: var(--dw-font-text, "Verdana", "Segoe UI", sans-serif);
 }
 
 .skip-link {
   position: absolute;
   left: 0.5rem;
   top: -3rem;
-  z-index: 5;
+  z-index: 8;
   background: var(--farbe-flaeche);
   color: var(--farbe-text);
   padding: 0.4rem 0.7rem;
 }
 .skip-link:focus { top: 0.5rem; }
 
-body {
-  display: block;
-  width: 100%;
-  margin: 0;
-}
+html, body { overflow-x: clip; }
 .shell {
   display: grid;
-  width: 100%;
+  width: 100vw;
   min-width: 0;
-  grid-template-columns: minmax(28rem, 1fr) minmax(16rem, 22rem);
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
   min-height: 100vh;
+  align-items: start;
 }
 
-.buehne { min-width: 0; }
+.buehne { min-width: 0; width: 100%; }
 
-.leiste {
-  padding: 0.7rem 1rem 0.2rem;
-}
+.leiste { padding: 0.7rem 1rem 0.15rem; }
 .leiste h1 {
-  margin: 0.1rem 0;
+  margin: 0.1rem 0 0.35rem;
   font-size: 1.35rem;
   line-height: 1.2;
+  font-weight: 700;
 }
-.marke, .hinweis {
+.marke, .fiktiv, .bedienung, .lage {
   margin: 0;
   color: var(--farbe-text-leise);
   font-size: 0.92rem;
@@ -47,120 +44,178 @@ body {
 
 .raum {
   position: relative;
-  width: min(100%, 68rem);
-  margin: 0 auto;
-  aspect-ratio: 1080 / 640;
+  width: 100%;
+  margin: 0;
 }
-.plan { width: 100%; height: 100%; display: block; }
+.plan { width: 100%; height: auto; display: block; }
 
 .wand { fill: var(--farbe-hintergrund); }
+.wand-schatten { fill: var(--farbe-text); opacity: 0.04; }
 .boden { fill: var(--farbe-leiste); }
 .sockel { fill: var(--farbe-rahmen); }
-.fenster rect,
-.fenster path {
+.schatten { fill: var(--farbe-text); opacity: 0.1; }
+.fenster rect, .fenster path {
   fill: var(--farbe-flaeche);
   stroke: var(--farbe-text);
-  stroke-width: 3;
+  stroke-width: 2;
 }
-.tisch rect,
-.gehaeuse,
-.platte,
-.rahmen,
-.switch-front,
-.server,
-.rohr {
-  fill: var(--farbe-flaeche);
+.tisch-seite, .tisch-front, .bein, .gehaeuse, .platte, .rahmen, .rack-seite, .seite, .laufwerk, .monitor-fuss, .hals {
   stroke: var(--farbe-text);
-  stroke-width: 3;
+  stroke-width: 2;
 }
-.tisch rect { fill: var(--farbe-flaeche); }
-.holm { fill: var(--farbe-text); }
-.schlitz { fill: var(--farbe-rahmen); stroke: none; }
-.tastatur { fill: var(--farbe-text); stroke: none; }
-.schirm { fill: var(--farbe-text); stroke: none; }
+.tisch-seite, .gehaeuse, .platte, .rahmen { fill: var(--farbe-flaeche); }
+.tisch-front, .seite, .rack-seite, .bein, .laufwerk { fill: var(--farbe-rahmen); }
+.hals, .monitor-fuss { fill: var(--farbe-text); }
+.schlitz, .usb, .nic, .ohr { fill: var(--farbe-text); stroke: none; opacity: 0.55; }
+.tastatur, .maus { fill: var(--farbe-text); stroke: none; }
+.schirm { fill: var(--farbe-text); }
+.schirm-leiste { fill: var(--farbe-hintergrund); opacity: 0.25; }
 .schirm-text {
   fill: var(--farbe-hintergrund);
-  font: 16px "Segoe UI", Verdana, sans-serif;
+  font: 15px var(--dw-font-text, Verdana, "Segoe UI", sans-serif);
 }
-.port {
+.erfolg-zeichen {
+  fill: none;
+  stroke: var(--farbe-hintergrund);
+  stroke-width: 3;
+  display: none;
+}
+.port, .buchse {
   fill: var(--farbe-hintergrund);
   stroke: var(--farbe-text);
   stroke-width: 2;
 }
-.kabel {
+.buchse-kerbe { fill: var(--farbe-text); }
+.port12-form { stroke-width: 2.5; }
+.port14-form { stroke-dasharray: 0; stroke-width: 3.5; }
+.kabel, #kabel-lauf {
   fill: none;
   stroke: var(--farbe-text);
-  stroke-width: 8;
+  stroke-width: 7;
   stroke-linecap: round;
 }
-.luecke {
+.kabel-glanz {
   fill: none;
-  stroke: var(--farbe-hintergrund);
-  stroke-width: 14;
+  stroke: var(--farbe-flaeche);
+  stroke-width: 2;
   stroke-linecap: round;
-  display: none;
+  opacity: 0.7;
 }
-.stecker rect {
+.kabel-lose, .kabel-hand, .stecker-lose, .stecker-hand, .kabel-p14 { display: none; }
+.luecke { display: none; }
+.stecker-grafik rect {
   fill: var(--farbe-flaeche);
   stroke: var(--farbe-text);
-  stroke-width: 2.5;
+  stroke-width: 2;
 }
-.led, .name {
-  fill: var(--farbe-text);
-  font: 15px "Segoe UI", Verdana, sans-serif;
-}
-.geraet-name { font-size: 18px; font-weight: 700; }
+.rohr { fill: var(--farbe-rahmen); stroke: var(--farbe-text); stroke-width: 2; }
 .led-punkt {
   fill: none;
   stroke: var(--farbe-text);
   stroke-width: 2;
 }
+.name, .schild, .led-zeile, .hand-hinweis {
+  fill: var(--farbe-text);
+  color: var(--farbe-text);
+  font: 700 15px var(--dw-font-text, Verdana, "Segoe UI", sans-serif);
+}
+.server-ip { font-weight: 500; font-size: 14px; }
 .schraube { fill: var(--farbe-text); }
 
-.raum[data-gesehen="ja"]:not([data-kabel="gesteckt"]) .luecke { display: block; }
-.raum[data-kabel="hand"] #stecker { display: none; }
-.raum[data-gesehen="ja"]:not([data-kabel="gesteckt"]):not([data-kabel="hand"]) #stecker {
-  transform: translate(-28px, 8px);
-}
-.raum[data-test="ok"] .led-punkt { fill: var(--farbe-text); }
-.raum[data-gesehen="ja"][data-test=""] .dose .led-punkt,
-.raum[data-test="fail"] .dose .port {
-  stroke-dasharray: 3 2;
-}
+.raum:not([data-gesehen="ja"]) .kabel-sitz,
+.raum[data-kabel="gesteckt"] .kabel-sitz,
+.raum:not([data-gesehen="ja"]) .stecker-sitz,
+.raum[data-kabel="gesteckt"] .stecker-sitz { display: block; }
+.raum[data-gesehen="ja"]:not([data-kabel="gesteckt"]) .kabel-sitz,
+.raum[data-gesehen="ja"]:not([data-kabel="gesteckt"]) .stecker-sitz { display: none; }
+.raum[data-gesehen="ja"]:not([data-kabel="gesteckt"]):not([data-kabel="hand"]) .kabel-lose,
+.raum[data-gesehen="ja"]:not([data-kabel="gesteckt"]):not([data-kabel="hand"]) .stecker-lose { display: block; }
+.raum[data-kabel="hand"] .kabel-hand,
+.raum[data-kabel="hand"] .stecker-hand { display: block; }
+.raum[data-gesehen="ja"]:not([data-kabel="gesteckt"]) .luecke { display: none; }
+.raum[data-p14="Link an"] .kabel-p14 { display: block; stroke: var(--farbe-text); stroke-width: 4; }
+.raum[data-test="ok"] .led-pc,
+.raum[data-test="ok"] .led-dose-punkt,
+.raum[data-test="ok"] .led-p12-punkt,
+.raum[data-test="ok"] .led-dienst-punkt { fill: var(--farbe-ok); }
+.raum[data-p14="Link an"] .led-p14-punkt { fill: var(--farbe-ok); }
+.raum[data-gesehen="ja"]:not([data-test="ok"]) .led-dose-punkt,
+.raum[data-p12="Link aus"] .led-p12-punkt { stroke-dasharray: 2 2; }
+.raum[data-test="ok"] .erfolg-zeichen { display: block; }
+.raum[data-test="ok"] .kabel { stroke-width: 8; }
+
+.hand-hinweis { display: none; font-weight: 700; }
+.raum[data-kabel="hand"] .hand-hinweis { display: block; }
+.status-chip { fill: var(--farbe-flaeche); stroke: var(--farbe-text); stroke-width: 1.5; }
+.led { font-weight: 700; font-size: 15px; }
+.port-name, .dose-name, .mira-name, .dienst-name { font-size: 16px; }
 
 .hot {
   position: absolute;
+  z-index: 4;
   min-width: 44px;
   min-height: 44px;
-  border: 2px solid transparent;
+  padding: 0;
+  border: 0;
   border-radius: 3px;
   background: transparent;
   color: transparent;
-  font: inherit;
   cursor: pointer;
 }
-.hot:focus-visible,
-.hot[aria-current="true"] {
-  border-color: var(--farbe-akzent);
-  outline: 3px solid var(--farbe-fokus);
-  outline-offset: 2px;
-  color: transparent;
-  background: transparent;
+.hot { min-width: 0; min-height: 0; }
+.hot-mira { left: 4.2%; top: 22%; width: 30%; height: 34%; }
+.hot-kabel { left: 32.5%; top: 34%; width: 9%; height: 7%; z-index: 4; }
+.hot-stecker { left: 44.6%; top: 33%; width: 3.2%; height: 6%; z-index: 6; cursor: grab; }
+.hot-dose { left: 48.2%; top: 24%; width: 5.6%; height: 22%; z-index: 5; }
+.hot-switch { left: 66.2%; top: 17.8%; width: 25.4%; height: 8%; }
+.hot-port { z-index: 6; height: 6%; top: 29.2%; width: 5.2%; }
+#ziel-port12 { left: 67.6%; }
+#ziel-port14 { left: 82.2%; }
+.hot-dienst { left: 66.2%; top: 46.5%; width: 25.4%; height: 15%; }
+
+.raum[data-gesehen="ja"]:not([data-kabel="gesteckt"]):not([data-kabel="hand"]) .hot-stecker {
+  left: 41%;
+  top: 34.5%;
 }
-.raum[data-kabel="hand"] #hot-dose {
-  border-color: var(--farbe-text);
-  border-style: dashed;
+.raum[data-kabel="hand"] .hot-stecker {
+  left: 40%;
+  top: 23%;
+}
+
+.hot:hover { outline: 2px dashed var(--farbe-text); outline-offset: 2px; }
+.hot:focus-visible {
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: 4px;
+}
+.hot[aria-current="true"] {
+  box-shadow: 0 0 0 3px var(--farbe-akzent);
+}
+.raum[data-kabel="hand"] .hot-dose,
+.raum[data-kabel="hand"] #ziel-port12,
+.raum[data-kabel="hand"] #ziel-port14 {
+  outline: 2px dashed var(--farbe-text);
+  outline-offset: 3px;
 }
 
 .feld {
   border-left: 3px solid var(--farbe-rahmen);
   background: var(--farbe-flaeche);
-  padding: 0.8rem 1rem 1.4rem;
+  padding: 0.85rem 1rem 1.6rem;
+  min-width: 0;
 }
-.feld-kopf label {
+.feld-kopf { display: grid; gap: 0.55rem; }
+.schalter {
   display: grid;
-  gap: 0.25rem;
-  font-size: 0.92rem;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem;
+  align-items: end;
+}
+.feld label { display: grid; gap: 0.25rem; font-size: 0.92rem; }
+.bewegung-wahl {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 44px;
 }
 .feld select, .feld button {
   font: inherit;
@@ -169,48 +224,127 @@ body {
   border: 2px solid var(--farbe-rahmen);
   border-radius: 3px;
   min-height: 44px;
-  padding: 0.35rem 0.7rem;
+  padding: 0.4rem 0.75rem;
+  width: 100%;
 }
-.feld button:focus-visible, .feld select:focus-visible {
+.feld button:focus-visible, .feld select:focus-visible, .bewegung-wahl input:focus-visible {
   outline: 3px solid var(--farbe-fokus);
   outline-offset: 2px;
 }
-.lage {
-  margin: 0.8rem 0 0;
-  color: var(--farbe-text-leise);
-}
-.feld h2 { margin: 0.15rem 0 0.4rem; font-size: 1.25rem; }
-.meldung { margin: 0 0 0.7rem; }
+.lage { margin-top: 0.9rem; }
+.feld h2 { margin: 0.12rem 0 0.45rem; font-size: 1.35rem; line-height: 1.2; }
+.meldung { margin: 0 0 0.7rem; line-height: 1.45; }
 .begriff {
   margin: 0 0 0.8rem;
   padding-left: 0.7rem;
   border-left: 4px solid var(--farbe-akzent);
 }
-.aktionen {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.aktionen { display: grid; gap: 0.45rem; }
+.aktionen button.haupt {
+  background: var(--farbe-akzent);
+  color: var(--farbe-aktiv-tekst);
+  border-color: var(--farbe-akzent);
+  font-weight: 700;
 }
 .aktionen button[data-neben="1"] {
   background: transparent;
+  color: var(--farbe-text-leise);
+  border-style: dashed;
 }
+.fortschritt {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fortschritt li {
+  margin: 0;
+  padding: 0.35rem 0.2rem;
+  text-align: center;
+  font-size: 0.78rem;
+  border-top: 3px solid var(--farbe-rahmen);
+  color: var(--farbe-text-leise);
+}
+.fortschritt li[data-stand="jetzt"] {
+  border-top-color: var(--farbe-akzent);
+  color: var(--farbe-text);
+  font-weight: 700;
+}
+.fortschritt li[data-stand="erledigt"] {
+  border-top-color: var(--farbe-text);
+  color: var(--farbe-text);
+}
+.fortschritt li[data-stand="erledigt"]::before { content: "\2713  "; }
 .rueckblick {
-  margin-top: 0.8rem;
-  padding-top: 0.6rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
   border-top: 2px solid var(--farbe-rahmen);
 }
 .rueckblick h3 { margin: 0 0 0.3rem; }
-.bedienung {
-  margin: 1rem 0 0;
-  color: var(--farbe-text-leise);
-  font-size: 0.88rem;
-}
+.rueckblick ul { margin: 0.4rem 0; padding-left: 1.1rem; }
+.bedienung { margin-top: 1rem; }
+
+:root[data-academy-theme="kontrast"] .schatten,
+:root[data-academy-theme="kontrast"] .wand-schatten { display: none; }
 
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; }
-  .feld { border-left: 0; border-top: 3px solid var(--farbe-rahmen); }
-  .raum { min-height: 52vw; }
+  .feld {
+    border-left: 0;
+    border-top: 3px solid var(--farbe-rahmen);
+  }
+  .raum { width: 100%; }
+  .schild, .led-zeile { font-size: 13px; }
 }
+
+@keyframes wahl {
+  from { box-shadow: 0 0 0 0 var(--farbe-akzent); }
+  to { box-shadow: 0 0 0 3px var(--farbe-akzent); }
+}
+@keyframes rueckstoss {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-6px); }
+  60% { transform: translateX(5px); }
+}
+@keyframes kabel-lauf {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -36; }
+}
+@keyframes steck-sitz {
+  from { transform: translateY(-4px); }
+  to { transform: none; }
+}
+
+html:not([data-bewegung="aus"]) .hot[aria-current="true"] { animation: wahl 0.18s ease; }
+html:not([data-bewegung="aus"]) .raum[data-impuls="falsch"][data-falsch="port14"] #ziel-port14,
+html:not([data-bewegung="aus"]) .raum[data-impuls="falsch"][data-falsch="port12"] #ziel-port12,
+html:not([data-bewegung="aus"]) .raum[data-impuls="falsch"][data-falsch="switch"] .hot-switch,
+html:not([data-bewegung="aus"]) .raum[data-impuls="falsch"][data-falsch="mira"] .hot-mira,
+html:not([data-bewegung="aus"]) .raum[data-impuls="falsch"][data-falsch="dienst"] .hot-dienst {
+  animation: rueckstoss 0.35s ease;
+}
+html:not([data-bewegung="aus"]) .raum[data-impuls="test"] .kabel-sitz,
+html:not([data-bewegung="aus"]) .raum[data-impuls="test"] .kabel-lose,
+html:not([data-bewegung="aus"]) .raum[data-impuls="test"] .kabel-hand {
+  stroke-dasharray: 10 8;
+  animation: kabel-lauf 0.4s linear 2;
+}
+html:not([data-bewegung="aus"]) .raum[data-kabel="hand"] .stecker-hand,
+html:not([data-bewegung="aus"]) .raum[data-kabel="gesteckt"] .stecker-sitz {
+  animation: steck-sitz 0.28s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .stecker { transition: none; }
+  html:not([data-bewegung="an"]) *,
+  html:not([data-bewegung="an"]) *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html[data-bewegung="aus"] *,
+html[data-bewegung="aus"] *::before {
+  animation: none !important;
+  transition: none !important;
 }
