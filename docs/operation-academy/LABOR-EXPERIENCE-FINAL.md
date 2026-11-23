@@ -52,7 +52,7 @@ Kurzer Lernschritt und Praxislabor sind zwei Formate. Andere Lernfelder sind nic
 
 ## Git
 
-Branch `feature/operation-labor-experience`, Basis `96cf324e8448b648f37e8f3861cd86be5b1e3018`. `main` und `dev` sind nicht angefasst. Kein Push, kein Merge, kein Release.
+Branch `feature/operation-labor-experience`, Basis `96cf324e8448b648f37e8f3861cd86be5b1e3018`, Prototyp-Commit `30708977c3c31c707fdc088be000309141fdc43c`. `main` und `dev` sind nicht angefasst. Kein Push, kein Merge, kein Release.
 
 ## Offen
 
