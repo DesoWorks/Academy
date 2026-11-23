@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="hell"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lokaler Prototyp: Mira kann einen Netzwerkdienst nicht erreichen. Die Untersuchung passiert am Geräteplan, nicht auf einer zweiten Seite.">
+  <title>Mira kann den Dienst nicht erreichen · Prototyp</title>
+  <link rel="icon" href="../../modules/it-systemintegration/web/assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../modules/it-systemintegration/web/css/styles.css">
+  <link rel="stylesheet" href="labor.css">
+</head>
+<body class="labor-proto" data-page="labor-experience">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="#main"><img src="../../modules/it-systemintegration/web/assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">DesoWorks Academy · Lernfeld 3 · Prototyp</p>
+      <h1>Mira kann den Dienst nicht erreichen</h1>
+      <p class="kopf-dauer">Fiktive Lernumgebung · nicht in der Lernnavigation</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <p class="proto-marke">Prototyp zur Sichtprüfung. Modulversion und Lernstände bleiben unangetastet.</p>
+    <div class="labor-werkzeug">
+      <p id="lage" class="klein">Schritt 1 von 5 · Auftrag</p>
+      <label>Darstellung
+        <select id="darstellung">
+          <option value="hell">Hell</option>
+          <option value="dunkel">Dunkel</option>
+          <option value="kontrast">Kontrast</option>
+        </select>
+      </label>
+    </div>
+    <ol class="schritt-leiste" id="schritte" aria-label="Ablauf"><li><button type="button" id="schritt-auftrag" aria-current="step">1 Auftrag</button></li><li><button type="button" id="schritt-untersuchen">2 Untersuchen</button></li><li><button type="button" id="schritt-diagnose" disabled="">3 Diagnose</button></li><li><button type="button" id="schritt-beheben" disabled="">4 Beheben</button></li><li><button type="button" id="schritt-rueckblick" disabled="">5 Rückblick</button></li></ol>
+    <section class="auftrag" aria-labelledby="meldung">
+      <h2 id="meldung">Auftrag</h2>
+      <p>Mira meldet: „Ich kann den vorgesehenen Netzwerkdienst nicht erreichen.“</p>
+      <p>Die Ursache steht nicht auf dem Plan. Untersuche die Geräte. Alle Ergebnisse sind simuliert.</p>
+    </section>
+    <section aria-labelledby="plan-titel">
+      <h2 id="plan-titel">Werkstatt-Nord</h2>
+      <p class="klein">Arbeitsplatz, Kabel, Dose, Gebäudeverkabelung, Switch und Dienst. Pfeiltasten bewegen die Auswahl. Eingabe untersucht, wenn es dafür genau eine Prüfung gibt.</p>
+      <div class="boden" id="boden" role="list"><button type="button" id="knoten-mira" class="knoten" role="listitem" data-form="geraet" aria-current="true"><span class="bild bild-pc" aria-hidden="true"></span><span class="name">Mira-01</span><span class="rolle">Arbeitsplatzrechner</span><span class="status">Noch nicht geprüft</span></button><button type="button" id="knoten-kabel" class="knoten" role="listitem" data-form="unbekannt"><span class="bild bild-dose" aria-hidden="true"></span><span class="linie" aria-hidden="true"></span><span class="name">Patchkabel</span><span class="rolle">Netzwerkkabel</span><span class="status">Noch nicht geprüft</span></button><button type="button" id="knoten-dose" class="knoten" role="listitem" data-form="unbekannt"><span class="bild bild-dose" aria-hidden="true"></span><span class="linie" aria-hidden="true"></span><span class="name">Dose D-12</span><span class="rolle">Netzwerkdose</span><span class="status">Noch nicht geprüft</span></button><button type="button" id="knoten-strecke" class="knoten" role="listitem" data-form="unbekannt"><span class="bild bild-dose" aria-hidden="true"></span><span class="linie" aria-hidden="true"></span><span class="name">Gebäudeverkabelung</span><span class="rolle">Weg zur Verteilung</span><span class="status">Noch nicht geprüft</span></button><button type="button" id="knoten-switch" class="knoten" role="listitem" data-form="geraet"><span class="bild bild-switch" aria-hidden="true"></span><span class="name">SW-EG</span><span class="rolle">Switch</span><span class="status">Noch nicht geprüft</span></button><button type="button" id="knoten-dienst" class="knoten" role="listitem" data-form="geraet"><span class="bild bild-dienst" aria-hidden="true"></span><span class="name">Auftragskarte</span><span class="rolle">Netzwerkdienst</span><span class="status">Noch nicht geprüft</span></button></div>
+    </section>
+    <section class="ergebnis" aria-labelledby="ergebnis-titel">
+      <h2 id="ergebnis-titel">Am ausgewählten Element</h2>
+      <p id="ergebnis-text" aria-live="polite">Mira-01 ist noch nicht geprüft. Arbeitsplatzrechner.</p>
+      <div class="aktionen" id="aktionen"><button type="button" class="knopf" id="aktion-config">Einstellungen lesen</button></div>
+    </section>
+    <section class="hilfe" aria-labelledby="hilfe-titel">
+      <h2 id="hilfe-titel">Hilfe</h2>
+      <p class="klein">Es erscheint immer nur eine Hilfe. Die Erklärung kommt zuletzt.</p>
+      <div class="knopf-reihe" id="hilfen"><button type="button" class="knopf" id="hilfe-1" aria-pressed="false">Kleiner Tipp</button><button type="button" class="knopf" id="hilfe-2" disabled="" aria-pressed="false">Nächster Schritt</button><button type="button" class="knopf" id="hilfe-3" disabled="" aria-pressed="false">Erklärung</button></div>
+      <div id="hilfe-text" class="hilfe-text" hidden=""></div>
+    </section>
+    <p class="knopf-reihe">
+      <button type="button" class="knopf knopf-haupt" id="ursache-oeffnen" disabled="">Ursache festlegen</button>
+      <button type="button" class="knopf knopf-warn" id="aufgeben">Fall aufgeben und Lösung ansehen</button>
+      <button type="button" class="knopf" id="neu">Von vorn</button>
+    </p>
+    <form id="diagnose" hidden="">
+      <fieldset>
+        <legend>Welche Beobachtung bestätigt den Fehler?</legend>
+        <div id="zitate"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Was ist die Ursache?</legend>
+        <div id="ursachen"></div>
+      </fieldset>
+      <fieldset id="massnahme-feld">
+        <legend>Wie würdest du den Fehler beheben?</legend>
+        <div id="massnahmen"></div>
+      </fieldset>
+      <p class="knopf-reihe">
+        <button type="submit" class="knopf knopf-haupt">Diagnose prüfen</button>
+      </p>
+    </form>
+    <div id="feedback" class="feedback" hidden="" tabindex="-1"></div>
+    <section id="rueckblick" class="loesung" hidden="" aria-labelledby="rueckblick-titel">
+      <h2 id="rueckblick-titel">Rückblick</h2>
+      <div id="rueckblick-text"></div>
+    </section>
+    <details>
+      <summary>Kurzer Lernschritt: Link und Adresse</summary>
+      <p>Linkstatus sagt, ob die Leitung an diesem Anschluss aktiv ist. Ein aktiver Link heißt nicht, dass die Adresse stimmt.</p>
+      <fieldset>
+        <legend id="lernfrage-text">Der Link ist aktiv, die bekannte IP-Adresse antwortet nicht. Was folgt daraus?</legend>
+        <div id="lernfrage"><label class="wahl"><input type="radio" name="lernfrage" value="kabel-sicher">Das Kabel ist sicher defekt.</label><label class="wahl"><input type="radio" name="lernfrage" value="adresse-offen">Die Leitung trägt. Die Adresse kann trotzdem falsch sein.</label><label class="wahl"><input type="radio" name="lernfrage" value="dns-immer">DNS ist immer die Ursache.</label></div>
+      </fieldset>
+      <p id="lernfeedback" aria-live="polite"></p>
+    </details>
+    <details>
+      <summary>Begriffe</summary>
+      <dl id="begriffe"><dt>Linkstatus</dt><dd>Linkstatus heißt: ob an diesem Anschluss eine aktive Leitung erkannt wird.</dd><dt>DNS</dt><dd>DNS übersetzt einen Namen wie auftrag.werkstatt-nord.test in eine IP-Adresse.</dd><dt>Gateway</dt><dd>Das Gateway ist der Weg aus dem eigenen Netz hinaus.</dd><dt>Subnetzmaske</dt><dd>Die Subnetzmaske sagt, welcher Teil der Adresse das Netz bezeichnet.</dd></dl>
+    </details>
+  </main>
+  <footer class="fuss">
+    <p>Prototyp Labor Experience · ein interaktiver Fall · IP-Konfiguration und DNS folgen nach der Sichtprüfung · keine Veröffentlichung</p>
+  </footer>
+  <script src="../../modules/it-systemintegration/web/js/lf3-diagnose-kern.js"></script>
+  <script src="labor-flaeche.js"></script>
+  <script src="labor.js"></script>
+
+
+</body></html>
