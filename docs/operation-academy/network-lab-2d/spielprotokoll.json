@@ -1,0 +1,82 @@
+[
+  {
+    "schritt": "start",
+    "meldung": "Mira meldet: Der Dienst ist nicht erreichbar. Die Zeichnung nennt die Ursache nicht.",
+    "gesehen": "nein",
+    "kabel": "schein",
+    "test": "",
+    "led": "nicht geprüft",
+    "schirm": "nicht erreichbar",
+    "titel": "Mira-01"
+  },
+  {
+    "schritt": "einstellungen",
+    "meldung": "Mira-01: 10.20.30.21/255.255.255.0, Gateway 10.20.30.1, DNS 10.20.30.53. Adresse und Maske passen zum vorgesehenen Netz 10.20.30.0/24.",
+    "gesehen": "nein",
+    "kabel": "schein",
+    "test": "",
+    "led": "nicht geprüft",
+    "schirm": "nicht erreichbar",
+    "titel": "Mira-01"
+  },
+  {
+    "schritt": "dose",
+    "meldung": "An Dose D-12 ist kein Link. Der Stecker sitzt nicht ganz.",
+    "gesehen": "ja",
+    "kabel": "schein",
+    "test": "",
+    "led": "Link aus",
+    "schirm": "nicht erreichbar",
+    "titel": "Dose D-12"
+  },
+  {
+    "schritt": "hand",
+    "meldung": "Kabelende in der Hand. Stecke es an den Anschluss, an dem der Link fehlt.",
+    "gesehen": "ja",
+    "kabel": "hand",
+    "test": "",
+    "led": "Link aus",
+    "schirm": "nicht erreichbar",
+    "titel": "Patchkabel"
+  },
+  {
+    "schritt": "falscher-port",
+    "meldung": "Port 14 gehört Mira-02 und hat bereits Link. Dort steckt ein anderes Kabel. Dein Ende gehört nicht dorthin.",
+    "gesehen": "ja",
+    "kabel": "hand",
+    "test": "",
+    "led": "Link aus",
+    "schirm": "nicht erreichbar",
+    "titel": "Switch SW-EG"
+  },
+  {
+    "schritt": "gesteckt",
+    "meldung": "Der Stecker sitzt in Dose D-12. Starte den Verbindungstest, ob der Dienst jetzt antwortet.",
+    "gesehen": "ja",
+    "kabel": "gesteckt",
+    "test": "",
+    "led": "steckt, nicht geprüft",
+    "schirm": "nicht erreichbar",
+    "titel": "Dose D-12"
+  },
+  {
+    "schritt": "test",
+    "meldung": "Verbindung steht. Mira erreicht 10.20.30.80. Der Dienst antwortet, weil Dose D-12 jetzt Link hat.",
+    "gesehen": "ja",
+    "kabel": "gesteckt",
+    "test": "ok",
+    "led": "Link an",
+    "schirm": "Dienst erreichbar",
+    "titel": "Mira-01"
+  },
+  {
+    "schritt": "pfeil",
+    "meldung": "Verbindung steht. Mira erreicht 10.20.30.80. Der Dienst antwortet, weil Dose D-12 jetzt Link hat.",
+    "gesehen": "ja",
+    "kabel": "gesteckt",
+    "test": "ok",
+    "led": "Link an",
+    "schirm": "Dienst erreichbar",
+    "titel": "Auftragskarte"
+  }
+]
