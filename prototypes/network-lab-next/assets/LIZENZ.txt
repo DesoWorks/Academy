@@ -1,0 +1,21 @@
+Netzwerk-Labor, nächste Generation
+Asset-Herkunft, 24. November 2026
+
+Alle PNG-Dateien in diesem Ordner sind eigene Illustrationen für den lokalen
+DesoWorks-Academy-Prototyp. Sie wurden am 24. November 2026 mit dem
+Bildwerkzeug der Station erzeugt, Modell gpt-image-2, und nicht aus einer
+Bilddatenbank, einem Icon-Paket oder einer Herstellerseite übernommen.
+
+Keine Datei ist ein Logo, ein Render oder ein Pressebild eines namentlichen
+Produkts. Die Serverfront ist eine generische Blende ohne Badge. Switch,
+Patchpanel, Dose, Rechner, Monitor, Tastatur, Maus und RJ45-Stecker sind
+ebenso generisch.
+
+Es gibt keine Drittlizenz, die mitgeführt werden müsste, und keinen Link auf
+ein fremdes Asset. Für eine spätere öffentliche oder kommerzielle Fassung
+bleiben diese Dateien eigene Grafiken des Prototyps. Vor einer Veröffentlichung
+sind sie erneut gegen den dann gültigen Stand zu prüfen, falls einzelne Motive
+nachträglich ausgetauscht werden.
+
+Die Spiellogik ruft diese Dateien nur lokal auf. Kein Bild wird zur Laufzeit
+aus dem Netz geladen.
