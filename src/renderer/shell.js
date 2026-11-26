@@ -3,18 +3,42 @@
 
   var LAST_KEY = "academy.lastArea";
 
-  // Funktionierende Bereiche. KI-Lernassistent und IDE sind nur vorgesehen und so gekennzeichnet.
-  var NAV = [
-    { id: "home", label: "Startseite", href: "/home.html" },
-    { id: "areas", label: "Meine Lernbereiche", href: "/module.html" },
-    { id: "catalog", label: "Modul-Katalog", href: "/catalog.html" },
-    { id: "settings", label: "Einstellungen", href: "/settings.html" },
-    { id: "verwaltung", label: "Daten und Updates", href: "/verwaltung.html" },
-    { id: "backup", label: "Datensicherung", href: "/verwaltung.html#sicherung" },
-    { id: "ki", label: "KI-Lernassistent (vorgesehen)", href: "/ki.html", planned: true },
-    { id: "ide", label: "IDE (vorgesehen)", href: "/ide.html", planned: true },
-    { id: "about", label: "Über DesoWorks Academy", href: "/about.html" }
+  var NAV_KEY = "academy.navCollapsed";
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  // Lernen und System tragen die Arbeitsnavigation. Entwicklung bleibt nachgeordnet:
+  // KI und IDE sind nur vorgesehen. Die Werkstatt kommt nur bei workshop === true dazu.
+  var NAV_GROUPS = [
+    { id: "lernen", title: "Lernen" },
+    { id: "system", title: "System" },
+    { id: "entwicklung", title: "Entwicklung" }
   ];
+  var NAV = [
+    { id: "home", label: "Startseite", href: "/home.html", group: "lernen", icon: "home" },
+    { id: "areas", label: "Meine Lernbereiche", href: "/module.html", group: "lernen", icon: "areas" },
+    { id: "catalog", label: "Modul-Katalog", href: "/catalog.html", group: "lernen", icon: "catalog" },
+    { id: "ki", label: "KI-Lernassistent", href: "/ki.html", planned: true, group: "entwicklung", icon: "ki" },
+    { id: "ide", label: "IDE", href: "/ide.html", planned: true, group: "entwicklung", icon: "ide" },
+    { id: "settings", label: "Einstellungen", href: "/settings.html", group: "system", icon: "settings" },
+    { id: "verwaltung", label: "Daten und Updates", href: "/verwaltung.html", group: "system", icon: "verwaltung" },
+    { id: "backup", label: "Datensicherung", href: "/verwaltung.html#sicherung", group: "system", icon: "backup" },
+    { id: "about", label: "Über DesoWorks Academy", href: "/about.html", group: "system", icon: "about" }
+  ];
+
+  // Einheitliche Symbole: 24er Raster, nur Linien in currentColor. Keine Bilddateien, keine Farbwerte.
+  var ICONS = {
+    home: "M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6",
+    areas: "M5 4h13a1 1 0 0 1 1 1v13H6a1 1 0 0 0-1 1zM5 19a1 1 0 0 0 1 1h13M9 8h6",
+    catalog: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+    settings: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6",
+    verwaltung: "M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4",
+    backup: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+    ki: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
+    ide: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14",
+    about: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01",
+    werkstatt: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5",
+    chevron: "M15 6l-6 6 6 6"
+  };
 
   function text(node, value) {
     node.textContent = value == null ? "" : String(value);
@@ -27,31 +51,140 @@
     return node;
   }
 
+  function icon(name) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "nav-icon");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "20");
+    svg.setAttribute("height", "20");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    var path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", ICONS[name] || ICONS.about);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  // Zustand der Seitenleiste: data-academy-nav am Root, Werte "offen" und "eingeklappt".
+  function navCollapsed() {
+    return document.documentElement.getAttribute("data-academy-nav") === "eingeklappt";
+  }
+
+  // Liest nur. Fehlender oder unlesbarer Speicher ergibt "offen".
+  function readNavCollapsed() {
+    return storedItems()[NAV_KEY] === "1";
+  }
+
+  function applyNavCollapsed(value) {
+    document.documentElement.setAttribute("data-academy-nav", value ? "eingeklappt" : "offen");
+    return Boolean(value);
+  }
+
+  // Nutzt nur das vorhandene storageSet. Schlägt es fehl, gilt der Zustand nur für diese Seite.
+  function writeNavCollapsed(value) {
+    var api = window.academyDesktop;
+    if (!api || typeof api.storageSet !== "function") return false;
+    try {
+      var result = api.storageSet(NAV_KEY, value ? "1" : "0");
+      return Boolean(result && result.ok === true);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function currentNavId() {
+    var page = document.body.getAttribute("data-seite") || "";
+    var hash = window.location && window.location.hash;
+    if (page === "verwaltung" && hash === "#sicherung") return "backup";
+    if (page === "areas" && hash === "#werkstatt") return "werkstatt";
+    return page;
+  }
+
+  function markCurrent(host) {
+    var current = currentNavId();
+    Array.prototype.forEach.call(host.querySelectorAll("a[data-nav]"), function (link) {
+      if (link.getAttribute("data-nav") === current) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function syncNavToggle(host) {
+    var collapsed = navCollapsed();
+    var toggle = document.getElementById("nav-umschalter");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      var label = toggle.querySelector(".nav-text");
+      if (label) text(label, collapsed ? "Navigation ausklappen" : "Navigation einklappen");
+    }
+    // Eingeklappt trägt der Link seinen Namen zusätzlich als Tooltip. Der zugängliche Name bleibt der Text.
+    Array.prototype.forEach.call(host.querySelectorAll("a[data-nav]"), function (link) {
+      var name = link.querySelector(".nav-label");
+      if (collapsed && name) link.setAttribute("title", name.textContent);
+      else link.removeAttribute("title");
+    });
+  }
+
+  function navLink(entry) {
+    var item = document.createElement("li");
+    var link = el("a", entry.planned ? "nav-link vorgesehen" : "nav-link");
+    link.href = entry.href;
+    link.setAttribute("data-nav", entry.id);
+    link.appendChild(icon(entry.icon));
+    link.appendChild(el("span", "nav-label", entry.label));
+    if (entry.planned) link.appendChild(el("span", "nav-badge", "vorgesehen"));
+    item.appendChild(link);
+    return item;
+  }
+
+  function navGroup(id, title, entries) {
+    var group = el("div", "nav-gruppe");
+    group.setAttribute("data-gruppe", id);
+    group.setAttribute("role", "group");
+    var heading = el("p", "nav-titel", title);
+    heading.id = "nav-titel-" + id;
+    group.setAttribute("aria-labelledby", heading.id);
+    var list = el("ul", "navigation");
+    entries.forEach(function (entry) { list.appendChild(navLink(entry)); });
+    group.appendChild(heading);
+    group.appendChild(list);
+    return group;
+  }
+
   function buildNavigation() {
     var host = document.getElementById("navigation");
     if (!host) return;
     host.setAttribute("aria-label", "Academy-Navigation");
-    var current = document.body.getAttribute("data-seite") || "";
-    var list = el("ul", "navigation");
-    NAV.forEach(function (entry) {
-      var item = document.createElement("li");
-      var link = el("a", entry.planned ? "vorgesehen" : "", entry.label);
-      link.href = entry.href;
-      if (entry.id === current) link.setAttribute("aria-current", "page");
-      item.appendChild(link);
-      list.appendChild(item);
+    var groups = NAV_GROUPS.map(function (group) {
+      return navGroup(group.id, group.title, NAV.filter(function (entry) { return entry.group === group.id; }));
     });
-    host.replaceChildren(list);
+    host.replaceChildren.apply(host, groups);
+    markCurrent(host);
+    window.addEventListener("hashchange", function () { markCurrent(host); });
+
+    var toggle = document.getElementById("nav-umschalter");
+    if (toggle) {
+      if (!toggle.querySelector("svg")) toggle.insertBefore(icon("chevron"), toggle.firstChild);
+      toggle.addEventListener("click", function () {
+        var next = !navCollapsed();
+        applyNavCollapsed(next);
+        writeNavCollapsed(next);
+        syncNavToggle(host);
+      });
+    }
+    syncNavToggle(host);
+
     var api = window.academyDesktop;
     if (!api || typeof api.status !== "function") return;
     api.status().then(function (result) {
       if (!result || result.workshop !== true || host.querySelector("[data-werkstatt]")) return;
-      var item = document.createElement("li");
-      var link = el("a", "", "Komponentenwerkstatt");
-      link.href = "/module.html#werkstatt";
-      link.setAttribute("data-werkstatt", "1");
-      item.appendChild(link);
+      var group = host.querySelector('[data-gruppe="entwicklung"]');
+      var list = group ? group.querySelector("ul") : null;
+      if (!list) return;
+      var item = navLink({ id: "werkstatt", label: "Komponentenwerkstatt", href: "/module.html#werkstatt", icon: "werkstatt" });
+      item.querySelector("a").setAttribute("data-werkstatt", "1");
       list.appendChild(item);
+      markCurrent(host);
+      syncNavToggle(host);
     }).catch(function () {});
   }
 
@@ -331,6 +464,8 @@
     applyReading: applyReading,
     activeReading: activeReading,
     displayQuery: displayQuery,
+    NAV_KEY: NAV_KEY,
+    navCollapsed: navCollapsed,
     visibleModules: visibleModules,
     canOpen: canOpen,
     statusReason: statusReason,
@@ -342,6 +477,7 @@
   applyTheme(readTheme());
   applyAccent(readAccent());
   applyReading(readReading());
+  applyNavCollapsed(readNavCollapsed());
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildNavigation);
   else buildNavigation();

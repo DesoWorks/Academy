@@ -1,5 +1,7 @@
 /* DesoWorks Academy: gemeinsame Oberfläche aller Shell-Seiten.
-   Markenwerte stehen nur in design-tokens.css. */
+   Markenwerte stehen nur in design-tokens.css. Hier steht kein Farbwert, nur Rollen und Tokens.
+   Aufbau: Seitenleiste (.kopf) links, Inhalt (.inhalt-seite) füllt den Rest.
+   Keine Animationen: bewusst keine transition und keine animation. */
 @import url("design-tokens.css");
 
 /* Shell-Aliase folgen den Academy-Rollen aus design-tokens.css (data-academy-theme am <html>). */
@@ -17,6 +19,11 @@
   --hover-rahmen: var(--dw-accent-hover);
   --fehler: var(--dw-accent);
   --ok: var(--dw-ok);
+  /* Primäraktion: Füllung und Text bilden ein Paar. Standard folgt den Academy-Rollen. */
+  --primaer-flaeche: var(--farbe-akzent);
+  --primaer-text: var(--farbe-aktiv-tekst);
+  --nav-breite: 20.5rem;
+  --tiefe: color-mix(in srgb, var(--text) 12%, transparent);
 }
 
 /* Hell und Kontrast: nur vorhandene Rollen, kein neues Hex. Mangels eigener Statusrollen
@@ -30,16 +37,26 @@
   --fehler: var(--farbe-text);
   --ok: var(--farbe-text);
 }
+/* Eine gewählte Akzentfarbe bringt ihre eigene Textfarbe mit. Sie gilt nie im Kontrastmodus. */
+:root[data-academy-accent]:not([data-academy-accent="standard"]):not([data-academy-theme="kontrast"]) {
+  --primaer-text: var(--dw-on-accent);
+}
 :root[data-academy-theme="hell"] .fehler,
 :root[data-academy-theme="kontrast"] .fehler,
 :root[data-academy-theme="hell"] .ok,
 :root[data-academy-theme="kontrast"] .ok { font-weight: 600; }
+
+:root[data-academy-nav="eingeklappt"] { --nav-breite: 4.75rem; }
 
 * { box-sizing: border-box; }
 
 html, body { height: 100%; margin: 0; padding: 0; }
 
 body {
+  display: grid;
+  grid-template-columns: var(--nav-breite) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
   background: var(--hintergrund);
   color: var(--text);
   font: 1rem/1.55 var(--dw-font-text);
@@ -67,24 +84,35 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 }
 .skip-link:focus { top: 8px; }
 
+/* Seitenleiste */
 .kopf {
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--signet);
-  border-bottom: 1px solid var(--rahmen);
+  border-right: 1px solid var(--rahmen);
+  border-top: 3px solid var(--akzent);
 }
 .kopf-inhalt {
-  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
   margin: 0;
-  padding: 8px 16px 0;
+  padding: 16px 12px;
 }
 .kopf-marke {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
+  padding: 4px 6px 16px;
+  border-bottom: 1px solid var(--rahmen);
   font-weight: 600;
   font-size: 1.05rem;
+  line-height: 1.2;
 }
-.kopf-marke img { width: 32px; height: 32px; }
+.kopf-marke img { flex: none; width: 32px; height: 32px; }
 .desktop-status {
   margin: 0 0 8px;
   max-width: 100%;
@@ -93,114 +121,338 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   font: 13px/1.4 var(--dw-font-display);
 }
 
+.nav-gruppe + .nav-gruppe { margin-top: 16px; }
+.nav-titel {
+  margin: 0 0 6px;
+  padding: 0 12px;
+  color: var(--text-gedaempft);
+  font: 600 0.75rem/1.2 var(--dw-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .navigation {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 8px 0 0;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.navigation a {
-  display: block;
+.navigation li { min-width: 0; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--dw-control-height);
   padding: 8px 12px;
   color: var(--text);
   text-decoration: none;
-  border-bottom: 3px solid transparent;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: var(--dw-radius);
+  overflow-wrap: anywhere;
 }
-.navigation a:hover { background: var(--flaeche); }
-.navigation a[aria-current="page"] { border-bottom-color: var(--akzent); font-weight: 600; }
-.navigation .vorgesehen { color: var(--text-gedaempft); }
+.nav-link:hover { background: var(--hover-flaeche); }
+.nav-link[aria-current="page"] {
+  background: var(--hover-flaeche);
+  border-color: var(--rahmen);
+  border-left-color: var(--akzent);
+  font-weight: 600;
+}
+.nav-link.vorgesehen { color: var(--text-gedaempft); }
+.nav-icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav-label { min-width: 0; }
+.nav-link.vorgesehen .nav-label { white-space: nowrap; }
+.nav-badge {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+  padding: 0 6px;
+  border: 1px solid var(--rahmen);
+  border-radius: var(--dw-radius);
+  color: var(--text-gedaempft);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
 
-.inhalt-seite {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 24px 16px 64px;
+button.nav-umschalter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding: 8px 12px;
+  background: transparent;
+  border-color: var(--rahmen);
+  color: var(--text-gedaempft);
 }
-.inhalt-seite h1 { margin: 0 0 8px; font-size: 1.8rem; }
-.inhalt-seite h2 { margin: 0 0 8px; font-size: 1.15rem; }
-.untertitel { margin: 0 0 24px; color: var(--text-gedaempft); font-size: 1.1rem; }
+button.nav-umschalter:hover { color: var(--text); }
+.nav-umschalter .nav-icon { transform: none; }
+:root[data-academy-nav="eingeklappt"] .nav-umschalter .nav-icon { transform: scaleX(-1); }
+
+/* Eingeklappt: nur Symbole. Namen bleiben für Hilfstechnik im Dokument (kein display:none). */
+:root[data-academy-nav="eingeklappt"] .nav-label,
+:root[data-academy-nav="eingeklappt"] .nav-badge,
+:root[data-academy-nav="eingeklappt"] .nav-titel,
+:root[data-academy-nav="eingeklappt"] .marke-text,
+:root[data-academy-nav="eingeklappt"] .nav-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:root[data-academy-nav="eingeklappt"] .nav-link,
+:root[data-academy-nav="eingeklappt"] .nav-umschalter { justify-content: center; padding-left: 8px; padding-right: 8px; }
+:root[data-academy-nav="eingeklappt"] .kopf-marke { justify-content: center; padding-left: 0; padding-right: 0; }
+:root[data-academy-nav="eingeklappt"] .nav-gruppe + .nav-gruppe { padding-top: 12px; border-top: 1px solid var(--rahmen); }
+
+/* Schmale Fenster: die Leiste erscheint wie eingeklappt, der gespeicherte Wunsch bleibt unberührt. */
+@media (max-width: 840px) {
+  :root { --nav-breite: 4.75rem; }
+  .nav-label, .nav-badge, .nav-titel, .marke-text, .nav-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav-link, .nav-umschalter { justify-content: center; padding-left: 8px; padding-right: 8px; }
+  .kopf-marke { justify-content: center; padding-left: 0; padding-right: 0; }
+  .nav-gruppe + .nav-gruppe { padding-top: 12px; border-top: 1px solid var(--rahmen); }
+}
+
+/* Inhalt: nutzt die Fläche neben der Leiste. Nur Lesetext begrenzt seine Zeilenlänge. */
+.inhalt-seite {
+  min-width: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 32px 40px 64px;
+}
+.inhalt-seite h1 { margin: 0 0 8px; font-size: 1.9rem; }
+.inhalt-seite h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.untertitel { margin: 0 0 24px; max-width: 70ch; color: var(--text-gedaempft); font-size: 1.1rem; }
+.bereich > p, .bereich > ul, .bereich > ol { max-width: 80ch; }
 
 .begruessung {
-  padding: 28px 24px;
-  margin-bottom: 24px;
+  padding: 32px;
+  margin-bottom: 28px;
   background: var(--signet);
   border: 1px solid var(--rahmen);
-  border-left: 6px solid var(--akzent);
+  border-left: 3px solid var(--akzent);
+  border-radius: var(--dw-radius);
+  box-shadow: 0 1px 0 var(--rahmen), 0 10px 28px var(--tiefe);
 }
-.begruessung h1 { font-size: 2rem; }
+.begruessung h1 { font-size: 2.1rem; }
 .begruessung .untertitel { margin-bottom: 0; }
 
 .bereich {
   margin: 20px 0;
-  padding: 16px;
+  padding: 20px;
   background: var(--flaeche);
   border: 1px solid var(--rahmen);
+  border-radius: var(--dw-radius);
 }
 .bereich p, .bereich li { line-height: 1.45; }
 
+/* Wiedereinstieg: Text links, Aktion rechts. Erscheint nur, wenn die Seite ihn freigibt. */
+#zuletzt-bereich:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: center;
+  border-left: 3px solid var(--akzent);
+}
+#zuletzt-bereich h2, #zuletzt-bereich p { grid-column: 1; margin: 0 0 4px; }
+#zuletzt-bereich .zeile { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+
 .karten {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 16px;
   margin: 12px 0;
 }
 .karte {
-  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
   background: var(--flaeche);
   border: 1px solid var(--rahmen);
+  border-top: 3px solid var(--akzent);
+  border-radius: var(--dw-radius);
+  box-shadow: 0 6px 18px var(--tiefe);
 }
-.karte h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.karte h3 { margin: 0 0 6px; font-size: 1.1rem; }
 .karte p { margin: 4px 0; }
+.karte .zeile { margin-top: auto; padding-top: 14px; }
 .meta { color: var(--text-gedaempft); font-size: 0.92rem; }
 
 .zeile { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
+/* Leere Platzhalter (Ladehinweis, Kartenraster, Statuszeile) nehmen keinen Platz ein. */
+#lade:empty, #meldung:empty, .karten:empty { display: none; }
+.bereich > :first-child { margin-top: 0; }
+.bereich > :last-child { margin-bottom: 0; }
+
+/* Knöpfe: sekundär ist Fläche mit Rahmen, primär ist gefüllt. Einheitlicher Radius aus dem Token. */
 button, .knopf {
-  display: inline-block;
-  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--dw-control-height);
+  padding: 8px 16px;
   font: inherit;
   color: var(--text);
-  background: var(--signet);
-  border: 1px solid var(--akzent);
+  background: var(--flaeche);
+  border: 1px solid var(--rahmen);
+  border-radius: var(--dw-radius);
   text-decoration: none;
   cursor: pointer;
 }
-button, .knopf { min-height: var(--dw-control-height); border-radius: var(--dw-radius); }
-button:hover, .knopf:hover { background: var(--hover-flaeche); border-color: var(--hover-rahmen); }
+button:hover { background: var(--hover-flaeche); border-color: var(--hover-rahmen); }
+.knopf,
+#darstellung-speichern, #sichern, #pruefen {
+  color: var(--primaer-text);
+  background: var(--primaer-flaeche);
+  border-color: var(--primaer-flaeche);
+  font-weight: 600;
+}
+.knopf:hover,
+#darstellung-speichern:hover, #sichern:hover, #pruefen:hover {
+  color: var(--primaer-text);
+  background: color-mix(in srgb, var(--primaer-flaeche) 85%, var(--text));
+  border-color: color-mix(in srgb, var(--primaer-flaeche) 85%, var(--text));
+}
 button:disabled { opacity: 0.5; cursor: not-allowed; }
+
 select, input[type="text"] {
+  min-height: 40px;
   font: inherit;
-  padding: 6px 8px;
+  padding: 6px 10px;
   color: var(--text);
   background: var(--hintergrund);
   border: 1px solid var(--rahmen);
+  border-radius: var(--dw-radius);
 }
+/* Listenauswahl (size gesetzt): volle Breite und feste Mindesthöhe, auch wenn sie noch leer ist. */
+select[size] { display: block; width: 100%; max-width: 40rem; min-height: 7.5rem; }
+label[for] { display: block; margin: 12px 0 6px; }
+
+fieldset {
+  margin: 16px 0;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--rahmen);
+  border-radius: var(--dw-radius);
+}
+legend { padding: 0 8px; font-family: var(--dw-font-display); font-weight: 600; }
 label { display: inline-block; margin: 6px 12px 6px 0; }
 
 .hinweis-vorgesehen {
   padding: 12px 14px;
   border: 1px dashed var(--rahmen);
+  border-radius: var(--dw-radius);
   color: var(--text-gedaempft);
 }
 
-.modul { margin: 12px 0; padding: 12px; border: 1px solid var(--rahmen); }
+/* Theme-Vorschaukarten: feste Zellen im Raster. Die Auswahl ändert weder Größe noch Rahmenbreite. */
+.inhalt-seite .dw-card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 12px;
+}
+.inhalt-seite .dw-card {
+  position: relative;
+  display: grid;
+  justify-items: stretch;
+  min-height: 160px;
+  grid-template-rows: 96px 28px;
+  gap: 10px;
+  height: 160px;
+  margin: 0;
+  padding: 10px;
+  background: var(--flaeche);
+  border: 2px solid var(--rahmen);
+  border-radius: var(--dw-radius);
+  cursor: pointer;
+}
+.inhalt-seite .dw-card:hover { background: var(--hover-flaeche); }
+.inhalt-seite .dw-card[aria-current="true"] { border-color: var(--akzent); background: var(--hover-flaeche); outline: none; }
+.inhalt-seite .dw-card:has(input:focus-visible) { outline: 3px solid var(--farbe-fokus); outline-offset: 2px; }
+.dw-card > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dw-card__fuss { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.dw-card__titel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; }
+.dw-card[aria-current="true"] .dw-card__titel { font-weight: 600; }
+.dw-card__marke {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--rahmen);
+  border-radius: var(--dw-radius);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.dw-card[aria-current="true"] .dw-card__marke {
+  color: var(--primaer-text);
+  background: var(--primaer-flaeche);
+  border-color: var(--primaer-flaeche);
+}
+
+/* Miniatur: Navigation, Fläche und Akzent. Farben kommen als --mini-* aus settings.js. */
+.inhalt-seite .dw-mini {
+  width: 100%;
+  height: 96px;
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--mini-canvas);
+  border: 1px solid var(--rahmen);
+  border-radius: var(--dw-radius);
+}
+.inhalt-seite .dw-mini__nav {
+  display: block;
+  background: var(--mini-nav);
+  border-right: 1px solid color-mix(in srgb, var(--mini-text) 20%, transparent);
+}
+.dw-mini__nav::before, .dw-mini__nav::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin: 10px 6px 0;
+  border-radius: 2px;
+}
+.dw-mini__nav::before { background: var(--mini-accent); }
+.dw-mini__nav::after { margin-top: 6px; background: color-mix(in srgb, var(--mini-text) 35%, transparent); }
+.inhalt-seite .dw-mini__body { display: block; padding: 10px; background: var(--mini-canvas); }
+.inhalt-seite .dw-mini__panel {
+  height: auto;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  background: var(--mini-surface);
+  border: 1px solid color-mix(in srgb, var(--mini-text) 20%, transparent);
+  border-radius: 2px;
+}
+.inhalt-seite .dw-mini__panel i { display: block; width: 60%; height: 6px; margin: 0; background: color-mix(in srgb, var(--mini-text) 55%, transparent); }
+.inhalt-seite .dw-mini__panel b { display: block; width: 50%; height: 14px; background: var(--mini-accent); border-radius: 2px; }
+
+.modul { margin: 12px 0; padding: 12px; border: 1px solid var(--rahmen); border-radius: var(--dw-radius); }
 .modul-frame { display: block; width: 100%; height: 100%; min-height: 0; border: 0; background: var(--hintergrund); }
 
-/* Bei großer Schrift darf das Fenster scrollen, damit Kopf-Navigation und Modulkontext
-   erreichbar bleiben. Der Frame behält eine Mindesthöhe statt auf 0 zu schrumpfen. */
-body.modul-offen {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-body.modul-offen .kopf { flex: none; }
-.navigation li { min-width: 0; }
-.navigation a { overflow-wrap: anywhere; }
+/* Modulansicht: nur der Modulrahmen füllt den Inhalt. Die Seitenleiste bleibt links bedienbar.
+   Bei großer Schrift scrollt der Inhalt, der Frame behält eine Mindesthöhe. */
 body.modul-offen .inhalt-seite {
-  max-width: none;
   flex: 1 1 auto;
   min-height: 16rem;
   display: flex;
@@ -217,6 +469,7 @@ body.modul-offen #ansicht {
   margin: 0;
   padding: 0;
   border: 0;
+  border-radius: 0;
   background: transparent;
 }
 body.modul-offen #ansicht > h2 { display: none; }
@@ -248,12 +501,3 @@ body.modul-offen #ergebnis:empty { display: none; }
 
 .fehler { color: var(--fehler); }
 .ok { color: var(--ok); }
-
-/* Schmale Fenster: nur der horizontale Innenabstand sinkt.
-   Senkrechte Trefferfläche und Fokusumriss bleiben. */
-@media (max-width: 840px) {
-  .navigation a {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-}

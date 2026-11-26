@@ -69,8 +69,20 @@
     input.value = value;
     input.checked = current;
     if (current) labelNode.setAttribute("aria-current", "true");
+    var title = document.createElement("span");
+    title.className = "dw-card__titel";
+    title.textContent = label;
+    // Fester Indikator: belegt immer denselben Platz, nur sein Inhalt wechselt.
+    var marker = document.createElement("span");
+    marker.className = "dw-card__marke";
+    marker.setAttribute("aria-hidden", "true");
+    marker.textContent = current ? "\u2713" : "";
+    var foot = document.createElement("span");
+    foot.className = "dw-card__fuss";
+    foot.appendChild(title);
+    foot.appendChild(marker);
     labelNode.appendChild(mini(colors));
-    labelNode.appendChild(document.createTextNode(label));
+    labelNode.appendChild(foot);
     labelNode.appendChild(input);
     input.addEventListener("change", function () {
       if (name === "darstellung") draft.theme = value;
@@ -86,7 +98,7 @@
     modes.replaceChildren();
     accents.replaceChildren();
     Object.keys(THEME_TITEL).forEach(function (id) {
-      modes.appendChild(card("darstellung", id, THEME_TITEL[id] + (draft.theme === id ? " · aktiv" : ""), MINI[id], draft.theme === id));
+      modes.appendChild(card("darstellung", id, THEME_TITEL[id], MINI[id], draft.theme === id));
     });
     shell.ACCENTS.forEach(function (id) {
       var base = MINI[draft.theme] || MINI.hell;
@@ -97,7 +109,7 @@
         text: base.text,
         accent: ACCENT_SWATCH[id] || base.accent
       };
-      accents.appendChild(card("akzent", id, ACCENT_TITEL[id] + (draft.accent === id ? " · aktiv" : ""), colors, draft.accent === id));
+      accents.appendChild(card("akzent", id, ACCENT_TITEL[id], colors, draft.accent === id));
     });
     document.getElementById("lese-groesse").value = draft.reading.scale;
     document.getElementById("lese-abstand").value = draft.reading.leading;
