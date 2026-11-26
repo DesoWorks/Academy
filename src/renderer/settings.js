@@ -4,32 +4,147 @@
   var api = window.academyDesktop;
   var shell = window.AcademyShell;
   var meldung = document.getElementById("meldung");
-
-  // Darstellung: speichert sofort, wirksam erst nach erfolgreichem Speichern.
   var THEME_TITEL = { hell: "Hell", dunkel: "Dunkel", kontrast: "Hoher Kontrast" };
-  var darstellung = document.querySelectorAll("input[name=darstellung]");
-  var darstellungInfo = document.getElementById("darstellung-info");
+  var ACCENT_TITEL = {
+    standard: "DesoWorks Standard",
+    "industrial-dark": "Industrial Dark",
+    "steel-blue": "Steel Blue",
+    "forest-green": "Forest Green",
+    "champagne-sand": "Champagne Sand",
+    "bordeaux-pearl": "Bordeaux Pearl",
+    "comic-breeze": "Comic Breeze",
+    retro: "Retro"
+  };
+  var MINI = {
+    hell: { nav: "#e7edf5", canvas: "#f4f7fb", surface: "#ffffff", text: "#1b2430", accent: "#1d5fb4" },
+    dunkel: { nav: "#24171c", canvas: "#070708", surface: "#141114", text: "#f7f4f5", accent: "#ff5369" },
+    kontrast: { nav: "#000", canvas: "#fff", surface: "#fff", text: "#000", accent: "#003a70" }
+  };
+  var ACCENT_SWATCH = {
+    standard: "",
+    "industrial-dark": "#e1a15a",
+    "steel-blue": "#7eb0c9",
+    "forest-green": "#7d9a62",
+    "champagne-sand": "#c6a37a",
+    "bordeaux-pearl": "#c46b7a",
+    "comic-breeze": "#5ebeb0",
+    retro: "#e07a3d"
+  };
+  var draft = {
+    theme: shell.activeTheme(),
+    accent: shell.activeAccent(),
+    reading: shell.activeReading()
+  };
+  var info = document.getElementById("darstellung-info");
 
-  function zeigeDarstellung() {
-    var aktiv = shell.activeTheme();
-    Array.prototype.forEach.call(darstellung, function (radio) { radio.checked = radio.value === aktiv; });
-    return aktiv;
+  function mini(colors) {
+    var box = document.createElement("span");
+    box.className = "dw-mini";
+    box.setAttribute("aria-hidden", "true");
+    box.style.setProperty("--mini-nav", colors.nav);
+    box.style.setProperty("--mini-canvas", colors.canvas);
+    box.style.setProperty("--mini-surface", colors.surface);
+    box.style.setProperty("--mini-text", colors.text);
+    box.style.setProperty("--mini-accent", colors.accent);
+    var nav = document.createElement("i");
+    nav.className = "dw-mini__nav";
+    var body = document.createElement("span");
+    body.className = "dw-mini__body";
+    var panel = document.createElement("span");
+    panel.className = "dw-mini__panel";
+    panel.appendChild(document.createElement("i"));
+    panel.appendChild(document.createElement("b"));
+    body.appendChild(panel);
+    box.appendChild(nav);
+    box.appendChild(body);
+    return box;
   }
 
-  zeigeDarstellung();
-  shell.text(darstellungInfo, "Aktuell: " + THEME_TITEL[shell.activeTheme()] + ".");
-  Array.prototype.forEach.call(darstellung, function (radio) {
-    radio.addEventListener("change", function () {
-      if (shell.writeTheme(radio.value)) {
-        zeigeDarstellung();
-        shell.text(darstellungInfo, "Darstellung gespeichert: " + THEME_TITEL[radio.value] + ".");
-        darstellungInfo.className = "meta";
-      } else {
-        zeigeDarstellung();
-        shell.text(darstellungInfo, "Die Darstellung konnte nicht gespeichert werden. Es gilt weiter: " + THEME_TITEL[shell.activeTheme()] + ".");
-        darstellungInfo.className = "fehler";
-      }
+  function card(name, value, label, colors, current) {
+    var labelNode = document.createElement("label");
+    labelNode.className = "dw-card";
+    var input = document.createElement("input");
+    input.type = "radio";
+    input.name = name;
+    input.value = value;
+    input.checked = current;
+    if (current) labelNode.setAttribute("aria-current", "true");
+    labelNode.appendChild(mini(colors));
+    labelNode.appendChild(document.createTextNode(label));
+    labelNode.appendChild(input);
+    input.addEventListener("change", function () {
+      if (name === "darstellung") draft.theme = value;
+      if (name === "akzent") draft.accent = value;
+      applyDraft();
     });
+    return labelNode;
+  }
+
+  function paintCards() {
+    var modes = document.getElementById("modus-karten");
+    var accents = document.getElementById("akzent-karten");
+    modes.replaceChildren();
+    accents.replaceChildren();
+    Object.keys(THEME_TITEL).forEach(function (id) {
+      modes.appendChild(card("darstellung", id, THEME_TITEL[id] + (draft.theme === id ? " · aktiv" : ""), MINI[id], draft.theme === id));
+    });
+    shell.ACCENTS.forEach(function (id) {
+      var base = MINI[draft.theme] || MINI.hell;
+      var colors = {
+        nav: base.nav,
+        canvas: base.canvas,
+        surface: base.surface,
+        text: base.text,
+        accent: ACCENT_SWATCH[id] || base.accent
+      };
+      accents.appendChild(card("akzent", id, ACCENT_TITEL[id] + (draft.accent === id ? " · aktiv" : ""), colors, draft.accent === id));
+    });
+    document.getElementById("lese-groesse").value = draft.reading.scale;
+    document.getElementById("lese-abstand").value = draft.reading.leading;
+    document.getElementById("lese-schrift").value = draft.reading.font;
+  }
+
+  function applyDraft() {
+    shell.applyTheme(draft.theme);
+    shell.applyAccent(draft.accent);
+    shell.applyReading(draft.reading);
+    paintCards();
+    shell.text(info, "Vorschau: " + THEME_TITEL[draft.theme] + ", " + ACCENT_TITEL[draft.accent] + ". Noch nicht gespeichert.");
+  }
+
+  function fromSaved() {
+    draft.theme = shell.readTheme();
+    draft.accent = shell.readAccent();
+    draft.reading = shell.readReading();
+    applyDraft();
+    shell.text(info, "Gespeichert: " + THEME_TITEL[draft.theme] + ", " + ACCENT_TITEL[draft.accent] + ".");
+  }
+
+  ["lese-groesse", "lese-abstand", "lese-schrift"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", function (event) {
+      if (id === "lese-groesse") draft.reading.scale = event.target.value;
+      if (id === "lese-abstand") draft.reading.leading = event.target.value;
+      if (id === "lese-schrift") draft.reading.font = event.target.value;
+      applyDraft();
+    });
+  });
+  fromSaved();
+
+  document.getElementById("darstellung-speichern").addEventListener("click", function () {
+    var themeOk = shell.writeTheme(draft.theme);
+    var accentOk = api && api.storageSet( "academy.accent", draft.accent);
+    var readingOk = api && api.storageSet("academy.reading", JSON.stringify(draft.reading));
+    if (themeOk && accentOk && accentOk.ok && readingOk && readingOk.ok) {
+      fromSaved();
+      shell.text(info, "Darstellung gespeichert: " + THEME_TITEL[draft.theme] + ", " + ACCENT_TITEL[draft.accent] + ".");
+    } else {
+      shell.text(info, "Die Darstellung konnte nicht vollständig gespeichert werden.");
+      info.className = "fehler";
+    }
+  });
+  document.getElementById("darstellung-verwerfen").addEventListener("click", function () {
+    fromSaved();
+    shell.text(info, "Verworfen. Es gilt der gespeicherte Stand.");
   });
 
   if (!api || typeof api.status !== "function") {

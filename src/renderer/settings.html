@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DesoWorks Academy – Einstellungen</title>
   <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/learn/learn.css">
 </head>
 <body data-seite="settings">
   <a class="skip-link" href="#hauptinhalt">Direkt zum Inhalt springen</a>
@@ -24,13 +25,43 @@
     </section>
     <section class="bereich">
       <h2>Darstellung</h2>
-      <p class="meta">Die Wahl gilt für die Academy und für geöffnete Lernbereiche. Ein bereits geöffneter Lernbereich übernimmt sie beim nächsten Öffnen.</p>
+      <p class="meta">Die Vorschau gilt sofort. Gespeichert wird erst mit „Darstellung speichern“. Verwerfen stellt den gespeicherten Stand her. Ein bereits geöffneter Lernbereich übernimmt die Wahl beim nächsten Öffnen.</p>
       <fieldset id="darstellungswahl">
         <legend>Farbmodus</legend>
-        <p><label><input type="radio" name="darstellung" value="hell"> Hell</label></p>
-        <p><label><input type="radio" name="darstellung" value="dunkel"> Dunkel</label></p>
-        <p><label><input type="radio" name="darstellung" value="kontrast"> Hoher Kontrast</label></p>
+        <div class="dw-card-row" id="modus-karten"></div>
       </fieldset>
+      <fieldset>
+        <legend>Akzentfarbe</legend>
+        <div class="dw-card-row" id="akzent-karten"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Lesen</legend>
+        <p><label>Schriftgröße
+          <select id="lese-groesse">
+            <option value="100">100 Prozent</option>
+            <option value="125">125 Prozent</option>
+            <option value="150">150 Prozent</option>
+            <option value="200">200 Prozent</option>
+          </select>
+        </label></p>
+        <p><label>Zeilenabstand
+          <select id="lese-abstand">
+            <option value="normal">Normal</option>
+            <option value="weit">Weit</option>
+          </select>
+        </label></p>
+        <p><label>Schrift
+          <select id="lese-schrift">
+            <option value="standard">Standard</option>
+            <option value="comic">Leseschrift Comic Sans</option>
+            <option value="segoe">Segoe UI</option>
+          </select>
+        </label></p>
+      </fieldset>
+      <div class="zeile">
+        <button type="button" id="darstellung-speichern">Darstellung speichern</button>
+        <button type="button" id="darstellung-verwerfen">Verwerfen</button>
+      </div>
       <p id="darstellung-info" class="meta" role="status"></p>
     </section>
     <section class="bereich">

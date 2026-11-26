@@ -121,3 +121,51 @@
   --farbe-warn: #653700;
   --farbe-fehler: #8a0000;
 }
+
+/* Fragenfläche. Einzige gestrichelte Fläche. Layout der Shell bleibt kantig. */
+:root:not([data-academy-theme]),
+:root[data-academy-theme="dunkel"] {
+  --dw-q-surface: #24171c;
+  --dw-q-border: #c4b8bd;
+}
+:root[data-academy-theme="hell"] {
+  --dw-q-surface: #e7edf5;
+  --dw-q-border: #5d6b7c;
+}
+:root[data-academy-theme="kontrast"] {
+  --dw-q-surface: #fff;
+  --dw-q-border: #000;
+}
+
+/* academy.accent. Nur Akzentfarben. Kontrast ignoriert den Zusatz. Vertrag 1 bleibt. */
+:root[data-academy-accent="industrial-dark"]:not([data-academy-theme="kontrast"]) {
+  --dw-accent: #e1a15a; --dw-accent-hover: #f0c48a; --dw-focus: #f6d7a8; --dw-on-accent: #1a1208; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+}
+:root[data-academy-accent="steel-blue"]:not([data-academy-theme="kontrast"]) {
+  --dw-accent: #7eb0c9; --dw-accent-hover: #a9d0e2; --dw-focus: #d5e8f2; --dw-on-accent: #07141a; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+}
+:root[data-academy-accent="forest-green"]:not([data-academy-theme="kontrast"]) {
+  --dw-accent: #7d9a62; --dw-accent-hover: #a8c48a; --dw-focus: #d5e4c4; --dw-on-accent: #10160c; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+}
+:root[data-academy-accent="champagne-sand"]:not([data-academy-theme="kontrast"]) {
+  --dw-accent: #c6a37a; --dw-accent-hover: #e0c7a4; --dw-focus: #f3e6d4; --dw-on-accent: #1c140c; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+}
+:root[data-academy-accent="bordeaux-pearl"]:not([data-academy-theme="kontrast"]) {
+  --dw-accent: #c46b7a; --dw-accent-hover: #e09aa6; --dw-focus: #f3d0d6; --dw-on-accent: #1a0c10; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+}
+:root[data-academy-accent="comic-breeze"]:not([data-academy-theme="kontrast"]) {
+  --dw-accent: #5ebeb0; --dw-accent-hover: #8ed9ce; --dw-focus: #d4f3ee; --dw-on-accent: #06201c; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+}
+:root[data-academy-accent="retro"]:not([data-academy-theme="kontrast"]) {
+  --dw-accent: #e07a3d; --dw-accent-hover: #f0a36a; --dw-focus: #f8d2b4; --dw-on-accent: #1a0e08; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+}
+
+:root[data-academy-scale="125"] { font-size: 125%; }
+:root[data-academy-scale="150"] { font-size: 150%; }
+:root[data-academy-scale="200"] { font-size: 200%; }
+:root[data-academy-leading="weit"] body { line-height: 1.85; }
+:root[data-academy-font="comic"] { --dw-font-text: "Comic Sans MS", "Segoe UI", sans-serif; }
+:root[data-academy-font="segoe"] { --dw-font-text: "Segoe UI", Verdana, sans-serif; }
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; animation: none !important; transition: none !important; }
+}

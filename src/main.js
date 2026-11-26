@@ -114,6 +114,8 @@ if (!gotLock) {
     registerProtocol({
       contentRoot: contentRootFrom(app),
       desktopRoot: path.join(__dirname, "renderer"),
+      packaged: app.isPackaged === true,
+      workshopRoot: app.isPackaged === true ? null : path.join(__dirname, "..", "internal", "referenzwerkstatt"),
       resolveModuleFile(id, requestPath) {
         if (!modules || typeof modules.resolveHostedFile !== "function") return null;
         return modules.resolveHostedFile(id, requestPath);
@@ -138,6 +140,7 @@ if (!gotLock) {
         ? path.join(process.resourcesPath, "academy-modules", "wissen-weitergeben")
         : path.join(__dirname, "..", "modules", "wissen-weitergeben"),
       catalogFile,
+      workshop: app.isPackaged !== true,
       onInstall(plan) {
         const child = spawn(plan.command, plan.args, { detached: true, stdio: "ignore" });
         child.unref();

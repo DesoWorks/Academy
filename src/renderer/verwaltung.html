@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DesoWorks Academy – Daten und Updates</title>
   <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/learn/learn.css">
 </head>
 <body data-seite="verwaltung">
   <a class="skip-link" href="#hauptinhalt">Direkt zum Inhalt springen</a>
@@ -61,7 +62,9 @@
     </section>
     <section class="bereich">
       <h2>Update</h2>
+      <p id="update-titel" class="dw-status-line">–</p>
       <p id="update">–</p>
+      <progress id="update-balken" class="dw-progress" hidden></progress>
       <p id="update-meta"></p>
       <p id="update-notes"></p>
       <h3>Module</h3>
@@ -86,6 +89,7 @@
     <p id="meldung" role="status"></p>
     <p><a href="/home.html">Startseite</a> · <a href="/module.html">Meine Lernbereiche</a></p>
   </main>
+  <script src="/learn/update-state.js"></script>
   <script src="/shell.js"></script>
   <script src="/verwaltung.js"></script>
 </body>

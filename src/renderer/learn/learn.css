@@ -1,0 +1,83 @@
+/* Lernbibliothek. Fragenfläche ist die einzige gestrichelte, abgerundete Fläche.
+   Chrome der Shell bleibt kantig. Fachfarbe erst nach der Prüfung. */
+
+.dw-question {
+  background: var(--dw-q-surface, var(--dw-surface-raised, #24171c));
+  border: 2px dashed var(--dw-q-border, var(--dw-border, #55434a));
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: var(--farbe-text, var(--dw-text));
+  margin: 0 0 16px;
+}
+
+.dw-question[data-state="richtig"] { border-color: var(--farbe-ok, var(--dw-ok)); }
+.dw-question[data-state="falsch"] { border-color: var(--farbe-fehler, var(--dw-accent)); }
+.dw-question[data-state="teilweise"] { border-color: var(--farbe-warn, var(--dw-focus)); }
+.dw-question[data-state="geaendert"],
+.dw-question[data-state="unbeantwortet"],
+.dw-question[data-state="beantwortet"] { border-color: var(--dw-q-border, var(--dw-border)); }
+
+:root[data-academy-theme="kontrast"] .dw-question { border-color: var(--farbe-rahmen); }
+
+.dw-question__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--farbe-rahmen, var(--dw-border));
+}
+
+.dw-question__symbol { font-family: var(--dw-font-display); font-weight: 700; }
+.dw-question__detail, .dw-note, .dw-hint { color: var(--farbe-text-leise, var(--dw-text-muted)); }
+.dw-question__prompt { font-weight: 700; margin: 0 0 12px; }
+.dw-options, .dw-fields { display: grid; gap: 8px; }
+.dw-option, .dw-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--farbe-flaeche, var(--dw-surface));
+  border: 1px solid var(--farbe-rahmen, var(--dw-border));
+  border-radius: 3px;
+}
+.dw-field { align-items: stretch; flex-direction: column; }
+.dw-option input, .dw-field input, .dw-field textarea, .dw-field select { font: inherit; }
+.dw-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dw-actions button { min-height: 44px; }
+.dw-result[hidden] { display: none; }
+.dw-result { margin-top: 12px; }
+.dw-part { margin: 8px 0; padding-top: 8px; border-top: 1px solid var(--farbe-rahmen, var(--dw-border)); }
+.dw-mini {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  width: 132px;
+  height: 72px;
+  border: 1px solid var(--farbe-rahmen, var(--dw-border));
+  border-radius: 3px;
+  overflow: hidden;
+}
+.dw-mini i, .dw-mini b, .dw-mini span { display: block; }
+.dw-mini__nav { background: var(--mini-nav, #24171c); }
+.dw-mini__body { background: var(--mini-canvas, #070708); padding: 6px; }
+.dw-mini__panel { background: var(--mini-surface, #141114); height: 100%; padding: 6px; }
+.dw-mini__panel i { height: 3px; width: 70%; background: var(--mini-text, #f7f4f5); margin-bottom: 4px; }
+.dw-mini__panel b { width: 36%; height: 8px; background: var(--mini-accent, #ff5369); }
+.dw-card {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 12px;
+  border: 1px solid var(--farbe-rahmen, var(--dw-border));
+  background: var(--farbe-flaeche, var(--dw-surface));
+  min-height: 44px;
+}
+.dw-card[aria-current="true"] { outline: 3px solid var(--farbe-fokus, var(--dw-focus)); }
+.dw-card-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.dw-progress { width: min(100%, 28rem); height: 8px; }
+.dw-status-line { display: grid; gap: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .dw-question, .dw-card { transition: none; }
+}

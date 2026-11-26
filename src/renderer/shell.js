@@ -42,6 +42,17 @@
       list.appendChild(item);
     });
     host.replaceChildren(list);
+    var api = window.academyDesktop;
+    if (!api || typeof api.status !== "function") return;
+    api.status().then(function (result) {
+      if (!result || result.workshop !== true || host.querySelector("[data-werkstatt]")) return;
+      var item = document.createElement("li");
+      var link = el("a", "", "Komponentenwerkstatt");
+      link.href = "/module.html#werkstatt";
+      link.setAttribute("data-werkstatt", "1");
+      item.appendChild(link);
+      list.appendChild(item);
+    }).catch(function () {});
   }
 
   function readLastArea() {
@@ -108,6 +119,83 @@
     if (!result || result.ok !== true) return false;
     applyTheme(theme);
     return true;
+  }
+
+  var ACCENT_KEY = "academy.accent";
+  var READING_KEY = "academy.reading";
+  var ACCENTS = ["standard", "industrial-dark", "steel-blue", "forest-green", "champagne-sand", "bordeaux-pearl", "comic-breeze", "retro"];
+  var SCALES = ["100", "125", "150", "200"];
+  var LEADING = ["normal", "weit"];
+  var FONTS = ["standard", "comic", "segoe"];
+
+  function allow(list, value, fallback) {
+    return list.indexOf(value) !== -1 ? value : fallback;
+  }
+
+  function storedItems() {
+    try {
+      var api = window.academyDesktop;
+      if (!api || typeof api.storageLoadAll !== "function") return {};
+      var snapshot = api.storageLoadAll();
+      return snapshot && snapshot.ok === true && snapshot.items ? snapshot.items : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function readAccent() {
+    return allow(ACCENTS, storedItems()[ACCENT_KEY], "standard");
+  }
+
+  function readReading() {
+    var raw = storedItems()[READING_KEY];
+    var parsed = {};
+    try { parsed = raw ? JSON.parse(raw) : {}; } catch (error) { parsed = {}; }
+    return {
+      scale: allow(SCALES, parsed.scale, "100"),
+      leading: allow(LEADING, parsed.leading, "normal"),
+      font: allow(FONTS, parsed.font, "standard")
+    };
+  }
+
+  function applyAccent(value) {
+    var accent = allow(ACCENTS, value, "standard");
+    document.documentElement.setAttribute("data-academy-accent", accent);
+    return accent;
+  }
+
+  function applyReading(value) {
+    var reading = value || {};
+    var next = {
+      scale: allow(SCALES, reading.scale, "100"),
+      leading: allow(LEADING, reading.leading, "normal"),
+      font: allow(FONTS, reading.font, "standard")
+    };
+    document.documentElement.setAttribute("data-academy-scale", next.scale);
+    document.documentElement.setAttribute("data-academy-leading", next.leading);
+    document.documentElement.setAttribute("data-academy-font", next.font);
+    return next;
+  }
+
+  function activeAccent() {
+    return allow(ACCENTS, document.documentElement.getAttribute("data-academy-accent"), "standard");
+  }
+
+  function activeReading() {
+    return {
+      scale: allow(SCALES, document.documentElement.getAttribute("data-academy-scale"), "100"),
+      leading: allow(LEADING, document.documentElement.getAttribute("data-academy-leading"), "normal"),
+      font: allow(FONTS, document.documentElement.getAttribute("data-academy-font"), "standard")
+    };
+  }
+
+  function displayQuery() {
+    var reading = activeReading();
+    return "academy-theme=" + encodeURIComponent(activeTheme())
+      + "&academy-accent=" + encodeURIComponent(activeAccent())
+      + "&academy-scale=" + encodeURIComponent(reading.scale)
+      + "&academy-leading=" + encodeURIComponent(reading.leading)
+      + "&academy-font=" + encodeURIComponent(reading.font);
   }
 
   function visibleModules(response) {
@@ -235,6 +323,14 @@
     applyTheme: applyTheme,
     activeTheme: activeTheme,
     writeTheme: writeTheme,
+    ACCENTS: ACCENTS,
+    readAccent: readAccent,
+    applyAccent: applyAccent,
+    activeAccent: activeAccent,
+    readReading: readReading,
+    applyReading: applyReading,
+    activeReading: activeReading,
+    displayQuery: displayQuery,
     visibleModules: visibleModules,
     canOpen: canOpen,
     statusReason: statusReason,
@@ -244,6 +340,8 @@
 
   // Jede Shell-Seite setzt ihr Root-Attribut vor dem Aufbau, auch bevor ein Modul-iframe entsteht.
   applyTheme(readTheme());
+  applyAccent(readAccent());
+  applyReading(readReading());
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildNavigation);
   else buildNavigation();

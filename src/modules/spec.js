@@ -19,6 +19,16 @@ const RESERVED_PREFIX = "dev.desoworks.";
 const HOSTED_PUBLISHER = "publisher.desoworks";
 const SIGNED_TRUST = new Set(["reviewed", "official"]);
 const THEME_CONTRACT_SUPPORTED = 1;
+const ACCENT_IDS = Object.freeze([
+  "standard",
+  "industrial-dark",
+  "steel-blue",
+  "forest-green",
+  "champagne-sand",
+  "bordeaux-pearl",
+  "comic-breeze",
+  "retro"
+]);
 
 const PERMISSIONS = {
   "content.read": { minTrust: "private", granted: true },
@@ -239,6 +249,7 @@ module.exports = {
   PAYLOAD_EXTENSIONS,
   HOSTED_PUBLISHER,
   THEME_CONTRACT_SUPPORTED,
+  ACCENT_IDS,
   RESERVED_PREFIX,
   FORMAT,
   FORMAT_VERSION,

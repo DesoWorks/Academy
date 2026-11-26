@@ -42,7 +42,7 @@ html, body { height: 100%; margin: 0; padding: 0; }
 body {
   background: var(--hintergrund);
   color: var(--text);
-  font: 16px/1.55 var(--dw-font-text);
+  font: 1rem/1.55 var(--dw-font-text);
 }
 
 h1, h2, h3, .kopf-marke {

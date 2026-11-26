@@ -45,7 +45,25 @@
     document.getElementById("intervall").value = String(policy.intervalHours || 0);
     document.getElementById("begrenzen").value = String(policy.maxBackups || 12);
     var update = result.updates || {};
-    document.getElementById("update").textContent = update.message || "Keine Updateprüfung gelaufen.";
+    var described = globalThis.AcademyUpdateState
+      ? globalThis.AcademyUpdateState.describeUpdate(update)
+      : { title: "Status", detail: update.message || "Keine Updateprüfung gelaufen.", actions: ["check", "download", "abort", "install"], indeterminate: !update.total, received: update.received || null, total: update.total || null };
+    document.getElementById("update-titel").textContent = described.title + " – " + described.detail;
+    document.getElementById("update").textContent = update.message || described.detail;
+    var bar = document.getElementById("update-balken");
+    var showBar = described.phase === "downloading" || described.phase === "checking" || described.phase === "verifying" || described.phase === "installing";
+    bar.hidden = !showBar;
+    if (described.received != null && described.total) {
+      bar.removeAttribute("value");
+      bar.max = described.total;
+      bar.value = described.received;
+    } else if (showBar) {
+      bar.removeAttribute("value");
+    }
+    document.getElementById("pruefen").disabled = described.actions.indexOf("check") === -1;
+    document.getElementById("laden").disabled = described.actions.indexOf("download") === -1;
+    document.getElementById("abbrechen").disabled = described.actions.indexOf("abort") === -1;
+    document.getElementById("installieren").disabled = described.actions.indexOf("install") === -1;
     var meta = [];
     if (update.checkedAt) meta.push("Letzte Prüfung: " + update.checkedAt);
     if (update.available) meta.push("Core " + update.installed + " → " + update.available + (update.prerelease ? " · DEV-Prerelease" : " · Core"));

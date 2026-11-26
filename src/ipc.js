@@ -92,7 +92,8 @@ function registerIpc(options) {
       runtime: {
         electron: process.versions.electron,
         platform: process.platform
-      }
+      },
+      workshop: options.workshop === true
     });
   });
 

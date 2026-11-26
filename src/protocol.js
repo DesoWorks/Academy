@@ -7,17 +7,25 @@ const { protocol } = require("electron");
 const { CSP, MODULE_CSP, resolveAcademyPath, mimeFor } = require("./protocol-path");
 
 const BRIDGE = '<script src="/__desktop/bridge.js"></script>';
-const HOST_LINKS = '<link rel="stylesheet" href="/__academy/design-tokens.css"><link rel="stylesheet" href="/__academy/host.css">';
-// Darstellungsmodus (Design Harmony 2B): Allowlist, Query-Name und Fallback.
+const HOST_LINKS = '<link rel="stylesheet" href="/__academy/design-tokens.css"><link rel="stylesheet" href="/__academy/host.css"><link rel="stylesheet" href="/__academy/learn/learn.css">';
 const THEME_PARAM = "academy-theme";
 const THEMES = Object.freeze(["hell", "dunkel", "kontrast"]);
 const THEME_FALLBACK = "hell";
+const ACCENTS = Object.freeze(["standard", "industrial-dark", "steel-blue", "forest-green", "champagne-sand", "bordeaux-pearl", "comic-breeze", "retro"]);
+const SCALES = Object.freeze(["100", "125", "150", "200"]);
+const LEADING = Object.freeze(["normal", "weit"]);
+const FONTS = Object.freeze(["standard", "comic", "segoe"]);
 const HTML_ROOT = /<html(?=[\s>\/])((?:"[^"]*"|'[^']*'|[^>"'])*)>/i;
 const ATTRIBUTE = /\s+([^\s"'<>\/=]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g;
 const HOST_ASSETS = {
   "/__academy/design-tokens.css": "design-tokens.css",
-  "/__academy/host.css": "host.css"
+  "/__academy/host.css": "host.css",
+  "/__academy/learn/learn.css": "learn/learn.css",
+  "/__academy/learn/machine.js": "learn/machine.js",
+  "/__academy/learn/render.js": "learn/render.js",
+  "/__academy/learn/update-state.js": "learn/update-state.js"
 };
+const DISPLAY_ATTRS = ["data-academy-accent", "data-academy-scale", "data-academy-leading", "data-academy-font"];
 
 function declareScheme() {
   protocol.registerSchemesAsPrivileged([
@@ -50,8 +58,6 @@ function injectHost(html) {
   return HOST_LINKS + source;
 }
 
-// Genau ein Query-Wert aus der Allowlist gilt. Alles andere ergibt hell.
-// Zurückgegeben wird immer ein Literal aus THEMES, nie der Roh-Query.
 function themeFromUrl(url) {
   let values;
   try {
@@ -64,8 +70,17 @@ function themeFromUrl(url) {
   return match || THEME_FALLBACK;
 }
 
-// Setzt genau ein data-academy-theme auf dem vorhandenen <html>. Andere Root-Attribute bleiben.
-// Ohne explizites <html> bleibt das Dokument unverändert (nicht vertragskonform, kein Ersatz).
+function oneParam(url, name, allow, fallback) {
+  let values;
+  try {
+    values = url.searchParams.getAll(name);
+  } catch (error) {
+    return fallback;
+  }
+  if (values.length !== 1) return fallback;
+  return allow.includes(values[0]) ? values[0] : fallback;
+}
+
 function applyTheme(html, theme) {
   const source = String(html);
   const literal = THEMES.find((entry) => entry === theme) || THEME_FALLBACK;
@@ -74,6 +89,20 @@ function applyTheme(html, theme) {
       name.toLowerCase() === "data-academy-theme" ? "" : token
     );
     return `<html${kept} data-academy-theme="${literal}">`;
+  });
+}
+
+function applyDisplay(html, url) {
+  const themed = applyTheme(html, themeFromUrl(url));
+  const accent = oneParam(url, "academy-accent", ACCENTS, "standard");
+  const scale = oneParam(url, "academy-scale", SCALES, "100");
+  const leading = oneParam(url, "academy-leading", LEADING, "normal");
+  const font = oneParam(url, "academy-font", FONTS, "standard");
+  return themed.replace(HTML_ROOT, (whole, attributes) => {
+    const kept = attributes.replace(ATTRIBUTE, (token, name) =>
+      DISPLAY_ATTRS.includes(name.toLowerCase()) ? "" : token
+    );
+    return `<html${kept} data-academy-accent="${accent}" data-academy-scale="${scale}" data-academy-leading="${leading}" data-academy-font="${font}">`;
   });
 }
 
@@ -92,12 +121,41 @@ function serveHostAsset(options, url) {
   }
   return new Response(fs.readFileSync(resolved), {
     headers: {
-      "content-type": "text/css; charset=utf-8",
+      "content-type": mimeFor(resolved),
       "content-security-policy": MODULE_CSP,
       "x-content-type-options": "nosniff",
       "cache-control": "no-store"
     }
   });
+}
+
+function serveWorkshop(options, url) {
+  if (options.packaged === true || !options.workshopRoot) {
+    return new Response("Nicht verfügbar", { status: 404 });
+  }
+  if (url.pathname.startsWith("/__academy/")) {
+    return serveHostAsset(options, url) || new Response("Nicht gefunden", { status: 404 });
+  }
+  let file;
+  try {
+    file = resolveAcademyPath(options.workshopRoot, url.pathname === "/" ? "/index.html" : url.pathname);
+  } catch (error) {
+    return new Response("Anfrage abgelehnt", { status: 403 });
+  }
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+    return new Response("Nicht gefunden", { status: 404 });
+  }
+  const headers = {
+    "content-type": mimeFor(file),
+    "content-security-policy": MODULE_CSP,
+    "x-content-type-options": "nosniff",
+    "cache-control": "no-store"
+  };
+  if (path.extname(file).toLowerCase() === ".html") {
+    const page = fs.readFileSync(file, "utf8");
+    return new Response(applyDisplay(applyTheme(page, themeFromUrl(url)), url), { headers });
+  }
+  return new Response(Readable.toWeb(fs.createReadStream(file)), { headers });
 }
 
 function serveModule(options, url) {
@@ -116,7 +174,7 @@ function serveModule(options, url) {
   };
   if (path.extname(file).toLowerCase() === ".html") {
     const page = injectHost(fs.readFileSync(file, "utf8"));
-    return new Response(applyTheme(page, themeFromUrl(url)), { headers });
+    return new Response(applyDisplay(page, url), { headers });
   }
   return new Response(Readable.toWeb(fs.createReadStream(file)), { headers });
 }
@@ -131,6 +189,7 @@ function registerProtocol(options) {
     } catch (error) {
       return new Response("Ungültige Adresse", { status: 400 });
     }
+    if (url.hostname === "werkstatt") return serveWorkshop(options, url);
     if (url.hostname !== "app") return serveModule(options, url);
     const pathname = url.pathname;
     try {
@@ -157,9 +216,9 @@ function registerProtocol(options) {
       }
       const headers = {
         "content-type": mimeFor(file),
-        "content-security-policy": CSP,
         "x-content-type-options": "nosniff"
       };
+      headers["content-security-policy"] = CSP;
       if (path.extname(file).toLowerCase() === ".html") {
         const html = injectBridge(fs.readFileSync(file, "utf8"));
         return new Response(html, { headers });
@@ -178,7 +237,9 @@ module.exports = {
   injectBridge,
   injectHost,
   applyTheme,
+  applyDisplay,
   themeFromUrl,
   THEMES,
+  ACCENTS,
   THEME_PARAM
 };

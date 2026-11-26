@@ -27,7 +27,7 @@
       box.appendChild(shell.el("p", "meta", "Beispielmodul zum Ausprobieren der Modulverwaltung."));
     }
     var installed = Boolean(installedIds[entry.id]);
-    box.appendChild(shell.el("p", "meta", installed ? "Bereits installiert." : "Nicht installiert."));
+    box.appendChild(shell.el("p", "meta", (installed ? "Installiert" : "Nicht installiert") + (entry.version ? " · Version " + entry.version : "") + " · Vertrauen: " + trustLabel(entry.trust)));
     var actions = shell.el("div", "zeile");
     if (entry.localPackage && typeof api.moduleInstallCatalog === "function") {
       var install = shell.el("button", "", installed ? "Erneut installieren" : "Installieren");
@@ -76,10 +76,14 @@
       shell.text(document.getElementById("lade"), "");
       karten.replaceChildren();
       if (!response || !response.ok) {
+        document.getElementById("lade").hidden = false;
+        shell.text(document.getElementById("lade"), "Fehler beim Lesen. Das ist kein leerer Katalog.");
         say((response && response.message) || "Katalog nicht erreichbar. Installierte Module bleiben nutzbar.", true);
         return;
       }
-      var modules = response.modules || [];
+      var modules = (response.modules || []).filter(function (entry) {
+        return entry && entry.id !== "intern.referenzwerkstatt";
+      });
       if (!modules.length) {
         karten.appendChild(shell.el("p", "", "Der lokale Katalog enthält noch keine Einträge."));
         return;

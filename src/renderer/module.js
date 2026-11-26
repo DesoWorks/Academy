@@ -86,6 +86,40 @@
     });
   }
 
+  function openWorkshop() {
+    if (!api || typeof api.status !== "function") {
+      say("Die Komponentenwerkstatt ist hier nicht verfügbar.", true);
+      return;
+    }
+    api.status().then(function (result) {
+      if (!result || result.workshop !== true) {
+        say("Die Komponentenwerkstatt ist in dieser Installation nicht verfügbar.", true);
+        return;
+      }
+      mountWorkshop();
+    }).catch(function () {
+      say("Die Komponentenwerkstatt ist hier nicht verfügbar.", true);
+    });
+  }
+
+  function mountWorkshop() {
+    var view = document.getElementById("ansicht");
+    var inhalt = document.getElementById("inhalt");
+    inhalt.replaceChildren();
+    view.hidden = false;
+    document.body.classList.add("modul-offen");
+    text(document.getElementById("modul-titel"), "Komponentenwerkstatt");
+    var frame = document.createElement("iframe");
+    frame.className = "modul-frame";
+    frame.title = "Komponentenwerkstatt";
+    frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin");
+    frame.referrerPolicy = "no-referrer";
+    var frameUrl = new URL("academy://werkstatt/index.html");
+    frameUrl.search = shell.displayQuery();
+    frame.src = frameUrl.href;
+    inhalt.appendChild(frame);
+  }
+
   function show(id) {
     api.moduleOpen(id).then(function (response) {
       var view = document.getElementById("ansicht");
@@ -119,6 +153,11 @@
         // Einziger Transport des Darstellungsmodus: Query-Parameter, vorhandene Query und Fragment bleiben.
         var frameUrl = new URL("academy://" + response.module.id + "/" + String(response.runtime.entry).replace(/^\/+/, ""));
         frameUrl.searchParams.set("academy-theme", shell.activeTheme());
+        frameUrl.searchParams.set("academy-accent", shell.activeAccent());
+        var reading = shell.activeReading();
+        frameUrl.searchParams.set("academy-scale", reading.scale);
+        frameUrl.searchParams.set("academy-leading", reading.leading);
+        frameUrl.searchParams.set("academy-font", reading.font);
         frame.src = frameUrl.href;
         inhalt.appendChild(frame);
         return;
@@ -247,6 +286,7 @@
   refresh().then(function () {
     // Ein Link von der Startseite oder Lernbereichsliste trägt die Modul-ID im Anker.
     var wanted = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
-    if (wanted) show(wanted);
+    if (wanted === "werkstatt") openWorkshop();
+    else if (wanted) show(wanted);
   });
 })();
