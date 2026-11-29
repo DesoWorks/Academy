@@ -32,8 +32,9 @@
 
   function control(part, onChange) {
     var wrap = el("div", "dw-field");
-    var label = el("label");
-    text(label, part.label || part.id);
+    var caption = fieldName(part);
+    var label = caption ? el("label") : null;
+    if (label) text(label, caption);
     var input;
     if (part.type === "single" || part.type === "bool" || part.type === "multi") {
       input = el("div", "dw-options");
@@ -48,7 +49,7 @@
         row.appendChild(document.createTextNode(option.label));
         input.appendChild(row);
       });
-      wrap.appendChild(label);
+      if (label) wrap.appendChild(label);
       wrap.appendChild(input);
       return wrap;
     }
@@ -81,12 +82,24 @@
       input.type = "text";
       if (part.type === "number") input.inputMode = "decimal";
       if (part.type === "ip") input.autocomplete = "off";
-      input.spellcheck = part.type === "text" ? false : false;
+      input.spellcheck = false;
     }
+    input.setAttribute("aria-label", caption || "Antwort");
     input.addEventListener("input", function () { onChange(input.value); });
-    wrap.appendChild(label);
+    if (label) wrap.appendChild(label);
     wrap.appendChild(input);
     return wrap;
+  }
+
+  function fieldName(part) {
+    var name = part && part.label;
+    if (name && name !== part.id && name !== part.type) return name;
+    if (part && part.type === "number") return "Zahl";
+    if (part && part.type === "ip") return "IP-Adresse";
+    if (part && part.type === "text") return "Antwort";
+    if (part && (part.type === "single" || part.type === "bool" || part.type === "multi")) return "Auswahl";
+    if (part && part.type === "match") return "Zuordnung";
+    return "Antwort";
   }
 
   function read(part, node) {
@@ -166,12 +179,10 @@
       var line = paintStatus(host, task);
       result.replaceChildren();
       if (!line.reveal) return;
-      var verdict = el("p");
-      text(verdict, line.symbol + " " + line.title);
-      result.appendChild(verdict);
       (task.partVerdicts || []).forEach(function (part) {
         var row = el("p", "dw-part");
-        text(row, (part.symbol || "") + " " + (part.label || part.id) + ": " + (part.title || part.verdict));
+        var name = part.label && part.label !== part.id ? part.label : "Teil";
+        text(row, (part.symbol || "") + " " + name + ": " + (part.title || "bewertet"));
         result.appendChild(row);
       });
       if (spec.explanation) {
@@ -179,6 +190,40 @@
         text(note, spec.explanation);
         result.appendChild(note);
       }
+      result.hidden = result.childNodes.length === 0;
+    }
+
+    function storedValue(part) {
+      if (spec.type === "composite") {
+        var found = (task.parts || []).find(function (item) { return item.id === part.id; });
+        return found ? found.value : null;
+      }
+      return task.value;
+    }
+
+    function restore(part, node) {
+      var value = storedValue(part);
+      if (part.type === "multi") {
+        var picked = Array.isArray(value) ? value : [];
+        Array.prototype.forEach.call(node.querySelectorAll("input"), function (box) {
+          box.checked = picked.indexOf(box.value) !== -1;
+        });
+        return;
+      }
+      if (part.type === "single" || part.type === "bool") {
+        Array.prototype.forEach.call(node.querySelectorAll("input"), function (box) {
+          box.checked = box.value === value;
+        });
+        return;
+      }
+      if (part.type === "match" && value && typeof value === "object") {
+        Array.prototype.forEach.call(node.querySelectorAll("select"), function (select) {
+          select.value = value[select.dataset.row] || "";
+        });
+        return;
+      }
+      var field = node.querySelector("input, textarea");
+      if (field && value != null && typeof value !== "object") field.value = String(value);
     }
 
     function bindPart(part, node) {
@@ -189,6 +234,7 @@
         persist();
       });
       node.appendChild(box);
+      restore(part, box);
     }
 
     if (spec.type === "composite") (spec.parts || []).forEach(function (part) { bindPart(part, fields); });

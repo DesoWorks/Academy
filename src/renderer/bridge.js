@@ -63,6 +63,8 @@
     var update = status && status.updates ? status.updates : {};
     var offline = typeof navigator !== "undefined" && navigator.onLine === false;
     banner.textContent = "Desktop " + (versions.desktop || "?") + " · Kanal " + (versions.channel || "?") + " · " + (update.message || "Bereit") + (offline ? " · Offline, Lernseiten bleiben lokal." : "");
+    banner.title = banner.textContent;
+    banner.setAttribute("data-kurz", String(versions.channel || "DEV").replace(/[^A-Za-z0-9]/g, "").slice(0, 4).toUpperCase() || "DEV");
   }
 
   function mount() {

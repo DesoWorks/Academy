@@ -206,13 +206,16 @@ test("module.js hängt genau academy-theme per URL-API an und lässt Query und F
   assert.equal(url.href, "academy://it-systemintegration/web/index.html?a=1&academy-theme=dunkel#anker");
 });
 
-test("Einstellungen: drei Modi, Vorschau sofort, Speichern erst auf Knopf", () => {
+test("Einstellungen: drei Modi, sofort gespeichert, Zurücksetzen statt Verwerfen", () => {
   const js = read("src/renderer/settings.js");
   assert.match(js, /hell/);
   assert.match(js, /dunkel/);
   assert.match(js, /kontrast/);
-  assert.match(js, /shell\.writeTheme\(draft\.theme\)/);
-  assert.match(js, /darstellung-verwerfen/);
+  assert.match(js, /shell\.writeTheme\(next\.theme\)/);
+  assert.match(js, /persist\(draft\)/);
+  assert.match(js, /darstellung-zuruecksetzen/);
+  assert.doesNotMatch(js, /darstellung-verwerfen/);
+  assert.doesNotMatch(js, /Darstellung speichern/);
   assert.doesNotMatch(js, /shell\.writeTheme\(radio\.value\)/);
 });
 

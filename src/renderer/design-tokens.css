@@ -137,6 +137,60 @@
   --dw-q-border: #000;
 }
 
+/* Bewertungsflächen. Semantisch und unabhängig von der gewählten Akzentfarbe. */
+:root:not([data-academy-theme]),
+:root[data-academy-theme="dunkel"] {
+  --dw-grade-idle-bg: #2a262c;
+  --dw-grade-idle-border: #8d848a;
+  --dw-grade-idle-text: #f7f4f5;
+  --dw-grade-wait-bg: #1a2c38;
+  --dw-grade-wait-border: #7aa8c4;
+  --dw-grade-wait-text: #f4fbff;
+  --dw-grade-ok-bg: #143028;
+  --dw-grade-ok-border: #7dcea0;
+  --dw-grade-ok-text: #e9fff1;
+  --dw-grade-bad-bg: #3a1820;
+  --dw-grade-bad-border: #ff8b9a;
+  --dw-grade-bad-text: #fff1f3;
+  --dw-grade-part-bg: #3a2c12;
+  --dw-grade-part-border: #e2b15a;
+  --dw-grade-part-text: #fff6e6;
+}
+:root[data-academy-theme="hell"] {
+  --dw-grade-idle-bg: #e8edf2;
+  --dw-grade-idle-border: #6d7886;
+  --dw-grade-idle-text: #1b2430;
+  --dw-grade-wait-bg: #e4f0f8;
+  --dw-grade-wait-border: #1d5f8a;
+  --dw-grade-wait-text: #102433;
+  --dw-grade-ok-bg: #e3f6ea;
+  --dw-grade-ok-border: #1b7a3d;
+  --dw-grade-ok-text: #0e3d1f;
+  --dw-grade-bad-bg: #fdecea;
+  --dw-grade-bad-border: #b4251d;
+  --dw-grade-bad-text: #5c100c;
+  --dw-grade-part-bg: #fff4df;
+  --dw-grade-part-border: #8a4b00;
+  --dw-grade-part-text: #4a2800;
+}
+:root[data-academy-theme="kontrast"] {
+  --dw-grade-idle-bg: #fff;
+  --dw-grade-idle-border: #000;
+  --dw-grade-idle-text: #000;
+  --dw-grade-wait-bg: #fff;
+  --dw-grade-wait-border: #000;
+  --dw-grade-wait-text: #000;
+  --dw-grade-ok-bg: #000;
+  --dw-grade-ok-border: #000;
+  --dw-grade-ok-text: #fff;
+  --dw-grade-bad-bg: #fff;
+  --dw-grade-bad-border: #000;
+  --dw-grade-bad-text: #000;
+  --dw-grade-part-bg: #fff;
+  --dw-grade-part-border: #000;
+  --dw-grade-part-text: #000;
+}
+
 /* academy.accent. Nur Akzentfarben. Kontrast ignoriert den Zusatz. Vertrag 1 bleibt. */
 :root[data-academy-accent="industrial-dark"]:not([data-academy-theme="kontrast"]) {
   --dw-accent: #e1a15a; --dw-accent-hover: #f0c48a; --dw-focus: #f6d7a8; --dw-on-accent: #1a1208; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);

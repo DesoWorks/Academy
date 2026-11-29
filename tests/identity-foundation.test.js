@@ -8,6 +8,7 @@ const learn = require("../src/renderer/learn/machine");
 const updates = require("../src/renderer/learn/update-state");
 const { THEME_CONTRACT_SUPPORTED, ACCENT_IDS } = require("../src/modules/spec");
 const { resolveAcademyPath } = require("../src/protocol-path");
+const { injectWorkshopHost } = require("../src/protocol");
 
 const root = path.join(__dirname, "..");
 
@@ -86,11 +87,105 @@ test("Updatephasen erfinden keinen Fortschritt und behaupten keine Gesamtabnahme
   assert.equal(updates.describeUpdate({ phase: "verifying" }).detail.includes("Herausgebersignatur"), true);
 });
 
+test("Modulaktionen folgen dem Paketstand und nicht der ersten Listenzeile", () => {
+  const none = updates.moduleControls({ moduleMessage: "Kein Modulupdate gemeldet." });
+  assert.equal(none.download, false);
+  assert.equal(none.install, false);
+  assert.equal(none.summary, "Kein Modulupdate gemeldet.");
+  const listed = updates.moduleControls({
+    moduleUpdates: [
+      { id: "a.modul", action: "rejected", message: "Passt nicht." },
+      { id: "b.modul", action: "available", installed: "1.0.0", available: "1.0.1" }
+    ]
+  });
+  assert.equal(listed.download, true);
+  assert.equal(listed.downloadId, "b.modul");
+  assert.equal(listed.install, false);
+  const many = updates.moduleControls({
+    moduleUpdates: [
+      { id: "a.modul", action: "available" },
+      { id: "b.modul", action: "available" }
+    ]
+  });
+  assert.equal(many.download, false);
+  const duplicate = updates.moduleControls({
+    moduleUpdates: [
+      { id: "b.modul", action: "available", installed: "1.0.0", available: "1.0.1" },
+      { id: "b.modul", action: "available", installed: "1.0.0", available: "1.0.2" }
+    ]
+  });
+  assert.equal(duplicate.download, false);
+  assert.equal(duplicate.downloadId, "");
+  const prepared = updates.moduleControls({
+    preparedModule: { id: "b.modul", kind: "module", expectedSha256: "a".repeat(64), zipPath: "C:\\updates\\b.zip" }
+  });
+  assert.equal(prepared.install, true);
+  assert.equal(prepared.installId, "b.modul");
+  const unchecked = updates.moduleControls({
+    preparedModule: { id: "b.modul", kind: "module", expectedSha256: "kurz", zipPath: "C:\\updates\\b.zip" }
+  });
+  assert.equal(unchecked.install, false);
+});
+
+test("Zeitangaben werden lokalisiert und leere Größen nicht erfunden", () => {
+  const when = updates.formatWhen("2026-11-26T18:04:00.000Z");
+  assert.equal(when.includes("2026-11-26T"), false);
+  assert.match(when, /2026/);
+  assert.equal(updates.formatWhen("kein-datum"), "Zeitpunkt nicht lesbar");
+  assert.equal(updates.formatWhen(""), "");
+  assert.equal(updates.formatBytes(0), "");
+  assert.equal(updates.formatBytes(2048), "2 KB");
+});
+
+test("Darstellung speichert sofort und bietet nur noch Zurücksetzen", () => {
+  const html = fs.readFileSync(path.join(root, "src/renderer/settings.html"), "utf8");
+  const js = fs.readFileSync(path.join(root, "src/renderer/settings.js"), "utf8");
+  assert.equal(html.includes("Darstellung speichern"), false);
+  assert.equal(html.includes("Verwerfen"), false);
+  assert.match(html, /Darstellung auf Standard zurücksetzen/);
+  assert.match(js, /writeTheme\(next\.theme\)/);
+  assert.match(js, /writeAccent\(next\.accent\)/);
+  assert.match(js, /writeReading\(next\.reading\)/);
+  assert.equal(js.includes("storageClear"), false);
+  assert.equal(js.includes("academy.learn"), false);
+});
+
+test("Deaktivierte Aktionen bleiben sichtbar und sind nicht nur über Farbe gekennzeichnet", () => {
+  const css = fs.readFileSync(path.join(root, "src/renderer/shell.css"), "utf8");
+  const page = fs.readFileSync(path.join(root, "src/renderer/verwaltung.html"), "utf8");
+  const view = fs.readFileSync(path.join(root, "src/renderer/verwaltung.js"), "utf8");
+  assert.match(css, /button:disabled:hover[\s\S]{0,900}dashed/);
+  assert.match(page, /id="modul-laden" disabled/);
+  assert.match(page, /id="modul-installieren" disabled/);
+  assert.match(view, /setAction\("modul-laden", controls\.download/);
+  assert.equal(view.includes("dataset.moduleId"), false);
+  assert.equal(view.includes("described.title +"), false);
+});
+
 test("Theme-Vertrag 1 bleibt, Akzent ist ein Zusatzvertrag", () => {
   assert.equal(THEME_CONTRACT_SUPPORTED, 1);
   assert.ok(ACCENT_IDS.includes("standard"));
   assert.ok(ACCENT_IDS.includes("steel-blue"));
   assert.equal(ACCENT_IDS.includes("hell"), false);
+});
+
+test("Werkstatt bekommt host.css ohne Skript und ohne zweiten Link", () => {
+  const once = injectWorkshopHost("<html><head></head><body></body></html>");
+  assert.match(once, /href="\/__academy\/host\.css"/);
+  assert.equal(once.includes("<script"), false);
+  assert.equal(injectWorkshopHost(once), once);
+});
+
+test("Fragenfläche färbt den Zustand und nicht nur den Rahmen", () => {
+  const css = fs.readFileSync(path.join(root, "src/renderer/learn/learn.css"), "utf8");
+  ["unbeantwortet", "beantwortet", "richtig", "falsch", "teilweise", "geaendert"].forEach((state) => {
+    assert.match(css, new RegExp("data-state=\"" + state + "\"[\\s\\S]{0,180}background:"));
+  });
+  const tokens = fs.readFileSync(path.join(root, "src/renderer/design-tokens.css"), "utf8");
+  assert.match(tokens, /--dw-grade-ok-bg/);
+  assert.match(tokens, /--dw-grade-bad-bg/);
+  assert.match(tokens, /--dw-grade-part-bg/);
+  assert.equal(fs.readFileSync(path.join(root, "src/renderer/module.js"), "utf8").includes("allow-scripts allow-forms allow-same-origin"), true);
 });
 
 test("Werkstatt liegt nicht im Paketpfad und lässt keine Traversierung zu", () => {

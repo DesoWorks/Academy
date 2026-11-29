@@ -58,6 +58,14 @@ function injectHost(html) {
   return HOST_LINKS + source;
 }
 
+function injectWorkshopHost(html) {
+  const source = String(html);
+  if (source.includes("/__academy/host.css")) return source;
+  const link = '<link rel="stylesheet" href="/__academy/host.css">';
+  if (/<\/head>/i.test(source)) return source.replace(/<\/head>/i, `${link}</head>`);
+  return link + source;
+}
+
 function themeFromUrl(url) {
   let values;
   try {
@@ -152,7 +160,7 @@ function serveWorkshop(options, url) {
     "cache-control": "no-store"
   };
   if (path.extname(file).toLowerCase() === ".html") {
-    const page = fs.readFileSync(file, "utf8");
+    const page = injectWorkshopHost(fs.readFileSync(file, "utf8"));
     return new Response(applyDisplay(applyTheme(page, themeFromUrl(url)), url), { headers });
   }
   return new Response(Readable.toWeb(fs.createReadStream(file)), { headers });
@@ -236,6 +244,7 @@ module.exports = {
   registerProtocol,
   injectBridge,
   injectHost,
+  injectWorkshopHost,
   applyTheme,
   applyDisplay,
   themeFromUrl,

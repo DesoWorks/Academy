@@ -44,7 +44,7 @@
       </label>
       <div class="zeile">
         <button type="button" id="sichern">Sicherung jetzt</button>
-        <button type="button" id="zurueck">Ausgewählte Sicherung zurückholen</button>
+        <button type="button" id="zurueck" disabled title="Keine Sicherung ausgewählt.">Ausgewählte Sicherung zurückholen</button>
       </div>
       <label for="sicherungen">Sicherungen</label>
       <select id="sicherungen" size="4"></select>
@@ -74,11 +74,11 @@
       <label><input type="checkbox" id="beim-start"> Beim Start nur prüfen, nicht herunterladen</label>
       <div class="zeile">
         <button type="button" id="pruefen">Erneut prüfen</button>
-        <button type="button" id="laden">Core herunterladen</button>
-        <button type="button" id="abbrechen">Download abbrechen</button>
-        <button type="button" id="installieren">Core-Update installieren</button>
-        <button type="button" id="modul-laden">Modulupdate herunterladen</button>
-        <button type="button" id="modul-installieren">Modulupdate installieren</button>
+        <button type="button" id="laden" disabled>Core herunterladen</button>
+        <button type="button" id="abbrechen" disabled>Download abbrechen</button>
+        <button type="button" id="installieren" disabled>Core-Update installieren</button>
+        <button type="button" id="modul-laden" disabled>Modulupdate herunterladen</button>
+        <button type="button" id="modul-installieren" disabled>Modulupdate installieren</button>
       </div>
       <p>Ein Core-Update installiert die Anwendung neu und beendet sie dafür. Ein Modulupdate ersetzt nur das genannte Modul.</p>
     </section>

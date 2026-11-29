@@ -2,22 +2,58 @@
    Chrome der Shell bleibt kantig. Fachfarbe erst nach der Prüfung. */
 
 .dw-question {
-  background: var(--dw-q-surface, var(--dw-surface-raised, #24171c));
-  border: 2px dashed var(--dw-q-border, var(--dw-border, #55434a));
+  background: var(--dw-grade-idle-bg, var(--dw-q-surface, #2a262c));
+  border: 2px dashed var(--dw-grade-idle-border, var(--dw-q-border, #8d848a));
+  color: var(--dw-grade-idle-text, var(--farbe-text, var(--dw-text)));
   border-radius: 12px;
   padding: 16px 18px;
-  color: var(--farbe-text, var(--dw-text));
   margin: 0 0 16px;
 }
 
-.dw-question[data-state="richtig"] { border-color: var(--farbe-ok, var(--dw-ok)); }
-.dw-question[data-state="falsch"] { border-color: var(--farbe-fehler, var(--dw-accent)); }
-.dw-question[data-state="teilweise"] { border-color: var(--farbe-warn, var(--dw-focus)); }
-.dw-question[data-state="geaendert"],
-.dw-question[data-state="unbeantwortet"],
-.dw-question[data-state="beantwortet"] { border-color: var(--dw-q-border, var(--dw-border)); }
+.dw-question[data-state="unbeantwortet"] {
+  background: var(--dw-grade-idle-bg);
+  border-color: var(--dw-grade-idle-border);
+  color: var(--dw-grade-idle-text);
+}
+.dw-question[data-state="beantwortet"],
+.dw-question[data-state="geaendert"] {
+  background: var(--dw-grade-wait-bg);
+  border-color: var(--dw-grade-wait-border);
+  color: var(--dw-grade-wait-text);
+}
+.dw-question[data-state="richtig"] {
+  background: var(--dw-grade-ok-bg);
+  border-style: solid;
+  border-color: var(--dw-grade-ok-border);
+  color: var(--dw-grade-ok-text);
+}
+.dw-question[data-state="falsch"] {
+  background: var(--dw-grade-bad-bg);
+  border-style: solid;
+  border-color: var(--dw-grade-bad-border);
+  color: var(--dw-grade-bad-text);
+}
+.dw-question[data-state="teilweise"] {
+  background: var(--dw-grade-part-bg);
+  border-style: solid;
+  border-color: var(--dw-grade-part-border);
+  color: var(--dw-grade-part-text);
+}
 
-:root[data-academy-theme="kontrast"] .dw-question { border-color: var(--farbe-rahmen); }
+:root[data-academy-theme="kontrast"] .dw-question[data-state="falsch"],
+:root[data-academy-theme="kontrast"] .dw-question[data-state="teilweise"] {
+  border-style: double;
+  border-width: 4px;
+}
+:root[data-academy-theme="kontrast"] .dw-question[data-state="teilweise"] {
+  outline: 3px solid #000;
+  outline-offset: -8px;
+}
+:root[data-academy-theme="kontrast"] .dw-question[data-state="beantwortet"],
+:root[data-academy-theme="kontrast"] .dw-question[data-state="geaendert"] {
+  border-style: solid;
+  border-width: 3px;
+}
 
 .dw-question__status {
   display: flex;
@@ -31,6 +67,10 @@
 
 .dw-question__symbol { font-family: var(--dw-font-display); font-weight: 700; }
 .dw-question__detail, .dw-note, .dw-hint { color: var(--farbe-text-leise, var(--dw-text-muted)); }
+.dw-question .dw-question__detail,
+.dw-question .dw-hint,
+.dw-question .dw-question__title,
+.dw-question .dw-question__symbol { color: inherit; }
 .dw-question__prompt { font-weight: 700; margin: 0 0 12px; }
 .dw-options, .dw-fields { display: grid; gap: 8px; }
 .dw-option, .dw-field {
@@ -39,14 +79,63 @@
   gap: 12px;
   min-height: 44px;
   padding: 8px 12px;
-  background: var(--farbe-flaeche, var(--dw-surface));
-  border: 1px solid var(--farbe-rahmen, var(--dw-border));
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   border-radius: 3px;
 }
 .dw-field { align-items: stretch; flex-direction: column; }
-.dw-option input, .dw-field input, .dw-field textarea, .dw-field select { font: inherit; }
+.dw-option input, .dw-field input, .dw-field textarea, .dw-field select, .dw-option select {
+  font: 1rem/1.4 var(--dw-font-text);
+  color: inherit;
+  background: var(--farbe-hintergrund, var(--dw-canvas));
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  min-height: 44px;
+  padding: 8px 10px;
+}
 .dw-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.dw-actions button { min-height: 44px; }
+.dw-actions button, .dw-werkstatt > button, .dw-werkstatt main > button {
+  font: 1rem/1.2 var(--dw-font-text);
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--farbe-kontroll-text, var(--dw-text));
+  background: var(--farbe-kontroll-flaeche, var(--dw-surface-raised));
+  border: 1px solid var(--farbe-rahmen, var(--dw-border));
+  border-radius: 3px;
+  cursor: pointer;
+}
+.dw-actions button:first-child {
+  color: var(--dw-on-accent, #16060a);
+  background: var(--farbe-akzent, var(--dw-accent));
+  border-color: var(--farbe-akzent, var(--dw-accent));
+  font-weight: 700;
+}
+:root[data-academy-theme="kontrast"] .dw-actions button:first-child {
+  color: #fff;
+  background: #000;
+  border-color: #000;
+}
+.dw-actions button:disabled,
+.dw-actions button:disabled:hover,
+.dw-actions button:disabled:focus,
+.dw-werkstatt button:disabled,
+.dw-werkstatt button:disabled:hover {
+  color: var(--farbe-text-leise, var(--dw-text-muted));
+  background: var(--farbe-flaeche, var(--dw-surface));
+  border: 1px dashed var(--farbe-rahmen, var(--dw-border));
+  cursor: not-allowed;
+  font-weight: 500;
+  opacity: 1;
+}
+.dw-actions button:focus-visible,
+.dw-field input:focus-visible,
+.dw-field textarea:focus-visible,
+.dw-field select:focus-visible,
+.dw-option select:focus-visible {
+  outline: 3px solid var(--farbe-fokus, var(--dw-focus));
+  outline-offset: 2px;
+}
 .dw-result[hidden] { display: none; }
 .dw-result { margin-top: 12px; }
 .dw-part { margin: 8px 0; padding-top: 8px; border-top: 1px solid var(--farbe-rahmen, var(--dw-border)); }
@@ -80,4 +169,77 @@
 .dw-status-line { display: grid; gap: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .dw-question, .dw-card { transition: none; }
+}
+
+/* Seitenrahmen der Werkstatt. Modul-Lektionen erben das nicht. */
+.dw-werkstatt {
+  margin: 0;
+  background: var(--farbe-hintergrund, var(--dw-canvas));
+  color: var(--farbe-text, var(--dw-text));
+  font-family: var(--dw-font-text);
+  font-size: var(--dw-text-md);
+  line-height: 1.55;
+}
+.dw-werkstatt main {
+  width: min(72rem, calc(100% - 32px));
+  margin: 16px auto 48px;
+}
+.dw-werkstatt h1, .dw-werkstatt h2, .dw-werkstatt h3 {
+  font-family: var(--dw-font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.dw-werkstatt main p, .dw-werkstatt main li { max-width: 70ch; }
+.dw-werkstatt #nav { width: min(72rem, calc(100% - 32px)); margin: 16px auto 0; }
+.dw-werkstatt #nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dw-werkstatt a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.dw-werkstatt #nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border: 1px solid var(--farbe-rahmen, var(--dw-border));
+  border-radius: 3px;
+  background: var(--farbe-flaeche, var(--dw-surface));
+}
+.dw-werkstatt #nav a[aria-current="page"] {
+  font-weight: 700;
+  border-color: currentColor;
+}
+.dw-werkstatt a:focus-visible {
+  outline: 3px solid var(--farbe-fokus, var(--dw-focus));
+  outline-offset: 2px;
+}
+.dw-werkstatt table {
+  width: 100%;
+  max-width: 70ch;
+  border-collapse: collapse;
+  margin: 0 0 16px;
+}
+.dw-werkstatt caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+.dw-werkstatt th, .dw-werkstatt td {
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--farbe-rahmen, var(--dw-border));
+}
+.dw-werkstatt .dw-note {
+  max-width: 70ch;
+  padding: 12px 14px;
+  border-left: 3px solid var(--farbe-rahmen, var(--dw-border));
+  background: var(--farbe-hinweis-flaeche, var(--dw-surface-raised));
+  color: var(--farbe-hinweis-text, var(--dw-text));
 }

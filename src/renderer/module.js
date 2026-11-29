@@ -109,6 +109,10 @@
     view.hidden = false;
     document.body.classList.add("modul-offen");
     text(document.getElementById("modul-titel"), "Komponentenwerkstatt");
+    if (wechsel) {
+      var wechselLabel = wechsel.closest("label");
+      if (wechselLabel) wechselLabel.hidden = true;
+    }
     var frame = document.createElement("iframe");
     frame.className = "modul-frame";
     frame.title = "Komponentenwerkstatt";
@@ -141,6 +145,10 @@
       shell.writeLastArea(id);
       view.hidden = false;
       text(document.getElementById("modul-titel"), response.module.name);
+      if (wechsel) {
+        var wechselLabel = wechsel.closest("label");
+        if (wechselLabel) wechselLabel.hidden = false;
+      }
       fillSwitcher(id);
       var hosted = Boolean(response.runtime && response.runtime.kind === "hosted-web" && response.runtime.entry);
       document.body.classList.toggle("modul-offen", hosted);

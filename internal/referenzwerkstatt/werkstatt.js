@@ -38,12 +38,14 @@
   }
 
   var nav = document.getElementById("nav");
+  document.body.classList.add("dw-werkstatt");
   if (nav) {
     var list = document.createElement("ul");
+    var query = location.search || "";
     PAGES.forEach(function (page) {
       var item = document.createElement("li");
       var link = document.createElement("a");
-      link.href = page[0];
+      link.href = page[0] + query;
       link.textContent = page[1];
       if (location.pathname.endsWith(page[0]) || (page[0] === "index.html" && /\/$/.test(location.pathname))) {
         link.setAttribute("aria-current", "page");

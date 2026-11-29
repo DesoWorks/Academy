@@ -22,6 +22,27 @@
       option.textContent = entry.name;
       select.appendChild(option);
     });
+    syncRestore();
+  }
+
+  function syncRestore() {
+    var select = document.getElementById("sicherungen");
+    var button = document.getElementById("zurueck");
+    var enabled = Boolean(select && select.value);
+    button.disabled = !enabled;
+    button.title = enabled ? "" : "Keine Sicherung ausgewählt.";
+    if (enabled) button.removeAttribute("aria-label");
+    else button.setAttribute("aria-label", "Ausgewählte Sicherung zurückholen. Nicht verfügbar. Keine Sicherung ausgewählt.");
+  }
+
+  function setAction(id, enabled, reason) {
+    var button = document.getElementById(id);
+    var label = button.dataset.label || button.textContent;
+    button.dataset.label = label;
+    button.disabled = !enabled;
+    button.title = enabled ? "" : reason;
+    if (enabled) button.setAttribute("aria-label", label);
+    else button.setAttribute("aria-label", label + ". Nicht verfügbar. " + reason);
   }
 
   function paint(result) {
@@ -45,48 +66,51 @@
     document.getElementById("intervall").value = String(policy.intervalHours || 0);
     document.getElementById("begrenzen").value = String(policy.maxBackups || 12);
     var update = result.updates || {};
-    var described = globalThis.AcademyUpdateState
-      ? globalThis.AcademyUpdateState.describeUpdate(update)
-      : { title: "Status", detail: update.message || "Keine Updateprüfung gelaufen.", actions: ["check", "download", "abort", "install"], indeterminate: !update.total, received: update.received || null, total: update.total || null };
-    document.getElementById("update-titel").textContent = described.title + " – " + described.detail;
-    document.getElementById("update").textContent = update.message || described.detail;
+    var stateApi = globalThis.AcademyUpdateState;
+    var described = stateApi
+      ? stateApi.describeUpdate(update)
+      : { title: "Status", detail: update.message || "Keine Updateprüfung gelaufen.", actions: ["check"], received: null, total: null };
     var bar = document.getElementById("update-balken");
     var showBar = described.phase === "downloading" || described.phase === "checking" || described.phase === "verifying" || described.phase === "installing";
     bar.hidden = !showBar;
     if (described.received != null && described.total) {
-      bar.removeAttribute("value");
+      bar.hidden = false;
       bar.max = described.total;
       bar.value = described.received;
     } else if (showBar) {
       bar.removeAttribute("value");
     }
-    document.getElementById("pruefen").disabled = described.actions.indexOf("check") === -1;
-    document.getElementById("laden").disabled = described.actions.indexOf("download") === -1;
-    document.getElementById("abbrechen").disabled = described.actions.indexOf("abort") === -1;
-    document.getElementById("installieren").disabled = described.actions.indexOf("install") === -1;
+    document.getElementById("update-titel").textContent = described.title;
+    document.getElementById("update").textContent = described.detail;
+    setAction("pruefen", described.actions.indexOf("check") !== -1, "Prüfung ist gerade nicht möglich.");
+    setAction("laden", described.actions.indexOf("download") !== -1, "Kein Core-Update zum Herunterladen.");
+    setAction("abbrechen", described.actions.indexOf("abort") !== -1, "Kein abbrechbarer Download.");
+    setAction("installieren", described.actions.indexOf("install") !== -1, "Kein vollständig geprüftes Core-Paket.");
     var meta = [];
-    if (update.checkedAt) meta.push("Letzte Prüfung: " + update.checkedAt);
+    var checked = stateApi ? stateApi.formatWhen(update.checkedAt) : "";
+    if (checked) meta.push("Letzte Prüfung: " + checked);
     if (update.available) meta.push("Core " + update.installed + " → " + update.available + (update.prerelease ? " · DEV-Prerelease" : " · Core"));
     if (update.commit) meta.push("Commit " + update.commit);
-    if (update.publishedAt) meta.push("Veröffentlicht " + update.publishedAt);
-    if (update.size) meta.push("Download " + update.size + " Bytes");
+    var published = stateApi ? stateApi.formatWhen(update.publishedAt) : "";
+    if (published) meta.push("Veröffentlicht " + published);
+    var size = stateApi ? stateApi.formatBytes(update.size) : "";
+    if (size) meta.push("Download " + size);
     document.getElementById("update-meta").textContent = meta.join(" · ");
     document.getElementById("update-notes").textContent = update.notes || "";
-    var modules = update.moduleUpdates || [];
+    var controls = stateApi
+      ? stateApi.moduleControls(update)
+      : { download: false, downloadId: "", install: false, installId: "", summary: "Modulstatus nicht lesbar.", downloadReason: "Modulstatus nicht lesbar.", installReason: "Modulstatus nicht lesbar." };
     var moduleNode = document.getElementById("modul-update");
-    moduleNode.dataset.moduleId = modules.length ? modules[0].id : "";
-    moduleNode.textContent = modules.length
-      ? modules.map(function (entry) {
-          return "Modul " + entry.id + ": " + entry.installed + " → " + entry.available + " · " + (entry.message || entry.action) + (entry.size ? " · " + entry.size + " Bytes" : "");
-        }).join(" ")
-      : (update.moduleMessage || "Kein Modulupdate gemeldet.");
-    if (update.moduleMessage && modules.length) {
-      moduleNode.textContent += " · " + update.moduleMessage;
-    }
-    if (update.received) {
-      document.getElementById("fortschritt").textContent = update.total
-        ? ("Download " + update.received + " / " + update.total + " Bytes")
-        : ("Download " + update.received + " Bytes");
+    moduleNode.dataset.downloadId = controls.downloadId;
+    moduleNode.dataset.installId = controls.installId;
+    moduleNode.textContent = controls.summary;
+    setAction("modul-laden", controls.download, controls.downloadReason);
+    setAction("modul-installieren", controls.install, controls.installReason);
+    var progress = document.getElementById("fortschritt");
+    if (described.received != null && described.total) {
+      progress.textContent = "Empfangen " + (stateApi ? stateApi.formatBytes(described.received) : "") + " von " + (stateApi ? stateApi.formatBytes(described.total) : "") + ".";
+    } else {
+      progress.textContent = "";
     }
     var runtime = result.runtime || {};
     document.getElementById("system").textContent = "Electron " + (runtime.electron || "?") + " · " + (runtime.platform || "?");
@@ -115,6 +139,7 @@
   });
 
   document.getElementById("zurueck").addEventListener("click", function () {
+    if (this.disabled) return;
     var name = document.getElementById("sicherungen").value;
     if (!name) {
       say("Keine Sicherung ausgewählt.", false);
@@ -174,6 +199,7 @@
   });
 
   document.getElementById("laden").addEventListener("click", function () {
+    if (this.disabled) return;
     api.downloadUpdate().then(function (result) {
       var state = result && result.state;
       say(state ? state.message : "Download ohne Ergebnis.", state && state.phase === "ready");
@@ -182,6 +208,7 @@
   });
 
   document.getElementById("abbrechen").addEventListener("click", function () {
+    if (this.disabled) return;
     api.abortUpdate().then(function (result) {
       var state = result && result.state;
       say(state ? state.message : "Abbruch ohne Ergebnis.", true);
@@ -190,13 +217,15 @@
   });
 
   document.getElementById("installieren").addEventListener("click", function () {
+    if (this.disabled) return;
     api.installUpdate().then(function (result) {
       say(result && result.ok ? "Installation wurde vorbereitet. Die Anwendung beendet sich dafür." : ((result && result.message) || "Installation nicht gestartet."), result && result.ok);
     });
   });
 
   document.getElementById("modul-laden").addEventListener("click", function () {
-    var moduleId = document.getElementById("modul-update").dataset.moduleId;
+    if (this.disabled) return;
+    var moduleId = document.getElementById("modul-update").dataset.downloadId;
     if (!moduleId) {
       say("Kein Modulupdate zum Herunterladen.", false);
       return;
@@ -209,7 +238,8 @@
   });
 
   document.getElementById("modul-installieren").addEventListener("click", function () {
-    var moduleId = document.getElementById("modul-update").dataset.moduleId;
+    if (this.disabled) return;
+    var moduleId = document.getElementById("modul-update").dataset.installId;
     if (!moduleId) {
       say("Kein Modulupdate zum Installieren.", false);
       return;
@@ -234,6 +264,8 @@
 
   window.addEventListener("offline", function () { document.getElementById("offline").hidden = false; });
   window.addEventListener("online", function () { document.getElementById("offline").hidden = true; });
+
+  document.getElementById("sicherungen").addEventListener("change", syncRestore);
 
   if (!api) {
     say("Diese Seite läuft nur in der Desktop-Anwendung.", false);

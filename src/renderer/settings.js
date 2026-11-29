@@ -87,7 +87,7 @@
     input.addEventListener("change", function () {
       if (name === "darstellung") draft.theme = value;
       if (name === "akzent") draft.accent = value;
-      applyDraft();
+      persist(draft);
     });
     return labelNode;
   }
@@ -121,7 +121,6 @@
     shell.applyAccent(draft.accent);
     shell.applyReading(draft.reading);
     paintCards();
-    shell.text(info, "Vorschau: " + THEME_TITEL[draft.theme] + ", " + ACCENT_TITEL[draft.accent] + ". Noch nicht gespeichert.");
   }
 
   function fromSaved() {
@@ -129,7 +128,51 @@
     draft.accent = shell.readAccent();
     draft.reading = shell.readReading();
     applyDraft();
-    shell.text(info, "Gespeichert: " + THEME_TITEL[draft.theme] + ", " + ACCENT_TITEL[draft.accent] + ".");
+  }
+
+  function savedText() {
+    var reading = draft.reading;
+    return "Gespeichert: " + THEME_TITEL[draft.theme] + ", " + ACCENT_TITEL[draft.accent]
+      + ", Schrift " + reading.scale + " Prozent, Zeilenabstand " + (reading.leading === "weit" ? "weit" : "normal") + ".";
+  }
+
+  function persist(next) {
+    var previous = {
+      theme: shell.readTheme(),
+      accent: shell.readAccent(),
+      reading: shell.readReading()
+    };
+    var themeResult = shell.writeTheme(next.theme);
+    var accentResult = shell.writeAccent(next.accent);
+    var readingResult = shell.writeReading(next.reading);
+    var themeOk = themeResult === true;
+    var accentOk = Boolean(accentResult && accentResult.ok === true);
+    var readingOk = Boolean(readingResult && readingResult.ok === true);
+    if (themeOk && accentOk && readingOk) {
+      fromSaved();
+      info.className = "ok";
+      shell.text(info, savedText());
+      return true;
+    }
+    var failed = [];
+    if (!themeOk) failed.push("Farbmodus");
+    if (!accentOk) failed.push("Akzentfarbe");
+    if (!readingOk) failed.push("Leseinstellungen");
+    var rollbackFailed = [];
+    if (themeOk && shell.writeTheme(previous.theme) !== true) rollbackFailed.push("Farbmodus");
+    var accentRollback = accentOk ? shell.writeAccent(previous.accent) : null;
+    if (accentOk && !(accentRollback && accentRollback.ok === true)) rollbackFailed.push("Akzentfarbe");
+    var readingRollback = readingOk ? shell.writeReading(previous.reading) : null;
+    if (readingOk && !(readingRollback && readingRollback.ok === true)) rollbackFailed.push("Leseinstellungen");
+    fromSaved();
+    info.className = "fehler";
+    var detail = ((accentResult && accentResult.message) || (readingResult && readingResult.message) || "Speichern fehlgeschlagen.");
+    if (rollbackFailed.length) {
+      shell.text(info, "Die Darstellung wurde nicht gespeichert (" + failed.join(", ") + "). Der vorherige Stand konnte nicht zurückgeschrieben werden (" + rollbackFailed.join(", ") + "). " + detail + " Lernstände wurden nicht verändert.");
+    } else {
+      shell.text(info, "Die Darstellung wurde nicht gespeichert (" + failed.join(", ") + "). " + detail + " Der bisherige Stand bleibt gültig. Lernstände wurden nicht verändert.");
+    }
+    return false;
   }
 
   ["lese-groesse", "lese-abstand", "lese-schrift"].forEach(function (id) {
@@ -137,26 +180,19 @@
       if (id === "lese-groesse") draft.reading.scale = event.target.value;
       if (id === "lese-abstand") draft.reading.leading = event.target.value;
       if (id === "lese-schrift") draft.reading.font = event.target.value;
-      applyDraft();
+      persist(draft);
     });
   });
   fromSaved();
+  info.className = "ok";
+  shell.text(info, savedText());
 
-  document.getElementById("darstellung-speichern").addEventListener("click", function () {
-    var themeOk = shell.writeTheme(draft.theme);
-    var accentOk = api && api.storageSet( "academy.accent", draft.accent);
-    var readingOk = api && api.storageSet("academy.reading", JSON.stringify(draft.reading));
-    if (themeOk && accentOk && accentOk.ok && readingOk && readingOk.ok) {
-      fromSaved();
-      shell.text(info, "Darstellung gespeichert: " + THEME_TITEL[draft.theme] + ", " + ACCENT_TITEL[draft.accent] + ".");
-    } else {
-      shell.text(info, "Die Darstellung konnte nicht vollständig gespeichert werden.");
-      info.className = "fehler";
-    }
-  });
-  document.getElementById("darstellung-verwerfen").addEventListener("click", function () {
-    fromSaved();
-    shell.text(info, "Verworfen. Es gilt der gespeicherte Stand.");
+  document.getElementById("darstellung-zuruecksetzen").addEventListener("click", function () {
+    persist({
+      theme: "hell",
+      accent: "standard",
+      reading: { scale: "100", leading: "normal", font: "standard" }
+    });
   });
 
   if (!api || typeof api.status !== "function") {

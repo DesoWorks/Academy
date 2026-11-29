@@ -119,6 +119,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   padding: 4px 0 0;
   color: var(--text-gedaempft);
   font: 13px/1.4 var(--dw-font-display);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-gruppe + .nav-gruppe { margin-top: 16px; }
@@ -152,12 +155,29 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   border-radius: var(--dw-radius);
   overflow-wrap: anywhere;
 }
-.nav-link:hover { background: var(--hover-flaeche); }
 .nav-link[aria-current="page"] {
-  background: var(--hover-flaeche);
-  border-color: var(--rahmen);
+  background: color-mix(in srgb, var(--akzent) 22%, var(--flaeche));
+  border-color: color-mix(in srgb, var(--akzent) 45%, var(--rahmen));
   border-left-color: var(--akzent);
+  color: var(--text);
   font-weight: 600;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  background: color-mix(in srgb, var(--akzent) 12%, var(--flaeche));
+  border-left-color: var(--akzent);
+  color: var(--text);
+}
+:root[data-academy-theme="kontrast"] .nav-link[aria-current="page"] {
+  background: var(--text);
+  color: var(--hintergrund);
+  border-color: var(--text);
+}
+:root[data-academy-theme="kontrast"] .nav-link:hover,
+:root[data-academy-theme="kontrast"] .nav-link:focus-visible {
+  background: var(--hover-flaeche);
+  color: var(--text);
+  border-left-color: var(--text);
 }
 .nav-link.vorgesehen { color: var(--text-gedaempft); }
 .nav-icon {
@@ -214,6 +234,21 @@ button.nav-umschalter:hover { color: var(--text); }
 :root[data-academy-nav="eingeklappt"] .nav-umschalter { justify-content: center; padding-left: 8px; padding-right: 8px; }
 :root[data-academy-nav="eingeklappt"] .kopf-marke { justify-content: center; padding-left: 0; padding-right: 0; }
 :root[data-academy-nav="eingeklappt"] .nav-gruppe + .nav-gruppe { padding-top: 12px; border-top: 1px solid var(--rahmen); }
+:root[data-academy-nav="eingeklappt"] .desktop-status {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 auto 8px;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  border: 1px solid var(--rahmen);
+  border-radius: var(--dw-radius);
+  text-align: center;
+}
+:root[data-academy-nav="eingeklappt"] .desktop-status::before {
+  content: attr(data-kurz);
+  font: 600 0.62rem/2.5rem var(--dw-font-display);
+}
 
 /* Schmale Fenster: die Leiste erscheint wie eingeklappt, der gespeicherte Wunsch bleibt unberührt. */
 @media (max-width: 840px) {
@@ -229,6 +264,23 @@ button.nav-umschalter:hover { color: var(--text); }
   .nav-link, .nav-umschalter { justify-content: center; padding-left: 8px; padding-right: 8px; }
   .kopf-marke { justify-content: center; padding-left: 0; padding-right: 0; }
   .nav-gruppe + .nav-gruppe { padding-top: 12px; border-top: 1px solid var(--rahmen); }
+}
+@media (max-width: 840px) {
+  .desktop-status {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 auto 8px;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    border: 1px solid var(--rahmen);
+    border-radius: var(--dw-radius);
+    text-align: center;
+  }
+  .desktop-status::before {
+    content: attr(data-kurz);
+    font: 600 0.62rem/2.5rem var(--dw-font-display);
+  }
 }
 
 /* Inhalt: nutzt die Fläche neben der Leiste. Nur Lesetext begrenzt seine Zeilenlänge. */
@@ -319,20 +371,53 @@ button, .knopf {
   cursor: pointer;
 }
 button:hover { background: var(--hover-flaeche); border-color: var(--hover-rahmen); }
-.knopf,
-#darstellung-speichern, #sichern, #pruefen {
+button:not(:disabled).knopf,
+a.knopf,
+#sichern:not(:disabled),
+#pruefen:not(:disabled) {
   color: var(--primaer-text);
   background: var(--primaer-flaeche);
   border-color: var(--primaer-flaeche);
   font-weight: 600;
 }
-.knopf:hover,
-#darstellung-speichern:hover, #sichern:hover, #pruefen:hover {
+button:not(:disabled).knopf:hover,
+a.knopf:hover,
+#sichern:not(:disabled):hover,
+#pruefen:not(:disabled):hover {
   color: var(--primaer-text);
   background: color-mix(in srgb, var(--primaer-flaeche) 85%, var(--text));
   border-color: color-mix(in srgb, var(--primaer-flaeche) 85%, var(--text));
 }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Nicht verfügbar bleibt sichtbar. Gestrichelter Rahmen und Cursor, nicht nur Farbe oder Deckkraft. */
+button:disabled,
+button:disabled:hover,
+button:disabled:focus,
+button:disabled:focus-visible,
+button:disabled:active,
+#sichern:disabled,
+#sichern:disabled:hover,
+#pruefen:disabled,
+#pruefen:disabled:hover,
+#laden:disabled,
+#laden:disabled:hover,
+#abbrechen:disabled,
+#abbrechen:disabled:hover,
+#installieren:disabled,
+#installieren:disabled:hover,
+#modul-laden:disabled,
+#modul-laden:disabled:hover,
+#modul-installieren:disabled,
+#modul-installieren:disabled:hover,
+#zurueck:disabled,
+#zurueck:disabled:hover {
+  color: var(--text-gedaempft);
+  background: var(--flaeche);
+  border: 1px dashed var(--rahmen);
+  opacity: 1;
+  cursor: not-allowed;
+  font-weight: 500;
+  box-shadow: none;
+}
 
 select, input[type="text"] {
   min-height: 40px;

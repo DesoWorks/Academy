@@ -254,6 +254,45 @@
     return true;
   }
 
+  function writeStored(key, value) {
+    var api = window.academyDesktop;
+    if (!api || typeof api.storageSet !== "function") return { ok: false, message: "Die Darstellung kann hier nicht gespeichert werden." };
+    var result;
+    try {
+      result = api.storageSet(key, value);
+    } catch (error) {
+      return { ok: false, message: "Die Darstellung konnte nicht gespeichert werden." };
+    }
+    if (!result || result.ok !== true) {
+      return { ok: false, message: (result && result.message) || "Die Darstellung konnte nicht gespeichert werden." };
+    }
+    return { ok: true, message: "" };
+  }
+
+  function writeAccent(value) {
+    if (ACCENTS.indexOf(value) === -1) return { ok: false, message: "Diese Akzentfarbe ist nicht erlaubt." };
+    var stored = writeStored(ACCENT_KEY, value);
+    if (!stored.ok) return stored;
+    applyAccent(value);
+    return stored;
+  }
+
+  function writeReading(value) {
+    var reading = value || {};
+    var next = {
+      scale: allow(SCALES, reading.scale, "100"),
+      leading: allow(LEADING, reading.leading, "normal"),
+      font: allow(FONTS, reading.font, "standard")
+    };
+    if (SCALES.indexOf(reading.scale) === -1 || LEADING.indexOf(reading.leading) === -1 || FONTS.indexOf(reading.font) === -1) {
+      return { ok: false, message: "Diese Leseinstellung ist nicht erlaubt." };
+    }
+    var stored = writeStored(READING_KEY, JSON.stringify(next));
+    if (!stored.ok) return stored;
+    applyReading(next);
+    return stored;
+  }
+
   var ACCENT_KEY = "academy.accent";
   var READING_KEY = "academy.reading";
   var ACCENTS = ["standard", "industrial-dark", "steel-blue", "forest-green", "champagne-sand", "bordeaux-pearl", "comic-breeze", "retro"];
@@ -387,6 +426,7 @@
         return;
       }
       button.disabled = true;
+      button.title = "Aktualisierung läuft.";
       text(status, "Aktualisierung läuft …");
       api.moduleInstallCatalog(entry.id).then(function (response) {
         if (response && response.ok) {
@@ -396,11 +436,22 @@
         }
         text(status, (response && response.message) || "Die Aktualisierung wurde abgebrochen. Es wurde nichts verändert.");
         button.disabled = false;
+        button.title = "";
       }).catch(function () {
         text(status, "Die Aktualisierung ist fehlgeschlagen. Es wurde nichts verändert.");
         button.disabled = false;
+        button.title = "";
       });
     });
+    return button;
+  }
+
+  function disabledAction(label, reason) {
+    var button = el("button", "", label);
+    button.type = "button";
+    button.disabled = true;
+    button.title = reason;
+    button.setAttribute("aria-label", label + ". Nicht verfügbar. " + reason);
     return button;
   }
 
@@ -423,23 +474,26 @@
     if (progress) card.appendChild(el("p", "meta", progress));
     var openable = canOpen(entry);
     var updatable = entry.canUpdate === true;
-    if (openable || updatable) {
-      var actions = el("div", "zeile");
-      if (openable) {
-        var open = el("a", "knopf", "Öffnen");
-        open.href = "/module.html#" + encodeURIComponent(entry.id);
-        actions.appendChild(open);
-      }
-      if (updatable) {
-        var status = el("p", "meta");
-        status.setAttribute("role", "status");
-        actions.appendChild(updateButton(entry, status));
-        card.appendChild(actions);
-        card.appendChild(status);
-      } else {
-        card.appendChild(actions);
-      }
+    var actions = el("div", "zeile");
+    if (openable) {
+      var open = el("a", "knopf", "Öffnen");
+      open.href = "/module.html#" + encodeURIComponent(entry.id);
+      actions.appendChild(open);
+    } else {
+      actions.appendChild(disabledAction("Öffnen", statusReason(entry)));
     }
+    if (updatable) {
+      var status = el("p", "meta");
+      status.setAttribute("role", "status");
+      actions.appendChild(updateButton(entry, status));
+      card.appendChild(status);
+    } else {
+      var updateReason = entry.updateAvailable === false
+        ? "Keine Aktualisierung verfügbar."
+        : "Aktualisierung nicht geprüft oder nicht möglich.";
+      actions.appendChild(disabledAction("Aktualisieren", updateReason));
+    }
+    card.appendChild(actions);
     return card;
   }
 
@@ -456,6 +510,8 @@
     applyTheme: applyTheme,
     activeTheme: activeTheme,
     writeTheme: writeTheme,
+    writeAccent: writeAccent,
+    writeReading: writeReading,
     ACCENTS: ACCENTS,
     readAccent: readAccent,
     applyAccent: applyAccent,
