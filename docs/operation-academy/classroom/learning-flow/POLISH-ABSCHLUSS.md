@@ -2,7 +2,9 @@
 
 **Rick · 29.11.2026 · Branch `feature/classroom-learning-flow`**
 
-Ausgangsstand `247da06`. Finaler Commit steht im Fenstertitel der Vorschau und wird nach dem Commit hier nachgetragen.
+Ausgangsstand `247da06`. Commit der Korrekturen: `ee57623`.
+
+Das QA-Profil hatte noch das Paket von `247da06`. Dieselbe Version `0.1.1` mit neuem Inhalt darf die Installation nicht überschreiben. Deshalb wurden im Profil `Academy-CLASSROOM-LEARNING-FLOW` nur die Moduldateien entfernt und das Workspace-Paket neu eingespielt. Lernstände in der Moduldatenbank blieben laut Manager erhalten (`progressKept: 0`, keine module_kv-Einträge). Das Nutzerprofil wurde nicht angefasst. Geladenes `app.js` und `bewertung.js` haben dieselbe SHA-256 wie der Workspace.
 
 ## Umgesetzt
 

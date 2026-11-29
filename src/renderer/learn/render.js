@@ -182,16 +182,11 @@
     resetButton.type = "button";
     text(resetButton, "Antworten zurücksetzen");
     resetButton.title = "Löscht nur die aktuelle Eingabe. Die Antwortreihenfolge bleibt. Das ist keine neue Aufgabenrunde.";
-    var roundButton = el("button");
-    roundButton.type = "button";
-    text(roundButton, "Neue Aufgabenrunde");
-    roundButton.title = "Mischt die Antworten neu. Bisherige Versuche bleiben gespeichert.";
     var hintButton = el("button");
     hintButton.type = "button";
     text(hintButton, "Hinweis");
     actions.appendChild(checkButton);
     actions.appendChild(resetButton);
-    if (mischt(spec)) actions.appendChild(roundButton);
     if (spec.hint) actions.appendChild(hintButton);
     host.appendChild(actions);
     var hint = el("p", "dw-hint");
@@ -301,12 +296,6 @@
         });
       }
       zeichneFelder(false);
-      show();
-      persist();
-    });
-    roundButton.addEventListener("click", function () {
-      task = learn.reset(task);
-      zeichneFelder(true);
       show();
       persist();
     });

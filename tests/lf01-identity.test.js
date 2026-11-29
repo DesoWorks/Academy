@@ -123,7 +123,8 @@ test("Altmodul und Beispielmodul bleiben unberührt; Final Polish darf nur die g
     "M src/protocol.js",
     "M src/renderer/learn/learn.css",
     "M src/renderer/learn/render.js",
-    "?? src/renderer/learn/order.js"
+    "?? src/renderer/learn/order.js",
+    "?? src/renderer/learn/round.js"
   ]);
   const uebrig = status.split(/\r?\n/).map((z) => z.trim()).filter(Boolean).filter((z) => !erlaubt.has(z));
   assert.deepEqual(uebrig, [], "unerwartete Änderungen:\n" + status);

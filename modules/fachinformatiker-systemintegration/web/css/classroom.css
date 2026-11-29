@@ -172,6 +172,17 @@ body.cr {
 /* Fließtext in angenehmer Maßlänge. Karten, Diagramm, Dokumente und Arbeitsbereich nutzen die Breite. */
 .cr-lese { max-width: 46rem; line-height: 1.65; }
 .cr-hinweis-klein { font-size: var(--dw-text-sm, .92rem); color: var(--farbe-text-leise, #c4b8bd); margin: 0 0 var(--dw-space-2, 8px); max-width: 52rem; }
+.cr-wissenscheck-kopf {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dw-space-3, 12px);
+  margin: 0 0 var(--dw-space-4, 16px); min-width: 0;
+}
+.cr-wissenscheck-kopf .cr-hinweis-klein { margin: 0; flex: 1 1 16rem; min-width: 0; }
+.cr-runde-frage {
+  flex: 1 1 100%; min-width: 0; margin: 0; padding: var(--dw-space-3, 12px);
+  border: 1px solid var(--farbe-rahmen, #55434a); border-radius: var(--dw-radius, 3px);
+  background: var(--farbe-flaeche, #141114);
+}
+.cr-runde-frage .cr-hinweis-klein { flex: none; margin: 0 0 var(--dw-space-2, 8px); }
 .cr-leer { margin: 0; padding: var(--dw-space-3, 12px); border: 1px dashed var(--farbe-rahmen, #55434a); border-radius: var(--dw-radius, 3px); color: var(--farbe-text-leise, #c4b8bd); }
 
 /* ---------- Übersicht ---------- */

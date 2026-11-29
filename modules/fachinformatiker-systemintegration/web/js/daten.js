@@ -493,7 +493,7 @@
           ], min: 3, quellen: ["D2", "D8"],
           hilfe: ["Das Organigramm nennt das Team, der Ausbildungsplan die Lernorte.",
             "Für die ausbildende Person suche im Organigramm und im Ausbildungsplan nach einem Namen.",
-            "Beispiel: Ich arbeite im Support-Team, mein Ausbilder ist Jonas Reuter. Ich lerne im Betrieb und in der Berufsschule. Fundstelle: D2 oder D8."] },
+            "Beispiel: Ich arbeite im Support-Team, mein Ausbilder ist Jonas Reuter. Ich lerne im Betrieb und in der Berufsschule. Fundstelle: D2 für Team und Ausbilder, D8 für die Lernorte."] },
         { id: "p1-klaerung", kriterium: "k3", label: "Im Ausbildungsplan fehlt ein Inhalt, den du lernen möchtest. Was tust du und bei wem?", minWoerter: 6,
           elemente: [
             { id: "person", label: "die Ansprechperson", muster: ["ausbilder", "reuter"] },

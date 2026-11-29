@@ -123,9 +123,13 @@ test("Reihenfolge bleibt stabil, Zurücksetzen mischt nicht, eine neue Runde sch
 
 test("Die Aufgabenkomponente mischt nur Einfach- und Mehrfachauswahl und setzt die Eingabe ohne neue Runde zurück", () => {
   assert.match(render, /type === "single" \|\| spec\.type === "multi"/);
-  assert.match(render, /Neue Aufgabenrunde/);
+  assert.doesNotMatch(render, /Neue Aufgabenrunde/);
   assert.match(render, /zeichneFelder\(false\)/);
-  assert.match(render, /zeichneFelder\(true\)/);
+  assert.doesNotMatch(render, /zeichneFelder\(true\)/);
+  assert.equal((app.match(/knopf\("Neue Aufgabenrunde"/g) || []).length, 1);
+  assert.match(app, /function wissenscheckKopf/);
+  assert.match(app, /runde\.darfStarten/);
+  assert.doesNotMatch(app, /window\.confirm\(/);
   assert.match(render, /class="dw-pruefen"|el\("button", "dw-pruefen"\)/);
   assert.match(app, /orders: dok\.progress\.orders/);
   assert.match(app, /orderFixed = !!frage\.reihenfolgeFest/);
@@ -148,6 +152,10 @@ test("SMITH-Befunde: Fundstelle, keine technischen Kriterien, formale Prüfung",
   assert.match(app, /function formaleBezeichnung/);
   assert.doesNotMatch(app, /f\.kriterium/);
   assert.match(app, /keine fachliche Bewertung/);
+  const datenText = fs.readFileSync(path.join(WEB, "js", "daten.js"), "utf8");
+  assert.doesNotMatch(datenText, /D2 oder D8/);
+  assert.match(datenText, /Fundstelle: D2 für Team und Ausbilder, D8 für die Lernorte/);
+  assert.match(app, /if \(frage\.typ === "multi"\) hinweis = "Lies die Aussagen und wähle, was zutrifft\. Die Prüfung markiert nur ausgewählte Aussagen/);
 });
 
 test("Der Prüfknopf nutzt den Aktivtext-Token und hält das Kontrastpaar im Hover", () => {

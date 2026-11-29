@@ -5,6 +5,7 @@
      Eingabeflächen der Wissensfragen kommen ausschließlich aus AcademyLearnRender. */
   var learn = globalThis.AcademyLearn;
   var render = globalThis.AcademyLearnRender;
+  var runde = globalThis.AcademyLearnRound;
   var daten = globalThis.LF01Daten;
   var bewertung = globalThis.LF01Bewertung;
   var KAT = globalThis.ClassroomKatalog;
@@ -714,8 +715,11 @@
     var namen = ["Denkhinweis", "Vertiefung", "Musterlösung"];
     var tasten = namen.map(function (name, i) {
       var b = knopf(name, function () {
+        dok.progress.hintsView = dok.progress.hintsView || {};
+        delete dok.progress.hintsView[schluessel];
         var stand = dok.progress.hints[schluessel] || 0;
-        if (stand === i) { dok.progress.hints[schluessel] = i + 1; speicher.sichere(); }
+        if (stand === i) dok.progress.hints[schluessel] = i + 1;
+        speicher.sichere();
         male();
       });
       leiste.appendChild(b);
@@ -723,8 +727,11 @@
     });
     function male() {
       var stand = dok.progress.hints[schluessel] || 0;
+      var zu = dok.progress.hintsView && dok.progress.hintsView[schluessel] === "zu";
       anzeige.replaceChildren();
-      for (var i = 0; i < Math.min(stand, stufen.length); i++) anzeige.appendChild(el("p", null, namen[i] + ": " + stufen[i]));
+      if (!zu) {
+        for (var i = 0; i < Math.min(stand, stufen.length); i++) anzeige.appendChild(el("p", null, namen[i] + ": " + stufen[i]));
+      }
       tasten.forEach(function (b, i) {
         b.disabled = i > stand;
         b.title = i > stand ? "Zuerst die vorherige Hilfe öffnen." : "";
@@ -806,7 +813,9 @@
     var block = el("section", "cr-frage");
     block.setAttribute("aria-label", "Verständnisfrage " + nr);
     block.appendChild(el("h3", null, "Verständnisfrage " + nr));
-    block.appendChild(el("p", "cr-hinweis-klein", "Lies die Aussagen und wähle, was zutrifft. Die Prüfung markiert nur ausgewählte Aussagen. Nicht gewählte bleiben ohne Einzelhinweis. Die vollständige Lösung steht in der Musterlösung. Das ist noch keine Besprechung mit der Lehrkraft."));
+    var hinweis = "Lies die Aussagen und wähle, was zutrifft. Die vollständige Lösung steht in der Musterlösung. Das ist noch keine Besprechung mit der Lehrkraft.";
+    if (frage.typ === "multi") hinweis = "Lies die Aussagen und wähle, was zutrifft. Die Prüfung markiert nur ausgewählte Aussagen. Nicht gewählte bleiben ohne Einzelhinweis. Die vollständige Lösung steht in der Musterlösung. Das ist noch keine Besprechung mit der Lehrkraft.";
+    block.appendChild(el("p", "cr-hinweis-klein", hinweis));
     frage.auszug.forEach(function (ref) { block.appendChild(auszugKnoten(ref)); });
     if (frage.zusatz) frage.zusatz.forEach(function (t) { block.appendChild(el("p", "cr-erklaerung cr-lese", t)); });
     var host = el("div");
@@ -1047,13 +1056,80 @@
     return wurzel;
   }
 
+  function aufgabeFuerRunde(frage) {
+    return {
+      id: frage.id,
+      type: frage.typ,
+      fixed: !!frage.reihenfolgeFest,
+      optionIds: (frage.optionen || []).map(function (p) { return p[0]; })
+    };
+  }
+
+  function starteGemeinsameRunde(fragen) {
+    dok.progress.orders = dok.progress.orders || {};
+    dok.progress.hints = dok.progress.hints || {};
+    dok.progress.hintsView = dok.progress.hintsView || {};
+    var ergebnis = runde.starteRunde({
+      tasks: dok.progress.tasks,
+      orders: dok.progress.orders,
+      hints: dok.progress.hints,
+      hintsView: dok.progress.hintsView
+    }, fragen.map(aufgabeFuerRunde));
+    dok.progress.tasks = ergebnis.tasks;
+    dok.progress.orders = ergebnis.orders;
+    dok.progress.hints = ergebnis.hints;
+    dok.progress.hintsView = ergebnis.hintsView;
+    speicher.sichere().then(function () { zeige(); });
+  }
+
+  /* Eine Runde für den ganzen Wissenscheck. Nicht an jeder Frage.
+     Bestätigung im Seiteninhalt: der Modul-iframe erlaubt kein window.confirm. */
+  function wissenscheckKopf(fragen) {
+    var kopf = el("div", "cr-wissenscheck-kopf");
+    kopf.appendChild(el("p", "cr-hinweis-klein", "Eine Aufgabenrunde gilt für alle Fragen dieses Wissenschecks. Bisherige Versuche bleiben gespeichert."));
+    var frage = el("div", "cr-runde-frage");
+    frage.hidden = true;
+    frage.setAttribute("role", "group");
+    frage.setAttribute("aria-label", "Neue Aufgabenrunde bestätigen");
+    frage.appendChild(el("p", "cr-hinweis-klein", "Aktuelle Eingaben und Auswertungen dieses Wissenschecks werden zurückgesetzt. Die Antworten werden neu gemischt. Hilfen werden geschlossen. Bisherige Versuche bleiben gespeichert. Andere Lernschritte bleiben unverändert."));
+    var ja = knopf("Aufgabenrunde starten", function () {
+      frage.hidden = true;
+      starteGemeinsameRunde(fragen);
+    });
+    var nein = knopf("Abbrechen", function () { frage.hidden = true; start.focus(); });
+    nein.className = "cr-knopf-leise";
+    var zeile = el("div", "cr-zeile");
+    zeile.appendChild(ja);
+    zeile.appendChild(nein);
+    frage.appendChild(zeile);
+    frage.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { frage.hidden = true; start.focus(); }
+    });
+    var start = knopf("Neue Aufgabenrunde", function () {
+      var hat = fragen.some(function (f) { return runde.hatEingabe(dok.progress.tasks && dok.progress.tasks[f.id]); });
+      if (hat) {
+        frage.hidden = false;
+        ja.focus();
+        return;
+      }
+      if (!runde.darfStarten(hat, true)) return;
+      starteGemeinsameRunde(fragen);
+    });
+    start.title = "Startet alle Fragen dieses Wissenschecks neu. Andere Lernschritte bleiben unverändert.";
+    kopf.appendChild(start);
+    kopf.appendChild(frage);
+    return kopf;
+  }
+
   function abschnittInhalt(abschnitt) {
     var f = document.createDocumentFragment();
     f.appendChild(el("h2", null, abschnitt.title));
     var aus = KAT.loeseInhalt(daten, abschnitt.contentRef);
     if (abschnitt.kind === "knowledge" || (abschnitt.kind === "mixed" && !aus.produkt)) f.appendChild(wissenInhalt(abschnitt.id));
     if (aus.fragen) {
-      daten.FRAGEN.filter(function (q) { return q.etappe === aus.etappe.id; }).forEach(function (q, i) { f.appendChild(frageBlock(q, i + 1)); });
+      var fragen = daten.FRAGEN.filter(function (q) { return q.etappe === aus.etappe.id; });
+      f.appendChild(wissenscheckKopf(fragen));
+      fragen.forEach(function (q, i) { f.appendChild(frageBlock(q, i + 1)); });
     }
     if (aus.produkt) {
       var p = daten.PRODUKTE.filter(function (x) { return x.id === aus.produkt; })[0];
