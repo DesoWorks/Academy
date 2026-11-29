@@ -1,0 +1,210 @@
+/* Lernplattform. Nur Host-Tokens (design-tokens.css, host.css) und learn.css.
+   Keine eigene Palette: jede Farbe kommt aus var(--farbe-*), jede Schrift und jeder Abstand aus var(--dw-*).
+   Hell, Dunkel und Kontrast schalten die Tokens des Hosts um. */
+
+html, body.cr { height: 100%; }
+body.cr {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--farbe-hintergrund);
+  color: var(--farbe-text);
+  overflow: hidden;
+}
+
+/* ---------- Schaltflächen ---------- */
+.cr button {
+  min-height: var(--dw-control-height, 44px);
+  padding: 0 var(--dw-space-3, 12px);
+  background: var(--farbe-kontroll-flaeche);
+  color: var(--farbe-kontroll-text);
+  border: 1px solid var(--farbe-rahmen);
+  border-radius: var(--dw-radius, 3px);
+  font: inherit;
+  cursor: pointer;
+}
+/* Hover hellt nur normale Schaltflächen auf. Aktiv und gedrückt behalten Akzent und Aktivtext. */
+.cr button:hover:not(:disabled):not([aria-disabled="true"]):not([aria-current="true"]):not([aria-pressed="true"]) {
+  background: var(--farbe-hover-flaeche);
+  color: var(--farbe-kontroll-text);
+}
+.cr button[aria-current="true"], .cr button[aria-pressed="true"],
+.cr button[aria-current="true"]:hover, .cr button[aria-pressed="true"]:hover,
+.cr button[aria-current="true"]:active, .cr button[aria-pressed="true"]:active {
+  background: var(--farbe-akzent);
+  color: var(--farbe-aktiv-tekst);
+  border-color: var(--farbe-akzent);
+}
+.cr button:focus-visible, .cr a:focus-visible, .cr summary:focus-visible, .cr textarea:focus-visible,
+.cr select:focus-visible, .cr .cr-scroll:focus-visible, .cr-dialog:focus-visible {
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: 2px;
+}
+.cr button[aria-disabled="true"], .cr button:disabled, .cr button:disabled:hover {
+  background: var(--farbe-geplant-flaeche);
+  color: var(--farbe-geplant-tekst);
+  border: 1px dashed var(--farbe-rahmen);
+  cursor: not-allowed;
+}
+
+/* ---------- Kopf, Rumpf, Dock, Statusleiste ---------- */
+.cr-kopf { flex: 0 0 auto; padding: var(--dw-space-2) var(--dw-space-4); border-bottom: 1px solid var(--farbe-rahmen); background: var(--farbe-flaeche); }
+.cr-kopfzeile { display: flex; justify-content: space-between; align-items: center; gap: var(--dw-space-3); margin-bottom: var(--dw-space-2); }
+.cr-beruf { margin: 0; color: var(--farbe-text-leise); font-size: var(--dw-text-sm); }
+.cr-modulnav { display: flex; flex-wrap: wrap; gap: var(--dw-space-2); }
+
+.cr-rumpf { flex: 1 1 auto; min-height: 0; display: flex; }
+.cr-seite { flex: 0 0 16rem; max-width: 40%; overflow-y: auto; padding: var(--dw-space-3); border-right: 1px solid var(--farbe-rahmen); background: var(--farbe-flaeche); }
+.cr-seite.eingeklappt { flex-basis: auto; width: auto; padding: var(--dw-space-2); }
+.cr-seite.eingeklappt .cr-seitennav { display: none; }
+.cr-seite-umschalter { width: 100%; margin-bottom: var(--dw-space-3); }
+.cr-seitennav h2 { font-size: var(--dw-text-md); margin: 0 0 var(--dw-space-2); }
+.cr-seitennav ul, .cr-karten, .cr-liste, .cr-abschnitte, .cr-pfad, .cr-doclist, .cr-teilnav { list-style: none; margin: 0; padding: 0; }
+.cr-seitennav li { margin: var(--dw-space-1) 0; }
+.cr-seitennav button { width: 100%; text-align: left; }
+.cr-grund { display: block; font-size: var(--dw-text-sm); color: var(--farbe-geplant-tekst); margin: var(--dw-space-1) 0 0; }
+
+.cr-dock {
+  flex: 0 0 10rem; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--dw-space-2);
+  padding: var(--dw-space-3); box-sizing: border-box;
+}
+.cr-dock button { width: 100%; height: auto; padding: var(--dw-space-2) var(--dw-space-3); white-space: normal; text-align: center; }
+@media (max-width: 56rem) { .cr-dock { flex-basis: 6.5rem; padding: var(--dw-space-2); font-size: var(--dw-text-sm); } }
+
+.cr-meldung-ort { margin: 0; }
+.cr-leiste { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: var(--dw-space-2); align-items: center; padding: var(--dw-space-2) var(--dw-space-4); border-top: 1px solid var(--farbe-rahmen); background: var(--farbe-leiste); min-height: var(--dw-space-5, 1.5rem); }
+.cr-leistenstatus { margin: 0; font-size: var(--dw-text-sm); flex: 1 1 12rem; }
+
+/* ---------- Inhaltsfläche ---------- */
+.cr-scroll { flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: var(--dw-space-4) var(--dw-space-5, 24px); scroll-behavior: auto; }
+.cr-inhalt { max-width: 96rem; margin: 0 auto; }
+.cr-inhalt h1 {
+  font-size: var(--dw-text-xl); font-weight: 800; line-height: 1.15;
+  margin: 0 0 var(--dw-space-3); padding-bottom: var(--dw-space-2);
+  border-bottom: 3px solid var(--farbe-akzent);
+}
+.cr-inhalt h2 { font-size: var(--dw-text-lg); font-weight: 700; margin: var(--dw-space-4) 0 var(--dw-space-2); }
+.cr-inhalt h3 { font-size: var(--dw-text-md); font-weight: 700; margin: var(--dw-space-3) 0 var(--dw-space-1); }
+.cr-untertitel { margin: 0 0 var(--dw-space-3); color: var(--farbe-text-leise); font-size: var(--dw-text-md); }
+
+/* Fließtext in einer Lesespalte. Tabellen, Diagramm, Dokumente und Arbeitsbereich nutzen die Breite. */
+.cr-lese { max-width: 42rem; line-height: 1.6; }
+.cr-leise { color: var(--farbe-text-leise); }
+
+/* ---------- Übersichtsfelder und Karten ---------- */
+.cr-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--dw-space-3); margin: var(--dw-space-3) 0; }
+.cr-panel { background: var(--farbe-flaeche); border: 1px solid var(--farbe-rahmen); border-radius: var(--dw-radius, 3px); padding: var(--dw-space-3) var(--dw-space-4); }
+.cr-panel h2, .cr-panel h3 { margin: 0 0 var(--dw-space-2); font-size: var(--dw-text-lg); }
+.cr-panel p { margin: var(--dw-space-1) 0 var(--dw-space-2); }
+.cr-panel .cr-lese { max-width: none; }
+.cr-zahlen { font-size: var(--dw-text-md); font-weight: 700; }
+
+.cr-karten { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--dw-space-3); margin: var(--dw-space-3) 0; }
+.cr-karte {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--dw-space-4);
+  background: var(--farbe-flaeche); border: 1px solid var(--farbe-rahmen); border-left: 6px solid var(--farbe-akzent);
+  border-radius: var(--dw-radius, 3px); padding: var(--dw-space-3) var(--dw-space-4);
+}
+.cr-karte.nicht-verfuegbar { background: var(--farbe-geplant-flaeche); color: var(--farbe-geplant-tekst); border-style: dashed; border-left-style: dashed; border-left-color: var(--farbe-rahmen); }
+.cr-karte h3 { margin: 0 0 var(--dw-space-1); font-size: var(--dw-text-lg); }
+.cr-karte p { margin: var(--dw-space-1) 0; }
+.cr-karte .cr-status { font-size: var(--dw-text-sm); }
+.cr-marke {
+  display: inline-block; min-width: 4rem; box-sizing: border-box; text-align: center; font-weight: 700;
+  padding: var(--dw-space-2) var(--dw-space-3); background: var(--farbe-akzent); color: var(--farbe-aktiv-tekst);
+  border: 1px solid var(--farbe-akzent); border-radius: var(--dw-radius, 3px);
+}
+.cr-karte.nicht-verfuegbar .cr-marke { background: var(--farbe-geplant-flaeche); color: var(--farbe-geplant-tekst); border: 1px dashed var(--farbe-rahmen); }
+@media (max-width: 40rem) { .cr-karte { grid-template-columns: auto minmax(0, 1fr); } .cr-karte > button { grid-column: 1 / -1; } }
+
+.cr-fortschritt { display: block; width: 100%; max-width: 24rem; height: 0.75rem; accent-color: var(--farbe-akzent); }
+.cr-fortschrittbox p { margin: 0 0 var(--dw-space-1); }
+
+.cr-kasten { background: var(--farbe-hinweis-flaeche); color: var(--farbe-hinweis-text); border: 1px solid var(--farbe-rahmen); padding: var(--dw-space-3); margin: var(--dw-space-3) 0; }
+.cr-kasten h2, .cr-kasten h3 { margin-top: 0; }
+.cr-erklaerung { background: var(--farbe-erklaerung-flaeche); border: 1px solid var(--farbe-rahmen); padding: var(--dw-space-2) var(--dw-space-3); margin: var(--dw-space-2) 0; }
+.cr-erklaerung h4 { margin: 0 0 var(--dw-space-1); font-size: var(--dw-text-sm); }
+.cr-erklaerung p { margin: var(--dw-space-1) 0; }
+.cr-details summary { cursor: pointer; font-weight: 600; padding: var(--dw-space-2) 0; }
+.cr-begriffe { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--dw-space-1) var(--dw-space-4); max-width: 60rem; }
+.cr-begriffe dt { font-weight: 600; }
+.cr-begriffe dd { margin: 0; color: var(--farbe-text-leise); }
+
+.cr-zeile { display: flex; flex-wrap: wrap; gap: var(--dw-space-2); align-items: center; margin: var(--dw-space-2) 0; }
+.cr-hinweis-klein { font-size: var(--dw-text-sm); color: var(--farbe-text-leise); margin: 0 0 var(--dw-space-2); }
+
+/* ---------- Orientierungspfad und Lektion ---------- */
+.cr-pfad { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dw-space-1); margin: 0 0 var(--dw-space-2); font-size: var(--dw-text-sm); color: var(--farbe-text-leise); }
+.cr-pfad li + li::before { content: "/"; margin-right: var(--dw-space-1); }
+.cr-pfad button { min-height: 0; padding: 0 var(--dw-space-2); background: transparent; border-color: transparent; color: var(--farbe-akzent); text-decoration: underline; }
+.cr-pfad [aria-current="page"] { color: var(--farbe-text); font-weight: 700; }
+
+.cr-lektion { display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); gap: var(--dw-space-5, 24px); align-items: start; margin-top: var(--dw-space-3); }
+.cr-lektion-nav { position: sticky; top: 0; background: var(--farbe-flaeche); border: 1px solid var(--farbe-rahmen); border-radius: var(--dw-radius, 3px); padding: var(--dw-space-3); }
+.cr-lektion-nav h2 { margin: 0 0 var(--dw-space-2); font-size: var(--dw-text-md); }
+.cr-abschnitte li { margin: var(--dw-space-1) 0; }
+.cr-abschnitte button { width: 100%; text-align: left; height: auto; padding: var(--dw-space-2) var(--dw-space-3); }
+.cr-lektion-haupt { min-width: 0; }
+.cr-lektion-haupt > h2:first-child { margin-top: 0; }
+@media (max-width: 60rem) { .cr-lektion { grid-template-columns: minmax(0, 1fr); } .cr-lektion-nav { position: static; } }
+
+.cr-frage { background: var(--farbe-flaeche); border: 1px solid var(--farbe-rahmen); border-radius: var(--dw-radius, 3px); padding: var(--dw-space-3) var(--dw-space-4); margin: var(--dw-space-3) 0; max-width: 56rem; }
+
+/* Einzelbewertung der Mehrfachauswahl nach der Prüfung. Symbol und Text tragen die Aussage, die Farbe verstärkt sie. */
+.cr-opt-marke { display: block; font-weight: 700; font-size: var(--dw-text-sm); margin-top: var(--dw-space-1); }
+.dw-option.cr-opt-richtig-gewaehlt { border-left: 4px solid var(--farbe-ok); padding-left: var(--dw-space-2); }
+.dw-option.cr-opt-richtig-gewaehlt .cr-opt-marke { color: var(--farbe-ok); }
+.dw-option.cr-opt-falsch-gewaehlt { border-left: 4px solid var(--farbe-fehler); padding-left: var(--dw-space-2); }
+.dw-option.cr-opt-falsch-gewaehlt .cr-opt-marke { color: var(--farbe-fehler); }
+.dw-option.cr-opt-fehlend { border-left: 4px dashed var(--farbe-warn); padding-left: var(--dw-space-2); }
+.dw-option.cr-opt-fehlend .cr-opt-marke { color: var(--farbe-warn); }
+.dw-option.cr-opt-neutral .cr-opt-marke { color: var(--farbe-text-leise); font-weight: 400; }
+
+/* ---------- Handlungsprodukt ---------- */
+.cr-eingabe {
+  box-sizing: border-box; display: block; width: 100%; max-width: 48rem; margin: var(--dw-space-2) 0 var(--dw-space-3);
+  background: var(--farbe-kontroll-flaeche); color: var(--farbe-kontroll-text);
+  border: 1px solid var(--farbe-rahmen); border-radius: var(--dw-radius, 3px);
+  padding: var(--dw-space-2); font: inherit; resize: vertical;
+}
+.cr-arbeit { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--dw-space-4); align-items: start; }
+.cr-arbeit.mit-wissen { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.cr-arbeit-wissen[hidden] { display: none; }
+.cr-arbeit-wissen { background: var(--farbe-flaeche); border: 1px solid var(--farbe-rahmen); border-radius: var(--dw-radius, 3px); padding: var(--dw-space-3) var(--dw-space-4); min-width: 0; }
+.cr-arbeit-wissen h2 { margin-top: 0; }
+@media (max-width: 64rem) { .cr-arbeit.mit-wissen { grid-template-columns: minmax(0, 1fr); } }
+.cr-teilnav { display: flex; flex-wrap: wrap; gap: var(--dw-space-2); margin: var(--dw-space-3) 0; }
+.cr-doclist { display: flex; flex-wrap: wrap; gap: var(--dw-space-2); margin: var(--dw-space-2) 0 var(--dw-space-3); }
+.cr-dokument { border-top: 1px solid var(--farbe-rahmen); padding-top: var(--dw-space-2); }
+.cr-dokument h3 { margin-top: 0; }
+.cr-dokument p { margin: var(--dw-space-2) 0; line-height: 1.5; }
+
+/* ---------- Diagramm ---------- */
+.cr-diagramm { margin: var(--dw-space-3) 0; padding: var(--dw-space-3); background: var(--farbe-flaeche); border: 1px solid var(--farbe-rahmen); }
+.cr-baum, .cr-baum ul { list-style: none; margin: 0; padding-left: var(--dw-space-4); border-left: 2px solid var(--farbe-rahmen); }
+.cr-baum { border-left: 0; padding-left: 0; }
+.cr-baum li { margin: var(--dw-space-2) 0; }
+.cr-knoten { display: inline-block; padding: var(--dw-space-1) var(--dw-space-3); background: var(--farbe-kontroll-flaeche); color: var(--farbe-kontroll-text); border: 1px solid var(--farbe-rahmen); border-radius: var(--dw-radius, 3px); }
+.cr-knoten.wurzel { background: var(--farbe-akzent); color: var(--farbe-aktiv-tekst); border-color: var(--farbe-akzent); }
+
+/* ---------- Fehlerdialog ---------- */
+.cr-dialog {
+  box-sizing: border-box; width: calc(100% - 2rem); max-width: 36rem; max-height: 85vh; overflow: auto;
+  background: var(--farbe-flaeche); color: var(--farbe-text);
+  border: 2px solid var(--farbe-rahmen); border-radius: var(--dw-radius, 3px); padding: var(--dw-space-3) var(--dw-space-4);
+}
+.cr-dialog::backdrop { background: var(--farbe-hintergrund); opacity: 0.75; }
+.cr-dialog h2 { font-size: var(--dw-text-lg); margin: 0 0 var(--dw-space-2); }
+.cr-dialog h3 { font-size: var(--dw-text-md); margin: var(--dw-space-2) 0 var(--dw-space-1); }
+.cr-dialog label { display: block; font-weight: 600; }
+.cr-dialog .cr-eingabe { max-width: none; margin: var(--dw-space-1) 0 var(--dw-space-2); }
+.cr-paket {
+  white-space: pre-wrap; max-height: 9rem; overflow: auto; margin: 0 0 var(--dw-space-2); padding: var(--dw-space-2);
+  background: var(--farbe-hintergrund); color: var(--farbe-text); border: 1px solid var(--farbe-rahmen); font-size: var(--dw-text-sm);
+}
+.cr-paket[hidden] { display: none; }
+
+.cr-ok { color: var(--farbe-ok); }
+.cr-fehler { color: var(--farbe-fehler); }
+.cr-warnung { color: var(--farbe-warn); }
+.cr a { color: var(--farbe-akzent); }

@@ -3,26 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fachinformatiker – Fachrichtung Systemintegration · Lernfeld 1</title>
-  <link rel="stylesheet" href="css/lf01.css">
+  <title>Fachinformatiker – Fachrichtung Systemintegration · Lernplattform</title>
+  <link rel="stylesheet" href="css/classroom.css">
 </head>
-<body>
-  <header class="lf-kopf">
-    <p class="lf-ueber">Fachinformatiker – Fachrichtung Systemintegration</p>
-    <h1>Lernfeld 1: Das Unternehmen und die eigene Rolle im Betrieb beschreiben</h1>
-    <p class="lf-fall">Fallmappe: Nordlicht Service GmbH (fiktiv). Alle Aufgaben lassen sich mit den Auszügen in dieser Seite lösen.</p>
+<body class="cr">
+  <header class="cr-kopf">
+    <div class="cr-kopfzeile">
+      <p class="cr-beruf" id="beruf"></p>
+      <button type="button" id="fehler" aria-haspopup="dialog" aria-controls="meldung" aria-expanded="false">Fehler melden</button>
+    </div>
+    <nav class="cr-modulnav" id="modulnav" aria-label="Ausbildungsmodul"></nav>
   </header>
-  <nav class="lf-nav" id="etappen" aria-label="Etappen"></nav>
-  <main id="inhalt" class="lf-inhalt" tabindex="-1"></main>
-  <footer class="lf-fuss">
-    <p id="stand" role="status"></p>
-    <button type="button" id="zuruecksetzen">Lernstand dieses Moduls zurücksetzen</button>
+  <div class="cr-rumpf">
+    <aside class="cr-seite" id="seitenleiste" aria-label="Lernnavigation">
+      <button type="button" class="cr-seite-umschalter" id="seitenumschalter" aria-controls="seitennav" aria-expanded="true">Lernnavigation einklappen</button>
+      <nav id="seitennav" class="cr-seitennav" aria-label="Lehrjahre, Lernfelder und Lektionen"></nav>
+    </aside>
+    <main class="cr-scroll" id="scroll" tabindex="-1">
+      <div class="cr-inhalt" id="inhalt"></div>
+    </main>
+    <aside class="cr-dock" aria-label="Hilfen">
+      <button type="button" id="helfer" disabled title="Der Hilfslehrer ist noch nicht angebunden. Es wird nichts gesendet.">Frag den Hilfslehrer (nicht angebunden)</button>
+      <button type="button" id="nachoben">Zurück nach oben</button>
+    </aside>
+  </div>
+  <dialog class="cr-dialog" id="meldung" aria-labelledby="meldungtitel" aria-modal="true">
+    <h2 id="meldungtitel">Fehler melden</h2>
+    <p class="cr-hinweis-klein">Nichts wird gesendet. Die Meldung bleibt lokal, bis du den Text selbst kopierst und weitergibst. Lernantworten und Versuche sind nicht enthalten.</p>
+    <h3>Gemeldeter Ort (beim Öffnen festgehalten)</h3>
+    <pre id="meldungskontext" class="cr-paket cr-kontext"></pre>
+    <label for="meldungskategorie">Kategorie</label>
+    <select id="meldungskategorie" class="cr-eingabe">
+      <option value="Inhalt">Inhalt</option>
+      <option value="Darstellung">Darstellung</option>
+      <option value="Technik">Technik</option>
+      <option value="Anderes">Anderes</option>
+    </select>
+    <label for="meldungstext">Was ist aufgefallen? Freiwillig.</label>
+    <textarea id="meldungstext" class="cr-eingabe" rows="3"></textarea>
+    <pre id="meldungspaket" class="cr-paket" hidden></pre>
+    <p class="cr-hinweis-klein">Screenshot: nicht verfügbar. Dafür wäre eine neue Berechtigung nötig, die diese Lernansicht nicht hat.</p>
+    <p id="meldungstatus" class="cr-hinweis-klein" role="status"></p>
+    <div class="cr-zeile">
+      <button type="button" id="meldungvorschau">Vorschau</button>
+      <button type="button" id="meldungkopie">Text kopieren</button>
+      <button type="button" id="meldungmail">Mail-Entwurf kopieren</button>
+      <button type="button" id="meldungsenden">Nur lokal speichern</button>
+      <button type="button" id="meldungschliessen">Schließen</button>
+    </div>
+  </dialog>
+  <footer class="cr-leiste" aria-label="Status">
+    <p id="leistenstatus" class="cr-leistenstatus" role="status"></p>
   </footer>
   <script src="/__academy/learn/machine.js"></script>
   <script src="/__academy/learn/render.js"></script>
   <script src="js/daten.js"></script>
   <script src="js/bewertung.js"></script>
-  <script src="js/speicher.js"></script>
+  <script src="js/katalog.js"></script>
+  <script src="js/classroom-speicher.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

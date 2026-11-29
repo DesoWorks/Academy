@@ -4,29 +4,44 @@
   "sourceCommit": "0d65e1983f029b1c41afd50b38177bb05a230472",
   "files": [
     {
+      "path": "web/css/classroom.css",
+      "sha256": "606102734976a4236819dcdf2d1bd677b37c8ef37d0a138913f84c8d05d52da3",
+      "size": 14320
+    },
+    {
       "path": "web/css/lf01.css",
       "sha256": "aeb7db4021c79d1e85280e73f5516695351fe379274180ef37a23c87fe41cc32",
       "size": 3400
     },
     {
       "path": "web/index.html",
-      "sha256": "cce6347d0432dbf3743c338b1924de87817e8659b484e92f3dd19aa10f608832",
-      "size": 1194
+      "sha256": "d4806864b3b7b0879cbd8a0eb401cb67b5ef4d3874ec32243197e1c4201dbd6f",
+      "size": 3478
     },
     {
       "path": "web/js/app.js",
-      "sha256": "88a102219113220451652ae440ee0086079891653f951a0143ce3107ca81aed3",
-      "size": 12444
+      "sha256": "069028a77cc9fd10bb2eaa44f48d90db8682f934a0d7b588bcef5fd0ff2cf76c",
+      "size": 51529
     },
     {
       "path": "web/js/bewertung.js",
-      "sha256": "bf8efa83a613639305ab8b4f0db533df3a93c418fa941cffa314b2c618db43c5",
-      "size": 9357
+      "sha256": "2f6f737cff05ab34afeef5e740a7c45e2d87a0fe88db8b20967d9c87fa310994",
+      "size": 10099
+    },
+    {
+      "path": "web/js/classroom-speicher.js",
+      "sha256": "df3f976742b9cf5eff483a06d909be28322c860ef60f74298f92ea8daa1fb743",
+      "size": 11451
     },
     {
       "path": "web/js/daten.js",
       "sha256": "91a6424383ecd517478211d53e0dec17c169aaac8310e03e0946a36542a12f5d",
       "size": 59868
+    },
+    {
+      "path": "web/js/katalog.js",
+      "sha256": "b54dcd5c6d78fec7cb842b69d5e0a0d58dcb340d0744142c95650de357adcd68",
+      "size": 21444
     },
     {
       "path": "web/js/speicher.js",

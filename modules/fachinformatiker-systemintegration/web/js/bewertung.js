@@ -177,6 +177,21 @@
     return { felder: felder, gesamt: gesamt, titel: BELEG[gesamt].titel };
   }
 
+  /* Nach der Prüfung: jede Mehrfachauswahl einzeln, nicht die ganze Frage in einer Farbe.
+     Lagen: richtig-gewaehlt, falsch-gewaehlt, fehlend, neutral. */
+  function optionenUrteil(frage, antwort) {
+    if (!frage || frage.typ !== "multi") return [];
+    var gewaehlt = Array.isArray(antwort) ? antwort.slice() : [];
+    return (frage.optionen || []).map(function (opt) {
+      var id = opt[0];
+      var soll = (frage.richtig || []).indexOf(id) !== -1;
+      var ist = gewaehlt.indexOf(id) !== -1;
+      var lage = soll && ist ? "richtig-gewaehlt"
+        : (!soll && ist ? "falsch-gewaehlt" : (soll && !ist ? "fehlend" : "neutral"));
+      return { id: id, label: opt[1], lage: lage };
+    });
+  }
+
   /* Urteil für die Standard-Zustandsmaschine. */
   function urteilFuerMaschine(ergebnis) {
     if (ergebnis.verdict === "richtig" || ergebnis.verdict === "teilweise" || ergebnis.verdict === "falsch") return ergebnis.verdict;
@@ -190,6 +205,7 @@
     bewerteFrage: bewerteFrage,
     bewerteFeld: bewerteFeld,
     bewerteProdukt: bewerteProdukt,
+    optionenUrteil: optionenUrteil,
     urteilFuerMaschine: urteilFuerMaschine
   };
 });
