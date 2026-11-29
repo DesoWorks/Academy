@@ -8,7 +8,7 @@
   else root.ClassroomKatalog = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   var SCHEMA = "classroom.content.v1";
-  var MODULVERSION = "0.1.0";
+  var MODULVERSION = "0.1.1";
   var INHALTSVERSION = "0.1.0";
   var GRUND = "Noch nicht in der Lernplattform";
   var MODULID = /^[a-z0-9]+(?:[.-][a-z0-9]+){1,12}$/;

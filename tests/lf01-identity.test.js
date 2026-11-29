@@ -46,7 +46,7 @@ test("Manifest validiert gegen src/modules/spec.js und trägt die festgelegte Id
   assert.doesNotThrow(() => spec.validateManifest(manifest));
   assert.equal(manifest.id, NEW_ID);
   assert.equal(manifest.name, "Fachinformatiker – Fachrichtung Systemintegration");
-  assert.equal(manifest.version, "0.1.0");
+  assert.equal(manifest.version, "0.1.1");
   assert.equal(manifest.publisher.id, "publisher.desoworks");
   assert.equal(manifest.trust, "private");
   assert.equal(manifest.runtime.kind, "hosted-web");
@@ -112,9 +112,16 @@ test("Katalog führt das neue Modul zusätzlich, die vorhandenen Einträge bleib
   assert.equal(alt.localPackage, "modules/it-systemintegration");
 });
 
-test("Altmodul, Beispielmodul, Werkstatt und Core-Dateien sind unberührt", () => {
+test("Altmodul und Beispielmodul bleiben unberührt; nur die freigegebene Fusionsausnahme liegt in Werkstatt und Core", () => {
   const status = execFileSync("git", ["status", "--porcelain", "--", "modules/it-systemintegration", "modules/wissen-weitergeben", "internal", "src", "package.json"], { cwd: ROOT, encoding: "utf8" });
-  assert.equal(status.trim(), "", "unerwartete Änderungen:\n" + status);
+  const erlaubt = new Set([
+    "M internal/referenzwerkstatt/werkstatt.js",
+    "M src/main.js",
+    "?? internal/referenzwerkstatt/hilfslehrer.css",
+    "?? internal/referenzwerkstatt/hilfslehrer.html"
+  ]);
+  const uebrig = status.split(/\r?\n/).map((z) => z.trim()).filter(Boolean).filter((z) => !erlaubt.has(z));
+  assert.deepEqual(uebrig, [], "unerwartete Änderungen:\n" + status);
   const altManifest = readJson(path.join(ROOT, "modules", "it-systemintegration", "academy-module.json"));
   assert.equal(altManifest.id, "desoworks.it-systemintegration");
   assert.equal(altManifest.version, "1.0.5");

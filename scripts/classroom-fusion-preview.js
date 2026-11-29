@@ -1,0 +1,84 @@
+"use strict";
+/* Isolierte DESIGN-FUSION-Vorschau. Nur dieses QA-Profil.
+   Nutzerprofil, CLASSROOM-QA und die beiden Duell-Profile werden abgelehnt.
+   Kein Installer, kein Update-Feed. */
+const path = require("node:path");
+const { spawn, execFileSync } = require("node:child_process");
+
+const PROFIL = "Academy-CLASSROOM-FUSION";
+const TITEL = "DesoWorks Academy – DESIGN FUSION";
+const MODEL_ID = "dev.desoworks.academy-fusion";
+const ROOT = path.join(__dirname, "..");
+
+function erwartetesProfil(env) {
+  if (!env.LOCALAPPDATA) return null;
+  return path.join(env.LOCALAPPDATA, "DesoWorks-QA", PROFIL);
+}
+
+function gleich(a, b) {
+  return path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase();
+}
+
+function pruefeProfil(angefordert, env) {
+  const soll = erwartetesProfil(env);
+  if (!soll) return { ok: false, grund: "LOCALAPPDATA ist nicht gesetzt." };
+  if (!angefordert || !gleich(angefordert, soll)) return { ok: false, grund: "Profilpfad weicht vom erlaubten QA-Pfad ab." };
+  const verboten = [];
+  if (env.APPDATA) verboten.push(path.join(env.APPDATA, "DesoWorks", "Academy"));
+  if (env.LOCALAPPDATA) {
+    [
+      "Academy-CLASSROOM",
+      "Academy-CLASSROOM-DUEL-JARVIS",
+      "Academy-CLASSROOM-DUEL-TERMINUS"
+    ].forEach(function (name) {
+      verboten.push(path.join(env.LOCALAPPDATA, "DesoWorks-QA", name));
+    });
+  }
+  for (const kandidat of verboten) {
+    if (gleich(angefordert, kandidat)) return { ok: false, grund: "Dieses Profil ist für diese Vorschau gesperrt." };
+  }
+  return { ok: true, pfad: soll };
+}
+
+function kurzCommit() {
+  return execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
+}
+
+function main(argv, env) {
+  const soll = erwartetesProfil(env);
+  const angefordert = env.ACADEMY_DATA_DIR || soll;
+  const urteil = pruefeProfil(angefordert, env);
+  if (!urteil.ok) {
+    console.error("classroom-fusion-preview: Abbruch. " + urteil.grund);
+    process.exit(2);
+  }
+  if (argv.includes("--dry-run")) {
+    console.log("classroom-fusion-preview: Pfad geprüft, nichts gestartet. Profil: " + urteil.pfad);
+    return;
+  }
+  const kurz = kurzCommit();
+  const electron = require(path.join(ROOT, "node_modules", "electron"));
+  const kind = Object.assign({}, env, {
+    ACADEMY_DATA_DIR: urteil.pfad,
+    ACADEMY_ALLOW_PARALLEL: "1",
+    ACADEMY_APP_USER_MODEL_ID: MODEL_ID,
+    ACADEMY_WINDOW_TITLE: TITEL + " – " + kurz,
+    ACADEMY_DEV_STAND: "DEV DESIGN FUSION " + kurz,
+    ACADEMY_START_URL: "academy://app/module.html#desoworks.fachinformatiker-systemintegration",
+    ACADEMY_WINDOW_X: env.ACADEMY_WINDOW_X || "80",
+    ACADEMY_WINDOW_Y: env.ACADEMY_WINDOW_Y || "48"
+  });
+  delete kind.ACADEMY_UPDATE_FEED;
+  delete kind.ACADEMY_CHANNEL;
+  const prozess = spawn(electron, [ROOT, "--user-data-dir=" + urteil.pfad], {
+    env: kind,
+    stdio: "inherit",
+    cwd: ROOT,
+    detached: false
+  });
+  prozess.on("exit", (code) => process.exit(code == null ? 0 : code));
+}
+
+if (require.main === module) main(process.argv.slice(2), process.env);
+
+module.exports = { pruefeProfil, erwartetesProfil, PROFIL, TITEL };

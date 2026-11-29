@@ -29,7 +29,7 @@ if (!gotLock) {
   const dataDir = dataDirFrom(app);
   app.setPath("userData", dataDir);
   const modelId = process.env.ACADEMY_APP_USER_MODEL_ID;
-  app.setAppUserModelId(/^dev\.desoworks\.academy-duel-[ab]$/.test(modelId || "") ? modelId : "dev.desoworks.academy");
+  app.setAppUserModelId(/^dev\.desoworks\.academy-(?:duel-[ab]|fusion)$/.test(modelId || "") ? modelId : "dev.desoworks.academy");
 
   app.on("second-instance", () => {
     const win = BrowserWindow.getAllWindows()[0];

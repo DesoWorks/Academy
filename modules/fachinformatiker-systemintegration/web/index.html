@@ -9,13 +9,7 @@
 <body class="cr">
   <header class="cr-kopf">
     <div class="cr-kopfzeile">
-      <div class="cr-kopftitel">
-        <span class="cr-kopfmarke" aria-hidden="true">DW</span>
-        <div>
-          <p class="cr-kopfname">DesoWorks Academy · Lernplattform</p>
-          <p class="cr-beruf" id="beruf"></p>
-        </div>
-      </div>
+      <p class="cr-kopfname">DesoWorks Academy · Lernplattform</p>
       <button type="button" id="fehler" class="cr-knopf-leise" aria-haspopup="dialog" aria-controls="meldung" aria-expanded="false">
         <svg class="cr-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 5h12l-2 4 2 4H5"/></svg>
         <span>Fehler melden</span>
@@ -33,9 +27,10 @@
     </main>
     <aside class="cr-dock" aria-label="Schwebende Hilfen">
       <button type="button" id="helfer" class="cr-rund cr-rund-helfer" disabled aria-describedby="helferhinweis" title="Der Hilfslehrer ist noch nicht angebunden. Es wird nichts gesendet.">
-        <svg class="cr-icon cr-icon-gross" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v3M8 6h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM3 11v3M21 11v3"/><circle cx="9.2" cy="11.5" r="1.1"/><circle cx="14.8" cy="11.5" r="1.1"/><path d="M9.5 15h5"/></svg>
+        <svg class="cr-icon cr-icon-gross" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M16 5v4m-3-4h6M5 15H3m26 0h-2"/><rect x="6" y="10" width="20" height="16" rx="4"/><path d="M11 16h2m6 0h2m-9 5h8"/></svg>
         <span class="cr-rund-badge" aria-hidden="true">aus</span>
         <span class="cr-sr">Frag den Hilfslehrer (nicht angebunden)</span>
+        <span class="cr-sr" id="helferhinweis">Der Hilfslehrer schläft: noch nicht angebunden, es wird nichts gesendet.</span>
       </button>
       <button type="button" id="nachoben" class="cr-rund cr-rund-oben" aria-label="Zurück zum Seitenanfang" title="Zurück nach oben">
         <svg class="cr-ring" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
@@ -48,7 +43,7 @@
   </div>
   <dialog class="cr-dialog" id="meldung" aria-labelledby="meldungtitel" aria-modal="true">
     <h2 id="meldungtitel">Fehler melden</h2>
-    <p class="cr-hinweis-klein">Nichts wird gesendet. Die Meldung bleibt lokal, bis du den Text selbst kopierst und weitergibst. Lernantworten und Versuche sind nicht enthalten.</p>
+    <p class="cr-hinweis-klein">Wirkung: Die Meldung bleibt auf diesem Gerät. Nichts wird gesendet. Lernantworten, Versuche und Zugangsdaten sind nicht enthalten.</p>
     <details class="cr-details cr-kontextbox">
       <summary>Gemeldeter Ort (beim Öffnen festgehalten)</summary>
       <pre id="meldungskontext" class="cr-paket cr-kontext"></pre>
@@ -69,7 +64,7 @@
       </div>
     </div>
     <pre id="meldungspaket" class="cr-paket" hidden></pre>
-    <p class="cr-hinweis-klein">Screenshot: noch nicht verfügbar. Ein Hinweis darauf ist vorbereitet, es wird kein Bild erstellt.</p>
+    <p class="cr-hinweis-klein">Screenshot: noch nicht verfügbar. Es wird kein Bild erstellt.</p>
     <p id="meldungstatus" class="cr-hinweis-klein cr-dialogstatus" role="status"></p>
     <div class="cr-zeile cr-dialogknoepfe">
       <button type="button" id="meldungvorschau">Vorschau</button>
@@ -79,9 +74,8 @@
       <button type="button" id="meldungschliessen" class="cr-knopf-leise">Schließen</button>
     </div>
   </dialog>
-  <footer class="cr-leiste" aria-label="Status">
+  <footer class="cr-leiste" aria-label="Status" hidden>
     <p id="leistenstatus" class="cr-leistenstatus" role="status"></p>
-    <p id="helferhinweis" class="cr-helferhinweis">Hilfslehrer: noch nicht angebunden. Es wird nichts gesendet.</p>
   </footer>
   <script src="/__academy/learn/machine.js"></script>
   <script src="/__academy/learn/render.js"></script>

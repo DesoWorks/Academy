@@ -8,7 +8,7 @@
     "id": "publisher.desoworks",
     "name": "DesoWorks"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "UNLICENSED",
   "language": "de",
   "core": ">=0.3.0 <0.4.0",

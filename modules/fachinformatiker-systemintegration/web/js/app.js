@@ -35,7 +35,13 @@
   function nach(id) { return index[id] ? index[id].e : null; }
   function liste(name, filter) { return katalog[name].filter(filter || function () { return true; }).sort(function (a, b) { return a.order - b.order; }); }
   function verfuegbar(e) { return e.availability === "available"; }
-  function leistenStatus(t) { document.getElementById("leistenstatus").textContent = t || ""; }
+  function leistenStatus(t) {
+    var ziel = document.getElementById("leistenstatus");
+    if (!ziel) return;
+    ziel.textContent = t || "";
+    var leiste = ziel.closest("footer");
+    if (leiste) leiste.hidden = !t;
+  }
   function datum(iso) { try { return new Date(iso).toLocaleString("de-DE"); } catch (e) { return iso; } }
   function dokument(id) { return daten.DOKUMENTE.filter(function (x) { return x.id === id; })[0]; }
 
@@ -99,17 +105,17 @@
     });
     nav.appendChild(navKnopf("Tools", true, "", function () { gehe({ tab: "tools" }); }, ansicht.tab === "tools"));
     nav.appendChild(navKnopf("Nachschlagen", true, "", function () { gehe({ tab: "lookup" }); }, ansicht.tab === "lookup"));
-    document.getElementById("beruf").textContent = katalog.occupation + " · Fachrichtung " + katalog.specialization;
   }
 
   function zeigeSeitennav() {
     var nav = document.getElementById("seitennav");
     nav.replaceChildren();
     var ul = el("ul");
+    var gesperrtGrund = "";
     function punkt(text, offen, grund, onClick, aktiv) {
       var li = el("li");
       li.appendChild(navKnopf(text, offen, grund, onClick, aktiv));
-      if (!offen) li.appendChild(el("span", "cr-grund", grund || KAT.GRUND));
+      if (!offen && !gesperrtGrund) gesperrtGrund = grund || KAT.GRUND;
       ul.appendChild(li);
     }
     if (ansicht.tab === "overview") {
@@ -133,6 +139,7 @@
       nav.appendChild(el("p", "cr-leise", "Hier gibt es keine Unterpunkte."));
     }
     nav.appendChild(ul);
+    if (gesperrtGrund) nav.appendChild(el("p", "cr-grund", "Nicht verfügbar: " + gesperrtGrund));
   }
 
   /* ---------- Fortschritt und Lernerfolg (nur aus echten Versuchen) ---------- */
@@ -320,8 +327,7 @@
 
   function seiteUebersicht() {
     var f = document.createDocumentFragment();
-    f.appendChild(el("h1", null, katalog.title));
-    f.appendChild(el("p", "cr-untertitel", "Berufsbezeichnung: " + katalog.occupation + ". Fachrichtung: " + katalog.specialization + "."));
+    f.appendChild(el("h1", null, "Ausbildungsübersicht"));
     var schutz = schutzHinweis();
     if (schutz) f.appendChild(schutz);
 
@@ -577,37 +583,87 @@
     return box;
   }
 
-  /* Semantische Darstellung von D2 (Organigramm). Die Textalternative steht darunter und kommt aus denselben Zeilen. */
+  /* Organigramm als SVG. Knoten, Verbindungslinien und Textalternative kommen aus denselben Daten (daten.ORGANIGRAMME).
+     Die Komponente kennt keinen Firmennamen: sie zeichnet jede Baumstruktur aus id, eltern, titel und personen. */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs, textInhalt) {
+    var n = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
+    if (textInhalt != null) n.textContent = textInhalt;
+    return n;
+  }
+  function organigrammSvg(knoten, beschriftung) {
+    var NW = 300, NH = 84, GX = 24, GY = 44, PAD = 16;
+    var byId = {};
+    var alle = knoten.map(function (x) {
+      var k = { id: x.id, eltern: x.eltern, titel: x.titel, personen: x.personen || [], kinder: [], tiefe: 0, mitte: 0 };
+      byId[k.id] = k;
+      return k;
+    });
+    var wurzel = null;
+    alle.forEach(function (k) { if (k.eltern && byId[k.eltern]) byId[k.eltern].kinder.push(k); else if (!k.eltern) wurzel = k; });
+    var slot = 0, maxTiefe = 0;
+    function platziere(n, tiefe) {
+      n.tiefe = tiefe;
+      maxTiefe = Math.max(maxTiefe, tiefe);
+      if (!n.kinder.length) { n.mitte = slot * (NW + GX) + NW / 2; slot++; return; }
+      n.kinder.forEach(function (c) { platziere(c, tiefe + 1); });
+      n.mitte = (n.kinder[0].mitte + n.kinder[n.kinder.length - 1].mitte) / 2;
+    }
+    if (wurzel) platziere(wurzel, 0);
+    var breite = Math.max(1, slot) * (NW + GX) - GX + 2 * PAD;
+    var hoehe = (maxTiefe + 1) * NH + maxTiefe * GY + 2 * PAD;
+    var svg = svgEl("svg", { "class": "cr-svg", viewBox: "0 0 " + breite + " " + hoehe, role: "img", "aria-label": beschriftung, focusable: "false" });
+    function xOben(k) { return PAD + k.mitte; }
+    function yOben(k) { return PAD + k.tiefe * (NH + GY); }
+    alle.forEach(function (k) {
+      k.kinder.forEach(function (c) {
+        var y1 = yOben(k) + NH, y2 = yOben(c), ym = y1 + GY / 2;
+        svg.appendChild(svgEl("path", { "class": "cr-svg-kante", d: "M" + xOben(k) + " " + y1 + " V" + ym + " H" + xOben(c) + " V" + y2 }));
+      });
+    });
+    alle.forEach(function (k) {
+      var g = svgEl("g", { "class": "cr-svg-knoten" + (k === wurzel ? " wurzel" : "") });
+      var x = xOben(k) - NW / 2, y = yOben(k);
+      g.appendChild(svgEl("rect", { "class": "cr-svg-box", x: x, y: y, width: NW, height: NH, rx: 8 }));
+      g.appendChild(svgEl("text", { "class": "cr-svg-titel", x: x + NW / 2, y: y + 28, "text-anchor": "middle" }, k.titel));
+      k.personen.slice(0, 2).forEach(function (p, i) {
+        g.appendChild(svgEl("text", { "class": "cr-svg-person", x: x + NW / 2, y: y + 50 + i * 20, "text-anchor": "middle" }, p));
+      });
+      svg.appendChild(g);
+    });
+    return { svg: svg, wurzel: wurzel };
+  }
+  function organigrammText(wurzel) {
+    var ul = el("ul", "cr-liste");
+    (function schreibe(k, ebene) {
+      var t = k.titel + (k.personen.length ? " (" + k.personen.join(", ") + ")" : "");
+      if (k.eltern) t += ", zugeordnet zu " + byIdTitel(k.eltern);
+      ul.appendChild(el("li", null, t));
+      k.kinder.forEach(function (c) { schreibe(c, ebene + 1); });
+    })(wurzel, 0);
+    return ul;
+  }
+  var organigrammTitel = {};
+  function byIdTitel(id) { return organigrammTitel[id] || id; }
+
+  /* D2 (Organigramm Betrieb Hamburg): SVG, darunter der Hinweis aus D2 und die Textfassung auf Abruf. */
   function diagramm() {
-    var d2 = dokument("D2");
-    var zeile = function (id) { return d2.zeilen.filter(function (z) { return z[0] === id; })[0][1]; };
+    var def = daten.ORGANIGRAMME.D2;
+    var d2 = dokument(def.dokument);
+    var hinweis = d2.zeilen.filter(function (z) { return z[0] === def.hinweisZeile; })[0][1];
     var fig = el("figure", "cr-diagramm");
     fig.setAttribute("aria-labelledby", "d2-titel");
-    var kopf = el("figcaption", null, "Organigramm Betrieb Hamburg (Dokument D2)");
+    var kopf = el("figcaption", null, d2.titel + " (Dokument " + d2.id + ")");
     kopf.id = "d2-titel";
     fig.appendChild(kopf);
-    var wurzel = el("ul", "cr-baum");
-    var gf = el("li");
-    gf.appendChild(el("span", "cr-knoten wurzel", "Geschäftsführung (Frau Brandt)"));
-    var kinder = el("ul");
-    var service = el("li");
-    service.appendChild(el("span", "cr-knoten", "Bereich Service, Teamleitung Herr Okafor"));
-    var sub = el("ul");
-    [["Support-Team", "Ausbilder Jonas Reuter, Auszubildende Samira"], ["Projektteam Arbeitsplätze", ""]].forEach(function (t) {
-      var li = el("li"); li.appendChild(el("span", "cr-knoten", t[0] + (t[1] ? ": " + t[1] : ""))); sub.appendChild(li);
-    });
-    service.appendChild(sub);
-    var verw = el("li");
-    verw.appendChild(el("span", "cr-knoten", "Bereich Verwaltung: Buchhaltung und Einkauf"));
-    kinder.appendChild(service);
-    kinder.appendChild(verw);
-    gf.appendChild(kinder);
-    wurzel.appendChild(gf);
-    fig.appendChild(wurzel);
+    def.knoten.forEach(function (k) { organigrammTitel[k.id] = k.titel; });
+    var zeichnung = organigrammSvg(def.knoten, d2.titel + ". Die Textfassung steht darunter.");
+    fig.appendChild(zeichnung.svg);
+    fig.appendChild(el("p", "cr-hinweis-klein cr-svg-hinweis", hinweis));
     var alt = el("details", "cr-details");
     alt.appendChild(el("summary", null, "Textalternative zum Organigramm"));
-    alt.appendChild(el("p", "cr-lese", zeile("gf") + ". " + zeile("service") + " " + zeile("verwaltung")));
-    alt.appendChild(el("p", "cr-lese", zeile("hinweis")));
+    if (zeichnung.wurzel) alt.appendChild(organigrammText(zeichnung.wurzel));
     fig.appendChild(alt);
     return fig;
   }
@@ -794,7 +850,11 @@
     wrap.appendChild(kopf);
     var fund = el("div", "cr-zeile");
     fund.appendChild(el("span", "cr-leise", "Fundstellen in der Fallmappe:"));
-    feld.quellen.forEach(function (q) { fund.appendChild(knopf(q, function () { zeigeDok(q); })); });
+    feld.quellen.forEach(function (q) {
+      var b = knopf(q, function () { zeigeDok(q, b); });
+      b.setAttribute("aria-haspopup", "dialog");
+      fund.appendChild(b);
+    });
     wrap.appendChild(fund);
     var eingabe = el("textarea", "cr-eingabe");
     eingabe.id = id;
@@ -833,44 +893,57 @@
     return wrap;
   }
 
-  /* Zwei Bereiche: links Auftrag und Teilaufgaben, rechts die Fallmappe mit Dokumentliste und einer Dokumentansicht.
-     Die Fallmappe wird nur mit hidden ausgeblendet. Die Eingaben bleiben im DOM, ein Dokumentwechsel baut nur die Ansicht neu. */
+  /* Aufgabe in voller Breite. Die Fallmappe öffnet nur auf Abruf als Dialog (Fundstelle oder Dokumentliste).
+     Öffnen und Schließen ändern nur den Dialoginhalt: Eingaben, Teilaufgabe und Scrollstand bleiben unberührt.
+     Escape und „Zurück zur Aufgabe“ schließen und geben den Fokus an den Auslöser zurück. */
   function produktAnsicht(produkt, dokIds) {
     var wurzel = el("div", "cr-produkt");
-    var mappeKnopf = knopf("Fallmappe ausblenden");
-    mappeKnopf.setAttribute("aria-expanded", "true");
-    var kopfzeile = el("div", "cr-zeile");
-    kopfzeile.appendChild(mappeKnopf);
-    wurzel.appendChild(kopfzeile);
-    var raster = el("div", "cr-arbeit mit-wissen");
+    var raster = el("div", "cr-arbeit");
 
-    var mappe = el("section", "cr-arbeit-wissen");
-    mappe.id = "arbeit-wissen";
-    mappe.appendChild(el("h2", null, "Fallmappe Nordlicht"));
-    var dokListe = el("ul", "cr-doclist");
-    var ansichtBox = el("div", "cr-dokument");
-    ansichtBox.setAttribute("role", "region");
-    ansichtBox.setAttribute("aria-label", "Dokumentansicht");
-    var dokKnoepfe = {};
-    function zeigeDok(id) {
+    var dlg = el("dialog", "cr-dialog cr-dokdialog");
+    dlg.setAttribute("aria-labelledby", "dokdialogtitel");
+    var dlgKopf = el("h2", null, "Fallmappe");
+    dlgKopf.id = "dokdialogtitel";
+    var dlgInhalt = el("div", "cr-dokument");
+    var dlgZu = knopf("Zurück zur Aufgabe");
+    dlgZu.classList.add("cr-haupt");
+    dlg.appendChild(dlgKopf);
+    dlg.appendChild(dlgInhalt);
+    dlg.appendChild(dlgZu);
+    var ausloeser = null;
+    function schliesseDok() {
+      if (typeof dlg.close === "function" && dlg.open) dlg.close();
+      else { dlg.removeAttribute("open"); zurueckZumAusloeser(); }
+    }
+    function zurueckZumAusloeser() {
+      if (ausloeser && ausloeser.isConnected) ausloeser.focus();
+      ausloeser = null;
+    }
+    dlgZu.addEventListener("click", schliesseDok);
+    dlg.addEventListener("close", zurueckZumAusloeser);
+    function zeigeDok(id, von) {
       var d = dokument(id);
       if (!d) return;
-      Object.keys(dokKnoepfe).forEach(function (k) { dokKnoepfe[k].setAttribute("aria-pressed", String(k === id)); });
-      ansichtBox.replaceChildren();
-      ansichtBox.appendChild(el("h3", null, d.id + " – " + d.titel));
-      d.zeilen.forEach(function (z) { ansichtBox.appendChild(el("p", "cr-lese", z[1])); });
+      ausloeser = von || document.activeElement;
+      dlgKopf.textContent = "Fallmappe Nordlicht · " + d.id;
+      dlgInhalt.replaceChildren();
+      dlgInhalt.appendChild(el("h3", null, d.id + " – " + d.titel));
+      d.zeilen.forEach(function (z) { dlgInhalt.appendChild(el("p", "cr-lese", z[1])); });
+      if (!dlg.open) {
+        if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+      }
+      dlgZu.focus();
     }
+    var mappenZeile = el("div", "cr-zeile");
+    mappenZeile.appendChild(el("span", "cr-leise", "Fallmappe auf Abruf:"));
     dokIds.forEach(function (id) {
       var d = dokument(id);
-      var b = knopf(d.id + " – " + d.titel, function () { zeigeDok(id); });
-      b.setAttribute("aria-pressed", "false");
-      dokKnoepfe[id] = b;
-      var li = el("li");
-      li.appendChild(b);
-      dokListe.appendChild(li);
+      var b = knopf(d.id + " – " + d.titel, function () { zeigeDok(id, b); });
+      b.setAttribute("aria-haspopup", "dialog");
+      mappenZeile.appendChild(b);
     });
-    mappe.appendChild(dokListe);
-    mappe.appendChild(ansichtBox);
+    wurzel.appendChild(mappenZeile);
+    wurzel.appendChild(dlg);
 
     var links = el("section", "cr-arbeit-aufgabe");
     links.appendChild(el("h2", null, "Auftrag: " + produkt.titel));
@@ -897,8 +970,6 @@
     function waehleTeil(i) {
       teile.forEach(function (t, j) { t.hidden = j !== i; });
       teilKnoepfe.forEach(function (b, j) { if (j === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-      var q = produkt.felder[i].quellen[0];
-      if (q) zeigeDok(q);
     }
     produkt.felder.forEach(function (fd, i) {
       var b = knopf("Teilaufgabe " + (i + 1), function () { waehleTeil(i); });
@@ -929,15 +1000,6 @@
     links.appendChild(wissenLinks(eid("task", produkt.id)));
 
     raster.appendChild(links);
-    raster.appendChild(mappe);
-    mappeKnopf.setAttribute("aria-controls", mappe.id);
-    mappeKnopf.addEventListener("click", function () {
-      var offen = mappe.hidden;
-      mappe.hidden = !offen;
-      raster.className = "cr-arbeit" + (offen ? " mit-wissen" : "");
-      mappeKnopf.textContent = offen ? "Fallmappe ausblenden" : "Fallmappe einblenden";
-      mappeKnopf.setAttribute("aria-expanded", String(offen));
-    });
     wurzel.appendChild(raster);
     if (produkt.felder.length) waehleTeil(0);
     return wurzel;
@@ -956,47 +1018,6 @@
       f.appendChild(produktAnsicht(p, aus.etappe.dokumente));
     }
     return f;
-  }
-
-  /* Orientierungskarte: fasst nur vorhandene Katalogdaten zusammen, ohne neue fachliche Aussagen. */
-  function orientierung(lektion, abschnitte, idx) {
-    var abschnitt = abschnitte[idx];
-    var aus = KAT.loeseInhalt(daten, abschnitt.contentRef);
-    var produkt = aus.produkt ? daten.PRODUKTE.filter(function (x) { return x.id === aus.produkt; })[0] : null;
-    var fragenAnzahl = aus.fragen ? daten.FRAGEN.filter(function (q) { return q.etappe === aus.etappe.id; }).length : 0;
-    var aufgabe, info, verstehen;
-    if (produkt) {
-      aufgabe = "Handlungsprodukt: " + produkt.titel;
-      info = "Fallmappe mit " + aus.etappe.dokumente.length + " Dokumenten, neben der Aufgabe einsehbar.";
-      verstehen = "Die formale Belegprüfung zeigt, ob Belege im Text vorkommen. Sie bewertet nicht fachlich.";
-    } else if (fragenAnzahl) {
-      aufgabe = fragenAnzahl + " Verständnisfragen beantworten";
-      info = "Der passende Auszug steht bei jeder Frage.";
-      verstehen = "Jede Frage wird geprüft. Gestufte Hilfen stehen bereit.";
-    } else {
-      aufgabe = "Lesen und die Fachbegriffe einordnen";
-      info = "Alles Nötige steht in diesem Abschnitt.";
-      verstehen = "In diesem Abschnitt gibt es keine Prüfung.";
-    }
-    var naechster = abschnitte[idx + 1];
-    var karteO = el("section", "cr-orientierung");
-    karteO.setAttribute("aria-label", "Orientierung in diesem Abschnitt");
-    [
-      ["◎", "Lernziel", lektion.objectives.join(" ")],
-      ["✎", "Aufgabe", aufgabe],
-      ["▤", "Das brauchst du", info],
-      ["✓", "Verständnis", verstehen],
-      ["➜", "Nächster Schritt", naechster ? naechster.title : "Das ist der letzte Abschnitt dieser Lektion."]
-    ].forEach(function (z) {
-      var d = el("div", "cr-orient-punkt");
-      var kopf = el("p", "cr-orient-kopf");
-      kopf.appendChild(symbol(z[0]));
-      kopf.appendChild(el("span", null, z[1]));
-      d.appendChild(kopf);
-      d.appendChild(el("p", "cr-orient-text", z[2]));
-      karteO.appendChild(d);
-    });
-    return karteO;
   }
 
   function seiteLektion() {
@@ -1032,9 +1053,9 @@
       li.appendChild(b);
       ol.appendChild(li);
     });
+    weg.appendChild(el("p", "cr-schrittzeile", "Lernschritt " + (idx + 1) + " von " + abschnitte.length));
     weg.appendChild(ol);
     raster.appendChild(weg);
-    raster.appendChild(orientierung(lektion, abschnitte, idx));
 
     var haupt = el("div", "cr-lektion-haupt");
     haupt.appendChild(abschnittInhalt(abschnitte[idx]));

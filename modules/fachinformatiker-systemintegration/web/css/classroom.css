@@ -90,14 +90,7 @@ body.cr {
   border-bottom: 1px solid var(--farbe-rahmen, #55434a); background: var(--farbe-flaeche, #141114);
 }
 .cr-kopfzeile { display: flex; justify-content: space-between; align-items: center; gap: var(--dw-space-3, 12px); margin-bottom: var(--dw-space-3, 12px); }
-.cr-kopftitel { display: flex; align-items: center; gap: var(--dw-space-3, 12px); min-width: 0; }
-.cr-kopfmarke {
-  flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--dw-radius, 3px);
-  background: var(--farbe-akzent, #ff5369); color: var(--farbe-aktiv-tekst, #16060a);
-  font-family: var(--dw-font-display, monospace); font-weight: 800; letter-spacing: .04em;
-}
 .cr-kopfname { margin: 0; font-family: var(--dw-font-display, monospace); font-size: var(--dw-text-sm, .92rem); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.cr-beruf { margin: 0; color: var(--farbe-text-leise, #c4b8bd); font-size: var(--dw-text-sm, .92rem); }
 .cr-modulnav { display: flex; flex-wrap: wrap; gap: var(--dw-space-2, 8px); }
 .cr-modulnav button { min-height: 2.5rem; border-radius: 999px; padding: 0 var(--dw-space-4, 16px); }
 .cr-modulnav button:disabled { border-radius: 999px; }
@@ -269,13 +262,7 @@ body.cr {
 .cr-abschnitte { display: flex; flex-wrap: wrap; gap: var(--dw-space-2, 8px); counter-reset: none; }
 .cr-abschnitte button { min-height: 2.5rem; padding: 0 var(--dw-space-3, 12px); font-weight: 500; }
 .cr-abschnitte button[aria-current="true"] { font-weight: 700; }
-.cr-orientierung {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1px; margin: 0 0 var(--dw-space-5, 24px);
-  background: var(--farbe-rahmen, #55434a); border: 1px solid var(--farbe-rahmen, #55434a); border-radius: var(--dw-radius, 3px); overflow: hidden;
-}
-.cr-orient-punkt { background: var(--farbe-flaeche, #141114); padding: var(--dw-space-3, 12px) var(--dw-space-4, 16px); }
-.cr-orient-kopf { margin: 0 0 var(--dw-space-1, 4px); display: flex; align-items: center; gap: var(--dw-space-2, 8px); font-family: var(--dw-font-display, monospace); font-size: var(--dw-text-sm, .92rem); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
-.cr-orient-text { margin: 0; line-height: 1.5; }
+.cr-schrittzeile { margin: 0 0 var(--dw-space-2, 8px); font-family: var(--dw-font-display, monospace); font-size: var(--dw-text-sm, .92rem); letter-spacing: .06em; text-transform: uppercase; color: var(--farbe-text-leise, #c4b8bd); }
 .cr-lektion-haupt { min-width: 0; }
 .cr-lektion-haupt > h2:first-child { margin-top: 0; }
 .cr-schritte { justify-content: space-between; margin-top: var(--dw-space-6, 32px); padding-top: var(--dw-space-4, 16px); border-top: 1px solid var(--farbe-rahmen, #55434a); }
@@ -329,11 +316,14 @@ body.cr {
 /* ---------- Diagramm ---------- */
 .cr-diagramm { margin: var(--dw-space-4, 16px) 0; padding: var(--dw-space-4, 16px) var(--dw-space-5, 24px); background: var(--farbe-flaeche, #141114); border: 1px solid var(--farbe-rahmen, #55434a); border-radius: var(--dw-radius, 3px); overflow-x: auto; }
 .cr-diagramm figcaption { font-weight: 700; margin-bottom: var(--dw-space-3, 12px); }
-.cr-baum, .cr-baum ul { list-style: none; margin: 0; padding-left: var(--dw-space-5, 24px); border-left: 2px solid var(--farbe-rahmen, #55434a); }
-.cr-baum { border-left: 0; padding-left: 0; }
-.cr-baum li { margin: var(--dw-space-2, 8px) 0; }
-.cr-knoten { display: inline-block; padding: var(--dw-space-1, 4px) var(--dw-space-3, 12px); background: var(--farbe-kontroll-flaeche, #24171c); color: var(--farbe-kontroll-text, #f7f4f5); border: 1px solid var(--farbe-rahmen, #55434a); border-radius: var(--dw-radius, 3px); }
-.cr-knoten.wurzel { background: var(--farbe-akzent, #ff5369); color: var(--farbe-aktiv-tekst, #16060a); border-color: var(--farbe-akzent, #ff5369); font-weight: 700; }
+.cr-svg { display: block; width: 100%; min-width: 34rem; max-width: 64rem; height: auto; margin: 0 auto; }
+.cr-svg-kante { fill: none; stroke: var(--farbe-rahmen, #55434a); stroke-width: 2; }
+.cr-svg-box { fill: var(--farbe-kontroll-flaeche, #24171c); stroke: var(--farbe-rahmen, #55434a); stroke-width: 2; }
+.cr-svg-knoten.wurzel .cr-svg-box { fill: var(--farbe-akzent, #ff5369); stroke: var(--farbe-akzent, #ff5369); }
+.cr-svg-titel { fill: var(--farbe-kontroll-text, #f7f4f5); font-family: var(--dw-font-display, monospace); font-size: 15px; font-weight: 700; }
+.cr-svg-person { fill: var(--farbe-kontroll-text, #f7f4f5); font-family: var(--dw-font-text, "Segoe UI", sans-serif); font-size: 15px; }
+.cr-svg-knoten.wurzel .cr-svg-titel, .cr-svg-knoten.wurzel .cr-svg-person { fill: var(--farbe-aktiv-tekst, #16060a); }
+.cr-svg-hinweis { margin-top: var(--dw-space-3, 12px); }
 
 /* ---------- Fehlerdialog: kompakt, schwebt nur solange er offen ist ---------- */
 .cr-dialog {
@@ -355,6 +345,9 @@ body.cr {
   background: var(--farbe-hintergrund, #070708); color: var(--farbe-text, #f7f4f5); border: 1px solid var(--farbe-rahmen, #55434a); font-size: var(--dw-text-sm, .92rem);
 }
 .cr-paket[hidden] { display: none; }
+.cr-dokdialog { max-width: 44rem; }
+.cr-dokdialog .cr-dokument { border-top: 0; }
+.cr-hinweis-klein.cr-dialogstatus:empty { display: none; }
 
 .cr-ok { color: var(--farbe-ok, #b7f7c8); }
 .cr-fehler { color: var(--farbe-fehler, #ff8091); font-weight: 600; }

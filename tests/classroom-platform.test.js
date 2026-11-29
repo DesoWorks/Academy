@@ -33,7 +33,7 @@ const versuch = (extra) => Object.assign({
 
 test("Katalog ist gültig, IDs sind eindeutig und doppelte IDs werden erkannt", () => {
   const k = KAT.baue(daten);
-  assert.deepEqual(KAT.pruefe(k, { moduleId: M, moduleVersion: "0.1.0" }), { ok: true, errors: [] });
+  assert.deepEqual(KAT.pruefe(k, { moduleId: M, moduleVersion: "0.1.1" }), { ok: true, errors: [] });
   const kaputt = KAT.baue(daten);
   kaputt.years.push(Object.assign({}, kaputt.years[0]));
   const r = KAT.pruefe(kaputt);

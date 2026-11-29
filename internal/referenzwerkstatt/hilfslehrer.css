@@ -1,0 +1,8 @@
+/* Konzeptskizze Hilfslehrer: nur Host-Tokens, keine eigene Palette. */
+.hl-liste { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.hl-karte { padding: 1rem; border: 1px solid var(--farbe-rahmen, #55434a); border-radius: var(--dw-radius, 3px); background: var(--farbe-flaeche, #141114); color: var(--farbe-text, #f7f4f5); }
+.hl-karte h2 { margin: .5rem 0 .25rem; font-size: 1.1rem; }
+.hl-karte p { margin: 0; color: var(--farbe-text-leise, #c4b8bd); }
+.hl-offline { border-style: dashed; }
+.hl-gesicht { display: grid; place-items: center; width: 4rem; height: 4rem; border: 2px dashed var(--farbe-rahmen, #55434a); border-radius: 50%; color: var(--farbe-text, #f7f4f5); }
+.hl-gesicht svg { width: 2.2rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

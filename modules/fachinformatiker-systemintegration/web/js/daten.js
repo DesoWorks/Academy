@@ -674,5 +674,23 @@
     { id: "team", label: "Teamarbeit: Mehrere Beteiligte mit benannten Rollen. Alleinarbeit wird nicht als Teamarbeit verbucht." }
   ];
 
-  return { MODUL_ID: MODUL_ID, DOKUMENTE: DOKUMENTE, ETAPPEN: ETAPPEN, FRAGEN: FRAGEN, PRODUKTE: PRODUKTE, KRITERIEN: KRITERIEN };
+  /* Darstellungsdaten für das Organigramm. Jeder Knoten gehört zu einer Zeile des Dokuments D2 (Betrieb Hamburg).
+     Es gibt keine eigene Struktur neben D2: Titel und Personen müssen im Text von D2 vorkommen (Test). */
+  var ORGANIGRAMME = {
+    D2: {
+      dokument: "D2",
+      hinweisZeile: "hinweis",
+      knoten: [
+        { id: "gf", eltern: null, titel: "Geschäftsführung", personen: ["Frau Brandt"] },
+        { id: "service", eltern: "gf", titel: "Bereich Service", personen: ["Teamleitung Herr Okafor"] },
+        { id: "support", eltern: "service", titel: "Support-Team", personen: ["Ausbilder Jonas Reuter", "Auszubildende Samira"] },
+        { id: "projekt", eltern: "service", titel: "Projektteam Arbeitsplätze", personen: [] },
+        { id: "verwaltung", eltern: "gf", titel: "Bereich Verwaltung", personen: [] },
+        { id: "buchhaltung", eltern: "verwaltung", titel: "Buchhaltung", personen: [] },
+        { id: "einkauf", eltern: "verwaltung", titel: "Einkauf", personen: [] }
+      ]
+    }
+  };
+
+  return { MODUL_ID: MODUL_ID, DOKUMENTE: DOKUMENTE, ETAPPEN: ETAPPEN, FRAGEN: FRAGEN, PRODUKTE: PRODUKTE, KRITERIEN: KRITERIEN, ORGANIGRAMME: ORGANIGRAMME };
 });

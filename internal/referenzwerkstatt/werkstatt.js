@@ -13,7 +13,8 @@
     ["zuordnung.html", "Zuordnung"],
     ["mehrteilig.html", "Mehrteilige Aufgabe"],
     ["auswertung.html", "Auswertung"],
-    ["abschluss.html", "Abschluss"]
+    ["abschluss.html", "Abschluss"],
+    ["hilfslehrer.html", "Hilfslehrer (Konzept)"]
   ];
 
   var KEY = "intern.referenzwerkstatt.learn.v1";

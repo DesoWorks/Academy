@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Werkstatt · Hilfslehrer (Konzeptskizze)</title>
+  <link rel="stylesheet" href="/__academy/design-tokens.css">
+  <link rel="stylesheet" href="/__academy/learn/learn.css">
+  <link rel="stylesheet" href="/hilfslehrer.css">
+</head>
+<body data-demo="">
+  <p class="dw-note">Beispieldaten. Interne Komponentenwerkstatt. Keine Ausbildung.</p>
+  <nav id="nav" aria-label="Werkstatt"></nav>
+  <main>
+    <h1>Hilfslehrer</h1>
+    <p><strong>Konzeptskizze.</strong> Diese vier Zustände zeigen nur, wie der Hilfslehrer aussehen könnte. Er ist nicht an eine KI angebunden, es wird nichts gesendet und nichts gespeichert.</p>
+    <p>Im Lernbereich erscheint ausschließlich der Zustand „Schlafend“, deaktiviert und ohne Zustandswechsel.</p>
+    <ul class="hl-liste">
+      <li class="hl-karte">
+        <span class="hl-gesicht">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M16 5v4m-3-4h6M5 15H3m26 0h-2"/><rect x="6" y="10" width="20" height="16" rx="4"/><path d="M11 16h2m6 0h2m-9 5h8"/></svg>
+        </span>
+        <h2>Schlafend</h2>
+        <p>Einziger Zustand im Lernbereich. Der Knopf bleibt deaktiviert.</p>
+      </li>
+      <li class="hl-karte">
+        <span class="hl-gesicht">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M16 5v4m-3-4h6M5 15H3m26 0h-2"/><rect x="6" y="10" width="20" height="16" rx="4"/><circle cx="12" cy="16" r="1.6"/><circle cx="20" cy="16" r="1.6"/><path d="M12 21q4 3 8 0"/></svg>
+        </span>
+        <h2>Wach</h2>
+        <p>Konzept: bereit für eine Frage. Nur Skizze, nicht angebunden.</p>
+      </li>
+      <li class="hl-karte">
+        <span class="hl-gesicht">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M16 5v4m-3-4h6M5 15H3m26 0h-2"/><rect x="6" y="10" width="20" height="16" rx="4"/><circle cx="12" cy="16" r="1.6"/><circle cx="20" cy="16" r="1.6"/><path d="M12 22h1m3 0h1m3 0h1"/></svg>
+        </span>
+        <h2>Nachdenkend</h2>
+        <p>Konzept: arbeitet an einer Antwort. Nur Skizze, es läuft nichts.</p>
+      </li>
+      <li class="hl-karte hl-offline">
+        <span class="hl-gesicht">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M16 5v4m-3-4h6M5 15H3m26 0h-2"/><rect x="6" y="10" width="20" height="16" rx="4"/><path d="M10 14l3 3m0-3l-3 3m9-3l3 3m0-3l-3 3M12 22h8"/></svg>
+        </span>
+        <h2>Offline</h2>
+        <p>Konzept: nicht erreichbar. Nur Skizze, keine echte Verbindung.</p>
+      </li>
+    </ul>
+  </main>
+  <script src="/__academy/learn/machine.js"></script>
+  <script src="/__academy/learn/render.js"></script>
+  <script src="/werkstatt.js"></script>
+</body>
+</html>
