@@ -109,9 +109,10 @@ function createWindow() {
     if (!url.startsWith("academy://app/")) event.preventDefault();
   });
   const frameHosts = new Map();
-  const guardFrame = (event, details) => {
-    const url = details && details.url;
-    const allowed = allowAcademyNavigation(url, !!(details && details.isMainFrame), frameHost(details && details.frame, frameHosts));
+  // Electron 45 übergibt ein Ereignisobjekt. Das zweite Argument ist leer oder nur eine veraltete Textadresse.
+  const guardFrame = (event) => {
+    const nav = frameNavigationFromEvent(event);
+    const allowed = allowAcademyNavigation(nav.url, nav.isMainFrame, frameHost(nav.frame, frameHosts));
     if (!allowed) event.preventDefault();
   };
   win.webContents.on("will-frame-navigate", guardFrame);
@@ -155,6 +156,14 @@ function frameHost(frame, frameHosts) {
   return frameHosts.get(frame.routingId) || "";
 }
 
+function frameNavigationFromEvent(event) {
+  return {
+    url: event && event.url,
+    isMainFrame: !!(event && event.isMainFrame),
+    frame: event && event.frame
+  };
+}
+
 // Hauptframe nur auf der App-Origin. Ein Modulframe darf seinen ersten academy-Host
 // behalten, aber nicht auf app, einen anderen Modulhost oder eine fremde Adresse wechseln.
 function allowAcademyNavigation(url, isMainFrame, lockedHost) {
@@ -167,4 +176,4 @@ function allowAcademyNavigation(url, isMainFrame, lockedHost) {
   return true;
 }
 
-module.exports = { createWindow, START_URL, allowAcademyNavigation, academyHost };
+module.exports = { createWindow, START_URL, allowAcademyNavigation, academyHost, frameNavigationFromEvent };

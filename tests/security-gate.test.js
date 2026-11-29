@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { allowAcademyNavigation } = require("../src/window");
+const { allowAcademyNavigation, frameNavigationFromEvent } = require("../src/window");
 const { fromApp } = require("../src/ipc");
 const { verifiedUpdateDir } = require("../src/updates/module-manifest");
 const { createModuleManager } = require("../src/modules/manager");
@@ -24,6 +24,20 @@ test("Navigation bleibt auf der zugewiesenen Origin", () => {
   assert.equal(allowAcademyNavigation("academy://anderes.modul/index.html", false, "desoworks.fachinformatiker-systemintegration"), false);
   assert.equal(allowAcademyNavigation("https://example.test/weg", false, "desoworks.fachinformatiker-systemintegration"), false);
   assert.equal(allowAcademyNavigation("academy://desoworks.fachinformatiker-systemintegration/js/app.js", false, "desoworks.fachinformatiker-systemintegration"), true);
+});
+
+test("Frame-Ereignis liest die Adresse aus dem Electron-45-Objekt", () => {
+  const event = {
+    url: "academy://desoworks.fachinformatiker-systemintegration/index.html",
+    isMainFrame: false,
+    frame: { routingId: 7 }
+  };
+  assert.deepEqual(frameNavigationFromEvent(event), {
+    url: event.url,
+    isMainFrame: false,
+    frame: event.frame
+  });
+  assert.equal(frameNavigationFromEvent(undefined).url, undefined);
 });
 
 test("IPC nimmt nur den Hauptframe der App-Origin an", () => {
