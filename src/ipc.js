@@ -5,8 +5,12 @@ const { CHANNELS, switchConsequences } = require("./updates/channels");
 const { PREFERENCE_KEY, isChannelName, readPreference } = require("./updates/channel-preference");
 
 function fromApp(event) {
-  const url = event && event.senderFrame && event.senderFrame.url;
-  return typeof url === "string" && url.startsWith("academy://app/");
+  const frame = event && event.senderFrame;
+  const url = frame && frame.url;
+  if (typeof url !== "string" || !url.startsWith("academy://app/")) return false;
+  // Ein Unterframe hat ein Elternobjekt. Fehlendes parent gilt als Hauptframe, damit bestehende Testattrappen gelten.
+  if (frame.parent != null) return false;
+  return true;
 }
 
 function reject(event, sync) {
@@ -266,6 +270,13 @@ function registerIpc(options) {
       preview = options.modules.preview(picked.filePaths[0]);
     } catch (error) {
       return fail(error);
+    }
+    if (preview.runtime === "hosted-web" && typeof options.modules.manualHostedSourceAllowed === "function" && !options.modules.manualHostedSourceAllowed(picked.filePaths[0])) {
+      return {
+        ok: false,
+        code: "runtime-denied",
+        message: "Eine Web-Lernumgebung wird nur aus dem mitgelieferten Modulordner installiert. Ein Ordner aus dem Updateverzeichnis oder von außerhalb wurde nicht übernommen."
+      };
     }
     const answer = await dialog.showMessageBox({
       type: "warning",
@@ -527,7 +538,12 @@ function registerIpc(options) {
       return { ok: false, code: "hash-mismatch", message: "Die Integritätsprüfung des Modulpakets ist fehlgeschlagen. Es wurde nichts installiert." };
     }
     const dataDir = path.dirname(store.path);
-    const dest = path.join(dataDir, "updates", "modules", "verified", prepared.id, prepared.version);
+    let dest;
+    try {
+      dest = require("./updates/module-manifest").verifiedUpdateDir(dataDir, prepared.id, prepared.version);
+    } catch (error) {
+      return fail(error);
+    }
     const previous = typeof options.modules.installPath === "function" ? options.modules.installPath(prepared.id) : "";
     const snapshot = previous && fs.existsSync(previous)
       ? path.join(dataDir, "updates", "modules", "rollback", prepared.id, String(Date.now()))
@@ -551,4 +567,4 @@ function registerIpc(options) {
   });
 }
 
-module.exports = { registerIpc };
+module.exports = { registerIpc, fromApp };

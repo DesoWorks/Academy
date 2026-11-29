@@ -20,6 +20,21 @@ function fail(code, message, details) {
   throw new ModuleError(code, message, details);
 }
 
+function hasPermission(manifest, name) {
+  return !!(manifest && Array.isArray(manifest.permissions) && manifest.permissions.includes(name));
+}
+
+function isVerifiedUpdateRoot(root) {
+  return path.resolve(String(root || "")).replace(/[\\/]+$/, "").endsWith(path.join("updates", "modules", "verified"));
+}
+
+function isInsideRoot(root, candidate) {
+  if (!root || !fs.existsSync(root)) return false;
+  const realRoot = fs.realpathSync(root);
+  const relative = path.relative(realRoot, candidate);
+  return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
+}
+
 function stable(value) {
   if (Array.isArray(value)) return value.map(stable);
   if (value && typeof value === "object") {
@@ -479,6 +494,12 @@ function createModuleManager(options) {
         replaces: existing && existing.state !== "uninstalled" ? existing.version : null
       };
     },
+    manualHostedSourceAllowed(sourceDir) {
+      requireRegistry();
+      const pack = readPackage(sourceDir);
+      if (!pack.manifest.runtime || pack.manifest.runtime.kind !== "hosted-web") return true;
+      return hostedWebRoots.some((root) => !isVerifiedUpdateRoot(root) && isInsideRoot(root, pack.root));
+    },
     installFromDirectory(sourceDir) {
       requireRegistry();
       const pack = readPackage(sourceDir);
@@ -621,6 +642,9 @@ function createModuleManager(options) {
       if (current.state === "faulted") fail("module-faulted", current.fault_reason || "Das Modul ist deaktiviert.");
       {
         const manifestNow = JSON.parse(current.manifest_json);
+        if (!hasPermission(manifestNow, "content.read")) {
+          fail("permission-denied", "Dieses Modul darf Inhalte nicht öffnen.");
+        }
         if (manifestNow.runtime && manifestNow.runtime.kind === "hosted-web") {
           const compat = compatibilityOf(manifestNow);
           if (!compat.compatible) fail("module-incompatible", compat.compatibilityReason);
@@ -641,6 +665,7 @@ function createModuleManager(options) {
       const current = row(id);
       if (!current || current.state !== "active") return null;
       const manifest = JSON.parse(current.manifest_json);
+      if (!hasPermission(manifest, "content.read")) return null;
       if (!manifest.runtime || manifest.runtime.kind !== "hosted-web") return null;
       if (!compatibilityOf(manifest).compatible) return null;
       const relativeUrl = String(requestPath || "").replace(/^\/+/, "");
@@ -679,6 +704,8 @@ function createModuleManager(options) {
       requireRegistry();
       const current = row(id);
       if (!current || current.state !== "active") fail("module-disabled", "Die Aufgabe kann nur in einem aktiven Modul geprüft werden.");
+      const gate = JSON.parse(current.manifest_json);
+      if (!hasPermission(gate, "content.read")) fail("permission-denied", "Dieses Modul darf Aufgaben nicht prüfen.");
       const loaded = readCourse(current);
       const found = findTask(loaded.course, taskId);
       if (!found) fail("missing-task", "Diese Aufgabe gibt es in dem Modul nicht.");

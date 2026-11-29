@@ -2,7 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { BrowserWindow, Menu } = require("electron");
+const { app, BrowserWindow, Menu } = require("electron");
 const { shouldToggleFullscreen, createFullscreenController } = require("./window-bounds");
 
 const START_URL = "academy://app/home.html";
@@ -74,6 +74,7 @@ function createWindow() {
       webSecurity: true,
       allowRunningInsecureContent: false,
       experimentalFeatures: false,
+      devTools: app.isPackaged !== true,
       navigateOnDragDrop: false
     }
   };
@@ -107,6 +108,20 @@ function createWindow() {
   win.webContents.on("will-navigate", (event, url) => {
     if (!url.startsWith("academy://app/")) event.preventDefault();
   });
+  const frameHosts = new Map();
+  const guardFrame = (event, details) => {
+    const url = details && details.url;
+    const allowed = allowAcademyNavigation(url, !!(details && details.isMainFrame), frameHost(details && details.frame, frameHosts));
+    if (!allowed) event.preventDefault();
+  };
+  win.webContents.on("will-frame-navigate", guardFrame);
+  win.webContents.on("will-redirect", guardFrame);
+  win.webContents.on("did-frame-navigate", (_event, url, _code, _status, isMainFrame, _processId, routingId) => {
+    if (isMainFrame) return;
+    const host = academyHost(url);
+    if (host && host !== "app" && routingId != null) frameHosts.set(routingId, host);
+  });
+  win.webContents.on("destroyed", () => frameHosts.clear());
   win.webContents.on("will-attach-webview", (event) => {
     event.preventDefault();
   });
@@ -126,4 +141,30 @@ function createWindow() {
   return win;
 }
 
-module.exports = { createWindow, START_URL };
+function academyHost(url) {
+  try {
+    const parsed = new URL(String(url || ""));
+    return parsed.protocol === "academy:" ? parsed.hostname : "";
+  } catch (error) {
+    return "";
+  }
+}
+
+function frameHost(frame, frameHosts) {
+  if (!frame || frame.routingId == null) return "";
+  return frameHosts.get(frame.routingId) || "";
+}
+
+// Hauptframe nur auf der App-Origin. Ein Modulframe darf seinen ersten academy-Host
+// behalten, aber nicht auf app, einen anderen Modulhost oder eine fremde Adresse wechseln.
+function allowAcademyNavigation(url, isMainFrame, lockedHost) {
+  const value = String(url || "");
+  if (isMainFrame) return value.startsWith("academy://app/");
+  if (value === "about:blank") return true;
+  const host = academyHost(value);
+  if (!host || host === "app") return false;
+  if (lockedHost && lockedHost !== host) return false;
+  return true;
+}
+
+module.exports = { createWindow, START_URL, allowAcademyNavigation, academyHost };

@@ -173,7 +173,12 @@ function serveModule(options, url) {
   if (hostAsset) return hostAsset;
   const resolve = options.resolveModuleFile;
   if (typeof resolve !== "function") return new Response("Unbekannter Host", { status: 404 });
-  const id = decodeURIComponent(url.hostname);
+  let id;
+  try {
+    id = decodeURIComponent(url.hostname);
+  } catch (error) {
+    return new Response("Ungültige Adresse", { status: 400 });
+  }
   const file = resolve(id, url.pathname);
   if (!file) return new Response("Nicht gefunden", { status: 404 });
   const headers = {
