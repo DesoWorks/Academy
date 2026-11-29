@@ -92,5 +92,9 @@ contextBridge.exposeInMainWorld("academyDesktop", {
   },
   onMenu(callback) {
     ipcRenderer.on("academy:menu", (_event, action) => callback(action));
+  },
+  duelStand() {
+    const value = process.env.ACADEMY_DEV_STAND || "";
+    return /^[A-Za-z0-9 .:\-]{0,160}$/.test(value) ? value : "";
   }
 });

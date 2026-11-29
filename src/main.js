@@ -20,13 +20,16 @@ const { createWindow } = require("./window");
 
 declareScheme();
 
-const gotLock = app.requestSingleInstanceLock();
+// Parallele QA-Vorschau nur mit gesetzter Variable. Die installierte Academy setzt sie nicht.
+const parallel = process.env.ACADEMY_ALLOW_PARALLEL === "1";
+const gotLock = parallel ? true : app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
   const dataDir = dataDirFrom(app);
   app.setPath("userData", dataDir);
-  app.setAppUserModelId("dev.desoworks.academy");
+  const modelId = process.env.ACADEMY_APP_USER_MODEL_ID;
+  app.setAppUserModelId(/^dev\.desoworks\.academy-duel-[ab]$/.test(modelId || "") ? modelId : "dev.desoworks.academy");
 
   app.on("second-instance", () => {
     const win = BrowserWindow.getAllWindows()[0];

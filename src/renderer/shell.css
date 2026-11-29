@@ -113,6 +113,14 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   line-height: 1.2;
 }
 .kopf-marke img { flex: none; width: 32px; height: 32px; }
+.duel-stand {
+  margin: 8px 6px 0;
+  padding: 4px 8px;
+  border: 1px solid var(--rahmen);
+  color: var(--text);
+  background: var(--flaeche);
+  font-size: 0.85rem;
+}
 .desktop-status {
   margin: 0 0 8px;
   max-width: 100%;

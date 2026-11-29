@@ -8,6 +8,14 @@
   var lastResult = null;
   var wechsel = document.getElementById("modul-wechsel");
   var text = shell.text;
+  var duel = document.getElementById("duel-stand");
+  if (duel && api && typeof api.duelStand === "function") {
+    var stand = api.duelStand();
+    if (stand) {
+      text(duel, stand);
+      duel.hidden = false;
+    }
+  }
 
   function say(value, fehler) {
     text(meldung, value);

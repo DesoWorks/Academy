@@ -63,7 +63,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 640,
     show: process.env.ACADEMY_HEADLESS !== "1",
-    title: "DesoWorks Academy",
+    title: process.env.ACADEMY_WINDOW_TITLE || "DesoWorks Academy",
     backgroundColor: "#10141c",
     autoHideMenuBar: false,
     webPreferences: {
@@ -79,7 +79,20 @@ function createWindow() {
   };
   // Ohne eigene Icon-Datei gilt der Electron-Standard. Das ist kein endgültiges Branding.
   if (fs.existsSync(ICON_FILE)) options.icon = ICON_FILE;
+  const x = Number(process.env.ACADEMY_WINDOW_X);
+  const y = Number(process.env.ACADEMY_WINDOW_Y);
+  if (Number.isFinite(x) && Number.isFinite(y)) {
+    options.x = Math.round(x);
+    options.y = Math.round(y);
+  }
   const win = new BrowserWindow(options);
+  const duelTitle = process.env.ACADEMY_WINDOW_TITLE;
+  if (duelTitle) {
+    win.on("page-title-updated", (event) => {
+      event.preventDefault();
+      if (!win.isDestroyed()) win.setTitle(duelTitle);
+    });
+  }
   const fullscreen = createFullscreenController(win);
 
   win.webContents.on("before-input-event", (event, input) => {
@@ -107,7 +120,9 @@ function createWindow() {
     ]);
     menu.popup({ window: win });
   });
-  win.loadURL(START_URL);
+  const start = process.env.ACADEMY_START_URL;
+  const safeStart = start && /^academy:\/\/app\/[A-Za-z0-9./_#:-]+$/.test(start) ? start : START_URL;
+  win.loadURL(safeStart);
   return win;
 }
 
