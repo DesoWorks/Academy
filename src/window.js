@@ -111,6 +111,27 @@ function createWindow() {
   });
   const frameHosts = new Map();
   const frameUrls = new Map();
+  let lockedModuleUrl = "";
+  let recheckTimer = null;
+  let recheckTries = 0;
+  const scheduleHardLock = () => {
+    if (recheckTimer || !lockedModuleUrl || win.isDestroyed()) return;
+    const tick = () => {
+      recheckTimer = null;
+      if (win.isDestroyed() || !lockedModuleUrl) return;
+      const main = win.webContents.mainFrame;
+      if (!main || main.isDestroyed()) return;
+      const foreign = (main.frames || []).some((frame) => frame && !frame.isDestroyed() && subframeLeftAcademy(frame.url, false));
+      if (!foreign) {
+        recheckTries = 0;
+        return;
+      }
+      restoreModuleFrame(main, lockedModuleUrl);
+      recheckTries += 1;
+      if (recheckTries < 6) recheckTimer = setTimeout(tick, 120);
+    };
+    recheckTimer = setTimeout(tick, 80);
+  };
   // Electron 45 übergibt ein Ereignisobjekt. Das zweite Argument ist leer oder nur eine veraltete Textadresse.
   const guardFrame = (event) => {
     const nav = frameNavigationFromEvent(event);
@@ -136,9 +157,20 @@ function createWindow() {
     const frame = (event && event.frame) || webFrameFrom(processId, routingId);
     const id = frame && frame.routingId != null ? frame.routingId : routingId;
     const previous = id != null ? frameUrls.get(id) : "";
-    traceNav("bulkhead-stop", { url: navUrl, previous: previous || "" });
     const parent = frame && frame.parent;
-    if (previous && parent) restoreModuleFrame(parent, previous);
+    const locked = previous || lockedModuleUrl;
+    traceNav("bulkhead-stop", {
+      url: navUrl,
+      previous: previous || "",
+      locked: locked || "",
+      hasParent: !!parent,
+      routingId: id == null ? null : id,
+      frameUrl: frame && frame.url,
+      storedHosts: frameHosts.size
+    });
+    // Eine neue Routing-ID hat keinen Eintrag. Die letzte Moduladresse des Fensters bleibt der Anker.
+    if (locked) restoreModuleFrame(parent || win.webContents.mainFrame, locked);
+    scheduleHardLock();
   });
   if (process.env.ACADEMY_NAV_TRACE_FILE) {
     win.webContents.on("did-start-navigation", (_event, url, isInPlace, isMainFrame) => {
@@ -164,9 +196,15 @@ function createWindow() {
     if (host && host !== "app" && routingId != null) {
       frameHosts.set(routingId, host);
       frameUrls.set(routingId, url);
+      lockedModuleUrl = url;
     }
   });
-  win.webContents.on("destroyed", () => frameHosts.clear());
+  win.webContents.on("destroyed", () => {
+    frameHosts.clear();
+    frameUrls.clear();
+    lockedModuleUrl = "";
+    if (recheckTimer) clearTimeout(recheckTimer);
+  });
   win.webContents.on("will-attach-webview", (event) => {
     event.preventDefault();
   });
@@ -214,8 +252,11 @@ function webFrameFrom(processId, routingId) {
 }
 
 function restoreModuleFrame(parent, url) {
-  if (!parent || parent.isDestroyed()) return;
-  const script = "(function(){var nodes=document.querySelectorAll('iframe');var next=" + JSON.stringify(url) + ";for(var i=0;i<nodes.length;i++){var node=nodes[i];if(String(node.className||'').indexOf('modul-frame')===-1)continue;node.src='about:blank';node.src=next;}})()";
+  if (!parent || parent.isDestroyed() || !url) return;
+  const appParent = String(parent.url || "").startsWith("academy://app/");
+  const script = appParent
+    ? "(function(){var nodes=document.querySelectorAll('iframe');var next=" + JSON.stringify(url) + ";for(var i=0;i<nodes.length;i++){var node=nodes[i];if(String(node.className||'').indexOf('modul-frame')===-1)continue;node.src='about:blank';node.src=next;}})()"
+    : "(function(){var nodes=document.querySelectorAll('iframe');for(var i=nodes.length-1;i>=0;i--){var src=String(nodes[i].src||'');if(src.indexOf('academy://')!==0)nodes[i].remove();}})()";
   parent.executeJavaScript(script).catch(() => {});
 }
 

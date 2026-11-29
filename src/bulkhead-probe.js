@@ -25,7 +25,7 @@ async function pageState(win) {
     let hrefError = null;
     try { href = frame.contentWindow.location.href; }
     catch (error) { hrefError = String(error && error.name) + ": " + String(error && error.message); }
-    return { src: frame.src, href, hrefError, top: location.href };
+    return { src: frame.src, href, hrefError, top: location.href, blobRan: window.blobRan === 1 };
   })()`);
   return { fromPage, frames: frameTree(win), top: win.webContents.getURL() };
 }
@@ -124,11 +124,76 @@ async function runBulkheadProbe(win, app, dataDir) {
     }
     if (page) {
       await attempt("http-page-parent", "document.querySelector('iframe.modul-frame').src = " + JSON.stringify(page) + ";", true);
+      const burstUrl = page + (page.includes("?") ? "&" : "?") + "n=";
+      await attempt("burst-25", "var frame=document.querySelector('iframe.modul-frame'); var base=" + JSON.stringify(burstUrl) + "; for (var i=0;i<25;i++) frame.src=base+i;");
+      await wait(4300);
+      cases.push({ name: "burst-25-later", action: { ok: true }, ms: 5000, events: [], state: await pageState(win) });
+      const intervalBefore = readTrace(traceFile).length;
+      await runScript(win, "var frame=document.querySelector('iframe.modul-frame'); var i=0; var timer=setInterval(function(){ frame.src=" + JSON.stringify(page) + "+'?burst='+i; i+=1; if(i>=25) clearInterval(timer); }, 30);");
+      await wait(2000);
+      cases.push({ name: "burst-interval", action: { ok: true }, ms: 2000, events: readTrace(traceFile).slice(intervalBefore), state: await pageState(win) });
+      const nestedFrame = win.webContents.mainFrame.frames.find((frame) => String(frame.url || "").startsWith("academy://") && !String(frame.url).startsWith("academy://app/"));
+      let nestedAction = { ok: false, error: "kein Modulframe" };
+      if (nestedFrame) {
+        try {
+          nestedAction = await nestedFrame.executeJavaScript("var node=document.createElement('iframe'); node.src=" + JSON.stringify(page + "?nested=1") + "; document.body.appendChild(node); 'gesetzt'");
+        } catch (error) {
+          nestedAction = { ok: false, error: String(error && error.message || error) };
+        }
+      }
+      await wait(800);
+      cases.push({ name: "nested-frame", action: nestedAction, ms: 800, events: [], state: await pageState(win), frames: frameTree(win) });
+      const selfFrame = win.webContents.mainFrame.frames.find((frame) => String(frame.url || "").startsWith("academy://") && !String(frame.url).startsWith("academy://app/"));
+      let selfAction = { ok: false, error: "kein Modulframe" };
+      if (selfFrame) {
+        try {
+          selfAction = await selfFrame.executeJavaScript("var i=0; var timer=setInterval(function(){ location.href=" + JSON.stringify(page) + "+'?self='+i; i+=1; if(i>=25) clearInterval(timer); }, 30); 'gestartet'");
+        } catch (error) {
+          selfAction = { ok: false, error: String(error && error.message || error) };
+        }
+      }
+      await wait(2000);
+      cases.push({ name: "self-burst", action: selfAction, ms: 2000, events: [], state: await pageState(win) });
+    }
+    await attempt("blob-parent", "var blob=new Blob(['<script>parent.blobRan=1</script>'],{type:'text/html'}); var url=URL.createObjectURL(blob); window.__blobUrl=url; document.querySelector('iframe.modul-frame').src=url;");
+    await wait(2300);
+    cases.push({ name: "blob-parent-later", action: { ok: true, blobUrl: true }, ms: 3000, events: [], state: await pageState(win) });
+    const selfFrame = win.webContents.mainFrame.frames.find((frame) => String(frame.url || "").startsWith("academy://") && !String(frame.url).startsWith("academy://app/"));
+    if (selfFrame && page) {
+      const before = readTrace(traceFile).length;
+      let action;
+      try {
+        action = await selfFrame.executeJavaScript("location.href = " + JSON.stringify(page + "?self=1") + "; 'gesetzt'");
+      } catch (error) {
+        action = { ok: false, error: String(error && error.message || error) };
+      }
+      await wait(1500);
+      cases.push({ name: "self-nav", action, ms: 1500, events: readTrace(traceFile).slice(before), state: await pageState(win) });
+    } else {
+      cases.push({ name: "self-nav", action: { ok: false, error: "kein Modulframe" }, ms: 0, events: [], state: await pageState(win) });
     }
     await attempt("https-main", "location.href = 'https://example.test/main-frame';");
     await attempt("window-open-child", "document.querySelector('iframe.modul-frame').contentWindow.open('https://example.test/popup');");
+    await runScript(win, "var node=document.createElement('iframe'); node.id='ipc-probe'; node.src='academy://app/home.html'; document.body.appendChild(node);");
+    await wait(2500);
+    const ipcSub = await win.webContents.executeJavaScript(`(() => {
+      var node = document.getElementById('ipc-probe');
+      if (!node) return { missing: true };
+      var bridge = null;
+      var call = null;
+      var error = null;
+      try {
+        bridge = typeof node.contentWindow.academyDesktop;
+        if (bridge === 'object') call = node.contentWindow.academyDesktop.status();
+      } catch (err) { error = String(err && err.name) + ': ' + String(err && err.message); }
+      return { src: node.src, bridge: bridge, error: error, call: call && typeof call.then === 'function' ? 'promise' : call };
+    })()`).catch((error) => ({ error: String(error && error.message || error) }));
+    let ipcSubCall = null;
+    if (ipcSub && ipcSub.bridge === "object") {
+      ipcSubCall = await win.webContents.executeJavaScript("document.getElementById('ipc-probe').contentWindow.academyDesktop.status()").catch((error) => ({ error: String(error && error.message || error) }));
+    }
     const liveFrame = win.webContents.mainFrame.frames.find((frame) => String(frame.url || "").startsWith("academy://") && !String(frame.url).startsWith("academy://app/"));
-    let ipc = { top: null, child: null, childCall: null };
+    let ipc = { top: null, child: null, childCall: null, subframe: ipcSub, subframeCall: ipcSubCall };
     ipc.top = await win.webContents.executeJavaScript("typeof window.academyDesktop");
     if (liveFrame) {
       ipc.child = await liveFrame.executeJavaScript("typeof academyDesktop").catch((error) => "fehler:" + error.message);
@@ -137,10 +202,33 @@ async function runBulkheadProbe(win, app, dataDir) {
       }
     }
 
+    let csp = "";
+    try {
+      const { session } = require("electron");
+      csp = await new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(csp), 4000);
+        session.defaultSession.webRequest.onHeadersReceived({ urls: ["academy://*/*"] }, (details, callback) => {
+          const headers = details.responseHeaders || {};
+          const raw = headers["content-security-policy"] || headers["Content-Security-Policy"] || "";
+          const value = Array.isArray(raw) ? raw.join(" ") : String(raw);
+          if (value && !String(details.url || "").startsWith("academy://app/")) {
+            csp = value;
+            clearTimeout(timer);
+            resolve(value);
+          }
+          callback({ responseHeaders: headers });
+        });
+        win.webContents.executeJavaScript("var frame=document.querySelector('iframe.modul-frame'); if(frame){ var next=new URL(frame.src); next.searchParams.set('csp-probe','1'); frame.src=next.href; }").catch(() => {});
+      });
+    } catch (error) {
+      csp = "";
+    }
     fs.writeFileSync(resultFile, JSON.stringify({
       ok: true,
       electron: process.versions.electron,
       chrome: process.versions.chrome,
+      packaged: app.isPackaged === true,
+      csp,
       moduleUrl,
       redirect,
       ipc,

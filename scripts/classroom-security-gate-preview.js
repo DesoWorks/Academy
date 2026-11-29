@@ -7,12 +7,24 @@ const { spawn, execFileSync } = require("node:child_process");
 
 const PROFIL = "Academy-CLASSROOM-SECURITY-GATE";
 const PROFIL_BULKHEAD = "Academy-CLASSROOM-BULKHEAD";
+const PROFIL_HARD_LOCK = "Academy-CLASSROOM-HARD-LOCK";
 const TITEL = "DesoWorks Academy – SECURITY GATE";
 const MODEL_ID = "dev.desoworks.academy-security-gate";
 const ROOT = path.join(__dirname, "..");
 
 function profilName(argv) {
+  if (argv && argv.includes("--hard-lock")) return PROFIL_HARD_LOCK;
   return argv && argv.includes("--bulkhead") ? PROFIL_BULKHEAD : PROFIL;
+}
+
+function titelFuer(argv) {
+  if (argv && argv.includes("--hard-lock")) return "DesoWorks Academy – HARD LOCK";
+  return TITEL;
+}
+
+function modelFuer(argv) {
+  if (argv && argv.includes("--hard-lock")) return "dev.desoworks.academy-hard-lock";
+  return MODEL_ID;
 }
 
 function erwartetesProfil(env, argv) {
@@ -40,7 +52,8 @@ function pruefeProfil(angefordert, env, argv) {
       "Academy-CLASSROOM-LEARNING-FLOW-II",
       "Academy-CLASSROOM-LEARNING-FLOW-ABSCHLUSS",
       "Academy-CLASSROOM-SECURITY-GATE",
-      "Academy-CLASSROOM-BULKHEAD"
+      "Academy-CLASSROOM-BULKHEAD",
+      "Academy-CLASSROOM-HARD-LOCK"
     ].filter(function (name) { return name !== profilName(argv); }).forEach(function (name) {
       verboten.push(path.join(env.LOCALAPPDATA, "DesoWorks-QA", name));
     });
@@ -72,9 +85,9 @@ function main(argv, env) {
   const kind = Object.assign({}, env, {
     ACADEMY_DATA_DIR: urteil.pfad,
     ACADEMY_ALLOW_PARALLEL: "1",
-    ACADEMY_APP_USER_MODEL_ID: MODEL_ID,
-    ACADEMY_WINDOW_TITLE: TITEL + " – " + kurz,
-    ACADEMY_DEV_STAND: "DEV SECURITY GATE " + kurz,
+    ACADEMY_APP_USER_MODEL_ID: modelFuer(argv),
+    ACADEMY_WINDOW_TITLE: titelFuer(argv) + " – " + kurz,
+    ACADEMY_DEV_STAND: (argv.includes("--hard-lock") ? "DEV HARD LOCK " : "DEV SECURITY GATE ") + kurz,
     ACADEMY_START_URL: "academy://app/module.html?lernstart=e1#desoworks.fachinformatiker-systemintegration",
     ACADEMY_WINDOW_X: env.ACADEMY_WINDOW_X || "120",
     ACADEMY_WINDOW_Y: env.ACADEMY_WINDOW_Y || "72"

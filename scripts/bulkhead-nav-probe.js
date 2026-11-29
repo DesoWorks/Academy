@@ -20,7 +20,8 @@ function listen() {
         res.end();
         return;
       }
-      if (req.url === "/page") {
+      if (req.url === "/page" || req.url.startsWith("/page?") || req.url.startsWith("/owned")) {
+        hits.push(req.url);
         res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
         res.end("<!doctype html><script>fetch('/beacon')</script>");
         return;
@@ -77,7 +78,7 @@ async function main() {
     const timer = setTimeout(() => {
       child.kill();
       resolve({ code: "timeout" });
-    }, 90000);
+    }, 150000);
     child.on("exit", (code) => {
       clearTimeout(timer);
       resolve({ code });

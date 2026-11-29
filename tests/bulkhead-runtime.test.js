@@ -53,7 +53,7 @@ function assertBoundary(report, label) {
   assert.equal(report.beacons, 0, label + " Beacon");
   const cases = new Map(report.result.cases.map((entry) => [entry.name, entry]));
   assert.match(childUrl(cases.get("same-host-child")), /^academy:\/\/desoworks\.fachinformatiker-systemintegration\/index\.html\?probe=im-frame/);
-  for (const name of ["https-child", "data-child", "https-parent-src", "data-parent-src", "redirect-child", "data-script-child", "http-page-parent", "app-host-child", "foreign-host-child"]) {
+  for (const name of ["https-child", "data-child", "https-parent-src", "data-parent-src", "redirect-child", "data-script-child", "http-page-parent", "app-host-child", "foreign-host-child", "burst-25", "burst-25-later", "burst-interval", "self-nav", "self-burst", "blob-parent", "blob-parent-later", "nested-frame"]) {
     const url = childUrl(cases.get(name));
     assert.match(url, /^academy:\/\/desoworks\.fachinformatiker-systemintegration\//, label + " " + name + " " + url);
     assert.equal(url.startsWith("https:"), false);
@@ -64,9 +64,17 @@ function assertBoundary(report, label) {
   assert.equal(report.result.ipc.top, "object", label + " Hauptframe");
   assert.equal(report.result.ipc.child, "undefined", label + " Modulframe hat keine Bridge");
   assert.equal(report.result.ipc.childCall, null, label + " ohne Bridge kein IPC-Aufruf");
+  assert.equal(report.result.ipc.subframe && report.result.ipc.subframe.bridge, "undefined", label + " App-Unterframe ohne Bridge");
+  const nested = cases.get("nested-frame");
+  const nestedUrls = ((nested && nested.frames) || []).map((frame) => frame.url);
+  assert.equal(nestedUrls.some((url) => url.startsWith("http:") || url.startsWith("blob:") || url.startsWith("data:")), false, label + " verschachtelter Frame");
+  if (label === "csp") {
+    assert.match(report.result.csp || "", /navigate-to 'self'/);
+    assert.match(report.result.csp || "", /frame-src 'none'/);
+  }
 }
 
-test("Electron-Laufzeit hält die Modulgrenze, auch ohne CSP", { timeout: 180000 }, async () => {
+test("Electron-Laufzeit hält die Modulgrenze, auch ohne CSP", { timeout: 400000 }, async () => {
   const withCsp = await runProbe({ ACADEMY_CSP_OFF: "" });
   assertBoundary(withCsp, "csp");
   const without = await runProbe({ ACADEMY_CSP_OFF: "1" });

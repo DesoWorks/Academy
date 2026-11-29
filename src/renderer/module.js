@@ -110,6 +110,52 @@
     });
   }
 
+  function lockModuleFrame(frame) {
+    var lockedUrl = "";
+    var restoring = false;
+    function hostOf(url) {
+      try {
+        var parsed = new URL(String(url || ""));
+        return parsed.protocol === "academy:" ? parsed.hostname : "";
+      } catch (error) {
+        return "";
+      }
+    }
+    function allowed(url) {
+      if (!url || url === "about:blank") return true;
+      var host = hostOf(url);
+      if (!host || host === "app") return false;
+      var lockedHost = hostOf(lockedUrl);
+      return !lockedHost || host === lockedHost;
+    }
+    var proto = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "src");
+    if (proto && proto.set && proto.get) {
+      Object.defineProperty(frame, "src", {
+        configurable: true,
+        enumerable: true,
+        get: function () { return proto.get.call(frame); },
+        set: function (value) {
+          var next = String(value || "");
+          if (!restoring && !allowed(next)) {
+            if (lockedUrl) proto.set.call(frame, lockedUrl);
+            return;
+          }
+          var host = hostOf(next);
+          if (host && host !== "app") lockedUrl = next;
+          proto.set.call(frame, next);
+        }
+      });
+    }
+    var observer = new MutationObserver(function () {
+      var current = frame.getAttribute("src") || "";
+      if (restoring || allowed(current) || !lockedUrl) return;
+      restoring = true;
+      frame.src = lockedUrl;
+      restoring = false;
+    });
+    observer.observe(frame, { attributes: true, attributeFilter: ["src"] });
+  }
+
   function mountWorkshop() {
     var view = document.getElementById("ansicht");
     var inhalt = document.getElementById("inhalt");
@@ -126,6 +172,7 @@
     frame.title = "Komponentenwerkstatt";
     frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin");
     frame.referrerPolicy = "no-referrer";
+    lockModuleFrame(frame);
     var frameUrl = new URL("academy://werkstatt/index.html");
     frameUrl.search = shell.displayQuery();
     frame.src = frameUrl.href;
@@ -166,6 +213,7 @@
         frame.title = response.module.name;
         frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin");
         frame.referrerPolicy = "no-referrer";
+        lockModuleFrame(frame);
         // Einziger Transport des Darstellungsmodus: Query-Parameter, vorhandene Query und Fragment bleiben.
         var frameUrl = new URL("academy://" + response.module.id + "/" + String(response.runtime.entry).replace(/^\/+/, ""));
         frameUrl.searchParams.set("academy-theme", shell.activeTheme());
