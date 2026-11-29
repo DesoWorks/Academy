@@ -22,6 +22,7 @@ const HOST_ASSETS = {
   "/__academy/host.css": "host.css",
   "/__academy/learn/learn.css": "learn/learn.css",
   "/__academy/learn/machine.js": "learn/machine.js",
+  "/__academy/learn/order.js": "learn/order.js",
   "/__academy/learn/render.js": "learn/render.js",
   "/__academy/learn/update-state.js": "learn/update-state.js"
 };

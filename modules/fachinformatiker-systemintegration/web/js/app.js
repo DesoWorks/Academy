@@ -769,13 +769,17 @@
     return zeile;
   }
 
-  /* Mehrfachauswahl: nach der Prüfung bekommt jede Option ihr eigenes Urteil mit Symbol und Text. */
+  /* Mehrfachauswahl: nur gewählte Aussagen bekommen ein Urteil. Nicht gewählte bleiben ohne Einzelhinweis. */
   var OPTIONSMARKE = {
     "richtig-gewaehlt": "✓ Richtig gewählt",
-    "falsch-gewaehlt": "✕ Falsch gewählt",
-    "fehlend": "! Richtige Aussage nicht gewählt",
-    "neutral": "– Zu Recht nicht gewählt"
+    "falsch-gewaehlt": "✕ Falsch gewählt"
   };
+  function formaleBezeichnung(status) {
+    if (status === "belegt") return "Angaben im Text erkannt";
+    if (status === "teilweise") return "Nur ein Teil der Angaben erkannt";
+    if (status === "nicht") return "Angaben im Text noch nicht erkannt";
+    return "Noch nicht geprüft";
+  }
   function gleicheMenge(a, b) {
     return a.length === b.length && a.every(function (x) { return b.indexOf(x) !== -1; });
   }
@@ -789,6 +793,7 @@
     var aktuell = Array.prototype.map.call(host.querySelectorAll("input:checked"), function (b) { return b.value; });
     if (!gleicheMenge(aktuell, geprueft)) return;
     bewertung.optionenUrteil(frage, geprueft).forEach(function (u) {
+      if (!OPTIONSMARKE[u.lage]) return;
       var box = host.querySelector('input[value="' + u.id + '"]');
       var zeile = box && box.parentNode;
       if (!zeile) return;
@@ -801,7 +806,7 @@
     var block = el("section", "cr-frage");
     block.setAttribute("aria-label", "Verständnisfrage " + nr);
     block.appendChild(el("h3", null, "Verständnisfrage " + nr));
-    block.appendChild(el("p", "cr-hinweis-klein", "Lies die Aussagen und wähle, was zutrifft. Die Prüfung sagt dir danach je Aussage, was passt. Das ist noch keine Besprechung mit der Lehrkraft."));
+    block.appendChild(el("p", "cr-hinweis-klein", "Lies die Aussagen und wähle, was zutrifft. Die Prüfung markiert nur ausgewählte Aussagen. Nicht gewählte bleiben ohne Einzelhinweis. Die vollständige Lösung steht in der Musterlösung. Das ist noch keine Besprechung mit der Lehrkraft."));
     frage.auszug.forEach(function (ref) { block.appendChild(auszugKnoten(ref)); });
     if (frage.zusatz) frage.zusatz.forEach(function (t) { block.appendChild(el("p", "cr-erklaerung cr-lese", t)); });
     var host = el("div");
@@ -815,7 +820,9 @@
     var opt = function (paare) { return paare.map(function (p) { return { id: p[0], label: p[1] }; }); };
     if (frage.typ === "match") { spec.rows = opt(frage.zeilen); spec.choices = opt(frage.wahl); } else spec.options = opt(frage.optionen);
     spec.rule = function (task) { return { verdict: bewertung.urteilFuerMaschine(bewertung.bewerteFrage(frage, task.value)) }; };
-    var store = { tasks: dok.progress.tasks, save: function () { speicher.sichere(); } };
+    dok.progress.orders = dok.progress.orders || {};
+    var store = { tasks: dok.progress.tasks, orders: dok.progress.orders, save: function () { speicher.sichere(); } };
+    spec.orderFixed = !!frage.reihenfolgeFest;
     var handle = render.mount(host, spec, store);
 
     function aktualisiere() {
@@ -887,12 +894,17 @@
       if (g === undefined || g !== eingabe.value) { ergebnis.hidden = true; return; }
       var e = bewertung.bewerteFeld(feld, eingabe.value, { arbeitsform: dok.progress.ui.arbeitsform || "allein" });
       ergebnis.hidden = false;
-      ergebnis.appendChild(el("p", null, "Antwort prüfen: " + e.symbol + " " + e.titel));
-      ergebnis.appendChild(el("p", null, "Die Prüfung kontrolliert, ob wichtige Angaben im Text stehen. Das ist noch keine vollständige fachliche Bewertung."));
+      ergebnis.appendChild(el("p", null, "Antwort prüfen: " + e.symbol + " " + formaleBezeichnung(e.status)));
+      ergebnis.appendChild(el("p", null, "Das ist eine formale Prüfung: Sie sucht wichtige Angaben im Text. Das ist noch keine fachliche Bewertung und kein Lernerfolg."));
       if (e.hinweis) ergebnis.appendChild(el("p", null, e.hinweis));
       if (!eingabe.value.trim() && !e.nichtAnwendbar) ergebnis.appendChild(el("p", null, "Noch keine Antwort. Das ist offen und nicht falsch."));
       var ul = el("ul", "cr-liste");
-      e.elemente.forEach(function (x) { ul.appendChild(el("li", null, (x.belegt ? "✓ " : "○ ") + x.label + (x.belegt ? " (erkannt: „" + x.fundstelle + "“)" : " – noch nicht erkennbar"))); });
+      e.elemente.forEach(function (x) {
+        var zeile = x.belegt
+          ? "Im Text erkannt: " + x.label + " (automatisch gefundenes Textstück: „" + x.fundstelle + "“)"
+          : "Im Text noch nicht erkannt: " + x.label;
+        ul.appendChild(el("li", null, zeile));
+      });
       ergebnis.appendChild(ul);
       ergebnis.appendChild(el("p", "cr-hinweis-klein", "Erkannte Schlüsselwörter sind kein Lernerfolg. Das ist keine fachliche Bewertung."));
     }
@@ -964,6 +976,7 @@
     var istProfil = produkt.id === "p1";
     links.appendChild(el("h2", null, istProfil ? "Lerne deinen Ausbildungsbetrieb kennen" : produkt.titel));
     links.appendChild(el("p", "cr-lese", istProfil ? "Du sollst ein kurzes Betriebsprofil der Nordlicht Service GmbH erstellen. Nutze dafür die Informationen aus der Fallmappe." : produkt.auftrag));
+    links.appendChild(el("p", "cr-lese", "Jede geforderte Angabe braucht eine passende Fundstelle aus der Fallmappe. Schreibe die Fundstelle mit in das Antwortfeld, zum Beispiel „Fundstelle: D1“."));
     var auftrag = el("div", "cr-auftrag");
     auftrag.appendChild(el("h3", null, "Deine Aufgabe"));
     auftrag.appendChild(el("p", "cr-lese", istProfil ? "Beschreibe die folgenden Punkte in eigenen Worten. Jede Teilaufgabe hat einen eigenen Antwortbereich." : "Bearbeite die Teilaufgaben in eigenen Worten."));
@@ -1013,9 +1026,13 @@
     gesamtKnopf.addEventListener("click", function () {
       var e = bewertung.bewerteProdukt(produkt, dok.progress.drafts, { arbeitsform: dok.progress.ui.arbeitsform || "allein" });
       gesamt.replaceChildren();
-      gesamt.appendChild(el("p", null, "Alle Antworten prüfen: " + e.titel));
-      gesamt.appendChild(el("p", null, "Die Prüfung kontrolliert wichtige Angaben. Sie ersetzt keine fachliche Bewertung."));
-      e.felder.forEach(function (f) { gesamt.appendChild(el("p", null, f.ergebnis.symbol + " " + f.ergebnis.titel + ": " + f.kriterium)); });
+      gesamt.appendChild(el("p", null, "Alle Antworten prüfen: " + formaleBezeichnung(e.gesamt)));
+      gesamt.appendChild(el("p", null, "Die formale Prüfung sucht Angaben im Text. Sie ersetzt keine fachliche Bewertung und zählt nicht als Lernerfolg."));
+      var teilnamen = {};
+      produkt.felder.forEach(function (fd, i) { teilnamen[fd.id] = (i + 1) + ". " + fd.label; });
+      e.felder.forEach(function (f) {
+        gesamt.appendChild(el("p", null, f.ergebnis.symbol + " " + formaleBezeichnung(f.ergebnis.status) + ": " + (teilnamen[f.id] || "Teilaufgabe")));
+      });
       gesamt.appendChild(el("p", "cr-hinweis-klein", "Erkannte Schlüsselwörter sind kein Lernerfolg."));
       gesamt.hidden = false;
       versuch(produkt.id, "composite", "lf01-beleg", e.titel, JSON.parse(JSON.stringify(dok.progress.drafts)));
@@ -1326,7 +1343,9 @@
     einklappen(!!dok.progress.ui.navCollapsed);
     var lernstart = "";
     try { lernstart = new URLSearchParams(window.location.search).get("lernstart") || ""; } catch (e) { lernstart = ""; }
-    if (lernstart === "e1") {
+    if (lernstart === "e1-verstaendnis") {
+      ansicht = { tab: "year", yearId: eid("year", "1"), fieldId: eid("field", "lf01"), lessonId: eid("lesson", "e1"), sectionId: eid("section", "e1-verstaendnis") };
+    } else if (lernstart === "e1") {
       var startAbschnitt = eid("section", "e1-orientierung");
       if (pos && pos.lessonId === eid("lesson", "e1") && pos.sectionId && nach(pos.sectionId)) startAbschnitt = pos.sectionId;
       ansicht = { tab: "year", yearId: eid("year", "1"), fieldId: eid("field", "lf01"), lessonId: eid("lesson", "e1"), sectionId: startAbschnitt };

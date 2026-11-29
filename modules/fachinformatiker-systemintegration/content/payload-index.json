@@ -15,18 +15,18 @@
     },
     {
       "path": "web/index.html",
-      "sha256": "31e9440268503e0b74cbb1cf043e37170f78401c73076e219cb48cc1942a53b1",
-      "size": 5032
+      "sha256": "f8715b959b72578f5b8fef7bf201f0bd8fc15afbf6a82956c8228eab3bc2f202",
+      "size": 5084
     },
     {
       "path": "web/js/app.js",
-      "sha256": "f6799c255434260ae09f696376b764b83677b2036f09dbb49e1e079545e33727",
-      "size": 64975
+      "sha256": "27ec9ad06f50bcd0d4b3dbdea89dc39352f23a167f39faf9e3fcf8c87b5405a7",
+      "size": 66217
     },
     {
       "path": "web/js/bewertung.js",
-      "sha256": "2f6f737cff05ab34afeef5e740a7c45e2d87a0fe88db8b20967d9c87fa310994",
-      "size": 10099
+      "sha256": "d9d584d2a92a7ee264688a5c91b7ce6383ee5cd2ab0c3c131d78272ae2f14ef3",
+      "size": 11096
     },
     {
       "path": "web/js/classroom-speicher.js",
@@ -35,8 +35,8 @@
     },
     {
       "path": "web/js/daten.js",
-      "sha256": "3f189d2967fad83a60f757b259a031b963728fe7f27f8f9956b4439556ff5bc2",
-      "size": 60925
+      "sha256": "023cec310880097933015da6cce6eea7202f147dc6631880118e64bb5594f7b1",
+      "size": 60996
     },
     {
       "path": "web/js/katalog.js",

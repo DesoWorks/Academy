@@ -175,7 +175,8 @@
         frameUrl.searchParams.set("academy-leading", reading.leading);
         frameUrl.searchParams.set("academy-font", reading.font);
         try {
-          if (new URLSearchParams(window.location.search).get("lernstart") === "e1") frameUrl.searchParams.set("lernstart", "e1");
+          var lernstart = new URLSearchParams(window.location.search).get("lernstart");
+          if (lernstart === "e1" || lernstart === "e1-verstaendnis") frameUrl.searchParams.set("lernstart", lernstart);
         } catch (lernstartFehler) { /* ohne Parameter bleibt die Übersicht */ }
         frame.src = frameUrl.href;
         inhalt.appendChild(frame);

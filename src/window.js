@@ -121,7 +121,7 @@ function createWindow() {
     menu.popup({ window: win });
   });
   const start = process.env.ACADEMY_START_URL;
-  const safeStart = start && /^academy:\/\/app\/[A-Za-z0-9./_-]+(\?lernstart=e1)?(#[A-Za-z0-9._-]+)?$/.test(start) ? start : START_URL;
+  const safeStart = start && /^academy:\/\/app\/[A-Za-z0-9./_-]+(\?lernstart=(?:e1-verstaendnis|e1))?(#[A-Za-z0-9._-]+)?$/.test(start) ? start : START_URL;
   win.loadURL(safeStart);
   return win;
 }

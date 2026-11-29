@@ -60,7 +60,7 @@ function main(argv, env) {
     ACADEMY_APP_USER_MODEL_ID: MODEL_ID,
     ACADEMY_WINDOW_TITLE: TITEL + " – " + kurz,
     ACADEMY_DEV_STAND: "DEV LEARNING FLOW " + kurz,
-    ACADEMY_START_URL: "academy://app/module.html?lernstart=e1#desoworks.fachinformatiker-systemintegration",
+    ACADEMY_START_URL: "academy://app/module.html?lernstart=e1-verstaendnis#desoworks.fachinformatiker-systemintegration",
     ACADEMY_WINDOW_X: env.ACADEMY_WINDOW_X || "96",
     ACADEMY_WINDOW_Y: env.ACADEMY_WINDOW_Y || "56"
   });

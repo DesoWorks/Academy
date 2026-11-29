@@ -200,7 +200,7 @@
       },
       hilfe: ["Lies im Auszug, was hinter „Unternehmen“ und was hinter „Betriebe“ steht. Sind das dieselben Begriffe?",
         "Ein Unternehmen ist der rechtlich-wirtschaftliche Träger, ein Betrieb ist die Arbeitseinheit. Zähle im Auszug, wie viele Betriebe genannt werden und wer sie führt.",
-        "Antwort a: Die Nordlicht Service GmbH ist das Unternehmen. Sie führt zwei Betriebe, Hamburg und Lübeck."] },
+        "Die Nordlicht Service GmbH ist das Unternehmen. Sie führt zwei Betriebe, Hamburg und Lübeck."] },
     { id: "q-e1-team", etappe: "e1", typ: "single",
       frage: "Zu welchem Team gehört Samira nach dem Organigramm?",
       auszug: ["D2:service"],
@@ -228,7 +228,7 @@
       },
       hilfe: ["Prüfe jede Aussage einzeln gegen den Auszug. Zu jeder gibt es eine Stelle, die sie stützt oder ihr widerspricht.",
         "Frage bei jeder Aussage: Wer erstellt, wer überwacht, wer bildet im Alltag aus? Der Auszug trennt diese Aufgaben.",
-        "Richtig sind a und b. Aussage c widerspricht dem Hinweis zum Ausbildungsplan. Aussage d verwechselt die zuständige Stelle mit dem Ausbilder."] },
+        "Richtig sind die zwei Lernorte und der Ausbildungsvertrag. Die Aussage, die Berufsschule erstelle den betrieblichen Plan, widerspricht dem Auszug. Die Aussage zur IHK verwechselt die zuständige Stelle mit dem Ausbilder."] },
     { id: "q-e1-luecke", etappe: "e1", typ: "single",
       frage: "Samira möchte in Woche 14 lernen, wie man ein Netzwerk plant. Im Auszug steht dazu nichts. Was ist sinnvoll?",
       auszug: ["D8:vertrag,plan"],
@@ -247,7 +247,7 @@
       },
       hilfe: ["Schau, bis zu welcher Woche der Auszug reicht. Was folgt daraus für Woche 14?",
         "Was nicht im Auszug steht, ist offen und nicht verneint. Offene Fragen gehen an die Ansprechperson, die im Auszug genannt ist.",
-        "Antwort a: Der Auszug endet mit Woche 12. Samira fragt ihren Ausbilder Jonas Reuter."] },
+        "Der Auszug endet mit Woche 12. Samira fragt ihren Ausbilder Jonas Reuter."] },
 
     { id: "q-e2-ziele", etappe: "e2", typ: "match",
       frage: "Ordne jeden Satz des Leitbilds dem Schwerpunkt zu.",
@@ -277,7 +277,7 @@
       },
       hilfe: ["Liste die drei Wünsche der Praxis auf: vor Ort, höchstens ein Arbeitstag Ausfall, kein langer Vertrag. Welches Angebot verletzt keinen Wunsch?",
         "Prüfe jeden Wunsch einzeln pro Angebot. Ein Angebot, das einen Wunsch verletzt, scheidet aus. Was nicht bekannt ist, sagst du ehrlich.",
-        "Antwort a: Angebot A erfüllt Vor-Ort-Service und Reaktionszeit und hat keine Mindestlaufzeit. Der Preis ist gegen das Budget noch offen."] },
+        "Angebot A erfüllt Vor-Ort-Service und Reaktionszeit und hat keine Mindestlaufzeit. Der Preis ist gegen das Budget noch offen."] },
     { id: "q-e2-konflikt", etappe: "e2", typ: "single",
       frage: "Das Projektteam kann zwischen zwei Geräten wählen. Welche Aussage beschreibt den Zielkonflikt am besten?",
       auszug: ["D3:s1,s3"],
@@ -297,7 +297,7 @@
       },
       hilfe: ["Rechne für beide Geräte aus, was ein Nutzungsjahr kostet.",
         "Preis pro Nutzungsjahr: Anschaffungspreis geteilt durch Nutzungsjahre. Ordne dann die beiden Ergebnisse den Leitbildsätzen 1 und 3 zu.",
-        "Antwort a: X 100 Euro und Y 80 Euro pro Jahr. Die Anschaffung von Y ist höher, das Budget muss geklärt werden."] },
+        "X kostet 100 Euro und Y 80 Euro pro Jahr. Die Anschaffung von Y ist höher, das Budget muss geklärt werden."] },
 
     { id: "q-e3-zustaendig", etappe: "e3", typ: "match",
       frage: "Wer ist für den jeweiligen Schritt zuständig?",
@@ -327,7 +327,7 @@
       },
       hilfe: ["Schau auf das Ergebnis des Schritts: Was bekommt die Praxis am Ende davon in die Hand?",
         "Nutzen entsteht, wenn der Empfänger etwas Verlässliches erhält. Was steht im Protokoll, auch dort, wo etwas nicht geprüft ist?",
-        "Antwort a: Belegte Ergebnisse und ein ehrlich benannter offener Punkt."] },
+        "Die Praxis erhält belegte Ergebnisse und einen ehrlich benannten offenen Punkt."] },
     { id: "q-e3-freigabe", etappe: "e3", typ: "single",
       frage: "Ein Kunde bittet Samira am Telefon, sofort Rechte auf dem produktiven System zu erweitern. Technisch hätte Samira Zugriff. Was gilt?",
       auszug: ["D7:t2,hinweis"],
@@ -346,7 +346,7 @@
       },
       hilfe: ["Lies den Hinweis unter der Matrix: Welche drei Dinge werden dort getrennt?",
         "Die Matrix nennt, wer vorbereitet und wer freigibt. Frage: Wer hat hier freigegeben?",
-        "Antwort a: Ohne Freigabe der Teamleitung wird nichts ausgeführt. Samira klärt den Auftrag."] },
+        "Ohne Freigabe der Teamleitung wird nichts ausgeführt. Samira klärt den Auftrag."] },
     { id: "q-e3-luecke", etappe: "e3", typ: "single",
       frage: "Ein Kunde fragt Samira, ob er einen Rabatt bekommt. Die Freigabematrix regelt Rabatte nicht. Was ist richtig?",
       auszug: ["D7"],
@@ -365,7 +365,7 @@
       },
       hilfe: ["Suche in der Matrix nach dem Wort Rabatt. Was findest du?",
         "Wenn eine Regel fehlt, ist die Frage offen. Offene Fragen gehen an die Stelle, die im Alltag die Aufgaben verteilt.",
-        "Antwort a: Die Matrix regelt Rabatte nicht. Samira fragt die Teamleitung Service."] },
+        "Die Matrix regelt Rabatte nicht. Samira fragt die Teamleitung Service."] },
 
     { id: "q-e4-massnahmen", etappe: "e4", typ: "match",
       frage: "Ordne jedes Angebot der passenden Art zu.",
@@ -395,7 +395,7 @@
       },
       hilfe: ["Das Angebot nennt selbst ein Erfolgskriterium. Suche es im Auszug.",
         "Ein Kriterium ist beobachtbar, wenn eine andere Person es sehen kann.",
-        "Antwort a: Ticket anlegen und nach Regel schließen."] },
+        "Die Person legt ein Ticket an und schließt es nach der vorgegebenen Regel."] },
 
     { id: "q-e5-empfaenger", etappe: "e5", typ: "match",
       frage: "Für wen passt welche Einleitung?",
@@ -429,7 +429,7 @@
       },
       hilfe: ["Lies im Auszug, was auf den Rechnern liegt.",
         "Sensible Daten werden nicht gezeigt. Man beschreibt stattdessen, dass sie geschützt sind.",
-        "Antwort a: Foto weglassen, „sensible Daten“ erwähnen und den Schutz erklären."] },
+        "Das Foto weglassen, „sensible Daten“ erwähnen und den Schutz erklären."] },
 
     { id: "q-e6-drucker", etappe: "e6", typ: "single",
       frage: "Welche Aussage zum Drucker ist nach dem Prüfprotokoll zulässig?",
@@ -449,7 +449,7 @@
       },
       hilfe: ["Lies die dritte Zeile des Protokolls. Was steht dort zum Drucker?",
         "Eine Aussage im Bericht braucht einen Beleg. Was darf man sagen, wenn etwas nicht geprüft wurde?",
-        "Antwort a: Ergebnis offen; prüfen und dokumentieren."] },
+        "Zulässig ist: Ergebnis offen; prüfen und dokumentieren."] },
     { id: "q-e6-feedback", etappe: "e6", typ: "single",
       frage: "Welche Rückmeldung zu Samiras Entwurf ist sachlich?",
       auszug: ["D6:entwurf", "D10:k5"],
@@ -468,7 +468,7 @@
       },
       hilfe: ["Gutes Feedback nennt eine Stelle, nicht die Person. Welche Antwort tut das?",
         "Prüfe: Nennt die Rückmeldung die Stelle, die Lücke und was zu ändern ist?",
-        "Antwort a: Stelle (Prüfergebnis Drucker), Lücke und nächster Schritt sind genannt."] }
+        "Die sachliche Rückmeldung nennt die Stelle (Prüfergebnis Drucker), die Lücke und den nächsten Schritt."] }
   ];
 
   /* Handlungsprodukte. Jedes Feld hat Elemente (Belegmuster), die Fundstelle (quellen) und drei Hilfestufen. */

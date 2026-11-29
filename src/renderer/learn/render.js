@@ -2,6 +2,7 @@
   "use strict";
 
   var learn = globalThis.AcademyLearn;
+  var reihenfolge = globalThis.AcademyLearnOrder;
 
   function text(node, value) {
     node.textContent = value == null ? "" : String(value);
@@ -120,6 +121,30 @@
     return node.value;
   }
 
+  function mischt(spec) {
+    return !spec.orderFixed && (spec.type === "single" || spec.type === "multi") && !!reihenfolge;
+  }
+
+  /* Sichtbare Optionen einer Runde. forceNew nur für den ausdrücklichen Rundenstart.
+     Zurücksetzen der Eingabe ruft das nicht auf. Bestehende Aufgaben ohne Ordnung behalten die Datenreihenfolge. */
+  function sichtbareOptionen(spec, store, forceNew) {
+    if (!mischt(spec) || !store) return spec.options || [];
+    store.orders = store.orders || {};
+    var ids = (spec.options || []).map(function (option) { return option.id; });
+    var stored = store.orders[spec.id];
+    var existing = store.tasks && store.tasks[spec.id];
+    var meta = reihenfolge.reihenfolge(ids, stored, {
+      preserveCanonical: !!(existing && !stored),
+      forceNew: !!forceNew,
+      random: spec.random
+    });
+    if (meta.created || forceNew) {
+      store.orders[spec.id] = { round: meta.round, order: meta.order.slice() };
+      if (typeof store.save === "function") store.save(store);
+    }
+    return reihenfolge.wendeAn(spec.options, store.orders[spec.id].order);
+  }
+
   function mount(host, spec, store) {
     var task = learn.createTask(spec.type, spec.id);
     if (spec.type === "composite") {
@@ -150,17 +175,23 @@
     result.hidden = true;
     host.appendChild(result);
     var actions = el("div", "dw-actions");
-    var checkButton = el("button");
+    var checkButton = el("button", "dw-pruefen");
     checkButton.type = "button";
     text(checkButton, "Antworten prüfen");
     var resetButton = el("button");
     resetButton.type = "button";
     text(resetButton, "Antworten zurücksetzen");
+    resetButton.title = "Löscht nur die aktuelle Eingabe. Die Antwortreihenfolge bleibt. Das ist keine neue Aufgabenrunde.";
+    var roundButton = el("button");
+    roundButton.type = "button";
+    text(roundButton, "Neue Aufgabenrunde");
+    roundButton.title = "Mischt die Antworten neu. Bisherige Versuche bleiben gespeichert.";
     var hintButton = el("button");
     hintButton.type = "button";
     text(hintButton, "Hinweis");
     actions.appendChild(checkButton);
     actions.appendChild(resetButton);
+    if (mischt(spec)) actions.appendChild(roundButton);
     if (spec.hint) actions.appendChild(hintButton);
     host.appendChild(actions);
     var hint = el("p", "dw-hint");
@@ -237,8 +268,17 @@
       restore(part, box);
     }
 
-    if (spec.type === "composite") (spec.parts || []).forEach(function (part) { bindPart(part, fields); });
-    else bindPart(spec, fields);
+    function zeichneFelder(forceNew) {
+      fields.replaceChildren();
+      if (spec.type === "composite") {
+        (spec.parts || []).forEach(function (part) { bindPart(part, fields); });
+        return;
+      }
+      var teil = Object.assign({}, spec, { options: sichtbareOptionen(spec, store, forceNew) });
+      bindPart(teil, fields);
+    }
+
+    zeichneFelder(false);
     show();
 
     checkButton.addEventListener("click", function () {
@@ -260,10 +300,13 @@
           return { id: part.id, type: part.type, value: learn.createTask(part.type).value };
         });
       }
-      host.querySelectorAll("input, textarea, select").forEach(function (node) {
-        if (node.type === "checkbox" || node.type === "radio") node.checked = false;
-        else node.value = "";
-      });
+      zeichneFelder(false);
+      show();
+      persist();
+    });
+    roundButton.addEventListener("click", function () {
+      task = learn.reset(task);
+      zeichneFelder(true);
       show();
       persist();
     });

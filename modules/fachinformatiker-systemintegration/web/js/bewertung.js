@@ -66,8 +66,21 @@
       var notizen = gewaehlt.filter(function (id) { return frage.richtig.indexOf(id) === -1; })
         .map(function (id) { return (frage.falsch && frage.falsch[id]) || ""; }).filter(Boolean);
       var fehlt = frage.richtig.length - treffer;
-      var zusatz = fehlt > 0 ? " Es fehlt mindestens eine zutreffende Aussage." : "";
-      var rueck = (notizen.join(" ") + zusatz).trim() || "Prüfe jede Aussage einzeln gegen den Auszug.";
+      var lage;
+      if (treffer > 0 && fehlt > 0 && daneben === 0) {
+        lage = treffer === 1
+          ? "Du hast eine richtige Aussage ausgewählt. Deine Auswahl ist noch nicht vollständig. Überprüfe die übrigen Aussagen erneut."
+          : "Du hast richtige Aussagen ausgewählt. Deine Auswahl ist noch nicht vollständig. Überprüfe die übrigen Aussagen erneut.";
+      } else if (treffer > 0 && daneben > 0 && fehlt > 0) {
+        lage = "Ein Teil deiner Auswahl passt. Es sind auch Aussagen dabei, die nicht passen. Die Auswahl ist noch nicht vollständig. Überprüfe die übrigen Aussagen erneut.";
+      } else if (treffer > 0 && daneben > 0) {
+        lage = "Die passenden Aussagen sind dabei. Es sind zusätzlich Aussagen ausgewählt, die nicht passen.";
+      } else if (treffer === 0) {
+        lage = "Keine der ausgewählten Aussagen passt. Überprüfe die übrigen Aussagen erneut.";
+      } else {
+        lage = "Prüfe jede Aussage einzeln gegen den Auszug.";
+      }
+      var rueck = (lage + (notizen.length ? " " + notizen.join(" ") : "")).trim();
       if (treffer > 0 && daneben < treffer) return { verdict: "teilweise", rueckmeldung: rueck };
       return { verdict: "falsch", rueckmeldung: rueck };
     }
@@ -177,8 +190,9 @@
     return { felder: felder, gesamt: gesamt, titel: BELEG[gesamt].titel };
   }
 
-  /* Nach der Prüfung: jede Mehrfachauswahl einzeln, nicht die ganze Frage in einer Farbe.
-     Lagen: richtig-gewaehlt, falsch-gewaehlt, fehlend, neutral. */
+  /* Nach der Prüfung nur für gewählte Aussagen. Nicht gewählte bleiben neutral.
+     Fehlende richtige und nicht gewählte falsche Aussagen werden nicht einzeln markiert.
+     Die Musterlösung bleibt der Weg zur vollständigen Lösung. Urteil richtig/teilweise/falsch ändert sich hier nicht. */
   function optionenUrteil(frage, antwort) {
     if (!frage || frage.typ !== "multi") return [];
     var gewaehlt = Array.isArray(antwort) ? antwort.slice() : [];
@@ -186,8 +200,7 @@
       var id = opt[0];
       var soll = (frage.richtig || []).indexOf(id) !== -1;
       var ist = gewaehlt.indexOf(id) !== -1;
-      var lage = soll && ist ? "richtig-gewaehlt"
-        : (!soll && ist ? "falsch-gewaehlt" : (soll && !ist ? "fehlend" : "neutral"));
+      var lage = ist && soll ? "richtig-gewaehlt" : (ist && !soll ? "falsch-gewaehlt" : "neutral");
       return { id: id, label: opt[1], lage: lage };
     });
   }

@@ -205,7 +205,7 @@ test("Widersprüchliche Schlüsselwörter sind keine fachliche Belegprüfung", (
   assert.match(e.hinweis, /nicht belegt|Druckertest/);
   const frage = daten.FRAGEN.find((q) => q.id === "q-e1-ausbildung");
   const lagen = bewertung.optionenUrteil(frage, ["a", "c"]);
-  assert.deepEqual(lagen.map((o) => o.lage), ["richtig-gewaehlt", "fehlend", "falsch-gewaehlt", "neutral"]);
+  assert.deepEqual(lagen.map((o) => o.lage), ["richtig-gewaehlt", "neutral", "falsch-gewaehlt", "neutral"]);
 });
 
 test("Fehlerberichte überstehen das Neuladen und liegen nicht in den Versuchen", async () => {
