@@ -287,7 +287,7 @@ body.cr {
 .cr .cr-schritt[data-stand="gesehen"] .cr-schritt-kreis { border-style: solid; }
 .cr .cr-schritt[data-stand="bearbeitet"] .cr-schritt-kreis { border-style: double; border-width: 3px; }
 .cr .cr-schritt[data-stand="bestanden"] .cr-schritt-status { font-weight: 700; }
-.cr-schritt-name, .cr-schritt-status { display: block; max-width: 100%; overflow-wrap: anywhere; font-size: var(--dw-text-sm, .85rem); font-weight: 600; line-height: 1.2; }
+.cr-schritt-name, .cr-schritt-status { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .78rem; font-weight: 600; line-height: 1.2; }
 .cr-schritt-status { font-weight: 500; color: var(--farbe-text-leise, #c4b8bd); }
 .cr-schritt-kompakt { display: none; width: 100%; max-width: 100%; margin-top: var(--dw-space-2, 8px); min-height: 2.75rem; }
 @media (max-width: 42rem) {
