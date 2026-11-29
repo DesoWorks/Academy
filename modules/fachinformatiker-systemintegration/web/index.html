@@ -26,10 +26,15 @@
       <div class="cr-inhalt" id="inhalt"></div>
     </main>
     <aside class="cr-dock" aria-label="Schwebende Hilfen">
-      <button type="button" id="helfer" class="cr-rund cr-rund-helfer" disabled aria-describedby="helferhinweis" title="Der Hilfslehrer ist noch nicht angebunden. Es wird nichts gesendet.">
-        <svg class="cr-icon cr-icon-gross" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path d="M16 5v4m-3-4h6M5 15H3m26 0h-2"/><rect x="6" y="10" width="20" height="16" rx="4"/><path d="M11 16h2m6 0h2m-9 5h8"/></svg>
-        <span class="cr-rund-badge" aria-hidden="true">aus</span>
-        <span class="cr-sr">Frag den Hilfslehrer (nicht angebunden)</span>
+      <button type="button" id="helfer" class="cr-rund cr-rund-helfer" data-zustand="schlafend" disabled aria-describedby="helferhinweis" title="Der Hilfslehrer schläft. Noch nicht angebunden. Es wird nichts gesendet.">
+        <svg class="cr-helfer-gesicht" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 5v8M26 5h12"/>
+          <circle cx="32" cy="36" r="18"/>
+          <path d="M22 33c1.8-2.4 4.6-2.4 6.4 0M35.6 33c1.8-2.4 4.6-2.4 6.4 0"/>
+          <path d="M26 44h12"/>
+          <path class="cr-helfer-zz" d="M46 8h8l-8 8h8M56 4h5l-5 5h5"/>
+        </svg>
+        <span class="cr-sr">Hilfslehrer, schlafend, nicht angebunden</span>
         <span class="cr-sr" id="helferhinweis">Der Hilfslehrer schläft: noch nicht angebunden, es wird nichts gesendet.</span>
       </button>
       <button type="button" id="nachoben" class="cr-rund cr-rund-oben" aria-label="Zurück zum Seitenanfang" title="Zurück nach oben">

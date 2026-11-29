@@ -193,25 +193,25 @@
 
 /* academy.accent. Nur Akzentfarben. Kontrast ignoriert den Zusatz. Vertrag 1 bleibt. */
 :root[data-academy-accent="industrial-dark"]:not([data-academy-theme="kontrast"]) {
-  --dw-accent: #e1a15a; --dw-accent-hover: #f0c48a; --dw-focus: #f6d7a8; --dw-on-accent: #1a1208; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+  --dw-accent: #e1a15a; --dw-accent-hover: #f0c48a; --dw-focus: #f6d7a8; --dw-on-accent: #1a1208; --farbe-akzent: var(--dw-accent); --farbe-akzent-dunkel: color-mix(in srgb, var(--dw-accent) 72%, #000); --farbe-aktiv-tekst: var(--dw-on-accent); --farbe-fokus: var(--dw-focus);
 }
 :root[data-academy-accent="steel-blue"]:not([data-academy-theme="kontrast"]) {
-  --dw-accent: #7eb0c9; --dw-accent-hover: #a9d0e2; --dw-focus: #d5e8f2; --dw-on-accent: #07141a; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+  --dw-accent: #7eb0c9; --dw-accent-hover: #a9d0e2; --dw-focus: #d5e8f2; --dw-on-accent: #07141a; --farbe-akzent: var(--dw-accent); --farbe-akzent-dunkel: color-mix(in srgb, var(--dw-accent) 72%, #000); --farbe-aktiv-tekst: var(--dw-on-accent); --farbe-fokus: var(--dw-focus);
 }
 :root[data-academy-accent="forest-green"]:not([data-academy-theme="kontrast"]) {
-  --dw-accent: #7d9a62; --dw-accent-hover: #a8c48a; --dw-focus: #d5e4c4; --dw-on-accent: #10160c; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+  --dw-accent: #7d9a62; --dw-accent-hover: #a8c48a; --dw-focus: #d5e4c4; --dw-on-accent: #10160c; --farbe-akzent: var(--dw-accent); --farbe-akzent-dunkel: color-mix(in srgb, var(--dw-accent) 72%, #000); --farbe-aktiv-tekst: var(--dw-on-accent); --farbe-fokus: var(--dw-focus);
 }
 :root[data-academy-accent="champagne-sand"]:not([data-academy-theme="kontrast"]) {
-  --dw-accent: #c6a37a; --dw-accent-hover: #e0c7a4; --dw-focus: #f3e6d4; --dw-on-accent: #1c140c; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+  --dw-accent: #c6a37a; --dw-accent-hover: #e0c7a4; --dw-focus: #f3e6d4; --dw-on-accent: #1c140c; --farbe-akzent: var(--dw-accent); --farbe-akzent-dunkel: color-mix(in srgb, var(--dw-accent) 72%, #000); --farbe-aktiv-tekst: var(--dw-on-accent); --farbe-fokus: var(--dw-focus);
 }
 :root[data-academy-accent="bordeaux-pearl"]:not([data-academy-theme="kontrast"]) {
-  --dw-accent: #c46b7a; --dw-accent-hover: #e09aa6; --dw-focus: #f3d0d6; --dw-on-accent: #1a0c10; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+  --dw-accent: #c46b7a; --dw-accent-hover: #e09aa6; --dw-focus: #f3d0d6; --dw-on-accent: #1a0c10; --farbe-akzent: var(--dw-accent); --farbe-akzent-dunkel: color-mix(in srgb, var(--dw-accent) 72%, #000); --farbe-aktiv-tekst: var(--dw-on-accent); --farbe-fokus: var(--dw-focus);
 }
 :root[data-academy-accent="comic-breeze"]:not([data-academy-theme="kontrast"]) {
-  --dw-accent: #5ebeb0; --dw-accent-hover: #8ed9ce; --dw-focus: #d4f3ee; --dw-on-accent: #06201c; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+  --dw-accent: #5ebeb0; --dw-accent-hover: #8ed9ce; --dw-focus: #d4f3ee; --dw-on-accent: #06201c; --farbe-akzent: var(--dw-accent); --farbe-akzent-dunkel: color-mix(in srgb, var(--dw-accent) 72%, #000); --farbe-aktiv-tekst: var(--dw-on-accent); --farbe-fokus: var(--dw-focus);
 }
 :root[data-academy-accent="retro"]:not([data-academy-theme="kontrast"]) {
-  --dw-accent: #e07a3d; --dw-accent-hover: #f0a36a; --dw-focus: #f8d2b4; --dw-on-accent: #1a0e08; --farbe-akzent: var(--dw-accent); --farbe-fokus: var(--dw-focus);
+  --dw-accent: #e07a3d; --dw-accent-hover: #f0a36a; --dw-focus: #f8d2b4; --dw-on-accent: #1a0e08; --farbe-akzent: var(--dw-accent); --farbe-akzent-dunkel: color-mix(in srgb, var(--dw-accent) 72%, #000); --farbe-aktiv-tekst: var(--dw-on-accent); --farbe-fokus: var(--dw-focus);
 }
 
 :root[data-academy-scale="125"] { font-size: 125%; }

@@ -112,13 +112,14 @@ test("Katalog führt das neue Modul zusätzlich, die vorhandenen Einträge bleib
   assert.equal(alt.localPackage, "modules/it-systemintegration");
 });
 
-test("Altmodul und Beispielmodul bleiben unberührt; nur die freigegebene Fusionsausnahme liegt in Werkstatt und Core", () => {
+test("Altmodul und Beispielmodul bleiben unberührt; Learning Flow darf nur Hilfslehrer, Tokens und den Vorschau-Start anfassen", () => {
   const status = execFileSync("git", ["status", "--porcelain", "--", "modules/it-systemintegration", "modules/wissen-weitergeben", "internal", "src", "package.json"], { cwd: ROOT, encoding: "utf8" });
   const erlaubt = new Set([
-    "M internal/referenzwerkstatt/werkstatt.js",
-    "M src/main.js",
-    "?? internal/referenzwerkstatt/hilfslehrer.css",
-    "?? internal/referenzwerkstatt/hilfslehrer.html"
+    "M internal/referenzwerkstatt/hilfslehrer.css",
+    "M internal/referenzwerkstatt/hilfslehrer.html",
+    "M src/renderer/design-tokens.css",
+    "M src/renderer/module.js",
+    "M src/window.js"
   ]);
   const uebrig = status.split(/\r?\n/).map((z) => z.trim()).filter(Boolean).filter((z) => !erlaubt.has(z));
   assert.deepEqual(uebrig, [], "unerwartete Änderungen:\n" + status);

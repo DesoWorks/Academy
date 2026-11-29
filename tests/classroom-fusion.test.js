@@ -18,9 +18,11 @@ test("Kopf ohne #beruf, ohne DW-Marke und ohne JavaScript-Zugriff darauf", () =>
 });
 
 test("Lernbereich zeigt nur das schlafende Hilfslehrer-Gesicht, deaktiviert", () => {
-  assert.ok(html.includes('<path d="M11 16h2m6 0h2m-9 5h8"/>'));
+  assert.ok(html.includes('data-zustand="schlafend"'));
+  assert.ok(html.includes('class="cr-helfer-zz"'));
   assert.match(html, /<button[^>]*id="helfer"[^>]*\sdisabled/);
-  assert.ok(!/<circle cx="12" cy="16"/.test(html));
+  assert.ok(!html.includes("cr-rund-badge"));
+  assert.ok(!/class="hl-auge"|data-zustand="wach"/.test(html));
 });
 
 test("Die fünf Infofelder sind entfernt", () => {

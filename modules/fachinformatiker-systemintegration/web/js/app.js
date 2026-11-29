@@ -84,12 +84,14 @@
 
   /* Nicht verfügbar heißt disabled: weder Maus noch Tastatur lösen aus. Der Grund steht als Text neben der Schaltfläche. */
   function navKnopf(text, offen, grund, onClick, aktiv) {
-    var b = el("button", null, offen ? text : text + " (nicht verfügbar)");
+    var b = el("button", null, text);
     b.type = "button";
     if (aktiv) b.setAttribute("aria-current", "true");
     if (!offen) {
       b.disabled = true;
-      b.title = grund || KAT.GRUND;
+      var grundText = grund || KAT.GRUND;
+      b.title = "Nicht verfügbar. " + grundText;
+      b.appendChild(el("span", "cr-sr", " Nicht verfügbar. " + grundText));
     } else {
       b.addEventListener("click", onClick);
     }
@@ -185,13 +187,18 @@
   }
   function fortschrittKnoten(f) {
     var box = el("div", "cr-fortschrittbox");
-    box.appendChild(el("p", null, fortschrittText(f)));
+    box.appendChild(el("p", null, "Lernfortschritt: " + fortschrittText(f)));
     if (f && f.gesamt > 0) {
-      var p = el("progress", "cr-fortschritt");
-      p.max = f.gesamt;
-      p.value = f.bearbeitet;
-      p.setAttribute("aria-label", fortschrittText(f));
-      box.appendChild(p);
+      var meter = el("div", "cr-balken");
+      meter.setAttribute("role", "meter");
+      meter.setAttribute("aria-valuemin", "0");
+      meter.setAttribute("aria-valuemax", String(f.gesamt));
+      meter.setAttribute("aria-valuenow", String(f.bearbeitet));
+      meter.setAttribute("aria-label", "Lernfortschritt. " + fortschrittText(f) + ". Das ist kein Lernerfolg.");
+      var fill = el("span", "cr-balken-fuellung");
+      fill.style.width = Math.round((100 * f.bearbeitet) / f.gesamt) + "%";
+      meter.appendChild(fill);
+      box.appendChild(meter);
     }
     return box;
   }
@@ -593,7 +600,7 @@
     return n;
   }
   function organigrammSvg(knoten, beschriftung) {
-    var NW = 300, NH = 84, GX = 24, GY = 44, PAD = 16;
+    var NW = 320, NH = 108, GX = 28, GY = 52, PAD = 20;
     var byId = {};
     var alle = knoten.map(function (x) {
       var k = { id: x.id, eltern: x.eltern, titel: x.titel, personen: x.personen || [], kinder: [], tiefe: 0, mitte: 0 };
@@ -626,9 +633,9 @@
       var g = svgEl("g", { "class": "cr-svg-knoten" + (k === wurzel ? " wurzel" : "") });
       var x = xOben(k) - NW / 2, y = yOben(k);
       g.appendChild(svgEl("rect", { "class": "cr-svg-box", x: x, y: y, width: NW, height: NH, rx: 8 }));
-      g.appendChild(svgEl("text", { "class": "cr-svg-titel", x: x + NW / 2, y: y + 28, "text-anchor": "middle" }, k.titel));
+      g.appendChild(svgEl("text", { "class": "cr-svg-titel", x: x + NW / 2, y: y + 34, "text-anchor": "middle" }, k.titel));
       k.personen.slice(0, 2).forEach(function (p, i) {
-        g.appendChild(svgEl("text", { "class": "cr-svg-person", x: x + NW / 2, y: y + 50 + i * 20, "text-anchor": "middle" }, p));
+        g.appendChild(svgEl("text", { "class": "cr-svg-person", x: x + NW / 2, y: y + 58 + i * 22, "text-anchor": "middle" }, p));
       });
       svg.appendChild(g);
     });
@@ -794,6 +801,7 @@
     var block = el("section", "cr-frage");
     block.setAttribute("aria-label", "Verständnisfrage " + nr);
     block.appendChild(el("h3", null, "Verständnisfrage " + nr));
+    block.appendChild(el("p", "cr-hinweis-klein", "Lies die Aussagen und wähle, was zutrifft. Die Prüfung sagt dir danach je Aussage, was passt. Das ist noch keine Besprechung mit der Lehrkraft."));
     frage.auszug.forEach(function (ref) { block.appendChild(auszugKnoten(ref)); });
     if (frage.zusatz) frage.zusatz.forEach(function (t) { block.appendChild(el("p", "cr-erklaerung cr-lese", t)); });
     var host = el("div");
@@ -848,8 +856,13 @@
     var kopf = el("label", "cr-lese", feld.label);
     kopf.setAttribute("for", id);
     wrap.appendChild(kopf);
+    var unterlagen = (feld.quellen || []).map(function (q) {
+      var d = dokument(q);
+      return d ? d.id + " – " + d.titel : q;
+    });
+    if (unterlagen.length) wrap.appendChild(el("p", "cr-hinweis-klein", "Benötigte Unterlage: " + unterlagen.join(", ") + "."));
     var fund = el("div", "cr-zeile");
-    fund.appendChild(el("span", "cr-leise", "Fundstellen in der Fallmappe:"));
+    fund.appendChild(el("span", "cr-leise", "Fallmappe öffnen:"));
     feld.quellen.forEach(function (q) {
       var b = knopf(q, function () { zeigeDok(q, b); });
       b.setAttribute("aria-haspopup", "dialog");
@@ -861,7 +874,8 @@
     eingabe.rows = 5;
     eingabe.value = dok.progress.drafts[feld.id] || "";
     wrap.appendChild(eingabe);
-    var pruefen = knopf("Formale Belegprüfung");
+    var pruefen = knopf("Antwort prüfen");
+    pruefen.title = "Kontrolliert wichtige Angaben im Text. Noch keine vollständige fachliche Bewertung und kein Lernerfolg.";
     wrap.appendChild(pruefen);
     var ergebnis = el("div", "cr-erklaerung cr-lese");
     ergebnis.setAttribute("role", "status");
@@ -873,7 +887,8 @@
       if (g === undefined || g !== eingabe.value) { ergebnis.hidden = true; return; }
       var e = bewertung.bewerteFeld(feld, eingabe.value, { arbeitsform: dok.progress.ui.arbeitsform || "allein" });
       ergebnis.hidden = false;
-      ergebnis.appendChild(el("p", null, "Formale Belegprüfung: " + e.symbol + " " + e.titel));
+      ergebnis.appendChild(el("p", null, "Antwort prüfen: " + e.symbol + " " + e.titel));
+      ergebnis.appendChild(el("p", null, "Die Prüfung kontrolliert, ob wichtige Angaben im Text stehen. Das ist noch keine vollständige fachliche Bewertung."));
       if (e.hinweis) ergebnis.appendChild(el("p", null, e.hinweis));
       if (!eingabe.value.trim() && !e.nichtAnwendbar) ergebnis.appendChild(el("p", null, "Noch keine Antwort. Das ist offen und nicht falsch."));
       var ul = el("ul", "cr-liste");
@@ -946,9 +961,17 @@
     wurzel.appendChild(dlg);
 
     var links = el("section", "cr-arbeit-aufgabe");
-    links.appendChild(el("h2", null, "Auftrag: " + produkt.titel));
-    links.appendChild(el("p", "cr-lese", produkt.auftrag));
-    links.appendChild(el("p", "cr-erklaerung cr-lese", "Die Prüfung ist eine formale Belegprüfung. Sie sucht Belege im Text und bewertet nicht fachlich oder inhaltlich. Erkannte Schlüsselwörter sind kein Lernerfolg. Als Versuch zählt das Gesamtbild unter den Teilaufgaben."));
+    var istProfil = produkt.id === "p1";
+    links.appendChild(el("h2", null, istProfil ? "Lerne deinen Ausbildungsbetrieb kennen" : produkt.titel));
+    links.appendChild(el("p", "cr-lese", istProfil ? "Du sollst ein kurzes Betriebsprofil der Nordlicht Service GmbH erstellen. Nutze dafür die Informationen aus der Fallmappe." : produkt.auftrag));
+    var auftrag = el("div", "cr-auftrag");
+    auftrag.appendChild(el("h3", null, "Deine Aufgabe"));
+    auftrag.appendChild(el("p", "cr-lese", istProfil ? "Beschreibe die folgenden Punkte in eigenen Worten. Jede Teilaufgabe hat einen eigenen Antwortbereich." : "Bearbeite die Teilaufgaben in eigenen Worten."));
+    var punkte = el("ul", "cr-liste");
+    produkt.felder.forEach(function (fd) { punkte.appendChild(el("li", null, fd.label)); });
+    auftrag.appendChild(punkte);
+    links.appendChild(auftrag);
+    links.appendChild(el("p", "cr-hinweis-klein", "Antwort prüfen kontrolliert wichtige Angaben. Das ist noch keine vollständige fachliche Bewertung und zählt nicht als Lernerfolg."));
     if (produkt.arbeitsform) {
       var form = el("div", "cr-zeile");
       [["allein", "Alleinarbeit"], ["team", "Teamarbeit"]].forEach(function (p) {
@@ -982,14 +1005,16 @@
     links.appendChild(teilNav);
     teile.forEach(function (t) { links.appendChild(t); });
 
-    var gesamtKnopf = knopf("Gesamtbild der formalen Belegprüfung");
+    var gesamtKnopf = knopf("Alle Antworten prüfen");
+    gesamtKnopf.title = "Kontrolliert die Teilaufgaben zusammen. Keine fachliche Bewertung und kein Lernerfolg.";
     var gesamt = el("div", "cr-erklaerung cr-lese");
     gesamt.setAttribute("role", "status");
     gesamt.hidden = true;
     gesamtKnopf.addEventListener("click", function () {
       var e = bewertung.bewerteProdukt(produkt, dok.progress.drafts, { arbeitsform: dok.progress.ui.arbeitsform || "allein" });
       gesamt.replaceChildren();
-      gesamt.appendChild(el("p", null, "Gesamtbild der formalen Belegprüfung: " + e.titel));
+      gesamt.appendChild(el("p", null, "Alle Antworten prüfen: " + e.titel));
+      gesamt.appendChild(el("p", null, "Die Prüfung kontrolliert wichtige Angaben. Sie ersetzt keine fachliche Bewertung."));
       e.felder.forEach(function (f) { gesamt.appendChild(el("p", null, f.ergebnis.symbol + " " + f.ergebnis.titel + ": " + f.kriterium)); });
       gesamt.appendChild(el("p", "cr-hinweis-klein", "Erkannte Schlüsselwörter sind kein Lernerfolg."));
       gesamt.hidden = false;
@@ -1020,6 +1045,31 @@
     return f;
   }
 
+
+  /* Besucht, bearbeitet und bestanden bleiben getrennte Zustände. Die Navigation zeigt keinen Etappenabschluss. */
+  function schrittStand(abschnitt) {
+    var gesehen = !!(dok.progress.sectionsSeen && dok.progress.sectionsSeen[abschnitt.id]);
+    var aufgaben = katalog.tasks.filter(function (t) { return t.sectionId === abschnitt.id; });
+    var karte = versuchsKarte();
+    var bearbeitet = aufgaben.some(function (t) {
+      return !!(karte[t.id]) || !!(dok.progress.tasks && dok.progress.tasks[t.id]) || !!(dok.progress.drafts && dok.progress.drafts[t.id]);
+    });
+    if (!bearbeitet && abschnitt.contentRef && abschnitt.contentRef.indexOf("produkt:") !== -1) {
+      var produktId = abschnitt.contentRef.split("produkt:")[1].split(";")[0];
+      var produktStand = (daten.PRODUKTE || []).filter(function (p) { return p.id === produktId; })[0];
+      bearbeitet = !!(produktStand && produktStand.felder.some(function (f) { return !!(dok.progress.drafts && dok.progress.drafts[f.id]); }));
+    }
+    var bestanden = aufgaben.some(function (t) {
+      if (t.taskType === "composite") return false;
+      var a = karte[t.id];
+      return !!(a && a.contentVersion === katalog.contentVersion && urteilKlasse(a.verdict) === "richtig");
+    });
+    if (bestanden) return { key: "bestanden", text: "Aufgabe bestanden" };
+    if (bearbeitet) return { key: "bearbeitet", text: "bearbeitet" };
+    if (gesehen) return { key: "gesehen", text: "gesehen" };
+    return { key: "offen", text: "" };
+  }
+
   function seiteLektion() {
     var f = document.createDocumentFragment();
     var lektion = nach(ansicht.lessonId);
@@ -1041,26 +1091,50 @@
     var schutz = schutzHinweis();
     if (schutz) f.appendChild(schutz);
 
-    /* Kompakter Wegweiser quer über der Lektion, keine Sidebar: wo bin ich, was ist mein Ziel, was tue ich, was brauche ich, was kommt danach. */
     var raster = el("div", "cr-lektion");
-    var weg = el("nav", "cr-weg");
-    weg.setAttribute("aria-label", "Stationen der Lektion");
-    var ol = el("ol", "cr-abschnitte");
+    var weg = el("nav", "cr-weg cr-lernschritte");
+    weg.setAttribute("aria-label", "Lernschritte");
+    weg.appendChild(el("p", "cr-schrittzeile", "Lernschritt " + (idx + 1) + " von " + abschnitte.length));
+    var ol = el("ol", "cr-schrittliste");
     abschnitte.forEach(function (s, i) {
       var li = el("li");
-      var b = knopf((i + 1) + ". " + s.title, function () { gehe({ tab: "year", lessonId: lektion.id, sectionId: s.id }); });
-      if (i === idx) b.setAttribute("aria-current", "true");
+      var b = el("button", "cr-schritt");
+      b.type = "button";
+      var kreis = el("span", "cr-schritt-kreis", String(i + 1));
+      kreis.setAttribute("aria-hidden", "true");
+      var name = el("span", "cr-schritt-name", s.shortTitle || s.title);
+      b.appendChild(kreis);
+      b.appendChild(name);
+      b.setAttribute("aria-label", "Lernschritt " + (i + 1) + ": " + s.title);
+      var stand = schrittStand(s);
+      if (stand.text) {
+        var status = el("span", "cr-schritt-status", stand.text);
+        b.appendChild(status);
+        b.setAttribute("data-stand", stand.key);
+      }
+      if (i === idx) b.setAttribute("aria-current", "step");
+      else b.addEventListener("click", function () { gehe({ tab: "year", lessonId: lektion.id, sectionId: s.id }); });
+      if (i === idx) b.addEventListener("click", function () { scroll.focus(); });
       li.appendChild(b);
       ol.appendChild(li);
     });
-    weg.appendChild(el("p", "cr-schrittzeile", "Lernschritt " + (idx + 1) + " von " + abschnitte.length));
     weg.appendChild(ol);
+    var wahl = el("select", "cr-schritt-kompakt");
+    wahl.setAttribute("aria-label", "Lernschritt wählen");
+    abschnitte.forEach(function (s, i) {
+      var o = el("option", null, (i + 1) + ". " + (s.shortTitle || s.title));
+      o.value = s.id;
+      if (i === idx) o.selected = true;
+      wahl.appendChild(o);
+    });
+    wahl.addEventListener("change", function () { gehe({ tab: "year", lessonId: lektion.id, sectionId: wahl.value }); });
+    weg.appendChild(wahl);
     raster.appendChild(weg);
 
     var haupt = el("div", "cr-lektion-haupt");
     haupt.appendChild(abschnittInhalt(abschnitte[idx]));
     var schritt = el("div", "cr-zeile cr-schritte");
-    [[-1, "Vorheriger Abschnitt"], [1, "Nächster Abschnitt"]].forEach(function (p) {
+    [[-1, "Zurück"], [1, "Weiter"]].forEach(function (p) {
       var ziel = abschnitte[idx + p[0]];
       var b = knopf(p[1], ziel ? function () { gehe({ tab: "year", lessonId: lektion.id, sectionId: ziel.id }); } : null);
       if (!ziel) { b.disabled = true; b.title = p[0] < 0 ? "Das ist der erste Abschnitt." : "Das ist der letzte Abschnitt."; }
@@ -1250,6 +1324,13 @@
       speicher.setzePosition(pos);
     }
     einklappen(!!dok.progress.ui.navCollapsed);
+    var lernstart = "";
+    try { lernstart = new URLSearchParams(window.location.search).get("lernstart") || ""; } catch (e) { lernstart = ""; }
+    if (lernstart === "e1") {
+      var startAbschnitt = eid("section", "e1-orientierung");
+      if (pos && pos.lessonId === eid("lesson", "e1") && pos.sectionId && nach(pos.sectionId)) startAbschnitt = pos.sectionId;
+      ansicht = { tab: "year", yearId: eid("year", "1"), fieldId: eid("field", "lf01"), lessonId: eid("lesson", "e1"), sectionId: startAbschnitt };
+    }
     zeige();
   }).catch(function (fehler) {
     inhalt.appendChild(el("p", "cr-fehler", "Der Lernstand konnte nicht geladen werden: " + (fehler && fehler.message)));

@@ -43,12 +43,12 @@
 
   /* Abschnitte der Referenzlektion e1. contentRef zeigt auf vorhandene Fachdaten, siehe loeseInhalt. */
   var E1_ABSCHNITTE = [
-    { slug: "e1-orientierung", titel: "Orientierung: Ziel und Praxisbeispiel", art: "knowledge", ref: "etappe:e1/ziel;praxis:4", themen: ["unternehmen-betrieb"], komp: ["unternehmen-betrieb-beschreiben"] },
-    { slug: "e1-betrieb", titel: "Unternehmen, Betrieb und Rechtsform", art: "knowledge", ref: "etappe:e1/wissen:0,1;begriffe:0,1,2,3", themen: ["unternehmen-betrieb", "rechtsform"], komp: ["unternehmen-betrieb-beschreiben"] },
-    { slug: "e1-organigramm", titel: "Organigramm lesen", art: "knowledge", ref: "etappe:e1/wissen:2;begriffe:4;diagramm:d2", themen: ["organigramm"], komp: ["unternehmen-betrieb-beschreiben"] },
-    { slug: "e1-ausbildung", titel: "Duale Ausbildung und Ansprechpersonen", art: "knowledge", ref: "etappe:e1/wissen:3;begriffe:5,6,7,8", themen: ["duale-ausbildung"], komp: ["ausbildung-ansprechpersonen"] },
-    { slug: "e1-verstaendnis", titel: "Verständnisfragen", art: "practice", ref: "etappe:e1/fragen", themen: [], komp: [] },
-    { slug: "e1-handlung", titel: "Handlungsprodukt: Betriebsprofil und Ausbildungsrolle", art: "mixed", ref: "etappe:e1/produkt:p1", themen: [], komp: [] }
+    { slug: "e1-orientierung", kurz: "Einstieg", titel: "Orientierung: Ziel und Praxisbeispiel", art: "knowledge", ref: "etappe:e1/ziel;praxis:4", themen: ["unternehmen-betrieb"], komp: ["unternehmen-betrieb-beschreiben"] },
+    { slug: "e1-betrieb", kurz: "Grundlagen", titel: "Unternehmen, Betrieb und Rechtsform", art: "knowledge", ref: "etappe:e1/wissen:0,1;begriffe:0,1,2,3", themen: ["unternehmen-betrieb", "rechtsform"], komp: ["unternehmen-betrieb-beschreiben"] },
+    { slug: "e1-organigramm", kurz: "Organigramm", titel: "Organigramm lesen", art: "knowledge", ref: "etappe:e1/wissen:2;begriffe:4;diagramm:d2", themen: ["organigramm"], komp: ["unternehmen-betrieb-beschreiben"] },
+    { slug: "e1-ausbildung", kurz: "Ausbildung", titel: "Duale Ausbildung und Ansprechpersonen", art: "knowledge", ref: "etappe:e1/wissen:3;begriffe:5,6,7,8", themen: ["duale-ausbildung"], komp: ["ausbildung-ansprechpersonen"] },
+    { slug: "e1-verstaendnis", kurz: "Wissenscheck", titel: "Verständnisfragen", art: "practice", ref: "etappe:e1/fragen", themen: [], komp: [] },
+    { slug: "e1-handlung", kurz: "Praxis", titel: "Handlungsprodukt: Betriebsprofil und Ausbildungsrolle", art: "mixed", ref: "etappe:e1/produkt:p1", themen: [], komp: [] }
   ];
   var THEMEN = [
     ["unternehmen-betrieb", "Unternehmen und Betrieb"],
@@ -131,7 +131,7 @@
 
     E1_ABSCHNITTE.forEach(function (a, i) {
       katalog.sections.push(ja({
-        id: eid("section", a.slug), lessonId: eid("lesson", "e1"), title: a.titel, order: i + 1, kind: a.art,
+        id: eid("section", a.slug), lessonId: eid("lesson", "e1"), title: a.titel, shortTitle: a.kurz || a.titel, order: i + 1, kind: a.art,
         contentRef: a.ref, anchors: [],
         topicIds: a.themen.map(function (t) { return eid("topic", t); }),
         competencyIds: a.komp.map(function (c) { return eid("competency", c); })
