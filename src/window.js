@@ -106,21 +106,65 @@ function createWindow() {
 
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   win.webContents.on("will-navigate", (event, url) => {
+    traceNav("will-navigate", { url, argCount: 2 });
     if (!url.startsWith("academy://app/")) event.preventDefault();
   });
   const frameHosts = new Map();
+  const frameUrls = new Map();
   // Electron 45 übergibt ein Ereignisobjekt. Das zweite Argument ist leer oder nur eine veraltete Textadresse.
   const guardFrame = (event) => {
     const nav = frameNavigationFromEvent(event);
     const allowed = allowAcademyNavigation(nav.url, nav.isMainFrame, frameHost(nav.frame, frameHosts));
+    traceNav("guard", {
+      url: nav.url,
+      isMainFrame: nav.isMainFrame,
+      allowed,
+      frameUrl: nav.frame && nav.frame.url,
+      routingId: nav.frame && nav.frame.routingId
+    });
     if (!allowed) event.preventDefault();
   };
   win.webContents.on("will-frame-navigate", guardFrame);
   win.webContents.on("will-redirect", guardFrame);
+  // Electron 45 feuert will-frame-navigate nicht, wenn ein Modulframe auf https, http oder data wechselt.
+  // Die Adresse würde trotzdem übernommen. Diese Fälle werden hier abgebrochen und zurückgesetzt.
+  win.webContents.on("did-start-navigation", (event, url, isInPlace, isMainFrame, processId, routingId) => {
+    const navUrl = (event && event.url) || url;
+    const inPlace = event && Object.prototype.hasOwnProperty.call(event, "isSameDocument") ? event.isSameDocument : isInPlace;
+    const main = event && Object.prototype.hasOwnProperty.call(event, "isMainFrame") ? event.isMainFrame : isMainFrame;
+    if (inPlace || !subframeLeftAcademy(navUrl, main)) return;
+    const frame = (event && event.frame) || webFrameFrom(processId, routingId);
+    const id = frame && frame.routingId != null ? frame.routingId : routingId;
+    const previous = id != null ? frameUrls.get(id) : "";
+    traceNav("bulkhead-stop", { url: navUrl, previous: previous || "" });
+    const parent = frame && frame.parent;
+    if (previous && parent) restoreModuleFrame(parent, previous);
+  });
+  if (process.env.ACADEMY_NAV_TRACE_FILE) {
+    win.webContents.on("did-start-navigation", (_event, url, isInPlace, isMainFrame) => {
+      traceNav("did-start-navigation", { url, isInPlace, isMainFrame });
+    });
+    win.webContents.on("did-frame-navigate", (_event, url, code, status, isMainFrame) => {
+      traceNav("did-frame-navigate", { url, code, status, isMainFrame });
+    });
+    win.webContents.on("did-fail-load", (_event, code, desc, url, isMainFrame) => {
+      traceNav("did-fail-load", { code, desc, url, isMainFrame });
+    });
+    win.webContents.on("will-redirect", (event, url) => {
+      traceNav("will-redirect-args", {
+        eventUrl: event && event.url,
+        url,
+        isMainFrame: event && event.isMainFrame
+      });
+    });
+  }
   win.webContents.on("did-frame-navigate", (_event, url, _code, _status, isMainFrame, _processId, routingId) => {
     if (isMainFrame) return;
     const host = academyHost(url);
-    if (host && host !== "app" && routingId != null) frameHosts.set(routingId, host);
+    if (host && host !== "app" && routingId != null) {
+      frameHosts.set(routingId, host);
+      frameUrls.set(routingId, url);
+    }
   });
   win.webContents.on("destroyed", () => frameHosts.clear());
   win.webContents.on("will-attach-webview", (event) => {
@@ -128,6 +172,7 @@ function createWindow() {
   });
 
   Menu.setApplicationMenu(buildMenu(win, fullscreen));
+  installRequestBulkhead();
   win.webContents.on("context-menu", (_event, params) => {
     const menu = Menu.buildFromTemplate([
       { role: "copy", label: "Kopieren", enabled: params.editFlags.canCopy },
@@ -148,6 +193,60 @@ function academyHost(url) {
     return parsed.protocol === "academy:" ? parsed.hostname : "";
   } catch (error) {
     return "";
+  }
+}
+
+function subframeLeftAcademy(url, isMainFrame) {
+  if (isMainFrame) return false;
+  const value = String(url || "");
+  if (value === "about:blank") return false;
+  return academyHost(value) === "";
+}
+
+function webFrameFrom(processId, routingId) {
+  try {
+    const { webFrameMain } = require("electron");
+    if (!webFrameMain || processId == null || routingId == null) return null;
+    return webFrameMain.fromId(processId, routingId) || null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function restoreModuleFrame(parent, url) {
+  if (!parent || parent.isDestroyed()) return;
+  const script = "(function(){var nodes=document.querySelectorAll('iframe');var next=" + JSON.stringify(url) + ";for(var i=0;i<nodes.length;i++){var node=nodes[i];if(String(node.className||'').indexOf('modul-frame')===-1)continue;node.src='about:blank';node.src=next;}})()";
+  parent.executeJavaScript(script).catch(() => {});
+}
+
+function installRequestBulkhead() {
+  if (installRequestBulkhead.done) return;
+  installRequestBulkhead.done = true;
+  let target;
+  try {
+    target = require("electron").session.defaultSession;
+  } catch (error) {
+    return;
+  }
+  if (!target || !target.webRequest) return;
+  target.webRequest.onBeforeRequest({
+    urls: ["http://*/*", "https://*/*", "file://*/*", "ws://*/*", "wss://*/*"]
+  }, (details, callback) => {
+    if (details.resourceType !== "mainFrame" && details.resourceType !== "subFrame") {
+      callback({});
+      return;
+    }
+    callback({ cancel: true });
+  });
+}
+
+function traceNav(kind, fields) {
+  const file = process.env.ACADEMY_NAV_TRACE_FILE;
+  if (!file || process.env.ACADEMY_BULKHEAD_PROBE !== "1") return;
+  try {
+    fs.appendFileSync(file, JSON.stringify({ t: Date.now(), kind, electron: process.versions.electron, ...fields }) + "\n");
+  } catch (error) {
+    // Die Spur darf die Navigation nicht verändern.
   }
 }
 
@@ -176,4 +275,4 @@ function allowAcademyNavigation(url, isMainFrame, lockedHost) {
   return true;
 }
 
-module.exports = { createWindow, START_URL, allowAcademyNavigation, academyHost, frameNavigationFromEvent };
+module.exports = { createWindow, START_URL, allowAcademyNavigation, academyHost, frameNavigationFromEvent, subframeLeftAcademy };

@@ -6,21 +6,26 @@ const path = require("node:path");
 const { spawn, execFileSync } = require("node:child_process");
 
 const PROFIL = "Academy-CLASSROOM-SECURITY-GATE";
+const PROFIL_BULKHEAD = "Academy-CLASSROOM-BULKHEAD";
 const TITEL = "DesoWorks Academy – SECURITY GATE";
 const MODEL_ID = "dev.desoworks.academy-security-gate";
 const ROOT = path.join(__dirname, "..");
 
-function erwartetesProfil(env) {
+function profilName(argv) {
+  return argv && argv.includes("--bulkhead") ? PROFIL_BULKHEAD : PROFIL;
+}
+
+function erwartetesProfil(env, argv) {
   if (!env.LOCALAPPDATA) return null;
-  return path.join(env.LOCALAPPDATA, "DesoWorks-QA", PROFIL);
+  return path.join(env.LOCALAPPDATA, "DesoWorks-QA", profilName(argv));
 }
 
 function gleich(a, b) {
   return path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase();
 }
 
-function pruefeProfil(angefordert, env) {
-  const soll = erwartetesProfil(env);
+function pruefeProfil(angefordert, env, argv) {
+  const soll = erwartetesProfil(env, argv);
   if (!soll) return { ok: false, grund: "LOCALAPPDATA ist nicht gesetzt." };
   if (!angefordert || !gleich(angefordert, soll)) return { ok: false, grund: "Profilpfad weicht vom erlaubten QA-Pfad ab." };
   const verboten = [];
@@ -33,8 +38,10 @@ function pruefeProfil(angefordert, env) {
       "Academy-CLASSROOM-DUEL-TERMINUS",
       "Academy-CLASSROOM-LEARNING-FLOW",
       "Academy-CLASSROOM-LEARNING-FLOW-II",
-      "Academy-CLASSROOM-LEARNING-FLOW-ABSCHLUSS"
-    ].forEach(function (name) {
+      "Academy-CLASSROOM-LEARNING-FLOW-ABSCHLUSS",
+      "Academy-CLASSROOM-SECURITY-GATE",
+      "Academy-CLASSROOM-BULKHEAD"
+    ].filter(function (name) { return name !== profilName(argv); }).forEach(function (name) {
       verboten.push(path.join(env.LOCALAPPDATA, "DesoWorks-QA", name));
     });
   }
@@ -49,9 +56,9 @@ function kurzCommit() {
 }
 
 function main(argv, env) {
-  const soll = erwartetesProfil(env);
+  const soll = erwartetesProfil(env, argv);
   const angefordert = env.ACADEMY_DATA_DIR || soll;
-  const urteil = pruefeProfil(angefordert, env);
+  const urteil = pruefeProfil(angefordert, env, argv);
   if (!urteil.ok) {
     console.error("classroom-security-gate-preview: Abbruch. " + urteil.grund);
     process.exit(2);
@@ -76,11 +83,13 @@ function main(argv, env) {
   delete kind.ACADEMY_CHANNEL;
   const prozess = spawn(electron, [ROOT, "--user-data-dir=" + urteil.pfad], {
     env: kind,
-    stdio: "inherit",
+    stdio: "ignore",
     cwd: ROOT,
-    detached: false
+    detached: true,
+    windowsHide: false
   });
-  prozess.on("exit", (code) => process.exit(code == null ? 0 : code));
+  prozess.unref();
+  console.log("classroom-security-gate-preview: gestartet. pid " + prozess.pid + " titel " + kind.ACADEMY_WINDOW_TITLE);
 }
 
 if (require.main === module) main(process.argv.slice(2), process.env);

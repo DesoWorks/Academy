@@ -31,7 +31,8 @@ const CSP = [
   "base-uri 'none'",
   "frame-src academy:",
   "frame-ancestors 'none'",
-  "form-action 'none'"
+  "form-action 'none'",
+  "navigate-to 'self'"
 ].join("; ");
 
 const MODULE_CSP = [
@@ -45,7 +46,8 @@ const MODULE_CSP = [
   "base-uri 'none'",
   "frame-src 'none'",
   "frame-ancestors academy://app",
-  "form-action 'self'"
+  "form-action 'self'",
+  "navigate-to 'self'"
 ].join("; ");
 
 function resolveAcademyPath(root, requestPath) {

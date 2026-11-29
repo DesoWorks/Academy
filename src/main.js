@@ -151,9 +151,25 @@ if (!gotLock) {
       }
     });
     const win = createWindow();
+    if (!app.isPackaged && process.env.ACADEMY_BULKHEAD_PROBE === "1") {
+      const { runBulkheadProbe } = require("./bulkhead-probe");
+      runBulkheadProbe(win, app, dataDir);
+    }
     if (!app.isPackaged && (process.env.ACADEMY_LAB === "seed" || process.env.ACADEMY_LAB === "read")) {
       const { runLaboratory } = require("./lab-run");
       runLaboratory(win, app);
+    }
+    if (!app.isPackaged && process.env.ACADEMY_SMOKE === "read") {
+      win.webContents.once("did-finish-load", async () => {
+        try {
+          const value = await win.webContents.executeJavaScript("localStorage.getItem('academy.smoke');");
+          fs.writeFileSync(path.join(dataDir, "smoke-result.txt"), String(value));
+          app.exit(value === "gehalten" ? 0 : 2);
+        } catch (error) {
+          fs.writeFileSync(path.join(dataDir, "smoke-result.txt"), String(error && error.message));
+          app.exit(3);
+        }
+      });
     }
     if (!app.isPackaged && process.env.ACADEMY_SMOKE === "1") {
       win.webContents.once("did-finish-load", async () => {

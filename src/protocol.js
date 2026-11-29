@@ -45,6 +45,16 @@ function declareScheme() {
   ]);
 }
 
+function policy(value) {
+  if (process.env.ACADEMY_CSP_OFF !== "1" || process.env.ACADEMY_BULKHEAD_PROBE !== "1") return value;
+  try {
+    if (require("electron").app.isPackaged === true) return value;
+  } catch (error) {
+    return value;
+  }
+  return "";
+}
+
 function injectBridge(html) {
   if (/<head[^>]*>/i.test(html)) {
     return html.replace(/<head[^>]*>/i, (match) => `${match}${BRIDGE}`);
@@ -132,7 +142,7 @@ function serveHostAsset(options, url) {
   return new Response(fs.readFileSync(resolved), {
     headers: {
       "content-type": mimeFor(resolved),
-      "content-security-policy": MODULE_CSP,
+      "content-security-policy": policy(MODULE_CSP),
       "x-content-type-options": "nosniff",
       "cache-control": "no-store"
     }
@@ -157,7 +167,7 @@ function serveWorkshop(options, url) {
   }
   const headers = {
     "content-type": mimeFor(file),
-    "content-security-policy": MODULE_CSP,
+    "content-security-policy": policy(MODULE_CSP),
     "x-content-type-options": "nosniff",
     "cache-control": "no-store"
   };
@@ -183,7 +193,7 @@ function serveModule(options, url) {
   if (!file) return new Response("Nicht gefunden", { status: 404 });
   const headers = {
     "content-type": mimeFor(file),
-    "content-security-policy": MODULE_CSP,
+    "content-security-policy": policy(MODULE_CSP),
     "x-content-type-options": "nosniff",
     "cache-control": "no-store"
   };
@@ -216,7 +226,7 @@ function registerProtocol(options) {
         return new Response(fs.readFileSync(file), {
           headers: {
             "content-type": mimeFor(file),
-            "content-security-policy": CSP,
+            "content-security-policy": policy(CSP),
             "x-content-type-options": "nosniff"
           }
         });
@@ -233,7 +243,7 @@ function registerProtocol(options) {
         "content-type": mimeFor(file),
         "x-content-type-options": "nosniff"
       };
-      headers["content-security-policy"] = CSP;
+      headers["content-security-policy"] = policy(CSP);
       if (path.extname(file).toLowerCase() === ".html") {
         const html = injectBridge(fs.readFileSync(file, "utf8"));
         return new Response(html, { headers });
