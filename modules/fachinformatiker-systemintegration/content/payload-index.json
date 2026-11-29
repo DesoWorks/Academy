@@ -1,0 +1,37 @@
+{
+  "format": "desoworks.academy.payload-index",
+  "formatVersion": 1,
+  "sourceCommit": "0d65e1983f029b1c41afd50b38177bb05a230472",
+  "files": [
+    {
+      "path": "web/css/lf01.css",
+      "sha256": "aeb7db4021c79d1e85280e73f5516695351fe379274180ef37a23c87fe41cc32",
+      "size": 3400
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "cce6347d0432dbf3743c338b1924de87817e8659b484e92f3dd19aa10f608832",
+      "size": 1194
+    },
+    {
+      "path": "web/js/app.js",
+      "sha256": "88a102219113220451652ae440ee0086079891653f951a0143ce3107ca81aed3",
+      "size": 12444
+    },
+    {
+      "path": "web/js/bewertung.js",
+      "sha256": "bf8efa83a613639305ab8b4f0db533df3a93c418fa941cffa314b2c618db43c5",
+      "size": 9357
+    },
+    {
+      "path": "web/js/daten.js",
+      "sha256": "91a6424383ecd517478211d53e0dec17c169aaac8310e03e0946a36542a12f5d",
+      "size": 59868
+    },
+    {
+      "path": "web/js/speicher.js",
+      "sha256": "aa57a153667564fff705dab0020e454ac564e2cde8bc8564975b757987446312",
+      "size": 2886
+    }
+  ]
+}

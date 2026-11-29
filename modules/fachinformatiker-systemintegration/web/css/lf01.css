@@ -1,0 +1,94 @@
+/* Schlanke Styles für Lernfeld 1. Nur Theme-Variablen des Hosts, lesbare Fallbacks, keine eigene Palette.
+   Fragenfläche, Zustände und Schaltflächen liefert learn.css des Hosts. */
+
+body {
+  margin: 0;
+  background: var(--farbe-hintergrund, #f4f7fb);
+  color: var(--farbe-text, #1b2430);
+  line-height: 1.55;
+}
+
+.lf-kopf, .lf-nav, .lf-inhalt, .lf-fuss {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+}
+
+.lf-ueber { margin: 0; color: var(--farbe-text-leise, #46556a); }
+.lf-kopf h1 { margin: 0.25rem 0; font-size: 1.5rem; }
+.lf-fall { margin: 0; color: var(--farbe-text-leise, #46556a); }
+
+.lf-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; border-bottom: 1px solid var(--farbe-rahmen, #c9d4e4); }
+.lf-nav button {
+  background: var(--farbe-kontroll-flaeche, #ffffff);
+  color: var(--farbe-kontroll-text, #18283a);
+  border: 1px solid var(--farbe-rahmen, #c9d4e4);
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+.lf-nav button[aria-current="true"] {
+  background: var(--farbe-akzent, #1d5fb4);
+  color: var(--farbe-aktiv-tekst, #ffffff);
+  border-color: var(--farbe-akzent, #1d5fb4);
+}
+.lf-nav button:focus-visible, .lf-inhalt button:focus-visible, .lf-fuss button:focus-visible {
+  outline: 3px solid var(--farbe-fokus, #1d5fb4);
+  outline-offset: 2px;
+}
+
+.lf-abschnitt { margin: 1.25rem 0; }
+.lf-abschnitt h2, .lf-abschnitt h3 { margin: 0.5rem 0; }
+.lf-ziel {
+  background: var(--farbe-hinweis-flaeche, #eef4fc);
+  color: var(--farbe-hinweis-text, #1b2430);
+  border: 1px solid var(--farbe-rahmen, #c9d4e4);
+  padding: 0.6rem 0.9rem;
+}
+
+.lf-begriffe { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+.lf-begriffe dt { font-weight: 600; }
+.lf-begriffe dd { margin: 0; color: var(--farbe-text-leise, #46556a); }
+
+.lf-auszug {
+  background: var(--farbe-erklaerung-flaeche, #f1f5fb);
+  color: var(--farbe-text, #1b2430);
+  border: 1px solid var(--farbe-rahmen, #c9d4e4);
+  padding: 0.5rem 0.9rem;
+  margin: 0.5rem 0;
+}
+.lf-auszug h4 { margin: 0 0 0.25rem; font-size: 0.95rem; }
+.lf-auszug p { margin: 0.2rem 0; }
+.lf-dokumente summary { cursor: pointer; font-weight: 600; }
+
+.lf-aufgabe { margin: 1rem 0 1.5rem; }
+.lf-rueckmeldung {
+  background: var(--farbe-erklaerung-flaeche, #f1f5fb);
+  color: var(--farbe-text, #1b2430);
+  border: 1px solid var(--farbe-rahmen, #c9d4e4);
+  padding: 0.4rem 0.75rem;
+  margin: 0.4rem 0;
+}
+.lf-rueckmeldung[hidden], .lf-hilfe[hidden] { display: none; }
+
+.lf-hilfe-leiste { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.4rem 0; }
+.lf-hilfe-leiste button, .lf-fuss button, .lf-arbeitsform button {
+  background: var(--farbe-kontroll-flaeche, #ffffff);
+  color: var(--farbe-kontroll-text, #18283a);
+  border: 1px solid var(--farbe-rahmen, #c9d4e4);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+.lf-hilfe-leiste button[disabled] { opacity: 0.6; cursor: default; }
+.lf-hilfe p { margin: 0.25rem 0; }
+
+.lf-belege { list-style: none; margin: 0.25rem 0; padding: 0; }
+.lf-belege li { margin: 0.15rem 0; }
+
+.lf-arbeitsform { margin: 0.5rem 0; }
+.lf-arbeitsform button[aria-pressed="true"] {
+  background: var(--farbe-akzent, #1d5fb4);
+  color: var(--farbe-aktiv-tekst, #ffffff);
+}
+
+.lf-kriterien { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
+.lf-fuss { border-top: 1px solid var(--farbe-rahmen, #c9d4e4); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }

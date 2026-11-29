@@ -1,0 +1,57 @@
+{
+  "offer": {
+    "id": "fachinformatiker-systemintegration",
+    "kind": "self-study",
+    "title": "Fachinformatiker – Fachrichtung Systemintegration"
+  },
+  "path": {
+    "id": "ausbildung",
+    "title": "Fachinformatiker – Fachrichtung Systemintegration"
+  },
+  "area": {
+    "id": "it",
+    "title": "IT-Ausbildung"
+  },
+  "responsibility": "Neuauflage mit eigener Modul-ID und eigenem Lernstand. Das bestehende Modul IT-Systemintegration bleibt unverändert.",
+  "tutorPolicy": {
+    "revealSolutions": false,
+    "level": "ausbildung"
+  },
+  "sections": [
+    {
+      "id": "lf01",
+      "title": "Lernfeld 1: Das Unternehmen und die eigene Rolle im Betrieb beschreiben",
+      "lessons": [
+        {
+          "id": "lf01-start",
+          "title": "Lernfeld 1 mit der Fallmappe Nordlicht Service GmbH",
+          "objectives": [
+            "Betrieb und Ausbildung beschreiben.",
+            "Kunden, Markt und Ziele einordnen.",
+            "Leistung und Verantwortung in der Leistungskette erkennen.",
+            "Die eigene Entwicklung planen.",
+            "Das Unternehmen für einen Empfänger vorstellen.",
+            "Ergebnisse prüfen und verbessern."
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "id": "lf01-etappen",
+              "text": "Sechs Etappen: Betrieb und Ausbildung; Kunden, Markt und Ziele; Leistung und Verantwortung; Entwicklung; Unternehmen vorstellen; Prüfen und verbessern. Die Lernumgebung öffnet sich in der Web-Ansicht dieses Moduls."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "KMK-Rahmenlehrplan Fachinformatiker/Fachinformatikerin",
+      "note": "Beschluss vom 13.12.2019, Lernfeld 1, 40 Stunden."
+    },
+    {
+      "title": "FIAusbV",
+      "note": "Ausgefertigt am 28.02.2020. Die Fallmappe Nordlicht Service GmbH ist fiktiv."
+    }
+  ]
+}

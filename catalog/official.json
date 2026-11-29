@@ -16,6 +16,17 @@
       "price": null
     },
     {
+      "id": "desoworks.fachinformatiker-systemintegration",
+      "name": "Fachinformatiker – Fachrichtung Systemintegration",
+      "description": "Neuauflage der Ausbildung, lokaler Schnitt 0.1.0 mit Lernfeld 1 und der Fallmappe Nordlicht Service GmbH.",
+      "publisher": "DesoWorks",
+      "trust": "private",
+      "distribution": "local",
+      "localPackage": "modules/fachinformatiker-systemintegration",
+      "reviewState": "first-party",
+      "price": null
+    },
+    {
       "id": "example.local.wissen-weitergeben",
       "name": "Wissen weitergeben",
       "publisher": "DesoWorks",

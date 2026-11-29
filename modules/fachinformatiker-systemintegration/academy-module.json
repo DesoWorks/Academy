@@ -1,0 +1,55 @@
+{
+  "format": "desoworks.academy.module",
+  "formatVersion": 1,
+  "id": "desoworks.fachinformatiker-systemintegration",
+  "name": "Fachinformatiker – Fachrichtung Systemintegration",
+  "description": "Neuauflage der Ausbildung zum Fachinformatiker, Fachrichtung Systemintegration. Dieser lokale Schnitt enthält nur Lernfeld 1: Das Unternehmen und die eigene Rolle im Betrieb beschreiben.",
+  "publisher": {
+    "id": "publisher.desoworks",
+    "name": "DesoWorks"
+  },
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "language": "de",
+  "core": ">=0.3.0 <0.4.0",
+  "dependencies": [],
+  "permissions": [
+    "content.read",
+    "progress.write"
+  ],
+  "sizeBytes": 2945,
+  "subject": "Fachinformatiker Systemintegration",
+  "audience": "Ausbildung",
+  "status": "private",
+  "review": {
+    "state": "private",
+    "signed": false
+  },
+  "trust": "private",
+  "entry": "content/course.json",
+  "files": [
+    "content/course.json",
+    "content/payload-index.json"
+  ],
+  "runtime": {
+    "kind": "hosted-web",
+    "themeContract": 1,
+    "entry": "index.html",
+    "index": "content/payload-index.json"
+  },
+  "optional": {
+    "objectives": [
+      "Das Unternehmen hinsichtlich der Wertschöpfungskette präsentieren und die eigene Rolle im Betrieb beschreiben."
+    ],
+    "prerequisites": [],
+    "difficulty": "ausbildung",
+    "estimatedMinutes": 0,
+    "sources": [
+      "KMK-Rahmenlehrplan Fachinformatiker/Fachinformatikerin, Beschluss vom 13.12.2019, Lernfeld 1",
+      "Verordnung über die Berufsausbildung zum Fachinformatiker und zur Fachinformatikerin (FIAusbV), ausgefertigt am 28.02.2020"
+    ],
+    "languages": [
+      "de"
+    ]
+  }
+}
