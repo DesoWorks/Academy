@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "web/css/classroom.css",
-      "sha256": "606102734976a4236819dcdf2d1bd677b37c8ef37d0a138913f84c8d05d52da3",
-      "size": 14320
+      "sha256": "84da743ff0714f538aa0e1ec7eadb06f18d1cf07f253e62521795313664eff10",
+      "size": 28677
     },
     {
       "path": "web/css/lf01.css",
@@ -15,13 +15,13 @@
     },
     {
       "path": "web/index.html",
-      "sha256": "d4806864b3b7b0879cbd8a0eb401cb67b5ef4d3874ec32243197e1c4201dbd6f",
-      "size": 3478
+      "sha256": "cd6e8c4ac5de4b990d12fa7cb3433b364c9780ed37690b4e20e6a3b35859ef2b",
+      "size": 5212
     },
     {
       "path": "web/js/app.js",
-      "sha256": "069028a77cc9fd10bb2eaa44f48d90db8682f934a0d7b588bcef5fd0ff2cf76c",
-      "size": 51529
+      "sha256": "54beb41f93031db1d83d3c0744e5918b91b08186ab8f20716b604140306c7fc5",
+      "size": 59165
     },
     {
       "path": "web/js/bewertung.js",

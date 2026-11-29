@@ -222,22 +222,31 @@
   }
 
   function statistikKasten() {
-    var box = el("section", "cr-panel");
-    box.appendChild(el("h2", null, "Lernstatistik und historische Ergebnisse"));
+    var box = el("section", "cr-panel cr-historie");
+    box.appendChild(el("h2", null, "Historische Ergebnisse"));
     if (!dok.attempts.length) {
-      box.appendChild(el("p", "cr-lese", "Noch kein Versuch. Sobald du eine Aufgabe prüfen lässt, erscheint hier jeder Versuch mit Datum, Ergebnis und Versionen."));
+      box.appendChild(el("p", "cr-leer", "Noch kein Versuch. Sobald du eine Aufgabe prüfen lässt, erscheint hier jeder Versuch mit Datum und Ergebnis."));
       return box;
     }
-    box.appendChild(el("p", "cr-lese", dok.attempts.length + " Versuche gespeichert. Versuche werden nur mit gleicher Inhalts- und Bewertungsversion zusammengefasst."));
-    SP.gruppiere(dok.attempts).forEach(function (g) {
-      box.appendChild(el("p", "cr-erklaerung", taskTitel(g.taskId) + " · Inhalt " + g.contentVersion + " · Bewertung " + g.gradingVersion + " · " + g.versuche.length + " Versuch(e)"));
-    });
-    var ul = el("ul", "cr-liste");
+    box.appendChild(el("p", "cr-lese", dok.attempts.length + " Versuche gespeichert. Frühere Versuche bleiben erhalten, auch wenn du eine Aufgabe erneut bearbeitest."));
+    var ul = el("ul", "cr-liste cr-versuche");
     dok.attempts.slice(-10).reverse().forEach(function (a) {
-      ul.appendChild(el("li", null, datum(a.checkedAt) + " · " + taskTitel(a.taskId) + " · " + a.verdict + " (Inhalt " + a.contentVersion + ", Bewertung " + a.gradingVersion + ")"));
+      var li = el("li");
+      li.appendChild(el("span", "cr-versuch-titel", taskTitel(a.taskId)));
+      li.appendChild(el("span", "cr-versuch-urteil", a.verdict));
+      li.appendChild(el("span", "cr-leise", datum(a.checkedAt)));
+      ul.appendChild(li);
     });
     box.appendChild(el("h3", null, "Letzte Versuche"));
     box.appendChild(ul);
+    /* Versionsangaben sind für Rückfragen wichtig, gehören aber nicht in die Hauptansicht. */
+    var det = el("details", "cr-details");
+    det.appendChild(el("summary", null, "Angaben zu Inhalts- und Bewertungsversion"));
+    det.appendChild(el("p", "cr-hinweis-klein", "Versuche werden nur mit gleicher Inhalts- und Bewertungsversion zusammengefasst."));
+    SP.gruppiere(dok.attempts).forEach(function (g) {
+      det.appendChild(el("p", "cr-hinweis-klein", taskTitel(g.taskId) + " · Inhalt " + g.contentVersion + " · Bewertung " + g.gradingVersion + " · " + g.versuche.length + " Versuch(e)"));
+    });
+    box.appendChild(det);
     return box;
   }
 
@@ -261,17 +270,45 @@
     return nav;
   }
 
-  /* Eine Karte je Zeile: Marke, volle Bezeichnung, Status, Fortschritt aus echten Daten, Öffnen. */
-  function karte(marke, titel, offen, statusText, fortschritt, onOeffnen, grund) {
+  /* Eine ausführliche Karte je Zeile: Marke, volle Bezeichnung, Ziele, Verfügbarkeit, Fortschritt aus echten Daten, Öffnen.
+     Nicht verfügbare Einheiten bleiben sichtbar, tragen ihren Grund als Text und lassen sich nicht öffnen. */
+  function karte(marke, titel, offen, statusText, fortschritt, onOeffnen, grund, ziele, zusatz) {
     var li = el("li", "cr-karte" + (offen ? "" : " nicht-verfuegbar"));
     li.appendChild(el("span", "cr-marke", marke));
-    var text = el("div");
+    var text = el("div", "cr-karte-text");
     text.appendChild(el("h3", null, titel));
-    text.appendChild(el("p", "cr-status", (offen ? "● " : "○ ") + statusText));
+    var status = el("p", "cr-status");
+    status.appendChild(el("span", "cr-status-punkt", offen ? "●" : "○"));
+    status.appendChild(el("span", null, " " + statusText));
+    text.appendChild(status);
+    if (ziele && ziele.length) {
+      var z = el("div", "cr-karte-ziele");
+      z.appendChild(el("p", "cr-karte-kopf", ziele.length > 1 ? "Ziele" : "Ziel"));
+      var ul = el("ul", "cr-zielliste");
+      ziele.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      z.appendChild(ul);
+      text.appendChild(z);
+    } else if (ziele) {
+      text.appendChild(el("p", "cr-leise cr-karte-ziele", "Ziele: noch nicht veröffentlicht."));
+    }
     if (fortschritt) text.appendChild(fortschrittKnoten(fortschritt));
+    if (zusatz) text.appendChild(zusatz);
     li.appendChild(text);
     li.appendChild(navKnopf("Öffnen", offen, grund, onOeffnen, false));
     return li;
+  }
+  function zielePerFeld(feld) {
+    var z = [];
+    katalog.lessons.forEach(function (l) {
+      if (l.fieldId === feld.id && verfuegbar(l)) l.objectives.forEach(function (t) { z.push(l.label + ": " + t); });
+    });
+    return z;
+  }
+  /* Kleine Symbole als Zeichen. Sie sind aria-hidden, der Text daneben trägt die Aussage. */
+  function symbol(zeichen) {
+    var s = el("span", "cr-sym", zeichen);
+    s.setAttribute("aria-hidden", "true");
+    return s;
   }
 
   /* ---------- Seiten ---------- */
@@ -288,25 +325,35 @@
     var schutz = schutzHinweis();
     if (schutz) f.appendChild(schutz);
 
-    var raster = el("div", "cr-raster");
-
-    var weiter = panel("Weiterlernen");
+    var weiter = el("section", "cr-panel cr-weiter");
     var pos = dok.progress.position;
     var lektion = pos && nach(pos.lessonId);
     var abschnitt = pos && pos.sectionId ? nach(pos.sectionId) : null;
+    var wText = el("div", "cr-weiter-text");
+    wText.appendChild(el("p", "cr-ueberschrift-klein", "Weiterlernen"));
     if (lektion && KAT.oeffenbar(katalog, lektion.id).ok) {
-      weiter.appendChild(el("p", null, "Letzte Lernposition: " + lektion.label + " – " + lektion.title + (abschnitt ? ", Abschnitt " + abschnitt.title : "") + "."));
-      weiter.appendChild(knopf("Weiterlernen", function () {
+      wText.appendChild(el("h2", null, lektion.label + ": " + lektion.title));
+      wText.appendChild(el("p", "cr-lese", "Letzte Lernposition" + (abschnitt ? ": Abschnitt „" + abschnitt.title + "“" : "") + "."));
+      weiter.appendChild(wText);
+      var wk = knopf("Weiterlernen", function () {
         oeffne(lektion.id, { tab: "year", lessonId: lektion.id, sectionId: abschnitt ? abschnitt.id : null });
-      }));
+      });
+      wk.className = "cr-haupt";
+      weiter.appendChild(wk);
     } else {
-      weiter.appendChild(el("p", null, "Noch keine Lernposition. Beginne mit der Referenzlektion."));
-      weiter.appendChild(knopf("Etappe 1 beginnen", function () { oeffne(eid("lesson", "e1"), { tab: "year", lessonId: eid("lesson", "e1") }); }));
+      wText.appendChild(el("h2", null, "Bereit für den Start"));
+      wText.appendChild(el("p", "cr-lese", "Noch keine Lernposition. Beginne mit der Referenzlektion."));
+      weiter.appendChild(wText);
+      var sk = knopf("Etappe 1 beginnen", function () { oeffne(eid("lesson", "e1"), { tab: "year", lessonId: eid("lesson", "e1") }); });
+      sk.className = "cr-haupt";
+      weiter.appendChild(sk);
     }
     if (dok.legacy && dok.legacy.adopted && dok.legacy.adopted.length) {
-      weiter.appendChild(el("p", "cr-hinweis-klein", "Aus dem früheren Lernstand wurden " + dok.legacy.adopted.length + " Entwürfe übernommen. Versuche wurden nicht übernommen."));
+      wText.appendChild(el("p", "cr-hinweis-klein", "Aus dem früheren Lernstand wurden " + dok.legacy.adopted.length + " Entwürfe übernommen. Versuche wurden nicht übernommen."));
     }
-    raster.appendChild(weiter);
+    f.appendChild(weiter);
+
+    var raster = el("div", "cr-raster");
 
     var gesamt = gesamtFortschritt();
     var fort = panel("Lernfortschritt");
@@ -320,11 +367,11 @@
     raster.appendChild(erf);
 
     var aus = panel("Auszeichnungen");
-    aus.appendChild(el("p", "cr-leise", "Noch keine Auszeichnungen."));
+    aus.appendChild(el("p", "cr-leer", "Noch keine Auszeichnungen vergeben."));
     raster.appendChild(aus);
 
     var prof = panel("Lernprofil");
-    prof.appendChild(el("p", null, "Eine lokale Notiz zu deinem Lernen, nur in diesem Modul gespeichert."));
+    prof.appendChild(el("p", "cr-lese", "Eine kurze lokale Notiz zu deinem Lernen, nur in diesem Modul gespeichert."));
     prof.appendChild(knopf("Lernprofil öffnen", function () { gehe({ tab: "profile" }); }));
     raster.appendChild(prof);
     f.appendChild(raster);
@@ -360,7 +407,7 @@
     f.appendChild(label);
     var notiz = el("textarea", "cr-eingabe");
     notiz.id = "profilnotiz";
-    notiz.rows = 5;
+    notiz.rows = 3;
     notiz.value = (dok.memory && dok.memory.note) || "";
     f.appendChild(notiz);
     var zeile = el("div", "cr-zeile");
@@ -405,12 +452,15 @@
     if (!ansicht.fieldId) {
       f.appendChild(pfad([{ text: "Übersicht", ziel: function () { gehe({ tab: "overview" }); } }, { text: jahr.title }]));
       f.appendChild(el("h1", null, jahr.title));
+      var jf = jahresFortschritt(jahr);
+      f.appendChild(el("p", "cr-untertitel", verfuegbar(jahr) ? "Alle Lernfelder dieses Lehrjahres untereinander. " + fortschrittText(jf) + "." : "Nicht verfügbar: " + (jahr.availabilityReason || KAT.GRUND)));
       f.appendChild(el("h2", null, "Lernfelder"));
       var karten = el("ul", "cr-karten");
       liste("fields", function (x) { return x.yearId === jahr.id; }).forEach(function (fd) {
         var offen = verfuegbar(fd);
         karten.appendChild(karte(fd.label, fd.title, offen, offen ? "Verfügbar" : "Nicht verfügbar: " + (fd.availabilityReason || KAT.GRUND),
-          offen ? feldFortschritt(fd) : null, function () { gehe({ tab: "year", yearId: jahr.id, fieldId: fd.id }); }, fd.availabilityReason));
+          offen ? feldFortschritt(fd) : null, function () { gehe({ tab: "year", yearId: jahr.id, fieldId: fd.id }); }, fd.availabilityReason,
+          offen ? zielePerFeld(fd) : []));
       });
       f.appendChild(karten);
       f.appendChild(testListe(function (a) { return a.scopeId === jahr.id; }, "Lehrjahrestest"));
@@ -423,14 +473,43 @@
       { text: feld.label + ": " + feld.title }
     ]));
     f.appendChild(el("h1", null, feld.label + ": " + feld.title));
-    f.appendChild(el("h2", null, "Lektionen"));
     var lek = liste("lessons", function (l) { return l.fieldId === feld.id; });
+    var ziele = zielePerFeld(feld);
+    var einfuehrung = el("section", "cr-panel cr-einfuehrung");
+    einfuehrung.appendChild(el("h2", null, "Einführung und Ziele"));
+    if (ziele.length) {
+      einfuehrung.appendChild(el("p", "cr-lese", "In diesem Lernfeld arbeitest du dich Lektion für Lektion voran. Die Ziele der verfügbaren Lektionen:"));
+      var zul = el("ul", "cr-zielliste");
+      ziele.forEach(function (t) { zul.appendChild(el("li", null, t)); });
+      einfuehrung.appendChild(zul);
+    } else {
+      einfuehrung.appendChild(el("p", "cr-leer", "Für dieses Lernfeld sind noch keine Ziele veröffentlicht."));
+    }
+    var ff = feldFortschritt(feld);
+    if (ff) einfuehrung.appendChild(fortschrittKnoten(ff));
+    var pos = dok.progress.position;
+    var wl = pos && nach(pos.lessonId);
+    if (wl && wl.fieldId === feld.id && KAT.oeffenbar(katalog, wl.id).ok) {
+      var ws = pos.sectionId ? nach(pos.sectionId) : null;
+      einfuehrung.appendChild(el("p", "cr-hinweis-klein", "Wiedereinstieg: Du warst zuletzt in " + wl.label + (ws ? ", Abschnitt „" + ws.title + "“" : "") + "."));
+      var wk = knopf("Dort weiterlernen", function () { oeffne(wl.id, { tab: "year", lessonId: wl.id, sectionId: ws ? ws.id : null }); });
+      wk.className = "cr-haupt";
+      einfuehrung.appendChild(wk);
+    } else if (lek.some(verfuegbar)) {
+      var ersteL = lek.filter(verfuegbar)[0];
+      var ek = knopf("Einstieg: " + ersteL.label, function () { oeffne(ersteL.id, { tab: "year", lessonId: ersteL.id }); });
+      ek.className = "cr-haupt";
+      einfuehrung.appendChild(ek);
+    }
+    f.appendChild(einfuehrung);
+    f.appendChild(el("h2", null, "Lektionen"));
     if (!lek.length) f.appendChild(el("p", "cr-lese", "In der Lernplattform sind für dieses Lernfeld noch keine Lektionen vorhanden."));
     var lk = el("ul", "cr-karten");
     lek.forEach(function (l) {
       var offen = verfuegbar(l);
       lk.appendChild(karte(l.label, l.title, offen, offen ? "Verfügbar" : "Nicht verfügbar: " + (l.availabilityReason || KAT.GRUND),
-        offen ? lektionsFortschritt(l) : null, function () { oeffne(l.id, { tab: "year", lessonId: l.id }); }, l.availabilityReason));
+        offen ? lektionsFortschritt(l) : null, function () { oeffne(l.id, { tab: "year", lessonId: l.id }); }, l.availabilityReason,
+        l.objectives));
     });
     f.appendChild(lk);
     f.appendChild(testListe(function (a) { return a.scopeId === feld.id; }, "Lernfeldtest"));
@@ -438,12 +517,15 @@
   }
 
   function testListe(filter, name) {
-    var box = el("section");
+    var box = el("section", "cr-tests");
     var tests = liste("assessments", filter);
     if (!tests.length) return box;
     box.appendChild(el("h2", null, name));
     tests.forEach(function (a) {
-      box.appendChild(el("p", "cr-erklaerung cr-lese", a.title + " – nicht verfügbar. " + a.availabilityReason + ". Es gibt noch keine Aufgaben."));
+      var p = el("div", "cr-panel cr-test nicht-verfuegbar");
+      p.appendChild(el("h3", null, a.title));
+      p.appendChild(el("p", "cr-status", "○ Nicht verfügbar. " + a.availabilityReason + ". Es gibt noch keine Aufgaben."));
+      box.appendChild(p);
     });
     return box;
   }
@@ -474,7 +556,12 @@
 
   function begriffe(paare) {
     var dl = el("dl", "cr-begriffe");
-    paare.forEach(function (b) { dl.appendChild(el("dt", null, b[0])); dl.appendChild(el("dd", null, b[1])); });
+    paare.forEach(function (b) {
+      var gruppe = el("div", "cr-begriff");
+      gruppe.appendChild(el("dt", null, b[0]));
+      gruppe.appendChild(el("dd", null, b[1]));
+      dl.appendChild(gruppe);
+    });
     return dl;
   }
 
@@ -529,17 +616,21 @@
     var s = nach(sectionId);
     var aus = KAT.loeseInhalt(daten, s.contentRef);
     var box = document.createDocumentFragment();
-    if (aus.ziel) {
-      var z = el("section", "cr-kasten cr-lese");
-      z.appendChild(el("h3", null, "Lernziel"));
-      z.appendChild(el("p", null, aus.ziel));
-      box.appendChild(z);
-    }
-    if (aus.praxis) {
-      var p = el("section", "cr-kasten cr-lese");
-      p.appendChild(el("h3", null, "Praxisbeispiel"));
-      p.appendChild(el("p", null, aus.praxis));
-      box.appendChild(p);
+    if (aus.ziel || aus.praxis) {
+      var duo = el("div", "cr-duo");
+      if (aus.ziel) {
+        var z = el("section", "cr-kasten cr-kasten-ziel");
+        z.appendChild(el("h3", null, "Lernziel"));
+        z.appendChild(el("p", null, aus.ziel));
+        duo.appendChild(z);
+      }
+      if (aus.praxis) {
+        var p = el("section", "cr-kasten cr-kasten-praxis");
+        p.appendChild(el("h3", null, "Praxisbeispiel"));
+        p.appendChild(el("p", null, aus.praxis));
+        duo.appendChild(p);
+      }
+      box.appendChild(duo);
     }
     aus.absaetze.forEach(function (t) { box.appendChild(el("p", "cr-lese", t)); });
     if (aus.diagramm === "d2") box.appendChild(diagramm());
@@ -867,6 +958,47 @@
     return f;
   }
 
+  /* Orientierungskarte: fasst nur vorhandene Katalogdaten zusammen, ohne neue fachliche Aussagen. */
+  function orientierung(lektion, abschnitte, idx) {
+    var abschnitt = abschnitte[idx];
+    var aus = KAT.loeseInhalt(daten, abschnitt.contentRef);
+    var produkt = aus.produkt ? daten.PRODUKTE.filter(function (x) { return x.id === aus.produkt; })[0] : null;
+    var fragenAnzahl = aus.fragen ? daten.FRAGEN.filter(function (q) { return q.etappe === aus.etappe.id; }).length : 0;
+    var aufgabe, info, verstehen;
+    if (produkt) {
+      aufgabe = "Handlungsprodukt: " + produkt.titel;
+      info = "Fallmappe mit " + aus.etappe.dokumente.length + " Dokumenten, neben der Aufgabe einsehbar.";
+      verstehen = "Die formale Belegprüfung zeigt, ob Belege im Text vorkommen. Sie bewertet nicht fachlich.";
+    } else if (fragenAnzahl) {
+      aufgabe = fragenAnzahl + " Verständnisfragen beantworten";
+      info = "Der passende Auszug steht bei jeder Frage.";
+      verstehen = "Jede Frage wird geprüft. Gestufte Hilfen stehen bereit.";
+    } else {
+      aufgabe = "Lesen und die Fachbegriffe einordnen";
+      info = "Alles Nötige steht in diesem Abschnitt.";
+      verstehen = "In diesem Abschnitt gibt es keine Prüfung.";
+    }
+    var naechster = abschnitte[idx + 1];
+    var karteO = el("section", "cr-orientierung");
+    karteO.setAttribute("aria-label", "Orientierung in diesem Abschnitt");
+    [
+      ["◎", "Lernziel", lektion.objectives.join(" ")],
+      ["✎", "Aufgabe", aufgabe],
+      ["▤", "Das brauchst du", info],
+      ["✓", "Verständnis", verstehen],
+      ["➜", "Nächster Schritt", naechster ? naechster.title : "Das ist der letzte Abschnitt dieser Lektion."]
+    ].forEach(function (z) {
+      var d = el("div", "cr-orient-punkt");
+      var kopf = el("p", "cr-orient-kopf");
+      kopf.appendChild(symbol(z[0]));
+      kopf.appendChild(el("span", null, z[1]));
+      d.appendChild(kopf);
+      d.appendChild(el("p", "cr-orient-text", z[2]));
+      karteO.appendChild(d);
+    });
+    return karteO;
+  }
+
   function seiteLektion() {
     var f = document.createDocumentFragment();
     var lektion = nach(ansicht.lessonId);
@@ -881,18 +1013,17 @@
       { text: abschnitte[idx].title }
     ]));
     f.appendChild(el("h1", null, lektion.label + ": " + lektion.title));
-    lektion.objectives.forEach(function (z) { f.appendChild(el("p", "cr-leise cr-lese", "Ziel der Lektion: " + z)); });
-    var stand = el("div");
+    var stand = el("div", "cr-lektionsstand");
     stand.id = "lektionsstand";
     fuelleLektionsStand(stand, lektion);
     f.appendChild(stand);
     var schutz = schutzHinweis();
     if (schutz) f.appendChild(schutz);
 
+    /* Kompakter Wegweiser quer über der Lektion, keine Sidebar: wo bin ich, was ist mein Ziel, was tue ich, was brauche ich, was kommt danach. */
     var raster = el("div", "cr-lektion");
-    var nav = el("nav", "cr-lektion-nav");
-    nav.setAttribute("aria-label", "Abschnitte der Lektion");
-    nav.appendChild(el("h2", null, "Abschnitte"));
+    var weg = el("nav", "cr-weg");
+    weg.setAttribute("aria-label", "Stationen der Lektion");
     var ol = el("ol", "cr-abschnitte");
     abschnitte.forEach(function (s, i) {
       var li = el("li");
@@ -901,12 +1032,13 @@
       li.appendChild(b);
       ol.appendChild(li);
     });
-    nav.appendChild(ol);
-    raster.appendChild(nav);
+    weg.appendChild(ol);
+    raster.appendChild(weg);
+    raster.appendChild(orientierung(lektion, abschnitte, idx));
 
     var haupt = el("div", "cr-lektion-haupt");
     haupt.appendChild(abschnittInhalt(abschnitte[idx]));
-    var schritt = el("div", "cr-zeile");
+    var schritt = el("div", "cr-zeile cr-schritte");
     [[-1, "Vorheriger Abschnitt"], [1, "Nächster Abschnitt"]].forEach(function (p) {
       var ziel = abschnitte[idx + p[0]];
       var b = knopf(p[1], ziel ? function () { gehe({ tab: "year", lessonId: lektion.id, sectionId: ziel.id }); } : null);
@@ -959,6 +1091,18 @@
       scroll.focus({ preventScroll: true });
       leistenStatus("Zum Seitenanfang gesprungen.");
     });
+    /* Fortschrittsring wie auf der DesoWorks-Website: Scrollstand als Anteil. Attribute statt Inline-Stil. */
+    var ring = document.getElementById("nachobenring");
+    var UMFANG = 138.23;
+    function ringAktualisieren() {
+      var max = scroll.scrollHeight - scroll.clientHeight;
+      var anteil = max > 0 ? Math.min(1, Math.max(0, scroll.scrollTop / max)) : 0;
+      if (ring) ring.setAttribute("stroke-dashoffset", String(UMFANG * (1 - anteil)));
+    }
+    scroll.addEventListener("scroll", ringAktualisieren);
+    window.addEventListener("resize", ringAktualisieren);
+    if (typeof MutationObserver === "function") new MutationObserver(ringAktualisieren).observe(inhalt, { childList: true });
+    ringAktualisieren();
 
     var dlg = document.getElementById("meldung");
     var fehlerKnopf = document.getElementById("fehler");
@@ -1054,7 +1198,11 @@
     function einklappen(zu) {
       seite.classList.toggle("eingeklappt", zu);
       umschalter.setAttribute("aria-expanded", String(!zu));
-      umschalter.textContent = zu ? "Lernnavigation" : "Lernnavigation einklappen";
+      umschalter.replaceChildren();
+      umschalter.appendChild(symbol(zu ? "»" : "«"));
+      umschalter.appendChild(el("span", "cr-umschalter-text", zu ? "Lernnavigation ausklappen" : "Lernnavigation einklappen"));
+      umschalter.setAttribute("aria-label", zu ? "Lernnavigation ausklappen" : "Lernnavigation einklappen");
+      umschalter.title = zu ? "Lernnavigation ausklappen" : "Lernnavigation einklappen";
       if (dok) speicher.setzeUi("navCollapsed", zu);
     }
     umschalter.addEventListener("click", function () { einklappen(!seite.classList.contains("eingeklappt")); });
