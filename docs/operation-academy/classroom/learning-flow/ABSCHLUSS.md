@@ -1,57 +1,54 @@
-# LEARNING FLOW – Abschluss
-
-Stand: 29.11.2026. Lokale Vorschau. Kein Push, kein Merge, kein Release, keine Anwendungsinstallation.
+# LEARNING FLOW – Lektionsabschluss
 
 ## Stand
 
-| | |
-|---|---|
-| Branch | `feature/classroom-learning-flow` |
-| Commit | `247da06` |
-| Basis | `7e804b2` auf `feature/classroom-design-fusion` |
-| Worktree | `D:\Desoworks\Workspace\Academy-classroom-learning-flow` |
-| QA-Profil | `%LOCALAPPDATA%\DesoWorks-QA\Academy-CLASSROOM-LEARNING-FLOW` |
-| Fenster | DesoWorks Academy – LEARNING FLOW – 247da06, Prozess 30680 |
-| Fusion | Fenster `7e804b2` bleibt offen, Prozess 16204 |
+- Branch: `feature/classroom-learning-flow`
+- Ausgang: `2d554fe`
+- Worktree: `D:\Desoworks\Workspace\Academy-classroom-learning-flow`
+- Abschluss-Commit: steht im Fenstertitel der Vorschau. Dieser Bericht gehört zu demselben Commit.
 
-Das QA-Profil ist eine Kopie des Fusionspakets. Die Webdateien und Prüfsummen wurden auf den Workspace gesetzt. Das ist kein Installer und kein Nutzerprofil.
-
-Geladene Dateien, SHA-256 Workspace = Paket:
-
-- `web/index.html` `31e9440268503e0b74cbb1cf043e37170f78401c73076e219cb48cc1942a53b1`
-- `web/css/classroom.css` `7521040ae7f653360ca5968a691e3c1944be08c26ac3b81d3f805376e461fefe`
-- `web/js/app.js` `f6799c255434260ae09f696376b764b83677b2036f09dbb49e1e079545e33727`
-- `web/js/katalog.js` `7e0e088f620bfb10ed6c427da66df9b0ba7c725caf6cd6f12401ebbbd01cddaf`
+Kein Push, kein Merge, kein Release, keine Installation.
 
 ## Umgesetzt
 
-- Lernschritte aus den Moduldaten: Einstieg, Grundlagen, Organigramm, Ausbildung, Wissenscheck, Praxis. Kreise, Verbindung, Akzent auf dem aktuellen Schritt, Zurück und Weiter. Gesehen, bearbeitet und bestanden sind getrennte Zustände. Kein vorgetäuschter Abschluss.
-- Hilfslehrer: schlafend, Zz, gestrichelte Umrandung, ohne AUS-Schild, deaktiviert. Wach, nachdenkend und offline nur in der Werkstatt.
-- Praxisaufgabe in Alltagssprache. Prüfung heißt Antwort prüfen. Bewertungslogik unverändert.
-- Organigramm bleibt D2. Schrift größer, Kanten über die Textfarbe. Fortschritt als Academy-Balken, getrennt vom Lernerfolg.
-- Akzentpaletten setzen Aktivtext auf `--dw-on-accent`, damit Comic Breeze im hellen Modus nicht weiß auf hellem Türkis bleibt.
+Am letzten Lernschritt ersetzt „Etappe abschließen“ den deaktivierten Weiter-Knopf. Die Ansicht zeigt den Etappentitel, den bestehenden Lernfortschritt, den Lernerfolg nur der Verständnisfragen, die formale Praxisprüfung getrennt davon, offene Pflichtaufgaben, die nächste Etappe und die Knöpfe „Zurück zum Lernfeld“ und „Nächste Etappe“.
 
-## Prüfungen
+Die nächste Etappe ist nur aktiv, wenn der Katalog sie freigibt. Etappe 2 bleibt deaktiviert mit dem vorhandenen Grund. Es gibt keine Bescheinigung und keine neuen Punkte.
 
-Rick: `node --test tests/classroom-learning-flow.test.js tests/classroom-fusion.test.js tests/classroom-platform.test.js tests/lf01-identity.test.js` auf `247da06`: 57 bestanden, 0 fehlgeschlagen.
+`abschluss.js` kennt kein Lernfeld und keinen Beruf. Die Zählung bleibt `lektionsFortschritt` und `erfolg`.
 
-Rick hat das Fenster gesehen: Etappe 1, Lernschritt 1 von 6, sechs lesbare Kurznamen, schlafender Hilfslehrer, Zurück deaktiviert, Weiter sichtbar. Das ist keine Prüfung aller 24 Themes, keiner Tastaturwege und kein Klick durch die Fallmappe.
+Historische Anzeigen ersetzen `belegt`, `teilweise belegt` und `noch nicht belegt` nur im sichtbaren Text. `richtig` und `teilweise` bei Fragen bleiben. Rohwerte in den Versuchen bleiben.
 
-GLADOS: eingeschränkt. Statisch geprüft gegen `9a086c3`, keine eigene Laufzeit. Bericht: `GLADOS-QA.md`.
+Aggregierte Fortschrittsanzeigen sagen, dass nur verfügbare Lerninhalte zählen. Die Zahlen sind unverändert.
 
-ROBOCOP: kein Blocker für die lokale QA-Vorschau. Keine neuen Rechte, kein Versand, keine KI. `lernstart` nur exakt `e1`. iframe-Sandbox bleibt offen. Geprüft gegen `9a086c3`; danach nur die einzeilige Label-Korrektur in `247da06`. Bericht: `ROBOCOP-SICHERHEIT.md`.
+Nach dem Hinweis von SMITH: Der Fortschritt steht nur einmal. Der Fokus geht auf die Abschlussüberschrift. Der Versionshinweis spricht nicht mehr vom Rohwert. Der Knopf „Etappe abschließen“ verschwindet, sobald die Ansicht offen ist.
 
-SMITH: Quellprüfung, kein Laufzeittest. Fundstelle wird in der Praxisansicht nicht ausdrücklich verlangt. `k1`/`k3` nach der Gesamtprüfung sind für einen Azubi unklar. „Belegt“ kann wie ein fachliches Urteil wirken. Bericht: `SMITH-AZUBI.md`.
+## Komponenten
 
-TERMINUS und JARVIS haben in dieser Runde keinen eigenen Bericht geschrieben. Die Umsetzung folgt der Commander-Vorgabe und liegt im Worktree.
+- `modules/fachinformatiker-systemintegration/web/js/abschluss.js`
+- Verdrahtung in `web/js/app.js`, Stil in `web/css/classroom.css`, Skript in `web/index.html`
+- QA-Start `lernstart=e1-abschluss`, exakt, in `src/window.js` und `src/renderer/module.js`
+
+## Prüfung
+
+`node --test tests/*.test.js`: 282 bestanden, 0 fehlgeschlagen. Davon 8 neue Tests in `tests/classroom-abschluss.test.js`.
+
+TERMINUS: kein Befund zur Wiederverwendung und Datenhaltung. Bericht: `TERMINUS-ABSCHLUSS.md`.
+
+SMITH: aus Azubi-Sicht verständlich, kein vorgetäuschtes Bestehen. Bericht: `SMITH-ABSCHLUSS.md`. Die drei Hinweise oben sind danach korrigiert. SMITH hat die Korrektur nicht erneut gelesen.
+
+GLADOS: eingeschränkt. Statisch nachvollzogen, keine eigene Laufzeit-, Theme-, Tastatur- oder Klickprüfung. Bericht: `GLADOS-ABSCHLUSS.md`.
+
+ROBOCOP: kein Blocker für diese lokale Vorschau. Rechte bleiben `content.read` und `progress.write`. Keine neuen Netzziele, keine KI, keine Versuchslöschung. Die iframe-Sandbox ist nicht angefasst und bleibt offen. Bericht: `ROBOCOP-ABSCHLUSS.md`.
+
+Keine visuelle Prüfung aller 24 Theme- und Akzentkombinationen in diesem Lauf.
+
+## Vorschau
+
+Profil nur `Academy-CLASSROOM-LEARNING-FLOW-ABSCHLUSS`. Start auf die Abschlussansicht von Etappe 1. Andere Academy-Fenster werden nicht beendet.
 
 ## Offen
 
-- Persönliche Sichtprüfung, einschließlich Themes, Tastatur und Fallmappe.
-- SMITH-Hinweise sind nicht nachgezogen.
-- iframe-Sandbox unverändert offen.
-- Keine 24-Theme-Klickprüfung.
-
-## Grenzen
-
-Kein Push. Kein Merge. Kein Release. Keine Anwendungsinstallation. Keine neuen Lernfelder. Keine KI. Produktive Lernprofile nicht angefasst.
+- Sichtprüfung durch den Commander.
+- iframe-Sandbox vor jeder Veröffentlichung.
+- Theme- und Tastaturprüfung in der laufenden Vorschau, nicht durch GLADOS ausgeführt.

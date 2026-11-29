@@ -414,3 +414,14 @@ body.cr {
 
 .cr-auftrag { margin: 0 0 var(--dw-space-4, 16px); padding: var(--dw-space-3, 12px) var(--dw-space-4, 16px); border-left: 6px solid var(--farbe-akzent, #ff5369); background: var(--farbe-flaeche, #141114); border-radius: var(--dw-radius, 3px); }
 .cr-auftrag h3 { margin-top: 0; }
+
+
+/* Etappenabschluss: nur vorhandene Tokens, kein eigenes Farbschema. */
+.cr-abschluss { border-left: 6px solid var(--farbe-akzent, #ff5369); max-width: 46rem; }
+.cr-abschluss h2, .cr-abschluss h3 { margin-top: 0; }
+.cr-abschluss-vorschau {
+  border: 1px dashed var(--farbe-rahmen, #55434a);
+  border-radius: var(--dw-radius, 3px);
+  padding: var(--dw-space-3, 12px) var(--dw-space-4, 16px);
+  margin: var(--dw-space-3, 12px) 0;
+}

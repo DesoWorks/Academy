@@ -5,7 +5,7 @@
 const path = require("node:path");
 const { spawn, execFileSync } = require("node:child_process");
 
-const PROFIL = "Academy-CLASSROOM-LEARNING-FLOW";
+const PROFIL = "Academy-CLASSROOM-LEARNING-FLOW-ABSCHLUSS";
 const TITEL = "DesoWorks Academy – LEARNING FLOW";
 const MODEL_ID = "dev.desoworks.academy-learning-flow";
 const ROOT = path.join(__dirname, "..");
@@ -26,7 +26,7 @@ function pruefeProfil(angefordert, env) {
   const verboten = [];
   if (env.APPDATA) verboten.push(path.join(env.APPDATA, "DesoWorks", "Academy"));
   if (env.LOCALAPPDATA) {
-    ["Academy-CLASSROOM", "Academy-CLASSROOM-FUSION", "Academy-CLASSROOM-DUEL-JARVIS", "Academy-CLASSROOM-DUEL-TERMINUS"].forEach(function (name) {
+    ["Academy-CLASSROOM", "Academy-CLASSROOM-FUSION", "Academy-CLASSROOM-DUEL-JARVIS", "Academy-CLASSROOM-DUEL-TERMINUS", "Academy-CLASSROOM-LEARNING-FLOW", "Academy-CLASSROOM-LEARNING-FLOW-II"].forEach(function (name) {
       verboten.push(path.join(env.LOCALAPPDATA, "DesoWorks-QA", name));
     });
   }
@@ -60,7 +60,7 @@ function main(argv, env) {
     ACADEMY_APP_USER_MODEL_ID: MODEL_ID,
     ACADEMY_WINDOW_TITLE: TITEL + " – " + kurz,
     ACADEMY_DEV_STAND: "DEV LEARNING FLOW " + kurz,
-    ACADEMY_START_URL: "academy://app/module.html?lernstart=e1-verstaendnis#desoworks.fachinformatiker-systemintegration",
+    ACADEMY_START_URL: "academy://app/module.html?lernstart=e1-abschluss#desoworks.fachinformatiker-systemintegration",
     ACADEMY_WINDOW_X: env.ACADEMY_WINDOW_X || "96",
     ACADEMY_WINDOW_Y: env.ACADEMY_WINDOW_Y || "56"
   });

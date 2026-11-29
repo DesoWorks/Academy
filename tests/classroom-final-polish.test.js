@@ -138,9 +138,9 @@ test("Die Aufgabenkomponente mischt nur Einfach- und Mehrfachauswahl und setzt d
   assert.doesNotMatch(app, /sectionId: lernstart/);
   const fenster = fs.readFileSync(path.join(ROOT, "src", "window.js"), "utf8");
   const modul = fs.readFileSync(path.join(ROOT, "src", "renderer", "module.js"), "utf8");
-  const start = /^academy:\/\/app\/[A-Za-z0-9./_-]+(\?lernstart=(?:e1-verstaendnis|e1))?(#[A-Za-z0-9._-]+)?$/;
-  assert.match(fenster, /lernstart=\(\?:e1-verstaendnis\|e1\)/);
-  assert.match(modul, /lernstart === "e1" \|\| lernstart === "e1-verstaendnis"/);
+  const start = /^academy:\/\/app\/[A-Za-z0-9./_-]+(\?lernstart=(?:e1-verstaendnis|e1-abschluss|e1))?(#[A-Za-z0-9._-]+)?$/;
+  assert.match(fenster, /lernstart=\(\?:e1-verstaendnis\|e1-abschluss\|e1\)/);
+  assert.match(modul, /lernstart === "e1" \|\| lernstart === "e1-verstaendnis" \|\| lernstart === "e1-abschluss"/);
   assert.equal(start.test("academy://app/module.html?lernstart=e1-verstaendnis#desoworks.fachinformatiker-systemintegration"), true);
   assert.equal(start.test("academy://app/module.html?lernstart=e1#modul"), true);
   assert.equal(start.test("academy://app/module.html?lernstart=e1-evil#modul"), false);

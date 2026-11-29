@@ -10,6 +10,7 @@
   var bewertung = globalThis.LF01Bewertung;
   var KAT = globalThis.ClassroomKatalog;
   var SP = globalThis.ClassroomSpeicher;
+  var Abschluss = globalThis.AcademyAbschluss;
 
   var M = daten.MODUL_ID;
   var katalog = KAT.baue(daten);
@@ -49,7 +50,7 @@
   /* ---------- Navigation ---------- */
   /* Jede geöffnete Lektion und jeder Abschnitt speichert die Position mit den stabilen Katalog-IDs. */
   function gehe(neu) {
-    ansicht = Object.assign({ tab: ansicht.tab, yearId: null, fieldId: null, lessonId: null, sectionId: null }, neu);
+    ansicht = Object.assign({ tab: ansicht.tab, yearId: null, fieldId: null, lessonId: null, sectionId: null, abschluss: false }, neu);
     if (ansicht.lessonId) {
       var lektion = nach(ansicht.lessonId);
       if (!lektion) {
@@ -170,7 +171,7 @@
       var f = lektionsFortschritt(l);
       if (f) { s.bearbeitet += f.bearbeitet; s.gesamt += f.gesamt; s.ids = s.ids.concat(f.ids); }
     });
-    return s.gesamt ? s : null;
+    return s.gesamt ? { bearbeitet: s.bearbeitet, gesamt: s.gesamt, ids: s.ids, aggregiert: true } : null;
   }
   function jahresFortschritt(jahr) {
     var felder = katalog.fields.filter(function (f) { return f.yearId === jahr.id; }).map(function (f) { return f.id; });
@@ -182,9 +183,12 @@
   function gesamtFortschritt() { return summiere(katalog.lessons); }
 
   function fortschrittText(f) {
-    if (!f || !f.gesamt) return "Noch kein Versuch";
-    if (!f.bearbeitet) return "Noch kein Versuch (0 von " + f.gesamt + " Pflichtaufgaben)";
-    return f.bearbeitet + " von " + f.gesamt + " Pflichtaufgaben mit mindestens einem Versuch";
+    if (!f || !f.gesamt) return f && f.aggregiert ? "Noch kein Versuch. Gezählt werden nur die verfügbaren Lerninhalte" : "Noch kein Versuch";
+    var text = !f.bearbeitet
+      ? "Noch kein Versuch (0 von " + f.gesamt + " Pflichtaufgaben)"
+      : f.bearbeitet + " von " + f.gesamt + " Pflichtaufgaben mit mindestens einem Versuch";
+    if (f.aggregiert) text += ". Gezählt werden nur die verfügbaren Lerninhalte";
+    return text;
   }
   function fortschrittKnoten(f) {
     var box = el("div", "cr-fortschrittbox");
@@ -248,7 +252,7 @@
     dok.attempts.slice(-10).reverse().forEach(function (a) {
       var li = el("li");
       li.appendChild(el("span", "cr-versuch-titel", taskTitel(a.taskId)));
-      li.appendChild(el("span", "cr-versuch-urteil", a.verdict));
+      li.appendChild(el("span", "cr-versuch-urteil", Abschluss.sichtbaresUrteil(a.verdict)));
       li.appendChild(el("span", "cr-leise", datum(a.checkedAt)));
       ul.appendChild(li);
     });
@@ -1225,18 +1229,109 @@
     raster.appendChild(weg);
 
     var haupt = el("div", "cr-lektion-haupt");
-    haupt.appendChild(abschnittInhalt(abschnitte[idx]));
+    if (ansicht.abschluss && idx === abschnitte.length - 1) haupt.appendChild(zeichneAbschluss(lektion));
+    else haupt.appendChild(abschnittInhalt(abschnitte[idx]));
     var schritt = el("div", "cr-zeile cr-schritte");
-    [[-1, "Zurück"], [1, "Weiter"]].forEach(function (p) {
-      var ziel = abschnitte[idx + p[0]];
-      var b = knopf(p[1], ziel ? function () { gehe({ tab: "year", lessonId: lektion.id, sectionId: ziel.id }); } : null);
-      if (!ziel) { b.disabled = true; b.title = p[0] < 0 ? "Das ist der erste Abschnitt." : "Das ist der letzte Abschnitt."; }
-      schritt.appendChild(b);
-    });
+    var zurueckZiel = abschnitte[idx - 1];
+    var zurueck = knopf("Zurück", zurueckZiel ? function () { gehe({ tab: "year", lessonId: lektion.id, sectionId: zurueckZiel.id }); } : null);
+    if (!zurueckZiel) { zurueck.disabled = true; zurueck.title = "Das ist der erste Abschnitt."; }
+    schritt.appendChild(zurueck);
+    if (idx === abschnitte.length - 1 && !ansicht.abschluss) {
+      var fertig = knopf("Etappe abschließen", function () {
+        ansicht.abschluss = true;
+        zeige();
+        var titel = document.getElementById("abschlusstitel");
+        if (titel) { titel.tabIndex = -1; titel.focus(); }
+      });
+      fertig.className = "cr-haupt";
+      schritt.appendChild(fertig);
+    } else if (idx !== abschnitte.length - 1) {
+      var weiterZiel = abschnitte[idx + 1];
+      schritt.appendChild(knopf("Weiter", function () { gehe({ tab: "year", lessonId: lektion.id, sectionId: weiterZiel.id }); }));
+    }
     haupt.appendChild(schritt);
     raster.appendChild(haupt);
     f.appendChild(raster);
     return f;
+  }
+
+  /* Kompakte Abschlussansicht. Die Zahlen kommen aus der bestehenden Zählung. Kein Bestehen, keine Punkte. */
+  function zeichneAbschluss(lektion) {
+    var f = lektionsFortschritt(lektion);
+    var aufgaben = (f ? f.ids : []).map(nach).filter(Boolean);
+    var modell = Abschluss.baue({
+      lesson: lektion,
+      field: nach(lektion.fieldId),
+      lessons: katalog.lessons,
+      tasks: aufgaben,
+      attempts: dok.attempts,
+      contentVersion: katalog.contentVersion,
+      fortschritt: f,
+      wissen: erfolg(f ? f.ids : []),
+      oeffenbar: function (id) { return KAT.oeffenbar(katalog, id); }
+    });
+    var box = el("section", "cr-panel cr-abschluss");
+    box.setAttribute("aria-labelledby", "abschlusstitel");
+    var h = el("h2", null, "Abschluss: " + modell.titel);
+    h.id = "abschlusstitel";
+    box.appendChild(h);
+    box.appendChild(el("p", "cr-hinweis-klein", modell.hinweis));
+    if (f) {
+      box.appendChild(fortschrittKnoten(f));
+      box.appendChild(el("p", "cr-hinweis-klein", "Dieser Stand bezieht sich auf die verfügbaren Lerninhalte dieser Etappe."));
+    } else {
+      box.appendChild(el("p", null, "Lernfortschritt: Für diese Etappe ist noch kein Fortschritt hinterlegt. Es wird nichts dazugerechnet."));
+    }
+    box.appendChild(el("p", null, "Lernerfolg der Verständnisfragen: " + erfolgText(modell.wissen)));
+    box.appendChild(el("p", "cr-hinweis-klein", "Die formale Prüfung der Praxisaufgabe zählt hier nicht als Lernerfolg."));
+    var praxis = el("div", "cr-erklaerung cr-lese");
+    praxis.appendChild(el("h3", null, "Formale Praxisaufgabenprüfung"));
+    if (!modell.praxis.length) {
+      praxis.appendChild(el("p", null, "Für diese Etappe ist keine formale Praxisaufgabenprüfung hinterlegt."));
+    } else {
+      modell.praxis.forEach(function (p) {
+        praxis.appendChild(el("p", null, (p.geprueft ? p.anzeige : "Noch nicht geprüft") + ": " + p.titel));
+        if (p.andereVersion) praxis.appendChild(el("p", "cr-hinweis-klein", "Dieser Versuch gehört zu einer älteren Inhaltsversion."));
+      });
+      praxis.appendChild(el("p", "cr-hinweis-klein", "Das sucht Angaben im Text. Das ist noch keine fachliche Bewertung und kein Lernerfolg."));
+    }
+    box.appendChild(praxis);
+    var offen = el("div");
+    offen.appendChild(el("h3", null, "Offene Aufgaben"));
+    if (!modell.offen.length) {
+      offen.appendChild(el("p", null, "Für jede verfügbare Pflichtaufgabe liegt mindestens ein Versuch vor. Das ist kein fachliches Bestehen."));
+    } else {
+      offen.appendChild(el("p", null, "Diese verfügbaren Pflichtaufgaben haben noch keinen Versuch:"));
+      var ul = el("ul", "cr-liste");
+      modell.offen.forEach(function (o) { ul.appendChild(el("li", null, o.art + ": " + o.titel)); });
+      offen.appendChild(ul);
+    }
+    box.appendChild(offen);
+    var vor = el("div", "cr-abschluss-vorschau");
+    vor.appendChild(el("h3", null, "Nächste Etappe"));
+    if (!modell.naechste.vorhanden) vor.appendChild(el("p", null, modell.naechste.grund));
+    else {
+      vor.appendChild(el("p", null, modell.naechste.label + ": " + modell.naechste.title));
+      if (!modell.naechste.verfuegbar) vor.appendChild(el("p", "cr-hinweis-klein", "Nicht verfügbar: " + modell.naechste.grund));
+    }
+    box.appendChild(vor);
+    var zeile = el("div", "cr-zeile");
+    var feldKnopf = knopf("Zurück zum Lernfeld", function () {
+      gehe({ tab: "year", yearId: modell.yearId, fieldId: modell.fieldId });
+    });
+    feldKnopf.className = "cr-haupt";
+    zeile.appendChild(feldKnopf);
+    var weiter = knopf("Nächste Etappe", modell.naechste.verfuegbar ? function () {
+      oeffne(modell.naechste.id, { tab: "year", lessonId: modell.naechste.id, abschluss: false });
+    } : null);
+    if (!modell.naechste.verfuegbar) {
+      weiter.disabled = true;
+      weiter.title = modell.naechste.grund;
+      weiter.appendChild(el("span", "cr-sr", " " + modell.naechste.grund));
+    }
+    zeile.appendChild(weiter);
+    box.appendChild(zeile);
+    return box;
   }
 
   function zeige() {
@@ -1421,12 +1516,18 @@
     try { lernstart = new URLSearchParams(window.location.search).get("lernstart") || ""; } catch (e) { lernstart = ""; }
     if (lernstart === "e1-verstaendnis") {
       ansicht = { tab: "year", yearId: eid("year", "1"), fieldId: eid("field", "lf01"), lessonId: eid("lesson", "e1"), sectionId: eid("section", "e1-verstaendnis") };
+    } else if (lernstart === "e1-abschluss") {
+      ansicht = { tab: "year", yearId: eid("year", "1"), fieldId: eid("field", "lf01"), lessonId: eid("lesson", "e1"), sectionId: eid("section", "e1-handlung"), abschluss: true };
     } else if (lernstart === "e1") {
       var startAbschnitt = eid("section", "e1-orientierung");
       if (pos && pos.lessonId === eid("lesson", "e1") && pos.sectionId && nach(pos.sectionId)) startAbschnitt = pos.sectionId;
       ansicht = { tab: "year", yearId: eid("year", "1"), fieldId: eid("field", "lf01"), lessonId: eid("lesson", "e1"), sectionId: startAbschnitt };
     }
     zeige();
+    if (ansicht.abschluss) {
+      var titel = document.getElementById("abschlusstitel");
+      if (titel) { titel.tabIndex = -1; titel.focus(); }
+    }
   }).catch(function (fehler) {
     inhalt.appendChild(el("p", "cr-fehler", "Der Lernstand konnte nicht geladen werden: " + (fehler && fehler.message)));
   });
