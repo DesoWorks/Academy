@@ -1,6 +1,12 @@
 "use strict";
 
 const { app, BrowserWindow, dialog, session } = require("electron");
+
+// N-2: Debug-Schalter vor allem anderen entfernen. Bleibt einer bestehen, endet der Start hier:
+// kein Fenster, kein Protokoll, keine Datenbank.
+const debugGuard = require("./debug-guard").applyDebugGuard(app, process.env);
+if (debugGuard.refused) return;
+
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
