@@ -370,8 +370,8 @@
     },
     {
       "path": "web/js/lf3-verbindung-eingrenzen.js",
-      "sha256": "90148bfe9b3590a58dbf52febbc8d7b89e2bcf13979ed0a666ccd6e9eb7ad263",
-      "size": 9918
+      "sha256": "1005ca76d521ebbecbb471eb35bdb97c3e434b1e853f4a1d736111fbb6a3d37f",
+      "size": 9993
     },
     {
       "path": "web/js/lf4-handlungen.js",
@@ -935,13 +935,13 @@
     },
     {
       "path": "web/module/lf3-client-anbindung.html",
-      "sha256": "02c38e80095c00c0408186294feab547a83c47fec11724997954fd484cd491e0",
-      "size": 13619
+      "sha256": "7cd7b70a27f2446873890d570a42646e895bd8891a69c1999d1c0fc4d7e896a2",
+      "size": 13927
     },
     {
       "path": "web/module/lf3-dhcp.html",
-      "sha256": "bce21e1321dd145d89192bb5dc6306cfcc153dcc395578c77c83558515ad7370",
-      "size": 7898
+      "sha256": "75a65d4fc72cbb39c25bf0012f4e2bd6b854ca83a4d0914dbd75f149f4321cf3",
+      "size": 8590
     },
     {
       "path": "web/module/lf3-diagnose-labor.html",
@@ -950,8 +950,8 @@
     },
     {
       "path": "web/module/lf3-dns.html",
-      "sha256": "bd902461f91cfdb9d31b8864a7781ddf446c359071a20a46b2753e3e5a82b180",
-      "size": 8372
+      "sha256": "e6645e4c442617337d5d6055b7e5eab20c633116c6126a41a296c65b2d83f70c",
+      "size": 9970
     },
     {
       "path": "web/module/lf3-fehlerbild-protokoll.html",
@@ -960,8 +960,8 @@
     },
     {
       "path": "web/module/lf3-ipv4-konfiguration.html",
-      "sha256": "ceceb962732f05e6859027932d168981291587e2056b80089d1ae21c827dc254",
-      "size": 7828
+      "sha256": "f50d1cb330892326f43e898c0116b82a686978d866a1b3af5071e6c5f35d8454",
+      "size": 9458
     },
     {
       "path": "web/module/lf3-lernziel.html",
@@ -970,8 +970,8 @@
     },
     {
       "path": "web/module/lf3-verbindung-eingrenzen.html",
-      "sha256": "6caa82f37275f04f3701d7a8e1b72988e6ecabab095568db931e11b4e2934a7e",
-      "size": 8858
+      "sha256": "0a45a77d93f56d22dff4fbc0d5cafa435edf6869b7910ead8f32fd0a04cae19c",
+      "size": 10250
     },
     {
       "path": "web/module/lf4-handlungen.html",
@@ -1265,8 +1265,8 @@
     },
     {
       "path": "web/module/netzwerkgrundlagen.html",
-      "sha256": "da8876234ae85cc9c003f3a865d6f62dd73ae694d52bc1db9b750b136a98c909",
-      "size": 9877
+      "sha256": "06514f8512b478835788cc99e4a7f35ab8c84bbfe292976f456c4f5fc8880a63",
+      "size": 10438
     },
     {
       "path": "web/module/pc-explorer.html",
