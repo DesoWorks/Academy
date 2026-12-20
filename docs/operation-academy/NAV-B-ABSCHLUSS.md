@@ -1,6 +1,6 @@
 # Navigation B – lokaler Abschluss
 
-Stand: 20.12.2026. Branch `feature/academy-nav-b`, Ausgang `cbcf7ac`. Kein Push, kein Merge, keine Produktionsfreigabe.
+Stand: 20.12.2026. Branch `feature/academy-nav-b`, Commit `323a68a`, Ausgang `cbcf7ac`. Kein Push, kein Merge, keine Produktionsfreigabe.
 
 ## Was dieser Stand ist
 
