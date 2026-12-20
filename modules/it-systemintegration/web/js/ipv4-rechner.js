@@ -373,6 +373,39 @@
     minus.addEventListener("click", function () { if (state.prefix > 0) setPrefix(stepPrefix(state.prefix, -1)); });
     plus.addEventListener("click", function () { if (state.prefix < 32) setPrefix(stepPrefix(state.prefix, 1)); });
     regler.addEventListener("input", function () { setPrefix(Number(regler.value)); });
+    /* Wertblase ziehbar: nur Eingabeweg. Sie schreibt in den range-Input und löst dessen "input" aus; die Zustandsquelle bleibt setPrefix. */
+    if (reglerWert && root.PointerEvent) {
+      var zieht = null;
+      var praefixAusX = function (clientX, versatz) {
+        var r = regler.getBoundingClientRect(), daumen = 1.25 * (parseFloat(root.getComputedStyle(d.documentElement).fontSize) || 16);
+        var f = (clientX - versatz - r.left - daumen / 2) / Math.max(1, r.width - daumen);
+        return Math.max(0, Math.min(32, Math.round(f * 32)));
+      };
+      var ziehe = function (e) {
+        var p = praefixAusX(e.clientX, zieht.versatz);
+        if (p === state.prefix) return;
+        regler.value = String(p);
+        regler.dispatchEvent(new Event("input", { bubbles:true }));
+      };
+      reglerWert.addEventListener("pointerdown", function (e) {
+        if (e.button !== undefined && e.button > 0) return;
+        e.preventDefault();
+        var b = reglerWert.getBoundingClientRect();
+        zieht = { id:e.pointerId, versatz:e.clientX - (b.left + b.width / 2) };
+        try { reglerWert.setPointerCapture(e.pointerId); } catch (x) { /* Capture optional */ }
+        reglerWert.classList.add("lab-zieht");
+        ziehe(e);
+      });
+      reglerWert.addEventListener("pointermove", function (e) { if (zieht && e.pointerId === zieht.id) ziehe(e); });
+      var ende = function (e) {
+        if (!zieht || e.pointerId !== zieht.id) return;
+        try { reglerWert.releasePointerCapture(e.pointerId); } catch (x) { /* schon frei */ }
+        zieht = null; reglerWert.classList.remove("lab-zieht");
+      };
+      reglerWert.addEventListener("pointerup", ende);
+      reglerWert.addEventListener("pointercancel", ende);
+      reglerWert.addEventListener("lostpointercapture", ende);
+    }
     regler.addEventListener("keydown", function (e) {
       var delta = e.key === "PageUp" ? 8 : e.key === "PageDown" ? -8 : 0;
       if (!delta) return;
