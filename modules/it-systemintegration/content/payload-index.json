@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "353188fe4438c41f68374f4c4d8e54eb74e8022140ac918d6c0829d320dab9f6",
-      "size": 14213
+      "sha256": "0b305607e796749668390f9033873a1157ee548de9ab49b02066938bff209142",
+      "size": 14242
     },
     {
       "path": "web/js/katalog-hilfe.js",
