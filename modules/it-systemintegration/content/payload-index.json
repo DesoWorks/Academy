@@ -60,8 +60,8 @@
     },
     {
       "path": "web/css/ipv4-rechner.css",
-      "sha256": "69d2ed8c0d920f951ca3e0527c157059b875ca9420c375d53b4df0d77ae3423a",
-      "size": 10518
+      "sha256": "d9456a19ef14bf9f70ec167eb158ad24ab7273214414337a590631ffebad07cc",
+      "size": 16481
     },
     {
       "path": "web/css/lf3-diagnose.css",
@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "911617c6960adee5fc538506e40f035e55b59a216d8bf5af7399a728d487d989",
-      "size": 39667
+      "sha256": "eb51208b19a520f51396324b054fc9b6bd43c9e0d2e4a9eef1285a3f72d53bbc",
+      "size": 57930
     },
     {
       "path": "web/js/katalog-hilfe.js",
@@ -805,8 +805,8 @@
     },
     {
       "path": "web/module/ipv4-rechner.html",
-      "sha256": "9651d262716179a75f6618e3e435eb72d8494d318b5cef96056f82a665f0c61c",
-      "size": 10910
+      "sha256": "30cc63e5b528ced76901137a6076ddf6d47745828dde705fb5b6ce486444ebda",
+      "size": 14633
     },
     {
       "path": "web/module/lf1-ausbildungsbetrieb.html",
