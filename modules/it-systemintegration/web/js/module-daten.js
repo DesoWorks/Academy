@@ -119,7 +119,7 @@
             { id: "lf6-qualitaet", typ: "lektion", titel: "Den Bearbeitungsprozess reflektieren", beschreibung: "Einen fiktiven Bearbeitungsprozess auswerten und eine prüfbare Maßnahme zur Qualität vorschlagen.", page: "lf6-qualitaet", status: "verfuegbar", datei: "module/lf6-qualitaet.html" },
             { id: "lf6-kontrolle", typ: "lernzielkontrolle", titel: "LF6 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf6-kontrolle", status: "verfuegbar", datei: "module/lf6-kontrolle.html" }
           ] },
-        { id: "lf7", lernfeld: "Lernfeld 7", titel: "Cyber-physische Systeme ergänzen", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf7", lernfeld: "Lernfeld 7", titel: "Cyber-physische Systeme ergänzen", status: "kommt-bald", abdeckung: "in-vorbereitung",
           unterthemen: [
             { id: "lf7-system", typ: "lektion", titel: "Ein cyber-physisches System erkennen", beschreibung: "Kundenauftrag, Sensor, Steuerung, Aktor und IT-System an einer fiktiven Raumklima-Station unterscheiden.", page: "lf7-system", status: "verfuegbar", datei: "module/lf7-system.html" },
             { id: "lf7-schnittstelle", typ: "lektion", titel: "Den Datenfluss an der Schnittstelle beschreiben", beschreibung: "Physische Größe, digitalen Messwert, Einheit, Zeitpunkt und vorgesehenen Nachrichtenaustausch unterscheiden.", page: "lf7-schnittstelle", status: "verfuegbar", datei: "module/lf7-schnittstelle.html" },

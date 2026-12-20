@@ -1,175 +1,284 @@
-/* Zentrale, dateipfadbasierte Navigation fuer den Offline-Start. */
+/* Sechs Bereiche oben. Eine Seitenleiste nur, wenn der Bereich sie braucht. */
 (function () {
   "use strict";
   var body = document.body;
   var page = body.getAttribute("data-page") || "overview";
   var base = body.getAttribute("data-base") || "";
-  var modules = window.MODULE_DATEN || [];
-  var tools = window.MODULE_TOOLS || [];
+  var hilfe = window.KATALOG_HILFE;
+  var aktuelle = hilfe ? hilfe.findeSeite(page) : null;
 
-  var host = document.createElement("div");
-  host.className = "site-navigation";
-  var toggle = document.createElement("button");
-  toggle.type = "button"; toggle.className = "nav-toggle"; toggle.textContent = "Menü";
-  toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-controls", "site-nav");
-  var nav = document.createElement("nav"); nav.id = "site-nav"; nav.className = "site-nav"; nav.setAttribute("aria-label", "Hauptnavigation");
-  var title = document.createElement("p"); title.className = "site-nav-title"; title.textContent = "Lernplattform"; nav.appendChild(title);
-  var list = document.createElement("ul");
-  function item(entry) {
-    var li = document.createElement("li");
-    var a = document.createElement("a");
-    var label = document.createElement("span"); label.textContent = entry.label; a.appendChild(label); a.href = entry.href;
-    a.setAttribute("data-progress-id", entry.id);
-    if (entry.page === page) a.setAttribute("aria-current", "page");
-    aktualisiereMarkierung(a, entry.id);
-    li.appendChild(a); return li;
+  function el(tag, klasse, text) {
+    var node = document.createElement(tag);
+    if (klasse) node.className = klasse;
+    if (text !== undefined) node.textContent = text;
+    return node;
   }
-  function aktualisiereMarkierung(a, id) {
-    var mark = a.querySelector(".abschlusszeichen");
-    var fertig = window.LERNFORTSCHRITT && window.LERNFORTSCHRITT.abgeschlossen(id);
-    if (fertig && !mark) a.appendChild(window.LERNFORTSCHRITT.abschlusszeichen());
-    else if (!fertig && mark) mark.remove();
+
+  var IKON = {
+    start: '<path d="M4 11 12 4l8 7"/><path d="M6 10.5V20h4.2v-5h3.6v5H18V10.5"/>',
+    lernfelder: '<path d="M5 6h14M5 12h14M5 18h10"/>',
+    fachwissen: '<path d="M6 5h9a3 3 0 0 1 3 3v12H8a2 2 0 0 0-2 2z"/><path d="M6 5v14"/>',
+    uebungen: '<path d="M5 17.5 13.5 9l3 3L8 20.5H5z"/><path d="M12 8.5l3 3"/>',
+    werkzeuge: '<path d="M14.5 6.2a3.6 3.6 0 0 0-4.6 4.6L5 16l3 3 5.2-4.9a3.6 3.6 0 0 0 4.6-4.6L15 12.3 12.2 9.5z"/>',
+    tests: '<rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/>'
+  };
+
+  function ikon(name) {
+    var span = el("span", "ui-ikon");
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IKON[name] || "") + "</svg>";
+    return span;
   }
-  function softBreak(text) {
-    return String(text).replace(/([\p{L}\p{N}])([^\p{L}\p{N}])/gu, "$1\u200b$2");
-  }
-  function markGroupSummary(summary, details, label) {
-    function update() {
-      summary.setAttribute("aria-expanded", String(details.open));
-      summary.setAttribute("aria-label", label + (details.open ? " – schließen" : " – öffnen"));
+
+  function stylesheet() {
+    var vorhanden = document.querySelector("link[href$='nav-b.css']");
+    if (!vorhanden) {
+      vorhanden = document.createElement("link");
+      vorhanden.rel = "stylesheet";
+      vorhanden.href = base + "css/nav-b.css";
     }
-    update();
-    details.addEventListener("toggle", update);
+    document.head.appendChild(vorhanden);
   }
-  list.appendChild(item({ id: "overview", label: "Themenübersicht", href: base + "index.html", page: "overview" }));
-  var entryData = (window.MODULE_EINSTIEG || []).find(function (m) { return m.id === "computer-grundlagen"; }) || (modules[0] && modules[0].module || []).find(function (m) { return m.id === "computer-grundlagen"; }) || { id: "computer-grundlagen", titel: "Den Computer kennenlernen", status: "verfuegbar", datei: "module/computer-grundlagen.html", page: "computer-grundlagen" };
-  var entryItem = item({ id: entryData.id, label: entryData.titel, href: base + entryData.datei, page: entryData.page });
-  entryItem.classList.add("nav-topic", "nav-entry");
-  list.appendChild(entryItem);
-  modules.forEach(function (yearData) {
-    var group = document.createElement("li"); group.className = "nav-category";
-    var details = document.createElement("details");
-    details.open = (yearData.module || []).some(function (m) {
-      return m.page === page || (m.unterthemen || []).some(function (u) { return u.page === page; });
-    });
-    var summary = document.createElement("summary"); summary.textContent = softBreak(yearData.titel); markGroupSummary(summary, details, yearData.titel); details.appendChild(summary);
-    var sub = document.createElement("ul");
-    (yearData.module || []).forEach(function (m) {
-      if (m.id === "computer-grundlagen") return;
-      var groupLi = document.createElement("li"); groupLi.className = "nav-topic nav-learning-group";
-      var field = document.createElement("details"); field.className = "nav-learning-details";
-      field.open = m.page === page || (m.unterthemen || []).some(function (u) { return u.page === page; });
-      field.setAttribute("data-learning-field", m.id);
-      var heading = document.createElement("summary"); heading.className = "nav-learning-field";
-      var label = document.createElement("span"); label.className = "nav-learning-field-label";
-      label.textContent = softBreak((m.lernfeld ? m.lernfeld + " · " : "") + m.titel);
-      heading.appendChild(label);
-      markGroupSummary(heading, field, label.textContent);
-      field.appendChild(heading);
-      if (m.unterthemen && m.unterthemen.length) {
-        var topics = document.createElement("ul");
-        m.unterthemen.forEach(function (u) {
-          var available = window.UEBERSICHT_STATUS
-            ? window.UEBERSICHT_STATUS.lektionOffen(u, m)
-            : m.status === "verfuegbar" && u.status === "verfuegbar" && u.datei;
-          if (available) {
-            var entry = item({ id: u.fortschritt === "isoliert" ? "" : u.id, label: u.titel, href: base + u.datei, page: u.page });
-            entry.classList.add("nav-topic"); topics.appendChild(entry);
-          } else {
-            var planned = document.createElement("li"); planned.className = "nav-planned nav-topic";
-            var lockedLabel = window.UEBERSICHT_STATUS ? window.UEBERSICHT_STATUS.statusInfo(m).label : "In Kürze";
-            planned.setAttribute("aria-disabled", "true"); planned.textContent = u.titel + " — " + lockedLabel; topics.appendChild(planned);
+  stylesheet();
+
+  var herkunft = hilfe ? hilfe.herkunft() : "";
+  var bereichSeite = page === "overview" ? "start" : page;
+  if (aktuelle && aktuelle.lesson) {
+    if (herkunft.indexOf("thema:") === 0) bereichSeite = "fachwissen";
+    else if (herkunft === "uebung") bereichSeite = "uebungen";
+    else if (herkunft === "tests") bereichSeite = "tests";
+    else bereichSeite = "lernfelder";
+  }
+  var werkzeugSeite = (window.MODULE_TOOLS || []).some(function (tool) { return tool.page === page; });
+  if (werkzeugSeite) bereichSeite = "werkzeuge";
+
+  var bereiche = [
+    { label: "Start", page: "start", href: "index.html" },
+    { label: "Lernfelder", page: "lernfelder", href: "lernfelder.html" },
+    { label: "Fachwissen", page: "fachwissen", href: "fachwissen.html" },
+    { label: "Übungen", page: "uebungen", href: "uebungen.html" },
+    { label: "Werkzeuge", page: "werkzeuge", href: "werkzeuge.html" },
+    { label: "Tests", page: "tests", href: "tests.html" }
+  ];
+
+  var leiste = el("nav", "bereich-leiste-nav");
+  leiste.setAttribute("aria-label", "Hauptnavigation");
+  var leisteListe = el("ul", "bereich-leiste");
+  bereiche.forEach(function (bereich) {
+    var li = el("li");
+    var a = el("a", "ui-menue");
+    a.href = base + bereich.href;
+    a.appendChild(ikon(bereich.page));
+    a.appendChild(el("span", null, bereich.label));
+    if (bereich.page === bereichSeite) a.setAttribute("aria-current", "page");
+    li.appendChild(a);
+    leisteListe.appendChild(li);
+  });
+  leiste.appendChild(leisteListe);
+
+  var werkzeuge = el("div", "kopf-werkzeuge");
+  var glossar = el("a", "glossar-sprung ui-funktion", "Glossar");
+  var dateiname = location.pathname.slice(location.pathname.lastIndexOf("/") + 1) || "index.html";
+  glossar.href = base + "glossar.html?von=" + encodeURIComponent(dateiname);
+  if (page === "glossary") glossar.setAttribute("aria-current", "page");
+  var optionsHost = el("div", "nav-options");
+  optionsHost.id = "nav-options";
+  werkzeuge.append(glossar, optionsHost);
+
+  function fertig(id) {
+    return !!(id && window.LERNFORTSCHRITT && window.LERNFORTSCHRITT.abgeschlossen(id));
+  }
+
+  function mitStand(link, id) {
+    if (fertig(id) && window.LERNFORTSCHRITT && window.LERNFORTSCHRITT.abschlusszeichen) {
+      link.appendChild(window.LERNFORTSCHRITT.abschlusszeichen());
+    }
+  }
+
+  function fachwissenLeiste() {
+    var nav = el("nav", "kontext-nav");
+    nav.setAttribute("aria-label", "Fachgebiete und Unterthemen");
+    body.classList.add("hat-kontext");
+    var aktiv = (location.hash || "").indexOf("#thema-") === 0 ? location.hash.slice(7) : "";
+    var liste = el("ul", "kontext-liste");
+    hilfe.themen.forEach(function (thema) {
+      var li = el("li");
+      var a = el("a", "ui-seite", thema.titel);
+      a.href = "#thema-" + thema.id;
+      if (thema.id === aktiv) a.setAttribute("aria-current", "true");
+      li.appendChild(a);
+      if (thema.id === aktiv) {
+        var unter = el("ul");
+        thema.lektionen.forEach(function (id) {
+          var row = hilfe.findeId(id);
+          var einstieg = !row && hilfe.einstieg ? hilfe.einstieg(id) : null;
+          var sub = el("li");
+          if (row && !hilfe.offen(row.lesson, row.field)) {
+            sub.appendChild(el("span", "kontext-gesperrt", row.lesson.titel + " – noch nicht freigegeben"));
+          } else if (row || einstieg) {
+            var lesson = row ? row.lesson : einstieg;
+            var link = el("a", "ui-seite", lesson.titel);
+            link.href = hilfe.pfad(base, lesson.datei);
+            link.setAttribute("data-progress-id", lesson.id);
+            link.setAttribute("data-herkunft", "thema:" + thema.id);
+            mitStand(link, lesson.id);
+            sub.appendChild(link);
           }
+          if (sub.firstChild) unter.appendChild(sub);
         });
-        field.appendChild(topics);
-      } else if (m.status !== "verfuegbar") {
-        var planned = document.createElement("div"); planned.className = "nav-planned";
-        var plannedInfo = window.UEBERSICHT_STATUS ? window.UEBERSICHT_STATUS.statusInfo(m) : { label: "Geplant" };
-        planned.setAttribute("aria-disabled", "true"); planned.textContent = plannedInfo.label + " · noch keine Lerninhalte"; field.appendChild(planned);
+        li.appendChild(unter);
       }
-      groupLi.appendChild(field);
-      sub.appendChild(groupLi);
+      liste.appendChild(li);
     });
-    details.appendChild(sub); group.appendChild(details); list.appendChild(group);
-  });
-  var toolsGroup = document.createElement("li"); toolsGroup.className = "nav-category nav-tools";
-  var toolsDetails = document.createElement("details");
-  toolsDetails.open = tools.some(function (tool) { return tool.page === page; });
-  var toolsSummary = document.createElement("summary"); toolsSummary.textContent = "Tools & Nachschlagen"; markGroupSummary(toolsSummary, toolsDetails, toolsSummary.textContent); toolsDetails.appendChild(toolsSummary);
-  var toolsList = document.createElement("ul");
-  tools.forEach(function (tool) {
-    var toolEntry = item({ id: tool.id, label: tool.titel, href: base + tool.datei, page: tool.page });
-    toolEntry.classList.add("nav-topic"); toolsList.appendChild(toolEntry);
-  });
-  toolsDetails.appendChild(toolsList); toolsGroup.appendChild(toolsDetails); list.appendChild(toolsGroup);
-  var glossaryEntry = item({ id: "glossary", label: "Wörter & Begriffe", href: base + "glossar.html", page: "glossary" });
-  list.appendChild(glossaryEntry); nav.appendChild(list);
-  var optionsHost = document.createElement("div"); optionsHost.className = "nav-options"; optionsHost.id = "nav-options"; nav.appendChild(optionsHost);
-  host.append(toggle, nav);
-  var header = body.querySelector("header.kopf");
-  if (header && header.nextSibling) body.insertBefore(host, header.nextSibling);
-  else if (header) body.appendChild(host);
-  else body.insertBefore(host, body.firstChild);
-  function closeMenu() { nav.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); }
-  toggle.addEventListener("click", function () {
-    var open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open)); nav.classList.toggle("is-open", open);
-    if (open) nav.querySelector("a") && nav.querySelector("a").focus();
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { closeMenu(); toggle.focus(); }
-  });
-  document.addEventListener("click", function (event) {
-    if (toggle.getAttribute("aria-expanded") === "true" && !host.contains(event.target)) closeMenu();
-  });
-  nav.addEventListener("click", function (event) { if (event.target.closest("a")) closeMenu(); });
-  var glossaryLink = nav.querySelector('a[href*="glossar.html"]');
-  if (glossaryLink) glossaryLink.href += "?von=" + encodeURIComponent(location.pathname.slice(location.pathname.lastIndexOf("/") + 1) || "index.html");
-  window.addEventListener("lernfortschritt-geaendert", function () {
-    nav.querySelectorAll("[data-progress-id]").forEach(function (a) {
-      aktualisiereMarkierung(a, a.getAttribute("data-progress-id"));
-    });
-  });
+    nav.appendChild(liste);
+    return nav;
+  }
 
-  /* Scrollposition der Navigation ueber Dokumentwechsel erhalten.
-     Jede Themenseite ist ein eigenes HTML-Dokument; die Navigation wird neu aufgebaut. */
-  var SCROLL_KEY = "it-ausbildung.nav-scroll.v1";
-  var userTouched = false, savedTarget = 0;
-  function scrollStore() { try { return window.sessionStorage; } catch (e) { return null; } }
-  function scrollbar() { return nav.scrollHeight > nav.clientHeight; }
-  function saveScroll() {
-    var s = scrollStore();
-    /* Schmale Ansicht: Navigation ist verborgen (Hoehe 0) -> gespeicherten Wert nicht ueberschreiben. */
-    if (!s || !scrollbar()) return;
-    try { s.setItem(SCROLL_KEY, String(Math.round(nav.scrollTop))); } catch (e) {}
+  function lernfeldLeiste() {
+    var nav = el("nav", "kontext-nav");
+    nav.setAttribute("aria-label", "Ausbildungsjahre und Lernfelder");
+    body.classList.add("hat-kontext");
+    var liste = el("div", "kontext-liste");
+    var hash = location.hash || "";
+    (window.MODULE_DATEN || []).forEach(function (year) {
+      var gruppe = el("details", "kontext-gruppe");
+      gruppe.open = true;
+      var jahr = el("summary", "kontext-jahr ui-seite", year.titel);
+      gruppe.appendChild(jahr);
+      var felder = el("ul");
+      (year.module || []).forEach(function (field) {
+        if (field.id === "computer-grundlagen" || field.typ === "werkzeug") return;
+        var li = el("li");
+        var name = (field.lernfeld ? field.lernfeld + ": " : "") + field.titel;
+        var a = el("a", "ui-seite");
+        a.href = "#feld-" + field.id;
+        a.title = name;
+        a.appendChild(el("span", "ui-seite-kurz", field.lernfeld || "Lernfeld"));
+        a.appendChild(el("span", "ui-seite-lang", field.titel));
+        if (hash === "#feld-" + field.id) {
+          a.setAttribute("aria-current", "true");
+          a.appendChild(el("span", "ui-aktiv", "Ausgewählt"));
+        }
+        li.appendChild(a);
+        felder.appendChild(li);
+      });
+      gruppe.appendChild(felder);
+      liste.appendChild(gruppe);
+    });
+    nav.appendChild(liste);
+    return nav;
   }
-  function keepActiveVisible() {
-    var current = nav.querySelector('a[aria-current="page"]');
-    if (!current || !scrollbar()) return;
-    var n = nav.getBoundingClientRect(), c = current.getBoundingClientRect();
-    if (c.top < n.top) nav.scrollTop -= (n.top - c.top) + 48;
-    else if (c.bottom > n.bottom) nav.scrollTop += (c.bottom - n.bottom) + 48;
+
+  function lektionsLeiste() {
+    var nav = el("nav", "kontext-nav");
+    nav.setAttribute("aria-label", "Kapitel und Lernschritte");
+    body.classList.add("hat-kontext");
+    var zurueck = el("a", "kontext-zurueck ui-seite");
+    if (herkunft.indexOf("thema:") === 0) {
+      var themaId = herkunft.slice(6);
+      var thema = (hilfe.themen || []).find(function (item) { return item.id === themaId; });
+      zurueck.href = base + "fachwissen.html#thema-" + themaId;
+      zurueck.textContent = thema ? "Zurück zu " + thema.titel : "Zurück zum Thema";
+    } else if (herkunft === "uebung") {
+      zurueck.href = base + "uebungen.html";
+      zurueck.textContent = "Zurück zu den Übungen";
+    } else {
+      zurueck.href = base + "lernfelder.html#feld-" + aktuelle.field.id;
+      zurueck.textContent = "Zum Lernfeld";
+    }
+    nav.appendChild(zurueck);
+    var schritte = document.querySelector("nav.schritte");
+    if (schritte) nav.appendChild(schritte);
+    var liste = el("ul", "kontext-liste");
+    (aktuelle.field.unterthemen || []).forEach(function (lesson) {
+      if (lesson.typ === "werkzeug") return;
+      var li = el("li");
+      if (!hilfe.offen(lesson, aktuelle.field)) {
+        li.appendChild(el("span", "kontext-gesperrt", lesson.titel + " – noch nicht freigegeben"));
+      } else {
+        var a = el("a", "ui-seite", lesson.titel);
+        a.href = hilfe.pfad(base, lesson.datei);
+        if (lesson.fortschritt !== "isoliert") a.setAttribute("data-progress-id", lesson.id);
+        if (herkunft) a.setAttribute("data-herkunft", herkunft);
+        if (lesson.page === page) a.setAttribute("aria-current", "page");
+        mitStand(a, lesson.id);
+        li.appendChild(a);
+      }
+      liste.appendChild(li);
+    });
+    nav.appendChild(liste);
+    return nav;
   }
-  function restoreScroll() {
-    var s = scrollStore(), value = NaN;
-    if (s) { try { value = parseInt(s.getItem(SCROLL_KEY), 10); } catch (e) {} }
-    if (scrollbar()) {
-      if (isFinite(value) && value > 0) { savedTarget = value; nav.scrollTop = value; }
-      keepActiveVisible();
+
+  function fachwissenSichtbar() {
+    return (location.hash || "").indexOf("#thema-") === 0;
+  }
+
+  var seite = null;
+  if (page === "lernfelder") seite = lernfeldLeiste();
+  else if (page === "fachwissen" && hilfe && fachwissenSichtbar()) seite = fachwissenLeiste();
+  else if (aktuelle && aktuelle.lesson && aktuelle.lesson.typ === "lektion") seite = lektionsLeiste();
+
+  var header = body.querySelector("header.kopf");
+  if (header) header.appendChild(werkzeuge);
+  else body.insertBefore(werkzeuge, body.firstChild);
+
+  function nachKopf(node) {
+    if (!node) return;
+    if (header && header.nextSibling) body.insertBefore(node, header.nextSibling);
+    else if (header) header.insertAdjacentElement("afterend", node);
+    else body.insertBefore(node, body.firstChild);
+  }
+  nachKopf(seite);
+  nachKopf(leiste);
+
+  if (hilfe && aktuelle && aktuelle.lesson && aktuelle.lesson.typ !== "lektion") {
+    var testPfad = el("p", "bereich-pfad");
+    var testZurueck = el("a", null, "Zurück zu den Tests");
+    testZurueck.href = base + "tests.html";
+    testPfad.appendChild(testZurueck);
+    var testMain = document.getElementById("hauptinhalt");
+    if (testMain) testMain.insertBefore(testPfad, testMain.firstChild);
+  }
+  if (werkzeugSeite) {
+    var toolPfad = el("p", "bereich-pfad");
+    var toolZurueck = el("a", null, "Zurück zu den Werkzeugen");
+    toolZurueck.href = base + "werkzeuge.html";
+    toolPfad.appendChild(toolZurueck);
+    var toolMain = document.getElementById("hauptinhalt");
+    if (toolMain) toolMain.insertBefore(toolPfad, toolMain.firstChild);
+  }
+
+  if (hilfe) {
+    document.addEventListener("click", function (event) {
+      var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+      if (!link) return;
+      var id = link.getAttribute("data-progress-id");
+      if (id) hilfe.merkeLektion(id);
+      if (link.hasAttribute("data-herkunft")) hilfe.merkeHerkunft(link.getAttribute("data-herkunft"));
+      else if (id && !(link.closest && link.closest(".kontext-nav"))) hilfe.merkeHerkunft("");
+    }, true);
+    if (page === "fachwissen") {
+      window.addEventListener("hashchange", function () {
+        var alt = document.querySelector(".kontext-nav");
+        if (alt) alt.remove();
+        body.classList.remove("hat-kontext");
+        var neu = fachwissenSichtbar() ? fachwissenLeiste() : null;
+        if (neu) leiste.insertAdjacentElement("afterend", neu);
+      });
+    }
+    if (page === "lernfelder") {
+      window.addEventListener("hashchange", function () {
+        var alt = document.querySelector(".kontext-nav");
+        if (alt) alt.remove();
+        body.classList.remove("hat-kontext");
+        var neu = lernfeldLeiste();
+        if (neu) leiste.insertAdjacentElement("afterend", neu);
+      });
     }
   }
-  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (name) {
-    nav.addEventListener(name, function () { userTouched = true; }, { passive: true });
-  });
-  nav.addEventListener("click", function (event) { if (event.target.closest("a")) saveScroll(); }, true);
-  window.addEventListener("pagehide", saveScroll);
-  restoreScroll();
-  /* Spaeter ergaenzte Bereiche (z. B. Anzeigeoptionen) veraendern die Hoehe: einmal nachziehen. */
-  window.addEventListener("load", function () {
-    if (!userTouched && savedTarget > 0 && nav.scrollTop !== savedTarget) { nav.scrollTop = savedTarget; keepActiveVisible(); }
-  });
 
-  /* Darstellungsmodus der Academy (Design Harmony 2B, Vertrag Abschnitt 2 Punkt 2).
+  /* Darstellungsmodus der Academy (Design Harmony 2B).
      Nur in der Academy (data-academy-theme am <html>) wird der validierte Root-Wert an interne
      HTML-Ziele dieses Moduls weitergegeben. Kein Nachrichtenkanal, kein Skript im Host, keine externen Ziele. */
   var THEME_PARAM = "academy-theme";
@@ -185,11 +294,8 @@
     if (!rootTheme || href == null) return null;
     var url, here;
     try { url = new URL(href, document.baseURI); here = new URL(location.href); } catch (e) { return null; }
-    /* Nur academy: mit gleichem Host (Modul-ID); kein Vergleich von origin-Strings. */
     if (url.protocol !== "academy:" || here.protocol !== "academy:" || url.hostname !== here.hostname) return null;
-    /* Assets und Downloads bleiben unberührt: nur Seiten ohne Dateiendung oder HTML. */
     if (/\.[A-Za-z0-9]+$/.test(url.pathname) && !/\.html?$/i.test(url.pathname)) return null;
-    /* Reiner Sprung im selben Dokument. */
     var sameSearch = function (a, b) {
       var x = new URLSearchParams(a), y = new URLSearchParams(b);
       x.delete(THEME_PARAM); y.delete(THEME_PARAM);
@@ -208,14 +314,12 @@
 
   if (rootTheme) {
     document.querySelectorAll("a[href]").forEach(rewriteLink);
-    /* Dynamisch erzeugte Links: unmittelbar vor der Navigation (Klick, Mittelklick, Tastatur). */
     ["click", "auxclick"].forEach(function (name) {
       document.addEventListener(name, function (event) {
         var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
         rewriteLink(link);
       }, true);
     });
-    /* Formulare, die ein HTML-Dokument laden: Ziel mit Theme; GET trägt es als Feld. */
     document.addEventListener("submit", function (event) {
       var form = event.target;
       if (!form || !form.hasAttribute || !form.hasAttribute("action")) return;

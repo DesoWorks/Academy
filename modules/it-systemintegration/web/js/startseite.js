@@ -71,6 +71,7 @@
   function makeField(field, year, state, forceOpen) {
     var details = erzeuge("details", "overview-field");
     details.dataset.fieldId = field.id;
+    details.id = "feld-" + field.id;
     var summary = erzeuge("summary", "overview-field-summary");
     var title = erzeuge("span", "overview-field-title", (field.lernfeld ? field.lernfeld + " · " : "") + field.titel);
     summary.appendChild(title);
@@ -101,6 +102,7 @@
   function makeYear(year, state, forceField) {
     var details = erzeuge("details", "overview-year");
     details.dataset.yearId = String(year.jahr);
+    details.id = "jahr-" + year.jahr;
     var summary = erzeuge("summary", "overview-year-summary", year.titel);
     details.appendChild(summary);
     var list = erzeuge("div", "overview-fields");
@@ -132,12 +134,19 @@
       var h = erzeuge("h2", null, "Einstieg"); h.id = "einstieg-titel"; section.appendChild(h);
       var list = erzeuge("ul", "modul-liste"); entry.forEach(function (m) { list.appendChild(makeEntry(m)); }); section.appendChild(list); target.appendChild(section);
     }
+    years.forEach(function (year) {
+      var detail = makeYear(year, state, returningField);
+      if (returningField) {
+        var hasField = detail.querySelector('[data-field-id="' + returningField.replace(/"/g, "") + '"]');
+        if (hasField) { detail.open = true; hasField.open = true; }
+      }
+      target.appendChild(detail);
+    });
     if (window.UEBERSICHT_STATUS) {
-      var legend = erzeuge("section", "overview-legend");
-      legend.setAttribute("aria-labelledby", "status-legende");
-      var legendTitle = erzeuge("h2", null, "Was die Status bedeuten");
-      legendTitle.id = "status-legende";
+      var legend = erzeuge("details", "overview-legend");
+      var legendTitle = erzeuge("summary", null, "Was die Status bedeuten");
       legend.appendChild(legendTitle);
+      legend.appendChild(erzeuge("p", null, "Noch nicht freigegebene Felder bleiben in der Reihe sichtbar. Starten kannst du sie noch nicht."));
       var definition = erzeuge("dl");
       Object.keys(window.UEBERSICHT_STATUS.abdeckung).forEach(function (key) {
         var item = window.UEBERSICHT_STATUS.abdeckung[key];
@@ -147,18 +156,9 @@
         definition.appendChild(row);
       });
       legend.appendChild(definition);
-      legend.appendChild(erzeuge("p", null, "Im aktuellen Modul ist kein Lernfeld als Verfügbar gekennzeichnet. Erreichbare Karten sind nicht dasselbe wie ein vollständig abgedecktes Lernfeld."));
       target.appendChild(legend);
     }
-    years.forEach(function (year) {
-      var detail = makeYear(year, state, returningField);
-      if (returningField) {
-        var hasField = detail.querySelector('[data-field-id="' + returningField.replace(/"/g, "") + '"]');
-        if (hasField) { detail.open = true; hasField.open = true; }
-      }
-      target.appendChild(detail);
-    });
-    var tools = window.MODULE_TOOLS || [];
+    var tools = document.body.getAttribute("data-page") === "lernfelder" ? [] : (window.MODULE_TOOLS || []);
     if (tools.length) {
       var toolsSection = erzeuge("section", "overview-tools");
       toolsSection.setAttribute("aria-labelledby", "tools-titel");

@@ -125,13 +125,13 @@ test("unbekannte oder nicht untersuchte Befunde werden abgewiesen", () => {
 test("KF-01 trennt Abdeckung und Zugriff und schaltet nichts frei", () => {
   const status = katalog.UEBERSICHT_STATUS;
   assert.deepEqual(Object.keys(status.abdeckung), ["verfuegbar", "im-aufbau", "in-vorbereitung", "geplant"]);
-  for (const id of ["lf1", "lf2", "lf3", "lf4", "lf5", "lf6", "lf7"]) {
+  for (const id of ["lf1", "lf2", "lf3", "lf4", "lf5", "lf6"]) {
     assert.equal(feld(id).status, "verfuegbar", id);
     assert.equal(feld(id).abdeckung, "im-aufbau", id);
     assert.equal(status.statusInfo(feld(id)).offen, true, id);
     assert.equal(status.feldzeile(feld(id), 3), "Im Aufbau · 3 abgeschlossen", id);
   }
-  for (const id of ["lf8", "lf9"]) {
+  for (const id of ["lf7", "lf8", "lf9"]) {
     assert.equal(feld(id).status, "kommt-bald", id);
     assert.equal(feld(id).abdeckung, "in-vorbereitung", id);
     assert.equal(status.statusInfo(feld(id)).offen, false, id);

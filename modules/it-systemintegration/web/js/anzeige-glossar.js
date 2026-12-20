@@ -3,7 +3,7 @@
   "use strict";
   var KEY = "it-ausbildung.anzeige.v1";
   var defaults = { text: 100, spacing: false, theme: "hell", ruhig: false };
-  var TEXT_MIN = 80, TEXT_MAX = 150, TEXT_STEP = 10;
+  var TEXT_MIN = 80, TEXT_MAX = 200, TEXT_STEP = 10;
   var THEMES = ["hell", "dunkel", "kontrast"];
   /* In der Academy setzt allein die Shell data-academy-theme am <html> (per Protokoll-Handler).
      Dann ist dieser validierte Wert die einzige Theme-Quelle; sonst gilt das bisherige Standalone-Verhalten. */
