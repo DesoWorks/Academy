@@ -32,7 +32,20 @@
 <input id="lab-adresse" type="text" value="192.168.1.20" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="lab-stand lab-fehler">
 <label for="lab-praefix">Präfix von /0 bis /32 (Pfeil hoch und runter ändern um 1, Bild hoch und runter um 8)</label>
 <div class="lab-schritte"><button type="button" class="knopf" id="lab-minus" aria-describedby="lab-stand">− /23</button><input id="lab-praefix" type="text" value="/24" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="lab-stand lab-fehler"><button type="button" class="knopf" id="lab-plus" aria-describedby="lab-stand">+ /25</button></div>
+<div class="lab-regler-box">
+<p class="lab-praefix-gross" aria-hidden="true">Gewähltes Präfix: <strong id="lab-praefix-gross">/24</strong></p>
+<div class="lab-regler-spur" style="--f:.75">
+<output id="lab-regler-wert" class="lab-regler-wert" for="lab-regler" aria-hidden="true">/24</output>
 <input id="lab-regler" class="lab-regler" type="range" min="0" max="32" step="1" value="24" aria-label="Präfix mit dem Regler wählen">
+<ol class="lab-skala" aria-hidden="true"><li style="--f:0">/0</li><li style="--f:.25">/8</li><li style="--f:.5">/16</li><li style="--f:.75">/24</li><li style="--f:1">/32</li></ol>
+</div>
+<dl class="lab-nah" aria-label="Werte zum gewählten Präfix">
+<dt>Netzmaske</dt><dd id="lab-maske-nah"></dd>
+<dt>Netzbits und Hostbits</dt><dd id="lab-bits-nah"></dd>
+<dt>Gesamtadressen</dt><dd id="lab-gesamt-nah"></dd>
+<dt>Nutzbare Adressen (rechnerisch)</dt><dd id="lab-nutzbar-nah"></dd>
+</dl>
+</div>
 <p id="lab-stand" class="klein"></p>
 <p id="lab-fehler" class="ip-error" role="alert" hidden></p>
 <div class="knopf-reihe"><button class="knopf" id="lab-beispiel" type="button">Beispiel 192.168.1.20/24 laden</button></div>
@@ -47,6 +60,7 @@
 <p id="lab-und-weg" class="ip-mono"></p>
 <h3>Ergebnis</h3>
 <dl id="lab-ergebnis" class="ip-results lab-ergebnis"></dl>
+<p id="lab-nutz-hinweis" class="klein lab-nutz-hinweis">Hinweis: Die Zahl der nutzbaren Adressen ist die rechnerische Kapazität des Subnetzes. Sie garantiert nicht, dass jede dieser Adressen im Netz tatsächlich frei vergeben werden kann.</p>
 <p id="lab-weg" class="lab-weg ip-mono"></p>
 </section>
 <section class="abschnitt"><h2>Netz berechnen</h2><p class="gross">Gib eine IPv4-Adresse und ein Präfix oder eine Netzmaske ein. Das Ergebnis zeigt den Bereich, in dem diese Adresse liegt. Ein gültiges Ergebnis stellt auch das Netzmasken-Labor ein.</p>

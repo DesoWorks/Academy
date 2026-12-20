@@ -81,18 +81,23 @@
 .lab-summary { margin:1rem 0; padding:.6rem .8rem; border:2px solid var(--farbe-akzent); border-radius:var(--radius); background:var(--farbe-hinweis-flaeche); font-weight:700; overflow-wrap:anywhere; }
 .lab-grenze { font-weight:700; overflow-wrap:anywhere; }
 .lab-bits { display:grid; gap:.9rem; margin:1rem 0; min-width:0; }
-.lab-oktette { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap:.5rem; min-width:0; }
+.lab-oktette { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap:.5rem; min-width:0; }
 .lab-bandzelle { font-weight:700; font-size:.9rem; text-align:center; padding:.2rem; border-bottom:2px solid var(--farbe-rahmen); overflow-wrap:anywhere; }
 .lab-zeilenname { margin:.2rem 0; font-weight:700; font-family:ui-monospace,Consolas,monospace; overflow-wrap:anywhere; }
 .lab-oktett { display:grid; justify-items:center; gap:.15rem; min-width:0; padding:.3rem .2rem; border:1px solid var(--farbe-rahmen); border-radius:8px; }
 .lab-dez { font-size:1.5rem; font-weight:800; line-height:1.1; }
-.lab-bin { display:inline-flex; font-family:ui-monospace,Consolas,monospace; font-size:1.05rem; }
-.lab-bit { display:inline-block; min-width:1.1ch; padding:.1rem .12rem; text-align:center; color:var(--farbe-text); }
+.lab-bin { display:inline-flex; max-width:100%; font-family:ui-monospace,Consolas,monospace; font-size:1.6rem; line-height:1.35; }
+.lab-bit { position:relative; display:inline-block; min-width:1.15ch; padding:.15rem .1rem; text-align:center; color:var(--farbe-text); }
 .lab-bit:nth-child(4) { margin-right:.35em; }
 .lab-n { background:var(--farbe-hinweis-flaeche); border-bottom:4px solid var(--farbe-akzent); font-weight:800; }
 .lab-g { background:var(--farbe-ok-flaeche); border-bottom:4px dashed var(--farbe-ok); }
-.lab-trenn { border-left:5px solid var(--farbe-text); margin-left:2px; }
-.lab-trenn-rechts { border-right:5px solid var(--farbe-text); margin-right:2px; }
+.lab-trenn { border-left:6px solid var(--farbe-text); margin-left:2px; }
+.lab-trenn-rechts { border-right:6px solid var(--farbe-text); margin-right:2px; }
+/* Die Trennlinie ragt über Zellrand und Zeilenabstand hinaus, damit sie die drei Zeilen optisch verbindet. Sie bleibt in jeder Zeile an derselben Bitposition. */
+.lab-trenn::before, .lab-trenn-rechts::after { content:""; position:absolute; top:-2.4rem; bottom:-.9rem; width:0; pointer-events:none; }
+.lab-trenn::before { left:-6px; border-left:6px solid var(--farbe-text); }
+.lab-trenn-rechts::after { right:-6px; border-right:6px solid var(--farbe-text); }
+.lab-zeile { position:relative; }
 .lab-ergebnis { margin:1rem 0; }
 .lab-wichtig { font-size:1.25rem; font-weight:800; }
 dd.lab-wichtig { padding:.1rem .4rem; border:3px solid var(--farbe-akzent); border-radius:8px; justify-self:start; }
@@ -108,3 +113,29 @@ dd.lab-wichtig { padding:.1rem .4rem; border:3px solid var(--farbe-akzent); bord
 .ip-zeile-aktiv td, .ip-zeile-aktiv th { background:var(--farbe-hinweis-flaeche) !important; font-weight:700; border-top:3px solid var(--farbe-akzent); border-bottom:3px solid var(--farbe-akzent); }
 .ip-pfx-marke { font-weight:700; white-space:normal; }
 @media (max-width:480px) { .lab-schritte .knopf { flex:1 1 7rem; } .lab-dez { font-size:1.25rem; } }
+
+/* Nahanzeige am Präfix-Regler. Kein overflow:hidden: Platz oben und seitlich, damit die Wertblase bei /0 und /32 nicht abgeschnitten wird. */
+.lab-regler-box { display:grid; gap:.6rem; min-width:0; padding:.7rem .8rem; border:2px solid var(--farbe-rahmen); border-radius:var(--radius); }
+.lab-praefix-gross { margin:0; font-weight:700; }
+.lab-praefix-gross strong { font-size:2rem; font-family:ui-monospace,Consolas,monospace; padding:.05rem .5rem; border:3px solid var(--farbe-akzent); border-radius:8px; background:var(--farbe-hinweis-flaeche); }
+.lab-regler-spur { --f:.75; --rand:2rem; --daumen:1.25rem; position:relative; min-width:0; padding:2.6rem var(--rand) 2rem; container-type:inline-size; }
+.lab-regler-spur .lab-regler { display:block; margin:0; }
+.lab-regler-wert { position:absolute; top:.2rem; left:calc(var(--rand) + var(--f) * (100% - 2 * var(--rand) - var(--daumen)) + var(--daumen) / 2); transform:translateX(-50%); min-width:3.4rem; box-sizing:border-box; padding:.1rem .5rem; text-align:center; font:800 1.2rem/1.4 ui-monospace,Consolas,monospace; color:var(--farbe-text); background:var(--farbe-hinweis-flaeche); border:3px solid var(--farbe-akzent); border-radius:8px; pointer-events:none; white-space:nowrap; }
+.lab-regler-wert::after { content:""; position:absolute; left:50%; bottom:-9px; width:0; height:0; margin-left:-6px; border:6px solid transparent; border-top-color:var(--farbe-akzent); border-bottom:0; }
+.lab-skala { list-style:none; margin:0; padding:0; position:absolute; left:0; right:0; bottom:.2rem; height:1.5rem; font:700 .9rem/1.2 ui-monospace,Consolas,monospace; color:var(--farbe-text); }
+.lab-skala li { position:absolute; top:0; left:calc(var(--rand) + var(--f) * (100% - 2 * var(--rand) - var(--daumen)) + var(--daumen) / 2); transform:translateX(-50%); padding-top:.45rem; white-space:nowrap; }
+.lab-skala li::before { content:""; position:absolute; top:-.5rem; left:50%; height:.9rem; border-left:3px solid var(--farbe-text); transform:translateX(-50%); }
+.lab-nah { display:grid; grid-template-columns:minmax(8rem, .4fr) minmax(0,1fr); gap:.3rem 1rem; margin:0; }
+.lab-nah dt { font-weight:700; }
+.lab-nah dd { margin:0; font-family:ui-monospace,Consolas,monospace; font-weight:700; overflow-wrap:anywhere; }
+.lab-nutz-hinweis { margin:.4rem 0 1rem; }
+.lab-hoch { font-size:.7em; line-height:0; vertical-align:super; }
+.lab-sr { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+@media (max-width:600px) { .lab-nah { grid-template-columns:1fr; gap:.1rem; } .lab-nah dd { margin-bottom:.5rem; } .lab-regler-spur { --rand:1.8rem; } }
+@media (max-width:480px) { .lab-bin { font-size:1.35rem; } }
+/* Enge Spur bei großer Schrift: die fünf Marken bleiben vollständig lesbar und umbrechen, statt sich zu überdecken. */
+@container (max-width: 22em) {
+  .lab-regler-spur { padding-bottom:.6rem; }
+  .lab-skala { position:static; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem .8rem; height:auto; margin-top:.35rem; }
+  .lab-skala li { position:relative; transform:none; left:auto; padding-top:.35rem; }
+}

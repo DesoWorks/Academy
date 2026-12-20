@@ -281,12 +281,19 @@
   }
   function submit(e){e.preventDefault();clear();var r=calculate(byId("ip-address").value,byId("ip-prefix-mask").value);if(!r.ok){var err=byId("ip-error");err.textContent=r.error;err.hidden=false;if(parseIPv4(byId("ip-address").value)===null)byId("ip-address").setAttribute("aria-invalid","true");else byId("ip-prefix-mask").setAttribute("aria-invalid","true");return;}render(r);}
   function mkEl(tag, cls, content) { var e = d.createElement(tag); if (cls) e.className = cls; if (content != null) e.textContent = content; return e; }
+  /* Nur Darstellung: HTML escapen, dann "2^n" als 2 mit Hochzahl zeigen. Die Datenstrings bleiben unverändert. */
+  function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function hochzahlHtml(s) {
+    return escapeHtml(s).replace(/\b2\^(\d+)/g, '2<sup class="lab-hoch" aria-hidden="true">$1</sup><span class="lab-sr"> hoch $1</span>');
+  }
   /* Netzmasken-Labor (DOM). Zustand = { address, prefix }; jede gültige Änderung rechnet sofort neu. */
   function initLab() {
     if (!byId("lab-form")) return null;
     var adresse = byId("lab-adresse"), praefix = byId("lab-praefix"), regler = byId("lab-regler"), minus = byId("lab-minus"), plus = byId("lab-plus");
     var fehler = byId("lab-fehler"), stand = byId("lab-stand"), summary = byId("lab-summary"), grenzText = byId("lab-grenze");
     var bitsBox = byId("lab-bits"), undWeg = byId("lab-und-weg"), ergebnis = byId("lab-ergebnis"), weg = byId("lab-weg");
+    var reglerWert = byId("lab-regler-wert"), praefixGross = byId("lab-praefix-gross"), maskeNah = byId("lab-maske-nah"), bitsNah = byId("lab-bits-nah"), gesamtNah = byId("lab-gesamt-nah"), nutzbarNah = byId("lab-nutzbar-nah");
+    var reglerSpur = regler.parentNode;
     var state = { address:labor.example.address, prefix:labor.example.prefix };
     var listeners = [];
     function showError(input, message) { fehler.textContent = message; fehler.hidden = false; input.setAttribute("aria-invalid", "true"); }
@@ -299,6 +306,14 @@
       summary.textContent = state.address + "/" + p + " · Netzadresse " + res.networkText + " · nutzbare Adressen: " + res.usableText;
       grenzText.textContent = g.text + " Links der Trennlinie stehen " + g.networkBits + " Netzbits (N), rechts " + g.hostBits + " Hostbits (G).";
       regler.value = String(p); regler.setAttribute("aria-valuetext", "Präfix /" + p);
+      /* Nahanzeige am Regler: nur Anzeige, alle Werte stammen aus laborErgebnis(). */
+      reglerSpur.style.setProperty("--f", String(p / 32));
+      if (reglerWert) reglerWert.textContent = "/" + p;
+      if (praefixGross) praefixGross.textContent = "/" + p;
+      if (maskeNah) maskeNah.textContent = res.werte.mask;
+      if (bitsNah) bitsNah.textContent = res.werte.netbits + " Netzbits · " + res.werte.hostbits + " Hostbits";
+      if (gesamtNah) gesamtNah.textContent = res.werte.total;
+      if (nutzbarNah) nutzbarNah.textContent = res.werte.usable;
       minus.textContent = p > 0 ? "− /" + (p - 1) : "Minimum /0";
       plus.textContent = p < 32 ? "+ /" + (p + 1) : "Maximum /32";
       minus.setAttribute("aria-disabled", p === 0 ? "true" : "false");
@@ -328,14 +343,14 @@
         });
         wrap.appendChild(grp); bitsBox.appendChild(wrap);
       });
-      undWeg.textContent = "Rechenweg je Oktett: " + u.weg.join(" · ");
+      undWeg.innerHTML = hochzahlHtml("Rechenweg je Oktett: " + u.weg.join(" · "));
       ergebnis.textContent = "";
       res.rows.forEach(function (row) {
         var dt = mkEl("dt", row.id === "usable" ? "lab-wichtig" : "", row.label), dd = mkEl("dd", row.id === "usable" ? "lab-wichtig" : "", row.value);
         ergebnis.appendChild(dt); ergebnis.appendChild(dd);
       });
       ergebnis.appendChild(mkEl("dt", "", "Bereich")); ergebnis.appendChild(mkEl("dd", "", res.range));
-      weg.textContent = res.wegText;
+      weg.innerHTML = hochzahlHtml(res.wegText);
       listeners.forEach(function (fn) { fn(state); });
     }
     function refreshErrors() {
