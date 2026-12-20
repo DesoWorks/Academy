@@ -152,7 +152,121 @@
     return { ok:true, state:{ octets:o, selected:state.selected } };
   }
   var explorer = { weights:WEIGHTS.slice(), example:"192.168.1.20", parseAddress:expParseAddress, parseOctet:expParseOctet, bits:expBits, binaryGrouped:expBinaryGrouped, path:expPath, toggle:expToggle, addressFrom:expAddressFrom, applyBit:expApplyBit, setAddress:expSetAddress, setOctet:expSetOctet };
-  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber,explorer:explorer};
+  /* Netzmasken-Labor: reine Funktionen ohne DOM. Sie rechnen ausschließlich über calculate() und parseMask(); es gibt keine zweite Rechenlogik. */
+  function parsePrefix(text) {
+    var s = String(text == null ? "" : text).trim();
+    if (s === "" || s === "/") return { ok:false, code:"leer", error:"Das Präfix ist leer. Gib eine Zahl von 0 bis 32 ein, zum Beispiel /24." };
+    var digits = s.charAt(0) === "/" ? s.slice(1) : s;
+    if (!/^\d+$/.test(digits)) return { ok:false, code:"zeichen", error:"Das Präfix („" + s + "“) muss aus Ziffern bestehen, zum Beispiel /24." };
+    if (digits.length > 1 && digits.charAt(0) === "0") return { ok:false, code:"fuehrende-null", error:"Das Präfix beginnt mit einer Null („" + s + "“). Schreibe 8 statt 08." };
+    if (Number(digits) > 32) return { ok:false, code:"grenze", error:"Das Präfix ist " + digits + ". Es muss zwischen /0 und /32 liegen." };
+    return { ok:true, code:"ok", prefix:Number(digits) };
+  }
+  function stepPrefix(prefix, delta) { return Math.max(0, Math.min(32, Number(prefix) + Number(delta))); }
+  function boundary(prefix) {
+    var p = Number(prefix);
+    var inside = p % 8 !== 0;
+    var octet = inside ? Math.floor(p / 8) + 1 : 0;
+    var text;
+    if (p === 0) text = "Die Netzgrenze liegt ganz links: Es gibt kein Netzbit, alle 32 Bits gehören zum Geräteanteil.";
+    else if (p === 32) text = "Die Netzgrenze liegt ganz rechts: Alle 32 Bits sind Netzbits, es gibt keinen Geräteanteil.";
+    else if (inside) text = "Die Netzgrenze liegt mitten im " + octet + ". Oktett, nach dem " + (p % 8) + ". Bit.";
+    else text = "Die Netzgrenze liegt genau zwischen dem " + (p / 8) + ". und dem " + (p / 8 + 1) + ". Oktett.";
+    return { prefix:p, networkBits:p, hostBits:32 - p, inside:inside, octet:octet, bitInOctet:inside ? p % 8 : 0, text:text };
+  }
+  /* Drei Zeilen für das bitweise UND: Adresse, Netzmaske, Ergebnis = Netzadresse. netBits zählt die Netzbits je Oktett. */
+  function und(address, prefix) {
+    var a = parseIPv4Detailed(address, "IPv4-Adresse");
+    if (!a.ok) return a;
+    var m = parseMask(String(prefix));
+    if (!m.ok) return m;
+    function zeile(label, value) {
+      return { label:label, text:formatIP(value), octets:[24n, 16n, 8n, 0n].map(function (shift, i) {
+        var n = Number((value >> shift) & 255n);
+        return { dec:n, bin:n.toString(2).padStart(8, "0"), netBits:Math.max(0, Math.min(8, m.prefix - i * 8)) };
+      }) };
+    }
+    var net = a.value & m.mask;
+    var zeilen = [zeile("IPv4-Adresse", a.value), zeile("Netzmaske", m.mask), zeile("Netzadresse", net)];
+    var weg = zeilen[0].octets.map(function (o, i) { return o.dec + " UND " + zeilen[1].octets[i].dec + " = " + zeilen[2].octets[i].dec; });
+    return { ok:true, prefix:m.prefix, zeilen:zeilen, weg:weg };
+  }
+  function laborErgebnis(address, prefix) {
+    var r = calculate(address, String(prefix));
+    if (!r.ok) return r;
+    var p = r.prefix, h = r.hostBits, maxEnd = r.blockEnd === MAX;
+    var broadcast, broadcastLabel = "Broadcastadresse", first, last, range, usableText, formula, wegText;
+    if (p >= 1 && p <= 30) {
+      if (maxEnd) {
+        broadcastLabel = "Blockende";
+        broadcast = "255.255.255.255 (Limited Broadcast, keine gerichtete Broadcastadresse)";
+      } else broadcast = r.blockEndText;
+      first = r.firstUsableText; last = r.lastUsableText; range = first + " bis " + last;
+      usableText = groupNumber(r.usableNumber);
+      formula = "2^" + h + " − 2 = " + usableText;
+    } else if (p === 31) {
+      if (maxEnd) {
+        broadcastLabel = "Blockende";
+        broadcast = "255.255.255.255 ist Limited Broadcast und kein Endpunkt nach RFC 3021";
+        first = r.networkText;
+        last = "keine (255.255.255.255 ist Limited Broadcast)";
+        range = r.usable; usableText = r.usableCount;
+        formula = "Blockgröße 2. 255.255.255.255 ist Limited Broadcast und nicht zuweisbar. Es bleiben nicht zwei Endpunkte.";
+        wegText = "Rechenweg: Blockgröße 2^1 = 2. 255.255.255.255 ist Limited Broadcast und kein Endpunkt. Nutzbar bleiben nicht zwei Endpunkte.";
+      } else {
+        broadcastLabel = "Gerichtete Broadcastadresse";
+        broadcast = "keine (beide Adressen sind Endpunkte, RFC 3021)";
+        first = r.networkText;
+        last = r.blockEndText;
+        range = r.networkText + " und " + r.blockEndText + " (beide Endpunkte, RFC 3021)";
+        usableText = "2 (Endpunkte einer Punkt-zu-Punkt-Verbindung, RFC 3021)";
+        formula = "2^1 = 2, kein Abzug (RFC 3021)";
+      }
+    } else if (p === 32) {
+      broadcastLabel = "Gerichtete Broadcastadresse";
+      broadcast = "keine (/32 ist eine einzelne Adresse)";
+      if (!r.assignable) {
+        first = last = "keine (255.255.255.255 ist Limited Broadcast)";
+        range = r.usable; usableText = r.usableCount;
+        formula = "2^0 = 1. Diese eine Adresse ist Limited Broadcast und nicht zuweisbar.";
+      } else {
+        first = last = r.networkText;
+        range = "Einzelne Adresse " + r.networkText + " (Hostroute)";
+        usableText = "1 (einzelne Adresse, Hostroute)";
+        formula = "2^0 = 1, kein Abzug";
+      }
+    } else {
+      broadcastLabel = "Blockende";
+      broadcast = "keine gerichtete Broadcastadresse (255.255.255.255 ist Limited Broadcast)";
+      first = last = "keine gewöhnliche Hostadresse";
+      range = "kein gewöhnlicher Hostbereich (Lehrrechnung: 0.0.0.1 bis 255.255.255.254)";
+      usableText = "keine gewöhnliche LAN-Zahl";
+      formula = "2^32 − 2 = 4.294.967.294 gilt hier nur als Lehrrechnung und ist keine Anzahl zuweisbarer Hostadressen";
+    }
+    var totalText = groupNumber(r.count);
+    var rows = [
+      { id:"mask", label:"Netzmaske", value:r.maskText },
+      { id:"netbits", label:"Netzbits", value:String(r.networkBits) },
+      { id:"hostbits", label:"Hostbits", value:String(r.hostBits) },
+      { id:"network", label:"Netzadresse", value:r.networkText },
+      { id:"broadcast", label:broadcastLabel, value:broadcast },
+      { id:"first", label:"Erste nutzbare Adresse", value:first },
+      { id:"last", label:"Letzte nutzbare Adresse", value:last },
+      { id:"total", label:"Gesamtadressen", value:totalText },
+      { id:"usable", label:"Nutzbare Adressen", value:usableText }
+    ];
+    var werte = {};
+    rows.forEach(function (row) { werte[row.id] = row.value; });
+    return { ok:true, prefix:p, rows:rows, werte:werte, range:range, usableText:usableText, networkText:r.networkText, formula:formula, totalFormula:"2^" + h + " = " + totalText, wegText: wegText || ("Rechenweg: 2^" + h + " = " + totalText + " Adressen; nutzbar: " + formula), calc:r };
+  }
+  /* Eine Zeile der Präfix-Tabelle: Netzbits und Hostbits kommen aus calculate(). */
+  function prefixRow(prefix) {
+    var r = calculate("192.0.2.1", String(prefix));
+    return { prefix:r.prefix, maskText:r.maskText, networkBits:r.networkBits, hostBits:r.hostBits, total:groupNumber(r.count),
+      usable: r.prefix===0?"keine übliche LAN-Zahl":r.usableCount.replace(/^\d+/,function(n){return groupNumber(n);}) };
+  }
+  var labor = { example:{ address:"192.168.1.20", prefix:24 }, parsePrefix:parsePrefix, stepPrefix:stepPrefix, boundary:boundary, und:und, ergebnis:laborErgebnis, prefixRow:prefixRow };
+  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber,explorer:explorer,labor:labor};
   root.IPV4_RECHNER=api; if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(!root.document)return;
   var d=root.document, byId=function(id){return d.getElementById(id);};
@@ -166,7 +280,158 @@
     out.appendChild(text("p", r.blockEndText==="255.255.255.255" ? "Warum das hier anders ist: 255.255.255.255 ist die Limited-Broadcast-Adresse. Sie ist keine gerichtete Subnetz-Broadcastadresse, keine zuweisbare Hostadresse, keine Hostroute und kein gewöhnlicher Endpunkt." : (r.broadcastPresent ? "Warum das funktioniert: Bei der UND-Verknüpfung bleiben nur die Netzbits der Eingabe erhalten. Für die Broadcastadresse werden alle Hostbits auf 1 gesetzt; damit ist es die letzte Adresse des Bereichs." : "Warum das hier anders ist: Die UND-Verknüpfung bestimmt die Netzadresse. Dieses Präfix hat keine gerichtete Subnetz-Broadcastadresse.")));out.hidden=false;
   }
   function submit(e){e.preventDefault();clear();var r=calculate(byId("ip-address").value,byId("ip-prefix-mask").value);if(!r.ok){var err=byId("ip-error");err.textContent=r.error;err.hidden=false;if(parseIPv4(byId("ip-address").value)===null)byId("ip-address").setAttribute("aria-invalid","true");else byId("ip-prefix-mask").setAttribute("aria-invalid","true");return;}render(r);}
-  function renderTable(){var body=byId("ip-table-body");tableRows().forEach(function(r){var tr=d.createElement("tr");["/"+r.prefix,r.maskText,groupNumber(r.count),r.prefix===0?"keine übliche LAN-Zahl":r.usableCount.replace(/^\d+/,function(n){return groupNumber(n);})].forEach(function(v){tr.appendChild(text("td",v));});body.appendChild(tr);});}
+  function mkEl(tag, cls, content) { var e = d.createElement(tag); if (cls) e.className = cls; if (content != null) e.textContent = content; return e; }
+  /* Netzmasken-Labor (DOM). Zustand = { address, prefix }; jede gültige Änderung rechnet sofort neu. */
+  function initLab() {
+    if (!byId("lab-form")) return null;
+    var adresse = byId("lab-adresse"), praefix = byId("lab-praefix"), regler = byId("lab-regler"), minus = byId("lab-minus"), plus = byId("lab-plus");
+    var fehler = byId("lab-fehler"), stand = byId("lab-stand"), summary = byId("lab-summary"), grenzText = byId("lab-grenze");
+    var bitsBox = byId("lab-bits"), undWeg = byId("lab-und-weg"), ergebnis = byId("lab-ergebnis"), weg = byId("lab-weg");
+    var state = { address:labor.example.address, prefix:labor.example.prefix };
+    var listeners = [];
+    function showError(input, message) { fehler.textContent = message; fehler.hidden = false; input.setAttribute("aria-invalid", "true"); }
+    function clearError() { fehler.textContent = ""; fehler.hidden = true; adresse.removeAttribute("aria-invalid"); praefix.removeAttribute("aria-invalid"); }
+    byId("lab-form").addEventListener("submit", function (e) { e.preventDefault(); });
+    function render() {
+      var res = laborErgebnis(state.address, state.prefix), u = und(state.address, state.prefix), g = boundary(state.prefix);
+      var p = state.prefix;
+      stand.textContent = "Zuletzt gültig: " + state.address + "/" + p;
+      summary.textContent = state.address + "/" + p + " · Netzadresse " + res.networkText + " · nutzbare Adressen: " + res.usableText;
+      grenzText.textContent = g.text + " Links der Trennlinie stehen " + g.networkBits + " Netzbits (N), rechts " + g.hostBits + " Hostbits (G).";
+      regler.value = String(p); regler.setAttribute("aria-valuetext", "Präfix /" + p);
+      minus.textContent = p > 0 ? "− /" + (p - 1) : "Minimum /0";
+      plus.textContent = p < 32 ? "+ /" + (p + 1) : "Maximum /32";
+      minus.setAttribute("aria-disabled", p === 0 ? "true" : "false");
+      plus.setAttribute("aria-disabled", p === 32 ? "true" : "false");
+      bitsBox.textContent = "";
+      var band = mkEl("div", "lab-oktette lab-band");
+      u.zeilen[0].octets.forEach(function (o) {
+        band.appendChild(mkEl("span", "lab-bandzelle", o.netBits === 8 ? "N · Netzanteil, 8 Bit" : o.netBits === 0 ? "G · Geräteanteil, 8 Bit" : "N " + o.netBits + " Bit | G " + (8 - o.netBits) + " Bit"));
+      });
+      bitsBox.appendChild(band);
+      u.zeilen.forEach(function (z, zi) {
+        var wrap = mkEl("div", "lab-zeile");
+        wrap.appendChild(mkEl("p", "lab-zeilenname", (zi === 1 ? "UND " : zi === 2 ? "= " : "") + z.label + " " + z.text));
+        var grp = mkEl("div", "lab-oktette"); grp.setAttribute("role", "group"); grp.setAttribute("aria-label", z.label + " dezimal und binär");
+        z.octets.forEach(function (o, i) {
+          var cell = mkEl("div", "lab-oktett");
+          cell.appendChild(mkEl("span", "lab-dez", String(o.dec)));
+          var bin = mkEl("span", "lab-bin"); bin.setAttribute("role", "img"); bin.setAttribute("aria-label", o.bin + ", " + o.netBits + " Netzbits");
+          for (var k = 0; k < 8; k++) {
+            var bit = mkEl("span", "lab-bit " + (k < o.netBits ? "lab-n" : "lab-g"), o.bin.charAt(k));
+            var abs = i * 8 + k;
+            if (abs === p) bit.classList.add("lab-trenn");
+            if (p === 32 && abs === 31) bit.classList.add("lab-trenn-rechts");
+            bin.appendChild(bit);
+          }
+          cell.appendChild(bin); grp.appendChild(cell);
+        });
+        wrap.appendChild(grp); bitsBox.appendChild(wrap);
+      });
+      undWeg.textContent = "Rechenweg je Oktett: " + u.weg.join(" · ");
+      ergebnis.textContent = "";
+      res.rows.forEach(function (row) {
+        var dt = mkEl("dt", row.id === "usable" ? "lab-wichtig" : "", row.label), dd = mkEl("dd", row.id === "usable" ? "lab-wichtig" : "", row.value);
+        ergebnis.appendChild(dt); ergebnis.appendChild(dd);
+      });
+      ergebnis.appendChild(mkEl("dt", "", "Bereich")); ergebnis.appendChild(mkEl("dd", "", res.range));
+      weg.textContent = res.wegText;
+      listeners.forEach(function (fn) { fn(state); });
+    }
+    function refreshErrors() {
+      var a = parseIPv4Detailed(adresse.value, "IPv4-Adresse");
+      var p = parsePrefix(praefix.value);
+      if (a.ok) adresse.removeAttribute("aria-invalid"); else adresse.setAttribute("aria-invalid", "true");
+      if (p.ok) praefix.removeAttribute("aria-invalid"); else praefix.setAttribute("aria-invalid", "true");
+      var msgs = [];
+      if (!a.ok) msgs.push(a.error);
+      if (!p.ok) msgs.push(p.error);
+      if (!msgs.length) { fehler.textContent = ""; fehler.hidden = true; return; }
+      fehler.textContent = msgs.join(" ") + " Gerechnet wird mit dem zuletzt gültigen Stand " + state.address + "/" + state.prefix + ", nicht mit dem ungültigen Text im Feld.";
+      fehler.hidden = false;
+    }
+    function setPrefix(p) { state = { address:state.address, prefix:p }; praefix.value = "/" + p; refreshErrors(); render(); }
+    function set(address, p) { state = { address:address, prefix:p }; adresse.value = address; praefix.value = "/" + p; refreshErrors(); render(); }
+    adresse.addEventListener("input", function () {
+      var r = parseIPv4Detailed(adresse.value, "IPv4-Adresse");
+      if (r.ok) state = { address:adresse.value.trim(), prefix:state.prefix };
+      refreshErrors(); render();
+    });
+    praefix.addEventListener("input", function () {
+      var r = parsePrefix(praefix.value);
+      if (r.ok) state = { address:state.address, prefix:r.prefix };
+      refreshErrors(); render();
+    });
+    praefix.addEventListener("keydown", function (e) {
+      var delta = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : e.key === "PageUp" ? 8 : e.key === "PageDown" ? -8 : 0;
+      if (!delta) return;
+      e.preventDefault(); setPrefix(stepPrefix(state.prefix, delta));
+    });
+    minus.addEventListener("click", function () { if (state.prefix > 0) setPrefix(stepPrefix(state.prefix, -1)); });
+    plus.addEventListener("click", function () { if (state.prefix < 32) setPrefix(stepPrefix(state.prefix, 1)); });
+    regler.addEventListener("input", function () { setPrefix(Number(regler.value)); });
+    byId("lab-beispiel").addEventListener("click", function () { set(labor.example.address, labor.example.prefix); });
+    set(state.address, state.prefix);
+    return { set:set, setPrefix:setPrefix, get:function () { return { address:state.address, prefix:state.prefix }; }, onChange:function (fn) { listeners.push(fn); fn(state); } };
+  }
+  /* Präfix-Tabelle: vollständig /0 bis /32, Zeile wählbar, aktuelles Präfix des Labors hervorgehoben. */
+  function renderTable(lab, showLab) {
+    var body = byId("ip-table-body");
+    if (!body) return;
+    var zeilen = [];
+    for (var p = 0; p <= 32; p++) (function (p) {
+      var row = prefixRow(p), tr = d.createElement("tr");
+      var head = d.createElement("th"); head.scope = "row";
+      var btn = mkEl("button", "ip-pfx", "/" + row.prefix); btn.type = "button";
+      btn.setAttribute("aria-label", "Präfix /" + row.prefix + " ins Netzmasken-Labor übernehmen");
+      head.appendChild(btn); head.appendChild(mkEl("span", "ip-pfx-marke", ""));
+      tr.appendChild(head);
+      [row.maskText, String(row.networkBits), String(row.hostBits), row.total, row.usable].forEach(function (v) { tr.appendChild(text("td", v)); });
+      tr.addEventListener("click", function () { if (lab) lab.setPrefix(p); });
+      body.appendChild(tr);
+      zeilen.push({ tr:tr, btn:btn, marke:head.lastChild, prefix:p });
+    })(p);
+    var stand = byId("ip-tabelle-stand");
+    var zumLabor = byId("ip-zum-labor");
+    if (zumLabor) zumLabor.addEventListener("click", function () { if (showLab) showLab(); });
+    function mark(s) {
+      zeilen.forEach(function (z) {
+        var on = z.prefix === s.prefix;
+        z.tr.classList.toggle("ip-zeile-aktiv", on);
+        if (on) z.tr.setAttribute("aria-current", "true"); else z.tr.removeAttribute("aria-current");
+        z.btn.setAttribute("aria-pressed", on ? "true" : "false");
+        z.marke.textContent = on ? " ✓ aktuell im Labor" : "";
+      });
+      if (stand) stand.textContent = "Aktuelles Präfix im Netzmasken-Labor: /" + s.prefix + " (Adresse " + s.address + "). Wähle eine Zeile, um das Präfix zu übernehmen.";
+    }
+    if (lab) lab.onChange(mark);
+  }
+  /* Reiter im Werkzeug: Adresse, Netzmaske, Subnetting (geschlossen), Präfix-Tabelle. */
+  function initTabs(onShow) {
+    var tabs = Array.prototype.slice.call(d.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return null;
+    function show(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+        var panel = byId(t.getAttribute("aria-controls")); if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+      try { root.history.replaceState(null, "", "#" + tab.getAttribute("data-tab")); } catch (e) { /* file:// ohne Verlauf */ }
+      if (onShow) onShow(tab.getAttribute("data-tab"));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(t, false); });
+      t.addEventListener("keydown", function (e) {
+        var to = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i + tabs.length - 1) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+        if (to >= 0) { e.preventDefault(); show(tabs[to], true); }
+      });
+    });
+    var wanted = String((root.location && root.location.hash) || "").replace("#", "");
+    var start = tabs.filter(function (t) { return t.getAttribute("data-tab") === wanted; })[0] || tabs[0];
+    show(start, false);
+    return { open:function (name) { var t = tabs.filter(function (x) { return x.getAttribute("data-tab") === name; })[0]; if (t) show(t, true); } };
+  }
   function initExplorer() {
     var cardBox = byId("ipx-oktette"), bitBox = byId("ipx-bits");
     if (!cardBox || !bitBox) return;
@@ -245,6 +510,30 @@
     byId("ipx-null").addEventListener("click", function () { state = { octets:[0, 0, 0, 0], selected:1 }; clearError(); render(true); });
     render(true);
   }
-  function init(){initExplorer();if(!byId("ip-form"))return;byId("ip-form").addEventListener("submit",submit);["ip-address","ip-prefix-mask"].forEach(function(id){byId(id).addEventListener("input",clear);});byId("ip-example").addEventListener("click",function(){byId("ip-address").value="192.168.1.70";byId("ip-prefix-mask").value="/26";submit({preventDefault:function(){}});});renderTable();}
+  function init() {
+    initExplorer();
+    var lab = initLab();
+    var tabs = initTabs(function (name) {
+      if (name !== "praefix") return;
+      var aktiv = d.querySelector("#ip-table-body .ip-zeile-aktiv");
+      if (aktiv && aktiv.scrollIntoView) aktiv.scrollIntoView({ block:"nearest" });
+    });
+    renderTable(lab, function () { if (tabs) tabs.open("netzmaske"); });
+    if (!byId("ip-form")) return;
+    byId("ip-form").addEventListener("submit", submit);
+    ["ip-address", "ip-prefix-mask"].forEach(function (id) { byId(id).addEventListener("input", clear); });
+    byId("ip-example").addEventListener("click", function () {
+      byId("ip-address").value = "192.168.1.70"; byId("ip-prefix-mask").value = "/26";
+      submit({ preventDefault:function () {} });
+    });
+    /* Netz berechnen und Labor teilen sich den Rechenkern; ein gültiges Ergebnis stellt auch das Labor ein. */
+    function syncLab() {
+      if (!lab) return;
+      var r = calculate(byId("ip-address").value, byId("ip-prefix-mask").value);
+      if (r.ok) lab.set(byId("ip-address").value.trim(), r.prefix);
+    }
+    byId("ip-form").addEventListener("submit", syncLab);
+    byId("ip-example").addEventListener("click", syncLab);
+  }
   if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else init();
 })(typeof window!=="undefined"?window:globalThis);

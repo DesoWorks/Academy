@@ -56,3 +56,55 @@
 .bl-aus .bl-status { color:var(--farbe-text-leise); font-weight:400; }
 @media (prefers-reduced-motion:no-preference) { .bl-bit { transition:background-color .12s; } }
 @media (max-width:480px) { .bl-bits { grid-template-columns:repeat(2, 1fr); } }
+
+/* Reiter im Werkzeug. Der gewählte Reiter trägt Rahmen, Hintergrund und Häkchen; der geschlossene Reiter ist gestrichelt und beschriftet. */
+.ipt-leiste { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 1.2rem; padding-bottom:.4rem; border-bottom:3px solid var(--farbe-rahmen); }
+.ipt-tab { font:inherit; font-weight:700; min-height:3rem; max-width:100%; padding:.5rem 1rem; cursor:pointer; overflow-wrap:anywhere; color:var(--farbe-kontroll-text); background:var(--farbe-kontroll-flaeche); border:2px solid var(--farbe-rahmen); border-radius:8px; }
+.ipt-tab[aria-selected=true] { border:4px solid var(--farbe-akzent); background:var(--farbe-hinweis-flaeche); padding:calc(.5rem - 2px) calc(1rem - 2px); }
+.ipt-tab[aria-selected=true]::before { content:"✓ "; }
+.ipt-tab.ipt-zu { border-style:dashed; color:var(--farbe-text-leise); }
+.ipt-tab:focus-visible { outline:3px solid var(--farbe-akzent); outline-offset:3px; }
+.ipt-panel[hidden] { display:none; }
+.ipt-panel { min-width:0; }
+
+/* Netzmasken-Labor */
+.lab-form { display:grid; gap:.55rem; max-width:min(100%, 38rem); }
+.lab-form label { font-weight:700; }
+.lab-form input[type=text] { width:100%; box-sizing:border-box; font:inherit; font-family:ui-monospace,Consolas,monospace; padding:.65rem .75rem; min-height:3rem; border:2px solid var(--farbe-rahmen); border-radius:8px; background:var(--farbe-kontroll-flaeche); color:var(--farbe-kontroll-text); }
+.lab-form input:focus-visible, .lab-regler:focus-visible { outline:3px solid var(--farbe-akzent); outline-offset:2px; }
+.lab-form input[aria-invalid=true] { border-color:var(--farbe-fehler); border-style:dashed; }
+.lab-schritte { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+.lab-schritte input[type=text] { width:6.5rem; flex:0 0 auto; text-align:center; font-weight:800; }
+.lab-schritte .knopf { min-height:3rem; }
+.lab-schritte .knopf[aria-disabled=true] { opacity:.6; cursor:not-allowed; border-style:dashed; }
+.lab-regler { width:100%; min-height:2.5rem; accent-color:var(--farbe-akzent); }
+.lab-summary { margin:1rem 0; padding:.6rem .8rem; border:2px solid var(--farbe-akzent); border-radius:var(--radius); background:var(--farbe-hinweis-flaeche); font-weight:700; overflow-wrap:anywhere; }
+.lab-grenze { font-weight:700; overflow-wrap:anywhere; }
+.lab-bits { display:grid; gap:.9rem; margin:1rem 0; min-width:0; }
+.lab-oktette { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap:.5rem; min-width:0; }
+.lab-bandzelle { font-weight:700; font-size:.9rem; text-align:center; padding:.2rem; border-bottom:2px solid var(--farbe-rahmen); overflow-wrap:anywhere; }
+.lab-zeilenname { margin:.2rem 0; font-weight:700; font-family:ui-monospace,Consolas,monospace; overflow-wrap:anywhere; }
+.lab-oktett { display:grid; justify-items:center; gap:.15rem; min-width:0; padding:.3rem .2rem; border:1px solid var(--farbe-rahmen); border-radius:8px; }
+.lab-dez { font-size:1.5rem; font-weight:800; line-height:1.1; }
+.lab-bin { display:inline-flex; font-family:ui-monospace,Consolas,monospace; font-size:1.05rem; }
+.lab-bit { display:inline-block; min-width:1.1ch; padding:.1rem .12rem; text-align:center; color:var(--farbe-text); }
+.lab-bit:nth-child(4) { margin-right:.35em; }
+.lab-n { background:var(--farbe-hinweis-flaeche); border-bottom:4px solid var(--farbe-akzent); font-weight:800; }
+.lab-g { background:var(--farbe-ok-flaeche); border-bottom:4px dashed var(--farbe-ok); }
+.lab-trenn { border-left:5px solid var(--farbe-text); margin-left:2px; }
+.lab-trenn-rechts { border-right:5px solid var(--farbe-text); margin-right:2px; }
+.lab-ergebnis { margin:1rem 0; }
+.lab-wichtig { font-size:1.25rem; font-weight:800; }
+dd.lab-wichtig { padding:.1rem .4rem; border:3px solid var(--farbe-akzent); border-radius:8px; justify-self:start; }
+.lab-weg { overflow-wrap:anywhere; }
+
+/* Präfix-Tabelle: wählbare Zeilen, aktuelles Präfix mit Rahmen und Text hervorgehoben. */
+.ip-table-wrap { max-width:100%; }
+.ip-table-wrap tbody th { background:transparent; color:var(--farbe-text); font-weight:400; white-space:nowrap; }
+.ip-table-wrap tbody tr { cursor:pointer; }
+.ip-pfx { font:inherit; font-weight:800; font-family:ui-monospace,Consolas,monospace; min-width:3.2rem; min-height:2.5rem; cursor:pointer; color:var(--farbe-kontroll-text); background:var(--farbe-kontroll-flaeche); border:2px solid var(--farbe-rahmen); border-radius:8px; }
+.ip-pfx:focus-visible { outline:3px solid var(--farbe-akzent); outline-offset:2px; }
+.ip-pfx[aria-pressed=true] { border:4px solid var(--farbe-akzent); background:var(--farbe-hinweis-flaeche); }
+.ip-zeile-aktiv td, .ip-zeile-aktiv th { background:var(--farbe-hinweis-flaeche) !important; font-weight:700; border-top:3px solid var(--farbe-akzent); border-bottom:3px solid var(--farbe-akzent); }
+.ip-pfx-marke { font-weight:700; white-space:normal; }
+@media (max-width:480px) { .lab-schritte .knopf { flex:1 1 7rem; } .lab-dez { font-size:1.25rem; } }

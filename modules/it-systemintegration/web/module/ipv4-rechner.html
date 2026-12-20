@@ -8,19 +8,69 @@
 <header class="kopf">
     <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
     <div class="kopf-inhalt"><p class="kopf-marke">IT-Ausbildung · Tools &amp; Nachschlagen</p><h1>IPv4-Subnetzrechner</h1><p class="kopf-dauer">Netzmaske, Adressgrenzen und Rechenweg · offline nutzbar</p></div></header>
-<main id="hauptinhalt" tabindex="-1"><section class="abschnitt" aria-labelledby="ipx-titel"><h2 id="ipx-titel">IPv4-Explorer: Adresse in Bits</h2><p class="gross">Wähle ein Oktett und schalte seine Bits um. Die Adresse ändert sich sofort.</p>
+<main id="hauptinhalt" tabindex="-1">
+<div class="ipt-leiste" role="tablist" aria-label="Bereiche des IPv4-Werkzeugs">
+<button type="button" class="ipt-tab" role="tab" id="tab-adresse" data-tab="adresse" aria-controls="panel-adresse" aria-selected="true">Adresse</button>
+<button type="button" class="ipt-tab" role="tab" id="tab-netzmaske" data-tab="netzmaske" aria-controls="panel-netzmaske" aria-selected="false" tabindex="-1">Netzmaske</button>
+<button type="button" class="ipt-tab ipt-zu" role="tab" id="tab-subnetting" data-tab="subnetting" aria-controls="panel-subnetting" aria-selected="false" tabindex="-1">Subnetting (geschlossen)</button>
+<button type="button" class="ipt-tab" role="tab" id="tab-praefix" data-tab="praefix" aria-controls="panel-praefix" aria-selected="false" tabindex="-1">Präfix-Tabelle</button>
+</div>
+
+<div id="panel-adresse" class="ipt-panel" role="tabpanel" aria-labelledby="tab-adresse">
+<section class="abschnitt" aria-labelledby="ipx-titel"><h2 id="ipx-titel">IPv4-Explorer: Adresse in Bits</h2><p class="gross">Wähle ein Oktett und schalte seine Bits um. Die Adresse ändert sich sofort.</p>
 <div class="hinweis-box"><p class="hinweis-titel">So ist eine IPv4-Adresse aufgebaut</p><ul><li>Eine IPv4-Adresse besteht aus 32 Bits.</li><li>Sie wird in vier Oktette mit je acht Bits geteilt. Jedes Oktett hat einen Wert von 0 bis 255.</li><li>Die Punkte trennen nur die dezimale Schreibweise. Sie erleichtern Menschen das Lesen.</li><li>Ohne Netzmaske oder Präfix lässt sich keine konkrete Netzzugehörigkeit bestimmen.</li><li>Nicht jede gültige Adresse ist eine gewöhnliche Hostadresse. Beispiele: 0.0.0.0 und 255.255.255.255 (Limited Broadcast).</li></ul></div>
 <form id="ipx-form" class="ipx-form" novalidate><label for="ipx-adresse">Vollständige IPv4-Adresse</label><input id="ipx-adresse" type="text" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="ipx-stand ipx-fehler"><p id="ipx-stand" class="klein" aria-live="polite"></p><p id="ipx-fehler" class="ip-error" role="alert" hidden></p><div class="knopf-reihe"><button class="knopf" id="ipx-beispiel" type="button">Beispiel 192.168.1.20 laden</button><button class="knopf" id="ipx-null" type="button">Auf 0.0.0.0 zurücksetzen</button></div></form>
 <div id="ipx-oktette" class="ipx-oktette" role="group" aria-label="Die vier Oktette der IPv4-Adresse"></div>
 <div class="ipx-labor"><h3 id="ipx-bit-titel">Bit-Labor</h3><p id="ipx-weg" class="ip-mono" aria-live="polite"></p><div id="ipx-bits" class="bl-bits" role="group" aria-labelledby="ipx-bit-titel"></div><div class="ipx-form"><label for="ipx-oktett-wert">Dezimalwert des ausgewählten Oktetts (0 bis 255)</label><input id="ipx-oktett-wert" type="text" autocomplete="off" spellcheck="false" inputmode="numeric"></div></div>
 </section>
-<section class="abschnitt"><h2>Netz berechnen</h2><p class="gross">Gib eine IPv4-Adresse und ein Präfix oder eine Netzmaske ein. Das Ergebnis zeigt den Bereich, in dem diese Adresse liegt.</p>
+</div>
+
+<div id="panel-netzmaske" class="ipt-panel" role="tabpanel" aria-labelledby="tab-netzmaske">
+<section class="abschnitt" aria-labelledby="lab-titel"><h2 id="lab-titel">Netzmasken-Labor: Wo endet das Netz?</h2><p class="gross">Verändere das Präfix. Die Netzgrenze wandert, Netzmaske und Adressbereich rechnen sofort mit.</p>
+<form id="lab-form" class="lab-form" novalidate>
+<label for="lab-adresse">IPv4-Adresse</label>
+<input id="lab-adresse" type="text" value="192.168.1.20" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="lab-stand lab-fehler">
+<label for="lab-praefix">Präfix von /0 bis /32 (Pfeil hoch und runter ändern um 1, Bild hoch und runter um 8)</label>
+<div class="lab-schritte"><button type="button" class="knopf" id="lab-minus" aria-describedby="lab-stand">− /23</button><input id="lab-praefix" type="text" value="/24" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="lab-stand lab-fehler"><button type="button" class="knopf" id="lab-plus" aria-describedby="lab-stand">+ /25</button></div>
+<input id="lab-regler" class="lab-regler" type="range" min="0" max="32" step="1" value="24" aria-label="Präfix mit dem Regler wählen">
+<p id="lab-stand" class="klein"></p>
+<p id="lab-fehler" class="ip-error" role="alert" hidden></p>
+<div class="knopf-reihe"><button class="knopf" id="lab-beispiel" type="button">Beispiel 192.168.1.20/24 laden</button></div>
+</form>
+<p id="lab-summary" class="lab-summary" aria-live="polite" aria-atomic="true"></p>
+<h3>Netzgrenze in den 32 Bits</h3>
+<p id="lab-grenze" class="lab-grenze"></p>
+<p class="klein">N = Netzanteil (Netzbits, Rahmen unten durchgezogen). G = Geräteanteil (Hostbits, Rahmen unten gestrichelt). Die dicke senkrechte Linie ist die Trennlinie, an der das Netz endet.</p>
+<div id="lab-bits" class="lab-bits"></div>
+<h3>Bitweises UND: Netzadresse</h3>
+<p>Ein Ergebnisbit ist nur 1, wenn das Adressbit und das Maskenbit beide 1 sind. Dadurch bleiben die Netzbits der Adresse erhalten und alle Hostbits werden 0.</p>
+<p id="lab-und-weg" class="ip-mono"></p>
+<h3>Ergebnis</h3>
+<dl id="lab-ergebnis" class="ip-results lab-ergebnis"></dl>
+<p id="lab-weg" class="lab-weg ip-mono"></p>
+</section>
+<section class="abschnitt"><h2>Netz berechnen</h2><p class="gross">Gib eine IPv4-Adresse und ein Präfix oder eine Netzmaske ein. Das Ergebnis zeigt den Bereich, in dem diese Adresse liegt. Ein gültiges Ergebnis stellt auch das Netzmasken-Labor ein.</p>
 <div class="hinweis-box"><p class="hinweis-titel">Beispiel</p><p>Adresse <strong>192.168.1.70</strong>, Präfix <strong>/26</strong>. Wähle „Beispiel einsetzen“, um die Werte zu laden. Du kannst ein Präfix wie <code>/24</code> oder eine Maske wie <code>255.255.255.0</code> eingeben.</p></div>
 <form id="ip-form" class="ip-form" novalidate><label for="ip-address">IPv4-Adresse</label><input id="ip-address" type="text" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="ip-help ip-error"><label for="ip-prefix-mask">Präfix oder Netzmaske</label><input id="ip-prefix-mask" type="text" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="ip-help ip-error"><p id="ip-help" class="klein">Zum Beispiel: 192.168.1.70 und /26 oder 255.255.255.192. Schreibe jedes Oktett dezimal ohne führende Null. 192.168.001.020 wird abgelehnt und nicht als Oktalzahl gelesen.</p><div class="knopf-reihe"><button class="knopf knopf-haupt" type="submit">Berechnen</button><button class="knopf" id="ip-example" type="button">Beispiel einsetzen</button></div></form>
 <p id="ip-error" class="ip-error" role="alert" hidden></p><section id="ip-result" class="ip-result feedback-box" aria-live="polite" aria-atomic="true" hidden></section>
 </section>
-<section class="abschnitt"><h2>Präfix-Tabelle /0 bis /32</h2><p>Die Tabelle zeigt die Gesamtadresszahl. Für /1 bis /30 nimmt die angezeigte übliche Nutzadresszahl an, dass Netz- und Broadcastadresse nicht an Geräte vergeben werden. /0 ist kein gewöhnliches LAN: 255.255.255.255 ist die Limited-Broadcast-Adresse. /31 und /32 weichen ebenfalls ausdrücklich ab; ihre Bedeutung steht in der letzten Spalte.</p><div class="ip-table-wrap" tabindex="0" role="region" aria-label="IPv4-Präfix-Nachschlagetabelle"><table><caption>IPv4-Netzmasken und Adresszahlen</caption><thead><tr><th scope="col">Präfix</th><th scope="col">Netzmaske</th><th scope="col">Gesamtadressen</th><th scope="col">Üblicherweise nutzbare Adressen je Teilnetz</th></tr></thead><tbody id="ip-table-body"></tbody></table></div></section>
-<section class="abschnitt"><h2>Wichtige Hinweise</h2><ul><li>Bei /1 bis /30 wird im üblichen Teilnetz die Netzadresse und die Broadcastadresse nicht als normale Geräteadresse genutzt. /0 gehört nicht zu dieser Regel.</li><li><strong>/31:</strong> RFC 3021 erlaubt auf Punkt-zu-Punkt-Verbindungen beide Adressen als Endpunkte. Es gibt dort keinen gewöhnlich abgezogenen Netz-/Broadcast-Host. 255.255.255.255 bleibt auch in einem /31 die Limited-Broadcast-Adresse und ist kein Endpunkt.</li><li><strong>/32:</strong> genau eine Adresse, zum Beispiel eine Hostroute. 255.255.255.255/32 bleibt die Limited-Broadcast-Adresse und ist keine Hostroute.</li></ul><p>Mehr zu IPv4, Netzmaske und Subnetting findest du in den <a href="subnetting.html">Netzwerkgrundlagen</a>. Begriffe: <a href="../glossar.html">Wörter &amp; Begriffe</a>.</p></section></main>
+</div>
+
+<div id="panel-subnetting" class="ipt-panel" role="tabpanel" aria-labelledby="tab-subnetting">
+<section class="abschnitt" aria-labelledby="sub-titel"><h2 id="sub-titel">Subnetting ist noch geschlossen</h2>
+<div class="hinweis-box"><p class="hinweis-titel">Noch nicht freigegeben</p><p>Das Subnetting-Labor wird erst nach einer gesonderten Freigabe geöffnet. Bis dahin sind Adresse, Netzmaske und Präfix-Tabelle voll nutzbar.</p></div>
+<p>Die Grundlagen zum Teilen von Netzen findest du in den <a href="subnetting.html">Netzwerkgrundlagen</a>.</p></section>
+</div>
+
+<div id="panel-praefix" class="ipt-panel" role="tabpanel" aria-labelledby="tab-praefix">
+<section class="abschnitt"><h2>Präfix-Tabelle /0 bis /32</h2><p>Die Tabelle zeigt Netzbits, Hostbits und die Gesamtadresszahl. Für /1 bis /30 nimmt die angezeigte übliche Nutzadresszahl an, dass Netz- und Broadcastadresse nicht an Geräte vergeben werden. /0 ist kein gewöhnliches LAN: 255.255.255.255 ist die Limited-Broadcast-Adresse. /31 und /32 weichen ebenfalls ausdrücklich ab; ihre Bedeutung steht in der letzten Spalte.</p>
+<p id="ip-tabelle-stand" class="lab-summary" aria-live="polite"></p>
+<div class="knopf-reihe"><button class="knopf" id="ip-zum-labor" type="button">Zum Netzmasken-Labor</button></div>
+<div class="ip-table-wrap" tabindex="0" role="region" aria-label="IPv4-Präfix-Nachschlagetabelle"><table><caption>IPv4-Netzmasken und Adresszahlen</caption><thead><tr><th scope="col">Präfix</th><th scope="col">Netzmaske</th><th scope="col">Netzbits</th><th scope="col">Hostbits</th><th scope="col">Gesamtadressen</th><th scope="col">Üblicherweise nutzbare Adressen je Teilnetz</th></tr></thead><tbody id="ip-table-body"></tbody></table></div></section>
+<section class="abschnitt"><h2>Wichtige Hinweise</h2><ul><li>Bei /1 bis /30 wird im üblichen Teilnetz die Netzadresse und die Broadcastadresse nicht als normale Geräteadresse genutzt. /0 gehört nicht zu dieser Regel.</li><li><strong>/31:</strong> RFC 3021 erlaubt auf Punkt-zu-Punkt-Verbindungen beide Adressen als Endpunkte. Es gibt dort keinen gewöhnlich abgezogenen Netz-/Broadcast-Host. 255.255.255.255 bleibt auch in einem /31 die Limited-Broadcast-Adresse und ist kein Endpunkt.</li><li><strong>/32:</strong> genau eine Adresse, zum Beispiel eine Hostroute. 255.255.255.255/32 bleibt die Limited-Broadcast-Adresse und ist keine Hostroute.</li></ul></section>
+</div>
+
+<section class="abschnitt"><p>Mehr zu IPv4, Netzmaske und Subnetting findest du in den <a href="subnetting.html">Netzwerkgrundlagen</a>. Begriffe: <a href="../glossar.html">Wörter &amp; Begriffe</a>.</p></section></main>
 <footer class="fuss"><p>Tools &amp; Nachschlagen · IPv4 · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
 <script src="../js/module-daten.js"></script><script src="../js/fortschritt.js"></script><script src="../js/katalog-hilfe.js"></script>
   <script src="../js/navigation.js"></script><script src="../js/glossar-daten.js"></script><script src="../js/anzeige-glossar.js"></script><script src="../js/version.js"></script><script src="../js/ipv4-rechner.js"></script></body></html>
