@@ -468,6 +468,7 @@
         regler.dispatchEvent(new Event("input", { bubbles:true }));
       };
       reglerWert.addEventListener("pointerdown", function (e) {
+        if (zieht) return;
         if (e.button !== undefined && e.button > 0) return;
         e.preventDefault();
         var b = reglerWert.getBoundingClientRect();
