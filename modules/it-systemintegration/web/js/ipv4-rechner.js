@@ -110,7 +110,49 @@
       rangeNote: rangeNote };
   }
   function tableRows() { var rows=[]; for(var p=0;p<=32;p++){var r=calculate("192.0.2.1",String(p)); rows.push(r);} return rows; }
-  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber};
+  /* IPv4-Explorer: reine Funktionen ohne DOM. Zustand = { octets:[a,b,c,d], selected:1..4 }; er wird nie verändert, nur neu geliefert. */
+  var WEIGHTS = [128, 64, 32, 16, 8, 4, 2, 1];
+  function expParseOctet(text) {
+    var s = String(text == null ? "" : text).trim();
+    if (s === "") return { ok:false, code:"leer", error:"Das Oktett ist leer. Gib eine Zahl von 0 bis 255 ein." };
+    if (!/^\d+$/.test(s)) return { ok:false, code:"zeichen", error:"Das Oktett („" + s + "“) enthält etwas anderes als Ziffern. Erlaubt sind die Zahlen 0 bis 255." };
+    if (s.length > 1 && s.charAt(0) === "0") return { ok:false, code:"fuehrende-null", error:"Das Oktett beginnt mit einer Null („" + s + "“). Schreibe 5 statt 005." };
+    if (Number(s) > 255) return { ok:false, code:"grenze", error:"Das Oktett ist " + s + ". Ein Oktett liegt zwischen 0 und 255." };
+    return { ok:true, code:"ok", value:Number(s) };
+  }
+  function expParseAddress(text) {
+    var p = parseIPv4Detailed(text, "IPv4-Adresse");
+    if (!p.ok) return { ok:false, code:p.code, error:p.error };
+    return { ok:true, code:"ok", octets:[24n, 16n, 8n, 0n].map(function (s) { return Number((p.value >> s) & 255n); }) };
+  }
+  function expBits(value) { return WEIGHTS.map(function (w) { return (value & w) ? 1 : 0; }); }
+  function expBinaryGrouped(value) { var b = Number(value).toString(2).padStart(8, "0"); return b.slice(0, 4) + " " + b.slice(4); }
+  function expPath(value) {
+    var active = WEIGHTS.filter(function (w) { return (value & w) !== 0; });
+    if (!active.length) return "Kein Bit gesetzt. Summe: 0";
+    return active.join(" + ") + " = " + value;
+  }
+  function expToggle(value, index) { return WEIGHTS[index] === undefined ? value : (value ^ WEIGHTS[index]); }
+  function expAddressFrom(octets) { return octets.join("."); }
+  function expApplyBit(octets, position, index) {
+    var copy = octets.slice();
+    var i = position - 1;
+    if (i >= 0 && i < 4 && WEIGHTS[index] !== undefined) copy[i] = expToggle(copy[i], index);
+    return copy;
+  }
+  function expSetAddress(state, text) {
+    var r = expParseAddress(text);
+    if (!r.ok) return { ok:false, code:r.code, error:r.error, state:state };
+    return { ok:true, state:{ octets:r.octets, selected:state.selected } };
+  }
+  function expSetOctet(state, text) {
+    var r = expParseOctet(text);
+    if (!r.ok) return { ok:false, code:r.code, error:r.error, state:state };
+    var o = state.octets.slice(); o[state.selected - 1] = r.value;
+    return { ok:true, state:{ octets:o, selected:state.selected } };
+  }
+  var explorer = { weights:WEIGHTS.slice(), example:"192.168.1.20", parseAddress:expParseAddress, parseOctet:expParseOctet, bits:expBits, binaryGrouped:expBinaryGrouped, path:expPath, toggle:expToggle, addressFrom:expAddressFrom, applyBit:expApplyBit, setAddress:expSetAddress, setOctet:expSetOctet };
+  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber,explorer:explorer};
   root.IPV4_RECHNER=api; if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(!root.document)return;
   var d=root.document, byId=function(id){return d.getElementById(id);};
@@ -125,6 +167,84 @@
   }
   function submit(e){e.preventDefault();clear();var r=calculate(byId("ip-address").value,byId("ip-prefix-mask").value);if(!r.ok){var err=byId("ip-error");err.textContent=r.error;err.hidden=false;if(parseIPv4(byId("ip-address").value)===null)byId("ip-address").setAttribute("aria-invalid","true");else byId("ip-prefix-mask").setAttribute("aria-invalid","true");return;}render(r);}
   function renderTable(){var body=byId("ip-table-body");tableRows().forEach(function(r){var tr=d.createElement("tr");["/"+r.prefix,r.maskText,groupNumber(r.count),r.prefix===0?"keine übliche LAN-Zahl":r.usableCount.replace(/^\d+/,function(n){return groupNumber(n);})].forEach(function(v){tr.appendChild(text("td",v));});body.appendChild(tr);});}
-  function init(){if(!byId("ip-form"))return;byId("ip-form").addEventListener("submit",submit);["ip-address","ip-prefix-mask"].forEach(function(id){byId(id).addEventListener("input",clear);});byId("ip-example").addEventListener("click",function(){byId("ip-address").value="192.168.1.70";byId("ip-prefix-mask").value="/26";submit({preventDefault:function(){}});});renderTable();}
+  function initExplorer() {
+    var cardBox = byId("ipx-oktette"), bitBox = byId("ipx-bits");
+    if (!cardBox || !bitBox) return;
+    var state = { octets:[0, 0, 0, 0], selected:1 };
+    var adresse = byId("ipx-adresse"), wert = byId("ipx-oktett-wert"), fehler = byId("ipx-fehler"), stand = byId("ipx-stand"), titel = byId("ipx-bit-titel"), weg = byId("ipx-weg");
+    var cards = [], switches = [];
+    byId("ipx-form").addEventListener("submit", function (e) { e.preventDefault(); });
+    function mk(tag, cls, content) { var e = d.createElement(tag); if (cls) e.className = cls; if (content != null) e.textContent = content; return e; }
+    function showError(input, message) {
+      fehler.textContent = message; fehler.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+    }
+    function clearError() {
+      fehler.textContent = ""; fehler.hidden = true;
+      adresse.removeAttribute("aria-invalid"); wert.removeAttribute("aria-invalid");
+    }
+    for (var i = 0; i < 4; i++) (function (n) {
+      var b = mk("button", "ipx-karte"); b.type = "button";
+      b.appendChild(mk("span", "ipx-pos")); b.appendChild(mk("span", "ipx-dez")); b.appendChild(mk("span", "ipx-bin"));
+      b.appendChild(mk("span", "ipx-karte-weg")); b.appendChild(mk("span", "ipx-wahl"));
+      b.addEventListener("click", function () { select(n); });
+      b.addEventListener("keydown", function (e) {
+        var to = e.key === "ArrowRight" ? n + 1 : e.key === "ArrowLeft" ? n - 1 : 0;
+        if (to >= 1 && to <= 4) { e.preventDefault(); select(to); cards[to - 1].focus(); }
+      });
+      cards.push(b); cardBox.appendChild(b);
+    })(i + 1);
+    WEIGHTS.forEach(function (w, idx) {
+      var b = mk("button", "bl-bit bl-aus"); b.type = "button";
+      b.appendChild(mk("span", "bl-wert", String(w))); b.appendChild(mk("span", "bl-ziffer")); b.appendChild(mk("span", "bl-status"));
+      b.addEventListener("click", function () { state = { octets:expApplyBit(state.octets, state.selected, idx), selected:state.selected }; clearError(); render(true); });
+      switches.push(b); bitBox.appendChild(b);
+    });
+    function select(n) { state = { octets:state.octets, selected:n }; clearError(); render(true); }
+    function render(syncFields) {
+      var addr = expAddressFrom(state.octets);
+      var v = state.octets[state.selected - 1];
+      cards.forEach(function (c, k) {
+        var val = state.octets[k], on = state.selected === k + 1;
+        c.children[0].textContent = (k + 1) + ". Oktett";
+        c.children[1].textContent = String(val);
+        c.children[2].textContent = expBinaryGrouped(val);
+        c.children[3].textContent = expPath(val);
+        c.children[4].textContent = on ? "✓ Ausgewählt" : "Nicht ausgewählt";
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+        c.classList.toggle("ipx-gewaehlt", on);
+        c.setAttribute("aria-label", (k + 1) + ". Oktett, Wert " + val + ", binär " + expBinaryGrouped(val) + ", " + (on ? "ausgewählt" : "nicht ausgewählt"));
+      });
+      var bits = expBits(v);
+      switches.forEach(function (s, k) {
+        var an = bits[k] === 1;
+        s.classList.toggle("bl-an", an); s.classList.toggle("bl-aus", !an);
+        s.setAttribute("aria-pressed", an ? "true" : "false");
+        s.setAttribute("aria-label", "Stellenwert " + WEIGHTS[k] + ", " + (an ? "aktiv" : "aus"));
+        s.children[1].textContent = String(bits[k]);
+        s.children[2].textContent = an ? "✓ Aktiv (+" + WEIGHTS[k] + ")" : "Aus";
+      });
+      titel.textContent = "Bit-Labor für das " + state.selected + ". Oktett";
+      weg.textContent = "Rechenweg: " + expPath(v);
+      stand.textContent = "Zuletzt gültig: " + addr;
+      if (syncFields) { adresse.value = addr; wert.value = String(v); }
+    }
+    adresse.addEventListener("input", function () {
+      var r = expSetAddress(state, adresse.value);
+      clearError();
+      if (!r.ok) { showError(adresse, r.error + " Angezeigt bleibt die zuletzt gültige Adresse."); return; }
+      state = r.state; wert.value = String(state.octets[state.selected - 1]); render(false);
+    });
+    wert.addEventListener("input", function () {
+      var r = expSetOctet(state, wert.value);
+      clearError();
+      if (!r.ok) { showError(wert, r.error + " Angezeigt bleibt der zuletzt gültige Wert."); return; }
+      state = r.state; render(false); adresse.value = expAddressFrom(state.octets);
+    });
+    byId("ipx-beispiel").addEventListener("click", function () { state = { octets:expParseAddress(explorer.example).octets, selected:4 }; clearError(); render(true); });
+    byId("ipx-null").addEventListener("click", function () { state = { octets:[0, 0, 0, 0], selected:1 }; clearError(); render(true); });
+    render(true);
+  }
+  function init(){initExplorer();if(!byId("ip-form"))return;byId("ip-form").addEventListener("submit",submit);["ip-address","ip-prefix-mask"].forEach(function(id){byId(id).addEventListener("input",clear);});byId("ip-example").addEventListener("click",function(){byId("ip-address").value="192.168.1.70";byId("ip-prefix-mask").value="/26";submit({preventDefault:function(){}});});renderTable();}
   if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else init();
 })(typeof window!=="undefined"?window:globalThis);

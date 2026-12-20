@@ -1,9 +1,14 @@
 /* Zahlensystemrechner. Nutzt nur die gemeinsamen Farbvariablen (hell, dunkel, Kontrast). */
-.zs-form { display: grid; gap: .5rem; max-width: min(32rem, 100%); min-width: 0; }
-.zs-form p, .bl-ergebnis { overflow-wrap: anywhere; }
+body[data-page="zahlensysteme"] main,
+body[data-page="zahlensysteme"] .abschnitt { min-width: 0; max-width: 100%; }
+.zs-form { display: grid; gap: .5rem; width: 100%; max-width: min(32rem, 100%); min-width: 0; }
+.zs-form p, .bl-ergebnis, .zs-form .knopf { overflow-wrap: anywhere; }
 .zs-form label { font-weight: 700; }
+.zs-form select, .zs-form input, .zs-form .knopf {
+  min-width: 0; max-width: 100%;
+}
 .zs-form select, .zs-form input {
-  font: inherit; padding: .6rem .7rem; min-height: 2.75rem;
+  width: 100%; font: inherit; padding: .6rem .7rem; min-height: 2.75rem;
   border: 2px solid var(--farbe-rahmen); border-radius: 8px;
   background: var(--farbe-kontroll-flaeche); color: var(--farbe-kontroll-text);
 }

@@ -60,8 +60,8 @@
     },
     {
       "path": "web/css/ipv4-rechner.css",
-      "sha256": "e049d35e111947e412f2c7ff65cc857c32300db536803524400a8428a84ebc89",
-      "size": 2578
+      "sha256": "ee111d860a77403aaf0efcdc3d7e8cfc32e6132994748fa1245ddbcdf12ad0f2",
+      "size": 5559
     },
     {
       "path": "web/css/lf3-diagnose.css",
@@ -115,8 +115,8 @@
     },
     {
       "path": "web/css/zahlensysteme.css",
-      "sha256": "8cd83b3a16981eca0aed238fd504589421c3b83aaae3b83ae6c4296116627a2f",
-      "size": 3938
+      "sha256": "c4c15888c96b37577c6aa316ec4d86fc9df062fe2404087ccc318496b6fd74be",
+      "size": 4183
     },
     {
       "path": "web/fachwissen.html",
@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "0b305607e796749668390f9033873a1157ee548de9ab49b02066938bff209142",
-      "size": 14242
+      "sha256": "84c794e2fc726c07010807b4b235b68c89a55bb93bea8dad6314175890a2e0a2",
+      "size": 21889
     },
     {
       "path": "web/js/katalog-hilfe.js",
@@ -805,8 +805,8 @@
     },
     {
       "path": "web/module/ipv4-rechner.html",
-      "sha256": "2994c24cbf65cf7c1240eefd1858a22ac23e87029180f437cfd2e1717adec96e",
-      "size": 4884
+      "sha256": "a234ced637c0c16760b98732efe8209ea4e487dbfd3561adb2ab21cc653860cd",
+      "size": 6772
     },
     {
       "path": "web/module/lf1-ausbildungsbetrieb.html",
