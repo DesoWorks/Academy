@@ -266,7 +266,87 @@
       usable: r.prefix===0?"keine übliche LAN-Zahl":r.usableCount.replace(/^\d+/,function(n){return groupNumber(n);}) };
   }
   var labor = { example:{ address:"192.168.1.20", prefix:24 }, parsePrefix:parsePrefix, stepPrefix:stepPrefix, boundary:boundary, und:und, ergebnis:laborErgebnis, prefixRow:prefixRow };
-  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber,explorer:explorer,labor:labor};
+  /* Teilnetz-Rechner (Subnetting): reine Funktionen ohne DOM. Jede Zahl eines Teilnetzes kommt aus laborErgebnis() und damit aus calculate().
+     Es gibt keine zweite IPv4-Rechnung; /31 und /32 liefern ihre Sonderfälle aus dem Rechenkern. Die Liste ist auf SUB_MAX Teilnetze gedeckelt. */
+  var SUB_MAX = 16;
+  function subPrefixOk(v) { return typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 32; }
+  function nutzZahl(c) {
+    if (c.prefix === 32) return c.assignable ? 1 : 0;
+    if (c.prefix === 31) return c.assignable ? 2 : 1;
+    return Number(c.usableNumber);
+  }
+  function teile(address, vonPrefix, nachPrefix) {
+    if (!subPrefixOk(vonPrefix) || !subPrefixOk(nachPrefix)) return { ok:false, code:"praefix", error:"Ausgangs- und Zielpräfix müssen ganze Zahlen von 0 bis 32 sein." };
+    var start = calculate(address, String(vonPrefix));
+    if (!start.ok) return start;
+    if (nachPrefix <= vonPrefix) {
+      var warum = vonPrefix === 32 ? "Ein /32 ist eine einzelne Adresse und lässt sich nicht weiter teilen."
+        : nachPrefix === vonPrefix ? "Das Zielpräfix /" + nachPrefix + " ist gleich dem Ausgangspräfix. Das Netz bleibt dann ein einziges Netz."
+        : "Das Zielpräfix /" + nachPrefix + " ist kleiner als /" + vonPrefix + ". Ein kleineres Präfix bedeutet ein größeres Netz; das wäre Zusammenfassen, nicht Teilen.";
+      return { ok:false, code:"kein-teilen", error:"Hier gibt es nichts zu teilen. " + warum + " Zum Teilen muss das Zielpräfix größer sein als das Ausgangspräfix." };
+    }
+    var geliehen = nachPrefix - vonPrefix, anzahl = Math.pow(2, geliehen);
+    if (anzahl > SUB_MAX) return { ok:false, code:"zu-viele", anzahl:anzahl, error:"Aus /" + vonPrefix + " nach /" + nachPrefix + " entstünden 2^" + geliehen + " = " + groupNumber(anzahl) + " Teilnetze. Das Labor listet höchstens " + SUB_MAX + " Teilnetze auf und erzeugt bei mehr keine Liste. Wähle ein Zielpräfix bis /" + Math.min(32, vonPrefix + 4) + "." };
+    var blockBig = 1n << BigInt(32 - nachPrefix), blockZahl = Number(blockBig);
+    var teilnetze = [], summeNutz = 0, summeGesamt = 0;
+    for (var i = 0; i < anzahl; i++) {
+      var netzWert = start.network + BigInt(i) * blockBig, netzText = formatIP(netzWert);
+      var res = laborErgebnis(netzText, nachPrefix), c = res.calc, nutz = nutzZahl(c);
+      var bcRow = res.rows.filter(function (row) { return row.id === "broadcast"; })[0];
+      summeNutz += nutz; summeGesamt += blockZahl;
+      teilnetze.push({ nummer:i + 1, netz:netzText, praefix:nachPrefix, cidr:netzText + "/" + nachPrefix, maske:c.maskText, broadcast:res.werte.broadcast, broadcastLabel:bcRow.label, ende:c.blockEndText,
+        erste:res.werte.first, letzte:res.werte.last, bereich:res.range, gesamt:res.werte.total, gesamtZahl:blockZahl, nutzbar:res.werte.usable, nutzZahl:nutz,
+        geliehenBits:i.toString(2).padStart(geliehen, "0"), lage:"Start = " + start.networkText + " + " + i + " × " + groupNumber(blockZahl) + " = " + netzText,
+        weg:res.wegText, formel:res.formula });
+    }
+    var gesamtVorher = Number(start.count), nutzVorher = nutzZahl(start), unterschied = nutzVorher - summeNutz;
+    var G = groupNumber(gesamtVorher), U = groupNumber(nutzVorher), S = groupNumber(summeNutz), B = groupNumber(blockZahl);
+    var text;
+    if (vonPrefix >= 1 && nachPrefix <= 30) {
+      text = "Vorher: ein Netz mit " + G + " Adressen, davon " + U + " nutzbar (Netzadresse und Broadcastadresse abgezogen). "
+        + "Nachher: " + anzahl + " Teilnetze mit je " + B + " Adressen, zusammen wieder " + groupNumber(summeGesamt) + " Adressen. "
+        + "Nutzbar sind je Teilnetz " + B + " − 2, zusammen " + S + ". Die Nutzzahl sinkt also von " + U + " auf " + S + ", um " + groupNumber(unterschied) + ". "
+        + "Die " + groupNumber(unterschied) + " Adressen sind nicht verloren: Jedes gewöhnliche Teilnetz behält eine eigene Netzadresse und eine eigene Broadcastadresse, die nicht an Geräte vergeben werden. "
+        + "Statt 2 reservierter Adressen sind es jetzt 2 × " + anzahl + " = " + groupNumber(2 * anzahl) + ".";
+    } else {
+      text = "Die Gesamtzahl bleibt " + G + " Adressen. Nutzbar waren im Ausgangsnetz " + U + ", in der Summe der Teilnetze sind es " + S + " (so, wie jedes Teilnetz sie ausweist). ";
+      if (nachPrefix >= 31) text += "/31 (RFC 3021) und /32 (einzelne Adresse) ziehen keine Netz- und Broadcastadresse ab. Die Nutzzahl kann deshalb steigen statt sinken. ";
+      if (vonPrefix === 0) text += "/0 ist der gesamte IPv4-Raum und kein gewöhnliches LAN. Die Ausgangszahl " + U + " ist nur eine Lehrrechnung. ";
+      text += "Sonderfälle werden vom Rechenkern ausgewiesen und nicht mit einem pauschalen Abzug von zwei Adressen überschrieben.";
+    }
+    var blockText = "2^" + (32 - nachPrefix) + " = " + B;
+    var schritte = [
+      start.networkSteps,
+      "Präfix von /" + vonPrefix + " auf /" + nachPrefix + ": " + geliehen + " Hostbit" + (geliehen === 1 ? " wird" : "s werden") + " zu Netzbits geliehen. Netzbits " + vonPrefix + " → " + nachPrefix + ", Hostbits " + (32 - vonPrefix) + " → " + (32 - nachPrefix) + ".",
+      "Anzahl der Teilnetze = 2 hoch geliehene Bits = 2^" + geliehen + " = " + anzahl + ".",
+      "Blockgröße = 2 hoch neue Hostbits = " + blockText + " Adressen je Teilnetz. Neue Netzmaske: " + teilnetze[0].maske + ".",
+      "Jedes Teilnetz beginnt eine Blockgröße nach dem vorigen. Die geliehenen Bits zählen die Teilnetze durch (" + teilnetze.map(function (t) { return t.geliehenBits; }).join(", ") + ")."
+    ];
+    return { ok:true, von:vonPrefix, nach:nachPrefix, geliehen:geliehen, anzahl:anzahl, blockgroesse:blockZahl, maskeVorher:start.maskText, maskeNachher:teilnetze[0].maske,
+      hostbitsVorher:32 - vonPrefix, hostbitsNachher:32 - nachPrefix, ausgang:{ netz:start.networkText, cidr:start.networkText + "/" + vonPrefix, binaer:start.networkBinary, broadcast:laborErgebnis(start.networkText, vonPrefix).werte.broadcast, gesamt:groupNumber(gesamtVorher), nutzbar:laborErgebnis(start.networkText, vonPrefix).werte.usable },
+      teilnetze:teilnetze, schritte:schritte,
+      vergleich:{ gesamtVorher:gesamtVorher, gesamtNachher:summeGesamt, nutzVorher:nutzVorher, nutzNachher:summeNutz, unterschied:unterschied, text:text } };
+  }
+  function zuordnung(address, vonPrefix, nachPrefix, probe) {
+    var t = teile(address, vonPrefix, nachPrefix);
+    if (!t.ok) return t;
+    var p = parseIPv4Detailed(probe, "Prüfadresse");
+    if (!p.ok) return { ok:false, code:p.code, error:p.error };
+    var probeText = formatIP(p.value), netz = und(probeText, nachPrefix).zeilen[2].text;
+    for (var i = 0; i < t.teilnetze.length; i++) {
+      var tn = t.teilnetze[i], von = parseIPv4(tn.netz), bis = parseIPv4(tn.ende);
+      if (p.value < von || p.value > bis) continue;
+      var rolle = tn.praefix >= 31 ? "Adresse dieses Teilnetzes (Sonderfall /" + tn.praefix + ")"
+        : p.value === von ? "Netzadresse dieses Teilnetzes (wird nicht an Geräte vergeben)"
+        : p.value === bis ? "Broadcastadresse dieses Teilnetzes (wird nicht an Geräte vergeben)" : "nutzbare Hostadresse in diesem Teilnetz";
+      return { ok:true, drin:true, index:i, nummer:tn.nummer, teilnetz:tn, probe:probeText, netz:netz, rolle:rolle,
+        text:"Prüfadresse " + probeText + " liegt in Teilnetz " + tn.nummer + " (" + tn.cidr + "). Mit der Netzmaske " + tn.maske + " ergibt " + probeText + " UND Maske die Netzadresse " + netz + ". Rolle: " + rolle + "." };
+    }
+    return { ok:true, drin:false, index:-1, nummer:0, teilnetz:null, probe:probeText, netz:netz,
+      text:"Prüfadresse " + probeText + " liegt außerhalb des Ausgangsnetzes " + t.ausgang.cidr + ". Mit /" + nachPrefix + " gehört sie zum Netz " + netz + "/" + nachPrefix + ", und das ist keines der " + t.anzahl + " Teilnetze." };
+  }
+  var subnet = { example:{ address:"192.168.1.0", von:24, nach:25, probe:"192.168.1.20" }, max:SUB_MAX, teile:teile, zuordnung:zuordnung };
+  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber,explorer:explorer,labor:labor,teile:teile,zuordnung:zuordnung,subnet:subnet};
   root.IPV4_RECHNER=api; if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(!root.document)return;
   var d=root.document, byId=function(id){return d.getElementById(id);};
@@ -448,7 +528,7 @@
     }
     if (lab) lab.onChange(mark);
   }
-  /* Reiter im Werkzeug: Adresse, Netzmaske, Subnetting (geschlossen), Präfix-Tabelle. */
+  /* Reiter im Werkzeug: Adresse, Netzmaske, Subnetting, Präfix-Tabelle. */
   function initTabs(onShow) {
     var tabs = Array.prototype.slice.call(d.querySelectorAll('[role="tab"]'));
     if (!tabs.length) return null;
@@ -552,9 +632,96 @@
     byId("ipx-null").addEventListener("click", function () { state = { octets:[0, 0, 0, 0], selected:1 }; clearError(); render(true); });
     render(true);
   }
+  /* Teilnetz-Labor (DOM). Zustand = { address, von, nach, probe }; jedes Feld behält seinen zuletzt gültigen Wert, ungültiger Text im Feld ändert ihn nicht. */
+  function initSubnetting() {
+    if (!byId("sub-form")) return;
+    var adresseIn = byId("sub-adresse"), vonIn = byId("sub-von"), probeIn = byId("sub-probe"), regler = byId("sub-regler"), minus = byId("sub-minus"), plus = byId("sub-plus");
+    var nachGross = byId("sub-nach-gross"), fehler = byId("sub-fehler"), stand = byId("sub-stand"), meldung = byId("sub-meldung"), summary = byId("sub-summary");
+    var bitsBox = byId("sub-bits"), bitsInfo = byId("sub-bits-info"), karten = byId("sub-karten"), vergleich = byId("sub-vergleich"), schritteBox = byId("sub-schritte"), erklaerung = byId("sub-erklaerung"), probeText = byId("sub-probe-text"), ergebnisBox = byId("sub-ergebnis");
+    var ex = subnet.example, state = { address:ex.address, von:ex.von, nach:ex.nach, probe:ex.probe };
+    byId("sub-form").addEventListener("submit", function (e) { e.preventDefault(); });
+    function grenzen(von) { return von >= 32 ? null : { min:von + 1, max:Math.min(32, von + 4) }; }
+    function klemme(von, nach) { var g = grenzen(von); return g ? Math.max(g.min, Math.min(g.max, nach)) : nach; }
+    function refreshErrors() {
+      var msgs = [];
+      [[adresseIn, parseIPv4Detailed(adresseIn.value, "Ausgangsadresse")], [vonIn, labor.parsePrefix(vonIn.value)], [probeIn, parseIPv4Detailed(probeIn.value, "Prüfadresse")]].forEach(function (pair) {
+        if (pair[1].ok) pair[0].removeAttribute("aria-invalid"); else { pair[0].setAttribute("aria-invalid", "true"); msgs.push(pair[1].error); }
+      });
+      if (msgs.length) { fehler.textContent = msgs.join(" ") + " Gerechnet wird mit dem zuletzt gültigen Stand " + state.address + "/" + state.von + " nach /" + state.nach + ", Prüfadresse " + state.probe + ", nicht mit dem ungültigen Text im Feld."; fehler.hidden = false; }
+      else { fehler.textContent = ""; fehler.hidden = true; }
+    }
+    function render() {
+      var g = grenzen(state.von), nach = klemme(state.von, state.nach);
+      state.nach = nach;
+      regler.disabled = !g;
+      if (g) { regler.min = String(g.min); regler.max = String(g.max); regler.value = String(nach); regler.setAttribute("aria-valuetext", "Neues Präfix /" + nach); }
+      nachGross.textContent = "/" + nach;
+      minus.setAttribute("aria-disabled", !g || nach <= g.min ? "true" : "false");
+      plus.setAttribute("aria-disabled", !g || nach >= g.max ? "true" : "false");
+      stand.textContent = "Zuletzt gültig: " + state.address + "/" + state.von + " nach /" + nach + ", Prüfadresse " + state.probe;
+      var t = teile(state.address, state.von, nach), z = t.ok ? zuordnung(state.address, state.von, nach, state.probe) : null;
+      [bitsBox, bitsInfo, karten, vergleich, schritteBox, erklaerung, probeText, summary].forEach(function (e) { e.textContent = ""; });
+      ergebnisBox.hidden = !t.ok;
+      meldung.hidden = t.ok; meldung.textContent = t.ok ? "" : t.error;
+      if (!t.ok) return;
+      summary.textContent = t.ausgang.cidr + " → " + t.anzahl + " Teilnetze /" + nach + " · " + (z.drin ? "Prüfadresse " + z.probe + " liegt in Teilnetz " + z.nummer : "Prüfadresse " + z.probe + " liegt außerhalb");
+      probeText.textContent = z.text;
+      /* Präfix, Netzmaske und Hostbits: 32 Bits, Rolle jedes Bits steht als Buchstabe unter der Ziffer (nicht nur als Farbe). */
+      var oktette = t.ausgang.binaer.split("."), pos = 0;
+      bitsBox.setAttribute("aria-label", "32 Bits der Netzadresse " + t.ausgang.netz + ": " + t.von + " Netzbits, " + t.geliehen + " geliehene Bits, " + t.hostbitsNachher + " Hostbits");
+      oktette.forEach(function (okt) {
+        var grp = mkEl("span", "sub-okt");
+        okt.split("").forEach(function (b) {
+          var rolle = pos < t.von ? "N" : pos < t.nach ? "L" : "G";
+          var c = mkEl("span", "sub-bit sub-" + rolle.toLowerCase(), b); c.setAttribute("data-r", rolle); c.setAttribute("aria-hidden", "true");
+          grp.appendChild(c); pos++;
+        });
+        bitsBox.appendChild(grp);
+      });
+      [["Präfix", "/" + t.von + " → /" + t.nach], ["Netzmaske", t.maskeVorher + " → " + t.maskeNachher], ["Netzbits", t.von + " → " + t.nach + " (geliehen: " + t.geliehen + ")"], ["Hostbits", t.hostbitsVorher + " → " + t.hostbitsNachher]].forEach(function (r) { bitsInfo.appendChild(mkEl("dt", "", r[0])); bitsInfo.appendChild(mkEl("dd", "", r[1])); });
+      t.teilnetze.forEach(function (tn, i) {
+        var treffer = z.drin && z.index === i;
+        var li = mkEl("li", "sub-karte" + (treffer ? " sub-treffer" : ""));
+        if (treffer) li.setAttribute("aria-current", "true");
+        li.appendChild(mkEl("h4", "", "Teilnetz " + tn.nummer + ": " + tn.cidr));
+        if (treffer) li.appendChild(mkEl("p", "sub-marke", "✓ Prüfadresse liegt hier"));
+        var dl = mkEl("dl", "ip-results sub-werte");
+        [["Netzadresse", tn.netz], ["Netzmaske", tn.maske], [tn.broadcastLabel, tn.broadcast], ["Nutzbarer Bereich", tn.bereich], ["Gesamtadressen", tn.gesamt], ["Nutzbare Adressen", tn.nutzbar], ["Geliehene Bits", tn.geliehenBits]].forEach(function (r) {
+          dl.appendChild(mkEl("dt", r[0] === "Gesamtadressen" || r[0] === "Nutzbare Adressen" ? "lab-wichtig" : "", r[0])); dl.appendChild(mkEl("dd", r[0] === "Gesamtadressen" || r[0] === "Nutzbare Adressen" ? "lab-wichtig" : "", r[1]));
+        });
+        li.appendChild(dl);
+        var weg = mkEl("p", "sub-weg ip-mono"); weg.innerHTML = hochzahlHtml(tn.lage + ". " + tn.weg); li.appendChild(weg);
+        karten.appendChild(li);
+      });
+      var v = t.vergleich;
+      [["Gesamtadressen vorher", groupNumber(v.gesamtVorher)], ["Gesamtadressen nachher (Summe)", groupNumber(v.gesamtNachher)], ["Nutzbar vorher", groupNumber(v.nutzVorher)], ["Nutzbar nachher (Summe)", groupNumber(v.nutzNachher)], ["Unterschied nutzbar", groupNumber(v.unterschied)]].forEach(function (r) {
+        vergleich.appendChild(mkEl("dt", "", r[0])); vergleich.appendChild(mkEl("dd", "lab-wichtig", r[1]));
+      });
+      erklaerung.innerHTML = hochzahlHtml(v.text);
+      t.schritte.forEach(function (s) { var li = d.createElement("li"); li.innerHTML = hochzahlHtml(s); schritteBox.appendChild(li); });
+    }
+    function lies() {
+      var a = parseIPv4Detailed(adresseIn.value, "Ausgangsadresse"), p = labor.parsePrefix(vonIn.value), q = parseIPv4Detailed(probeIn.value, "Prüfadresse");
+      if (a.ok) state.address = adresseIn.value.trim();
+      if (p.ok) state.von = p.prefix;
+      if (q.ok) state.probe = probeIn.value.trim();
+      refreshErrors(); render();
+    }
+    [adresseIn, vonIn, probeIn].forEach(function (i) { i.addEventListener("input", lies); });
+    regler.addEventListener("input", function () { state.nach = Number(regler.value); render(); });
+    minus.addEventListener("click", function () { var g = grenzen(state.von); if (g && state.nach > g.min) { state.nach -= 1; render(); } });
+    plus.addEventListener("click", function () { var g = grenzen(state.von); if (g && state.nach < g.max) { state.nach += 1; render(); } });
+    byId("sub-beispiel").addEventListener("click", function () {
+      state = { address:ex.address, von:ex.von, nach:ex.nach, probe:ex.probe };
+      adresseIn.value = ex.address; vonIn.value = "/" + ex.von; probeIn.value = ex.probe; refreshErrors(); render();
+    });
+    adresseIn.value = state.address; vonIn.value = "/" + state.von; probeIn.value = state.probe;
+    render();
+  }
   function init() {
     initExplorer();
     var lab = initLab();
+    initSubnetting();
     var tabs = initTabs(function (name) {
       if (name !== "praefix") return;
       var aktiv = d.querySelector("#ip-table-body .ip-zeile-aktiv");

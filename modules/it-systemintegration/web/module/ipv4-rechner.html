@@ -12,7 +12,7 @@
 <div class="ipt-leiste" role="tablist" aria-label="Bereiche des IPv4-Werkzeugs">
 <button type="button" class="ipt-tab" role="tab" id="tab-adresse" data-tab="adresse" aria-controls="panel-adresse" aria-selected="true">Adresse</button>
 <button type="button" class="ipt-tab" role="tab" id="tab-netzmaske" data-tab="netzmaske" aria-controls="panel-netzmaske" aria-selected="false" tabindex="-1">Netzmaske</button>
-<button type="button" class="ipt-tab ipt-zu" role="tab" id="tab-subnetting" data-tab="subnetting" aria-controls="panel-subnetting" aria-selected="false" tabindex="-1">Subnetting (geschlossen)</button>
+<button type="button" class="ipt-tab" role="tab" id="tab-subnetting" data-tab="subnetting" aria-controls="panel-subnetting" aria-selected="false" tabindex="-1">Subnetting</button>
 <button type="button" class="ipt-tab" role="tab" id="tab-praefix" data-tab="praefix" aria-controls="panel-praefix" aria-selected="false" tabindex="-1">Präfix-Tabelle</button>
 </div>
 
@@ -74,8 +74,45 @@
 </div>
 
 <div id="panel-subnetting" class="ipt-panel" role="tabpanel" aria-labelledby="tab-subnetting">
-<section class="abschnitt" aria-labelledby="sub-titel"><h2 id="sub-titel">Subnetting ist noch geschlossen</h2>
-<div class="hinweis-box"><p class="hinweis-titel">Noch nicht freigegeben</p><p>Das Subnetting-Labor wird erst nach einer gesonderten Freigabe geöffnet. Bis dahin sind Adresse, Netzmaske und Präfix-Tabelle voll nutzbar.</p></div>
+<section class="abschnitt" aria-labelledby="sub-titel"><h2 id="sub-titel">Subnetting: Ein Netz in Teilnetze zerlegen</h2><p class="gross">Du leihst Hostbits aus und machst sie zu Netzbits. Jedes geliehene Bit verdoppelt die Zahl der Teilnetze und halbiert ihre Größe.</p>
+<div class="hinweis-box"><p class="hinweis-titel">Kurz erklärt</p><ul><li>Das Präfix wird größer, die Netzmaske bekommt mehr Einsen, es bleiben weniger Hostbits.</li><li>Jedes Teilnetz hat eine Netzadresse (erste Adresse) und meist eine Broadcastadresse (letzte Adresse). Dazwischen liegt der nutzbare Bereich.</li><li>Die Gesamtzahl der Adressen bleibt gleich. Die Nutzzahl sinkt, weil jedes Teilnetz seine eigenen zwei Sonderadressen behält.</li></ul></div>
+<form id="sub-form" class="lab-form" novalidate>
+<label for="sub-adresse">Ausgangsadresse</label>
+<input id="sub-adresse" type="text" value="192.168.1.0" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="sub-stand sub-fehler">
+<label for="sub-von">Ausgangspräfix (0 bis 32, zum Beispiel /24)</label>
+<input id="sub-von" type="text" value="/24" autocomplete="off" spellcheck="false" inputmode="numeric" aria-describedby="sub-stand sub-fehler">
+<div class="lab-regler-box">
+<div class="lab-praefix-zeile">
+<button type="button" class="knopf" id="sub-minus" aria-label="Neues Präfix um 1 verringern">Minus</button>
+<p class="lab-praefix-gross">Neues Präfix: <strong id="sub-nach-gross">/25</strong></p>
+<button type="button" class="knopf" id="sub-plus" aria-label="Neues Präfix um 1 erhöhen">Plus</button>
+</div>
+<input id="sub-regler" class="lab-regler sub-regler" type="range" min="25" max="28" step="1" value="25" aria-label="Neues Präfix wählen. Pfeil links und rechts ändern um 1. Höchstens 16 Teilnetze, also höchstens 4 geliehene Bits.">
+<p class="klein">Höchstens 16 Teilnetze, also höchstens 4 geliehene Bits.</p>
+</div>
+<label for="sub-probe">Prüfadresse</label>
+<input id="sub-probe" type="text" value="192.168.1.20" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="sub-stand sub-fehler">
+<p id="sub-stand" class="klein"></p>
+<p id="sub-fehler" class="ip-error" role="alert" hidden></p>
+<div class="knopf-reihe"><button class="knopf" id="sub-beispiel" type="button">Beispiel 192.168.1.0/24 nach /25 laden</button></div>
+</form>
+<p id="sub-meldung" class="ip-error" role="status" hidden></p>
+<p id="sub-summary" class="lab-summary" aria-live="polite" aria-atomic="true"></p>
+<div id="sub-ergebnis">
+<h3>Wo die Teilnetzgrenzen liegen</h3>
+<p class="klein">N = Netzbit des Ausgangsnetzes, L = geliehenes Bit, G = Hostbit im Teilnetz. Gezeigt wird die Netzadresse des Ausgangsnetzes.</p>
+<div id="sub-bits" class="sub-bits" role="img"></div>
+<dl id="sub-bits-info" class="ip-results sub-bits-info"></dl>
+<h3>Prüfadresse</h3>
+<p id="sub-probe-text" class="lab-grenze" aria-live="polite"></p>
+<h3>Die Teilnetze</h3>
+<ol id="sub-karten" class="sub-karten"></ol>
+<h3>Vorher und nachher</h3>
+<dl id="sub-vergleich" class="ip-results lab-ergebnis"></dl>
+<p id="sub-erklaerung"></p>
+<h3>Rechenweg</h3>
+<ol id="sub-schritte" class="ip-steps"></ol>
+</div>
 <p>Die Grundlagen zum Teilen von Netzen findest du in den <a href="subnetting.html">Netzwerkgrundlagen</a>.</p></section>
 </div>
 

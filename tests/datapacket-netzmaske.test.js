@@ -203,8 +203,8 @@ test("Seite: vier Reiter, geschlossener Subnetting-Reiter, alle alten Elemente",
     assert.ok(html.includes('id="tab-' + tab + '"'), tab);
     assert.ok(html.includes('id="panel-' + tab + '"'), tab);
   }
-  assert.match(html, /Subnetting \(geschlossen\)/);
-  assert.match(html, /Subnetting ist noch geschlossen/);
+  assert.match(html, />Subnetting<\/button>/);
+  assert.match(html, /Subnetting: Ein Netz in Teilnetze zerlegen/);
   assert.equal(html.includes('id="lab-'), true);
   assert.equal(/Subnetting-Labor/.test(js), false, "kein Subnetting-Labor gebaut");
   const ids = ["ipx-form", "ipx-adresse", "ipx-beispiel", "ipx-null", "ipx-oktette", "ipx-bits", "ipx-oktett-wert", "ip-form", "ip-address", "ip-prefix-mask", "ip-example", "ip-result", "ip-error", "ip-table-body", "ip-zum-labor", "ip-tabelle-stand"];

@@ -139,3 +139,25 @@ dd.lab-wichtig { padding:.1rem .4rem; border:3px solid var(--farbe-akzent); bord
   .lab-skala { position:static; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem .8rem; height:auto; margin-top:.35rem; }
   .lab-skala li { position:relative; transform:none; left:auto; padding-top:.35rem; }
 }
+
+/* Subnetting-Reiter: Farben nur über Themenvariablen; alles bricht um, nichts läuft seitlich über. */
+#panel-subnetting { overflow-wrap:anywhere; }
+#sub-ergebnis[hidden], #sub-meldung[hidden] { display:none; }
+.sub-regler { width:100%; box-sizing:border-box; }
+.sub-regler:disabled { opacity:.6; cursor:not-allowed; }
+.sub-bits { display:flex; flex-wrap:wrap; gap:.6rem .9rem; margin:.6rem 0; min-width:0; }
+.sub-okt { display:inline-flex; flex-wrap:wrap; max-width:100%; font-family:ui-monospace,Consolas,monospace; }
+.sub-bit { display:inline-block; min-width:1.3ch; padding:.15rem .1rem 0; text-align:center; font-size:1.5rem; line-height:1.2; color:var(--farbe-text); }
+.sub-bit::after { content:attr(data-r); display:block; font:700 .55em/1.4 sans-serif; }
+.sub-n { background:var(--farbe-hinweis-flaeche); border-bottom:4px solid var(--farbe-akzent); font-weight:800; }
+.sub-l { background:var(--farbe-geplant-flaeche); color:var(--farbe-geplant-tekst); border-bottom:4px double var(--farbe-text); font-weight:800; }
+.sub-g { background:var(--farbe-ok-flaeche); border-bottom:4px dashed var(--farbe-ok); }
+.sub-bits-info { margin:.4rem 0 1rem; }
+.sub-karten { list-style:none; margin:1rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap:.9rem; min-width:0; }
+.sub-karte { min-width:0; padding:.7rem .8rem; border:2px dashed var(--farbe-rahmen); border-radius:10px; background:var(--farbe-kontroll-flaeche); color:var(--farbe-kontroll-text); }
+.sub-karte h4 { margin:.1rem 0 .4rem; font-family:ui-monospace,Consolas,monospace; overflow-wrap:anywhere; }
+.sub-karte.sub-treffer { border:4px solid var(--farbe-akzent); background:var(--farbe-hinweis-flaeche); padding:calc(.7rem - 2px) calc(.8rem - 2px); }
+.sub-marke { margin:.2rem 0 .5rem; font-weight:800; }
+.sub-werte { grid-template-columns:minmax(0, .45fr) minmax(0, 1fr); gap:.3rem .6rem; }
+.sub-weg { margin:.6rem 0 0; font-size:.9rem; }
+@media (max-width:480px) { .sub-werte { grid-template-columns:1fr; gap:.05rem; } .sub-werte dd { margin-bottom:.5rem; } .sub-bit { font-size:1.25rem; } }
