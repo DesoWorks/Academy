@@ -77,6 +77,7 @@
   <main id="main" tabindex="-1">
     <section id="start" class="abschnitt">
       <h2>Was du lernst</h2>
+      <p>Du schaltest den Laptop <strong>Mira-01</strong> ein. Im Browser willst du den Raumplan im internen Wiki lesen. Der Laptop ist der <strong>Client</strong>: Er fordert eine Seite an. Ein anderer Rechner, der <strong>Server</strong>, soll sie liefern.</p>
       <ul>
         <li>Endgerät, Netzwerkdose, Switch und Testnetz als Bausteine einer einfachen Verbindung benennen.</li>
         <li>Eine bereitgestellte Verbindungsskizze vom Client bis zum Testnetz lesen.</li>
@@ -88,7 +89,7 @@
     </section>
     <section id="case" class="abschnitt" hidden>
       <h2>Der Übungsauftrag: Mira-01</h2>
-      <p>Im fiktiven Schulungsraum soll der Übungs-Laptop <strong>Mira-01</strong> eine vorbereitete Verbindung zum isolierten Testnetz „Lernnetz“ erhalten. Du sollst die bereitgestellte Skizze lesen und die Geräte- und Verbindungskarten zuordnen.</p>
+      <p>Vom Laptop führt ein Kabel zur Netzwerkdose. Hinter der Wand geht es zum <strong>Switch</strong>. Er verbindet die Geräte im lokalen Netz. Verfolge den Weg in der Skizze.</p>
       <h3>Verbindungsskizze</h3>
       <figure class="weg">
         <figcaption class="weg-kopf">
@@ -133,12 +134,11 @@
         <p class="weg-hinweis">Schematische Darstellung · kein produktives Netzwerk</p>
       </figure>
       <div class="steps">
-        <article class="step"><h3>Gerät</h3><p>Mira-01 ist das Endgerät, das die Verbindung nutzt.</p></article>
-        <article class="step"><h3>Verbindungsweg</h3><p>Kabel und Gebäudeverkabelung bilden in der Skizze den Übertragungsweg.</p></article>
-        <article class="step"><h3>Netzwerkkomponente</h3><p>Der Switch verbindet Geräte in einem lokalen Netz. Die Übung zeigt eine vorbereitete Zuordnung, keine Konfiguration.</p></article>
-        <article class="step"><h3>Ziel</h3><p>Das Lernnetz ist hier ein fiktives Testnetz. Es steht nicht für ein reales Schul- oder Unternehmensnetz.</p></article>
+        <article class="step"><h3>Ethernet</h3><p>Ethernet regelt hier, wie Geräte Daten über das Kabel austauschen. Jede Dateneinheit heißt Rahmen. Sie trägt eine Absender- und eine Zieladresse.</p></article>
+        <article class="step"><h3>MAC-Adresse</h3><p>Diese Adresse kennzeichnet einen Netzwerkanschluss im lokalen Netz. Mira-01 sendet zum Beispiel mit der Absenderadresse 02:4B:81:03:AC:72.</p></article>
+        <article class="step"><h3>Switch</h3><p>Der Switch merkt sich, an welchem Anschluss er die Absenderadresse gesehen hat. Kennt er die Zieladresse, leitet er den Rahmen gezielt zum passenden Anschluss weiter.</p></article>
       </div>
-      <p>Die Pfeile zeigen die vereinfachte Reihenfolge des Weges. Sie sagen nichts über konkrete Betriebsstandards, Zugangsdaten oder eine produktive Installation aus.</p>
+      <p>Das Kabel steckt. Mira-01 kann schon Rahmen senden, hat aber noch keine IPv4-Adresse. Wie kann der Laptop jetzt um eine Adresse bitten?</p>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -152,6 +152,7 @@
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
       <ul><li>Ein Client ist das Endgerät, das eine Verbindung nutzt.</li><li>Kabel, Netzwerkdose und Switch sind unterschiedliche Teile des dargestellten Verbindungswegs.</li><li>Eine Skizze hilft, Reihenfolge und Aufgabe der Bausteine zu erkennen.</li></ul>
+      <p><a href="lf3-dhcp.html">Weiter mit Mira-01: Wie bekommt der Laptop automatisch eine Adresse?</a></p>
       <p id="done" aria-live="polite"></p>
       <button class="knopf" data-next="exercise">Übung wiederholen</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>

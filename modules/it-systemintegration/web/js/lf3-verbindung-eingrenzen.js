@@ -6,18 +6,18 @@
   var STEPS = ["start", "case", "exercise", "finish"];
   var Q = [
     { id: "q1", prompt: "Was zeigt die Simulation für Mira-01 bereits?", correct: "adresse", options: [
-      { id: "nurname", label: "Der Name wiki.lernnetz.test antwortet, die Testadresse 192.168.10.40 nicht.", feedback: "Nein. Es ist umgekehrt: Die Testadresse antwortet, der Name liefert in der Simulation keine Antwort." },
-      { id: "adresse", label: "Die Testadresse 192.168.10.40 antwortet, der Name wiki.lernnetz.test nicht.", feedback: "Richtig. Genau das steht in der Beobachtungsliste: Die Adresse antwortet, der Name liefert keine Antwort." },
-      { id: "keins", label: "Weder die Testadresse 192.168.10.40 noch der Name wiki.lernnetz.test antworten.", feedback: "Nein. Die Testadresse antwortet in der Simulation. Nur beim Namen fehlt die Antwort." }
+      { id: "nurname", label: "Die DNS-Anfrage liefert eine Adresse, der Ping bleibt ohne Antwort.", feedback: "Vergleiche Zeile 2 mit Zeile 3. Die Echo-Antwort gehört zum Ping. Bei der DNS-Anfrage fehlt die Antwort." },
+      { id: "adresse", label: "Der Ping an 192.168.10.40 klappt, die DNS-Anfrage zu wiki.lernnetz.test bleibt ohne Antwort.", feedback: "Richtig. Weil die IP-Adresse für den Ping schon feststand, war dafür keine DNS-Antwort nötig." },
+      { id: "keins", label: "Weder der Ping noch die DNS-Anfrage erhalten eine Antwort.", feedback: "Sieh noch einmal in Zeile 2 nach: Die Echo-Antwort belegt, dass der Ping sein Ziel erreicht hat. Nur die DNS-Antwort fehlt." }
     ]},
     { id: "q2", prompt: "Warum sind Namensauflösung und IP-Erreichbarkeit verschiedene Beobachtungen?", correct: "getrennt", options: [
-      { id: "gleich", label: "Sie sind dasselbe: Wenn der Name keine Antwort liefert, ist auch die Adresse nicht erreichbar.", feedback: "Nein. Hier antwortet die Adresse, obwohl der Name keine Antwort liefert. Die beiden Beobachtungen können sich unterscheiden." },
-      { id: "kabel", label: "Die Namensauflösung hängt nur vom Netzwerkkabel ab, die Erreichbarkeit nur vom Namen.", feedback: "Nein. So lässt sich das nicht trennen. Entscheidend ist: Die Zuordnung eines Namens ist eine andere Beobachtung als die Antwort einer Adresse." },
-      { id: "getrennt", label: "Die Zuordnung von Name zu Antwortwert ist etwas anderes als eine Antwort der Adresse.", feedback: "Richtig. Ob ein Name einen Antwortwert bekommt und ob eine Adresse antwortet, sind zwei getrennte Beobachtungen." }
+      { id: "gleich", label: "Ein erfolgreicher Ping bestätigt auch die Namensauflösung und den Webdienst.", feedback: "Der Ping an die IP-Adresse umgeht die Namensauflösung. Seine ICMP-Nachricht spricht auch keinen TCP-Port an. Für den Webdienst brauchst du einen eigenen Nachweis, etwa den geladenen Raumplan." },
+      { id: "kabel", label: "Nur die DNS-Anfrage braucht das Netzwerkkabel. Der Ping bleibt auf dem Laptop.", feedback: "Vergleiche die Adressen: Mira-01 hat die .25 und das Ziel die .40. In unserem Lernnetz geht auch der Ping über das Kabel zum Switch." },
+      { id: "getrennt", label: "DNS liefert die Adresse zum Namen. Der Ping prüft, ob von der angegebenen Adresse eine Echo-Antwort kommt.", feedback: "Richtig. Die DNS-Anfrage geht hier an 192.168.10.2. Das Ziel des Pings ist dagegen 192.168.10.40." }
     ]},
     { id: "q3", prompt: "Welche Beobachtung ist in dieser Übung als Nächstes sinnvoll?", correct: "tabelle", options: [
-      { id: "tabelle", label: "Nachsehen, welchen Antwortwert die Übungstabelle dem Namen zuordnet.", feedback: "Richtig. Das verändert nichts und passt zur Lage: Die Adresse antwortet, nur der Name nicht. Der Rückbezug auf die DNS-Lektion liegt nahe." },
-      { id: "kabel", label: "Sofort das Netzwerkkabel tauschen, weil der Name nicht antwortet.", feedback: "Nein. Die Adresse antwortet ja. Ein Kabeltausch ist ein Eingriff und passt nicht zu dem, was die Beobachtungen zeigen." },
+      { id: "tabelle", label: "Nachsehen, welchen Antwortwert die Übungstabelle dem Namen zuordnet.", feedback: "Richtig. Vergleiche die erwartete Adresse mit dem Ping-Ziel. Die Tabelle zeigt aber nicht, ob die DNS-Antwort heute beim Laptop ankommt." },
+      { id: "kabel", label: "Sofort das Netzwerkkabel tauschen, weil die DNS-Antwort fehlt.", feedback: "Die Echo-Antwort ist über dieses Kabel angekommen. Vergleiche zuerst das Ping-Ziel mit dem Eintrag für das Wiki, ohne etwas zu ändern." },
       { id: "firewall", label: "Annehmen, dass die Firewall schuld ist, und den Fall damit abschließen.", feedback: "Nein. Das ist eine pauschale Vermutung ohne Beobachtung. Erst die vorhandenen Angaben prüfen, dann weiter eingrenzen." }
     ]},
     { id: "q4", prompt: "Was gehört nicht zu dieser Übung?", correct: "echt", options: [

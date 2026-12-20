@@ -52,8 +52,8 @@
         <li>In einer vorgegebenen Client-Anzeige IPv4-Adresse, Präfix bzw. Netzmaske und Gateway-Angabe erkennen.</li>
         <li>Die Anzeige mit einer bereitgestellten Testnetz-Karte vergleichen.</li>
       </ul>
-      <p>Die Grundlagen stehen schon in den vorhandenen Lektionen: <a href="netzwerkgrundlagen.html">Lektion 1: Die IPv4-Adresse</a> und <a href="netzmaske.html">Lektion 2: Netzmaske und Geräteanteil</a>. Hier wird nichts davon neu erklärt, sondern in einer Client-Anzeige wiedergefunden.</p>
-      <details class="fachwort-hinweis"><summary>Gateway</summary><p>Die Adresse des Geräts, über das ein Client Verbindungen in andere Netze erreicht. In dieser Übung wird die Angabe nur gelesen.</p><a href="../glossar.html?von=lf3-ipv4-konfiguration.html">Wörter &amp; Begriffe ansehen</a></details>
+      <p>Mira-01 hat seine Einstellungen per <a href="lf3-dhcp.html">DHCP</a> bekommen. Der Laptop vergleicht den Netzanteil seiner <a href="netzwerkgrundlagen.html">IPv4-Adresse</a> mit dem des Ziels. Wie viele Bit zählen, legt die <a href="netzmaske.html">Netzmaske</a> fest.</p>
+      <details class="fachwort-hinweis"><summary>Gateway</summary><p>Ein Router leitet IP-Pakete zwischen Netzen weiter. Das Standardgateway ist der Router, an den Mira-01 ein Paket schickt, wenn es keinen genaueren Weg zum Ziel kennt.</p><a href="../glossar.html?von=lf3-ipv4-konfiguration.html">Wörter &amp; Begriffe ansehen</a></details>
       <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Mira-01, das Lernnetz und alle Adressen sind erfunden. Die Übung verlangt keine Änderung an einem echten Gerät oder Netz.</aside>
       <button class="knopf knopf-haupt" data-next="case">Weiter zum Auftrag</button>
     </section>
@@ -75,7 +75,18 @@ Gateway:  192.168.10.1</div>
         <article class="step"><h3>Gateway</h3><p>Die Angabe 192.168.10.1 nennt den Übergang in andere Netze.</p></article>
         <article class="step"><h3>Vergleich</h3><p>Stimmen Netz und Präfix der Karte mit der Anzeige überein?</p></article>
       </div>
-      <p>Es geht ums Lesen und Vergleichen. Die Lektion enthält keine Anleitung, etwas einzustellen, und keine Empfehlung für einen echten Adressplan.</p>
+      <h3>Wessen MAC-Adresse braucht Mira-01?</h3>
+      <p>Ein IP-Paket trägt die Adresse des endgültigen Ziels. Für den nächsten Weg über das Kabel steckt Mira-01 das Paket in einen <a href="lf3-client-anbindung.html">Ethernet-Rahmen</a>. Dessen Ziel ist die MAC-Adresse des nächsten Empfängers.</p>
+      <p>Bei /24 zählen die ersten 24 Bit, also die ersten drei Zahlen. Fehlt die passende MAC-Adresse im Zwischenspeicher, fragt Mira-01 per <strong>ARP</strong> im lokalen Netz: „Wer hat diese IPv4-Adresse?“ Der Anschluss mit dieser Adresse meldet seine MAC-Adresse zurück.</p>
+      <ul>
+        <li><strong>Lokal:</strong> Der DNS-Server 192.168.10.2 gehört wie Mira-01 zu 192.168.10.0/24. Mira-01 fragt nach der MAC-Adresse von 192.168.10.2. Der Switch leitet den Rahmen zum Server.</li>
+        <li><strong>Anderes Netz:</strong> Für 192.168.11.40 gibt es hier nur den Weg über das Standardgateway. Mira-01 fragt nach der MAC-Adresse von 192.168.10.1. Das IP-Ziel bleibt 192.168.11.40.</li>
+      </ul>
+      <details class="fachwort-hinweis">
+        <summary>Im IPv4-Rechner ausprobieren: Wann trennt die Maske zwei Geräte?</summary>
+        <p>Gib unter <a href="ipv4-rechner.html#netzmaske">Netzmaske</a> die Adresse 192.168.10.25 mit /24 ein. Vergleiche /24 und /27 in der <a href="ipv4-rechner.html#praefix">Präfix-Tabelle</a>.</p>
+        <p>Teile unter <a href="ipv4-rechner.html#subnetting">Subnetting</a> das Netz 192.168.10.0/24 in /27-Netze. Prüfe nacheinander 192.168.10.25 und 192.168.10.40. Die erste Adresse liegt im Block von 0 bis 31, die zweite im Block von 32 bis 63. Für den Wiki-Fall bleibt es bei /24.</p>
+      </details>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -89,6 +100,7 @@ Gateway:  192.168.10.1</div>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
       <ul><li>Eine Client-Anzeige enthält Adresse, Präfix bzw. Netzmaske und Gateway als getrennte Angaben.</li><li>/24 und 255.255.255.0 beschreiben denselben Netzanteil.</li><li>Ein Vergleich mit der Netz-Karte prüft, ob die Adresse im angegebenen Netz liegt.</li></ul>
+      <p><a href="lf3-dns.html">Weiter mit Mira-01: Welche Adresse hat das Wiki?</a></p>
       <p id="done" aria-live="polite"></p>
       <button class="knopf" data-next="exercise">Übung wiederholen</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>

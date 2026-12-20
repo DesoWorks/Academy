@@ -48,6 +48,7 @@
   <main id="main" tabindex="-1">
     <section id="start" class="abschnitt">
       <h2>Was du lernst</h2>
+      <p>Das Kabel steckt. Damit andere Rechner dem Laptop über IPv4 antworten können, braucht er eine eigene Adresse im Lernnetz. <strong>DHCP</strong> ist das Verfahren, mit dem Mira-01 die passenden Einstellungen automatisch anfordert.</p>
       <ul>
         <li>Den Zweck von DHCP in einem einfachen Satz wiedergeben.</li>
         <li>Eine vereinfachte fiktive Adressvergabe in einem Ablaufbild lesen.</li>
@@ -60,7 +61,8 @@
     </section>
     <section id="case" class="abschnitt" hidden>
       <h2>Der Übungsablauf: Mira-01</h2>
-      <p>Im isolierten Übungsnetz „Lernnetz“ startet der Laptop <strong>Mira-01</strong> ohne fest eingetragene Adresse. Eine Simulation zeigt, welche Angaben ein DHCP-Dienst in diesem Übungsfall liefert. Das ist kein Protokollmitschnitt und kein Betriebsablauf.</p>
+      <p>Beim ersten Start kennt <strong>Mira-01</strong> noch keinen DHCP-Server. Der Laptop sendet einen Rundruf an alle im lokalen Netz. Das heißt <strong>Broadcast</strong>. Als IPv4-Absender steht dabei 0.0.0.0 im Paket. Die MAC-Adresse des Laptops steht schon im Ethernet-Rahmen.</p>
+      <p>Der Server bietet eine Adresse an. Mira-01 fordert sie an und der Server bestätigt die Zuteilung für eine bestimmte Zeit. Das Bild fasst diese Schritte zusammen.</p>
       <h3>Vereinfachtes Ablaufbild</h3>
       <div class="skizze" role="img" aria-label="Vereinfachtes Ablaufbild: Mira-01 fragt im Übungsnetz nach Konfiguration, der DHCP-Dienst antwortet mit Adresse, Präfix, Gateway und DNS-Server">1. Mira-01 startet ohne fest eingetragene Adresse.
 2. Mira-01 fragt im isolierten Übungsnetz nach einer Konfiguration.
@@ -70,11 +72,11 @@
    · Gateway        192.168.10.1
    · DNS-Server     192.168.10.2
 4. Mira-01 zeigt die Angaben in der simulierten Anzeige.
-   Die Übung endet hier. Es wird nichts installiert und nichts reserviert.</div>
+   Es wird nichts installiert und nichts reserviert.</div>
       <div class="steps">
-        <article class="step"><h3>Anfrage</h3><p>Der Client braucht eine Konfiguration und fragt danach. In der Übung ist das Mira-01.</p></article>
-        <article class="step"><h3>Antwort</h3><p>Der Dienst liefert in der Simulation mehrere Angaben auf einmal. Die Adresse allein ist nicht die ganze Antwort.</p></article>
-        <article class="step"><h3>Grenze</h3><p>Das Bild erklärt den Zweck. Es sagt nichts über Lease-Zeiten, Relay, Reservierungen oder die Sicherheit eines echten Servers.</p></article>
+        <article class="step"><h3>Wer bin ich?</h3><p>192.168.10.25 ist die Adresse von Mira-01. Die mitgelieferte Netzmaske zeigt der Laptop hier als Präfix /24 an. Es gibt an, wie viele Bit das Netz kennzeichnen.</p></article>
+        <article class="step"><h3>Wie komme ich in andere Netze?</h3><p>Ein Router leitet Daten zwischen Netzen weiter. Seine lokale Adresse 192.168.10.1 ist hier als Standardgateway eingetragen.</p></article>
+        <article class="step"><h3>Wen frage ich nach dem Wiki?</h3><p>DHCP nennt Mira-01 die Adresse des DNS-Servers: 192.168.10.2. Erst diesen Server fragt der Laptop nach der Adresse des Wikis.</p></article>
       </div>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
@@ -93,6 +95,7 @@
         <li>In der Simulation sind das Adresse, Präfix, Gateway und DNS-Server, nicht nur die Adresse.</li>
         <li>Ein Ablaufbild ersetzt keine Server-Installation und keine Sicherheitsbewertung.</li>
       </ul>
+      <p><a href="lf3-ipv4-konfiguration.html">Weiter mit Mira-01: Erreicht der Laptop den DNS-Server direkt oder über das Gateway?</a></p>
       <p id="done" aria-live="polite"></p>
       <button class="knopf" data-next="exercise">Übung wiederholen</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>

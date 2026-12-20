@@ -48,6 +48,7 @@
   <main id="main" tabindex="-1">
     <section id="start" class="abschnitt">
       <h2>Was du lernst</h2>
+      <p>Du gibst im Browser <strong>wiki.lernnetz.test</strong> ein. Mira-01 kennt die Adresse des Wikis noch nicht. Deshalb fragt der Laptop den DNS-Server. Er übersetzt hier den Namen in eine IPv4-Adresse.</p>
       <ul>
         <li>Einen Namen und eine IP-Adresse als zwei verschiedene Angaben unterscheiden.</li>
         <li>Eine vorbereitete Namensauflösung in einer Übungstabelle erklären.</li>
@@ -60,20 +61,26 @@
     </section>
     <section id="case" class="abschnitt" hidden>
       <h2>Die Übungstabelle: Mira-01 fragt nach einem Namen</h2>
-      <p>Im isolierten Übungsnetz „Lernnetz“ soll der Laptop <strong>Mira-01</strong> den Namen <strong>wiki.lernnetz.test</strong> verwenden. Eine vorbereitete Tabelle zeigt, welchen Antwortwert der Übungs-DNS-Server dafür nennt. Das ist kein Mitschnitt und kein Betriebsablauf.</p>
+      <p><strong>DHCP</strong> hat Mira-01 die eigene Adresse und die Adresse des DNS-Servers mitgeteilt. <strong>DNS</strong> beantwortet jetzt die Frage: „Welche IPv4-Adresse gehört zu wiki.lernnetz.test?“</p>
       <h3>Vereinfachte Anfrage und Antwort</h3>
       <div class="skizze" role="img" aria-label="Vereinfachte Darstellung: Mira-01 fragt den DNS-Server 192.168.10.2 nach wiki.lernnetz.test, die Antwort lautet 192.168.10.40">1. Mira-01 (192.168.10.25) fragt den DNS-Server 192.168.10.2:
    „Welcher Antwortwert gehört zu wiki.lernnetz.test?“
 2. Der simulierte DNS-Server schaut in seiner Übungstabelle nach.
 3. Antwort: wiki.lernnetz.test → 192.168.10.40
-   Die Übung endet hier. Es wird nichts eingestellt und nichts geprüft.</div>
+   Damit kennt Mira-01 das Ziel für den Aufruf.</div>
       <table class="netz-tabelle"><caption>Übungstabelle des fiktiven DNS-Servers</caption><thead><tr><th scope="col">Name</th><th scope="col">Antwortwert (fiktiv)</th></tr></thead><tbody><tr><td>wiki.lernnetz.test</td><td>192.168.10.40</td></tr></tbody></table>
       <div class="steps">
-        <article class="step"><h3>Name</h3><p>wiki.lernnetz.test ist ein erfundener Übungsname, den sich Menschen merken können.</p></article>
-        <article class="step"><h3>Antwortwert</h3><p>192.168.10.40 ist die fiktive Adresse, die die Tabelle dem Namen zuordnet.</p></article>
-        <article class="step"><h3>Grenze</h3><p>Die Zuordnung beweist keine Erreichbarkeit. Ob unter der Adresse etwas antwortet, zeigt die Tabelle nicht.</p></article>
+        <article class="step"><h3>Welcher Rechner?</h3><p>192.168.10.40 liegt im selben /24-Netz wie Mira-01. Der Laptop sendet direkt zum Wiki-Server, ohne Umweg über das Gateway.</p></article>
+        <article class="step"><h3>Welcher Dienst?</h3><p>Ein Dienst bietet eine Funktion an. Hier liefert der Webdienst Seiten aus. Der Browser fordert den Raumplan über HTTPS an, die verschlüsselte Variante von HTTP.</p></article>
+        <article class="step"><h3>Welcher Port?</h3><p>Ein Port ist eine Nummer, über die der Rechner Daten einer Anwendung zuordnet. Unser Webdienst nimmt Verbindungen an Port 443 an. Die Nummer allein verrät nicht sicher, welcher Dienst dort läuft.</p></article>
       </div>
-      <p>Das Bild erklärt nur das Lesen einer Zuordnung. Öffentliche Domains, Änderungen an echten DNS-Diensten und die Einrichtung eines Resolvers gehören nicht dazu.</p>
+      <h3>Wie kommen die Daten an?</h3>
+      <p><strong>TCP</strong> baut eine Verbindung auf. Es liefert die Daten in der richtigen Reihenfolge und sendet fehlende Teile erneut. <strong>UDP</strong> verschickt einzelne Nachrichten ohne Verbindungsaufbau. Es garantiert weder Zustellung noch Reihenfolge. Klassische DNS-Anfragen nutzen häufig UDP an Port 53, können aber auch TCP nutzen.</p>
+      <p>Die DNS-Antwort allein zeigt noch keine Seite. In diesem Beispiel verbindet sich der Browser mit 192.168.10.40 auf TCP-Port 443. Beim Aufbau des verschlüsselten Kanals prüft er den Identitätsnachweis des Servers, das Zertifikat für den Wiki-Namen. Erst jetzt fordert er den Raumplan an. Der Webdienst liefert die Seite.</p>
+      <details class="fachwort-hinweis">
+        <summary>Wo passt das ins OSI-Modell?</summary>
+        <p>Das OSI-Modell ordnet Netzwerkaufgaben sieben Schichten zu. Auf Schicht 1 laufen Signale über das Kabel. Auf Schicht 2 vermittelt der Switch Ethernet-Rahmen anhand der MAC-Adressen. Auf Schicht 3 leitet ein Router Pakete anhand der Ziel-IP weiter. Auf Schicht 4 unterscheiden TCP und UDP die Anwendungen über Ports. Die Schichten 5 bis 7 beschreiben Sitzungen, Datenformate und Anwendungsdienste wie DNS und HTTP.</p>
+      </details>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -91,6 +98,7 @@
         <li>In der Übungstabelle gehört zu wiki.lernnetz.test der fiktive Antwortwert 192.168.10.40.</li>
         <li>Eine Zuordnung beweist nicht, dass die Adresse erreichbar ist.</li>
       </ul>
+      <p><a href="lf3-verbindung-eingrenzen.html">Weiter mit Mira-01: Am nächsten Morgen lädt der Raumplan nicht. Woran liegt es?</a></p>
       <p id="done" aria-live="polite"></p>
       <button class="knopf" data-next="exercise">Übung wiederholen</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
