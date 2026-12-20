@@ -289,15 +289,15 @@
   /* Netzmasken-Labor (DOM). Zustand = { address, prefix }; jede gültige Änderung rechnet sofort neu. */
   function initLab() {
     if (!byId("lab-form")) return null;
-    var adresse = byId("lab-adresse"), praefix = byId("lab-praefix"), regler = byId("lab-regler"), minus = byId("lab-minus"), plus = byId("lab-plus");
+    var adresse = byId("lab-adresse"), regler = byId("lab-regler"), minus = byId("lab-minus"), plus = byId("lab-plus");
     var fehler = byId("lab-fehler"), stand = byId("lab-stand"), summary = byId("lab-summary"), grenzText = byId("lab-grenze");
     var bitsBox = byId("lab-bits"), undWeg = byId("lab-und-weg"), ergebnis = byId("lab-ergebnis"), weg = byId("lab-weg");
-    var reglerWert = byId("lab-regler-wert"), praefixGross = byId("lab-praefix-gross"), maskeNah = byId("lab-maske-nah"), bitsNah = byId("lab-bits-nah"), gesamtNah = byId("lab-gesamt-nah"), nutzbarNah = byId("lab-nutzbar-nah");
+    var reglerWert = byId("lab-regler-wert"), praefixGross = byId("lab-praefix-gross"), maskeNah = byId("lab-maske-nah"), netzbitsNah = byId("lab-netzbits-nah"), hostbitsNah = byId("lab-hostbits-nah"), gesamtNah = byId("lab-gesamt-nah"), nutzbarNah = byId("lab-nutzbar-nah");
     var reglerSpur = regler.parentNode;
     var state = { address:labor.example.address, prefix:labor.example.prefix };
     var listeners = [];
     function showError(input, message) { fehler.textContent = message; fehler.hidden = false; input.setAttribute("aria-invalid", "true"); }
-    function clearError() { fehler.textContent = ""; fehler.hidden = true; adresse.removeAttribute("aria-invalid"); praefix.removeAttribute("aria-invalid"); }
+    function clearError() { fehler.textContent = ""; fehler.hidden = true; adresse.removeAttribute("aria-invalid"); }
     byId("lab-form").addEventListener("submit", function (e) { e.preventDefault(); });
     function render() {
       var res = laborErgebnis(state.address, state.prefix), u = und(state.address, state.prefix), g = boundary(state.prefix);
@@ -311,11 +311,14 @@
       if (reglerWert) reglerWert.textContent = "/" + p;
       if (praefixGross) praefixGross.textContent = "/" + p;
       if (maskeNah) maskeNah.textContent = res.werte.mask;
-      if (bitsNah) bitsNah.textContent = res.werte.netbits + " Netzbits · " + res.werte.hostbits + " Hostbits";
+      if (netzbitsNah) netzbitsNah.textContent = res.werte.netbits;
+      if (hostbitsNah) hostbitsNah.textContent = res.werte.hostbits;
       if (gesamtNah) gesamtNah.textContent = res.werte.total;
       if (nutzbarNah) nutzbarNah.textContent = res.werte.usable;
-      minus.textContent = p > 0 ? "− /" + (p - 1) : "Minimum /0";
-      plus.textContent = p < 32 ? "+ /" + (p + 1) : "Maximum /32";
+      minus.textContent = "Minus";
+      plus.textContent = "Plus";
+      minus.setAttribute("aria-label", p > 0 ? "Präfix um 1 verringern" : "Minus, Präfix /0 ist das Minimum");
+      plus.setAttribute("aria-label", p < 32 ? "Präfix um 1 erhöhen" : "Plus, Präfix /32 ist das Maximum");
       minus.setAttribute("aria-disabled", p === 0 ? "true" : "false");
       plus.setAttribute("aria-disabled", p === 32 ? "true" : "false");
       bitsBox.textContent = "";
@@ -355,36 +358,27 @@
     }
     function refreshErrors() {
       var a = parseIPv4Detailed(adresse.value, "IPv4-Adresse");
-      var p = parsePrefix(praefix.value);
-      if (a.ok) adresse.removeAttribute("aria-invalid"); else adresse.setAttribute("aria-invalid", "true");
-      if (p.ok) praefix.removeAttribute("aria-invalid"); else praefix.setAttribute("aria-invalid", "true");
-      var msgs = [];
-      if (!a.ok) msgs.push(a.error);
-      if (!p.ok) msgs.push(p.error);
-      if (!msgs.length) { fehler.textContent = ""; fehler.hidden = true; return; }
-      fehler.textContent = msgs.join(" ") + " Gerechnet wird mit dem zuletzt gültigen Stand " + state.address + "/" + state.prefix + ", nicht mit dem ungültigen Text im Feld.";
+      if (a.ok) { adresse.removeAttribute("aria-invalid"); fehler.textContent = ""; fehler.hidden = true; return; }
+      adresse.setAttribute("aria-invalid", "true");
+      fehler.textContent = a.error + " Gerechnet wird mit dem zuletzt gültigen Stand " + state.address + "/" + state.prefix + ", nicht mit dem ungültigen Text im Feld.";
       fehler.hidden = false;
     }
-    function setPrefix(p) { state = { address:state.address, prefix:p }; praefix.value = "/" + p; refreshErrors(); render(); }
-    function set(address, p) { state = { address:address, prefix:p }; adresse.value = address; praefix.value = "/" + p; refreshErrors(); render(); }
+    function setPrefix(p) { state = { address:state.address, prefix:p }; refreshErrors(); render(); }
+    function set(address, p) { state = { address:address, prefix:p }; adresse.value = address; refreshErrors(); render(); }
     adresse.addEventListener("input", function () {
       var r = parseIPv4Detailed(adresse.value, "IPv4-Adresse");
       if (r.ok) state = { address:adresse.value.trim(), prefix:state.prefix };
       refreshErrors(); render();
     });
-    praefix.addEventListener("input", function () {
-      var r = parsePrefix(praefix.value);
-      if (r.ok) state = { address:state.address, prefix:r.prefix };
-      refreshErrors(); render();
-    });
-    praefix.addEventListener("keydown", function (e) {
-      var delta = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : e.key === "PageUp" ? 8 : e.key === "PageDown" ? -8 : 0;
-      if (!delta) return;
-      e.preventDefault(); setPrefix(stepPrefix(state.prefix, delta));
-    });
     minus.addEventListener("click", function () { if (state.prefix > 0) setPrefix(stepPrefix(state.prefix, -1)); });
     plus.addEventListener("click", function () { if (state.prefix < 32) setPrefix(stepPrefix(state.prefix, 1)); });
     regler.addEventListener("input", function () { setPrefix(Number(regler.value)); });
+    regler.addEventListener("keydown", function (e) {
+      var delta = e.key === "PageUp" ? 8 : e.key === "PageDown" ? -8 : 0;
+      if (!delta) return;
+      e.preventDefault();
+      setPrefix(stepPrefix(state.prefix, delta));
+    });
     byId("lab-beispiel").addEventListener("click", function () { set(labor.example.address, labor.example.prefix); });
     set(state.address, state.prefix);
     return { set:set, setPrefix:setPrefix, get:function () { return { address:state.address, prefix:state.prefix }; }, onChange:function (fn) { listeners.push(fn); fn(state); } };

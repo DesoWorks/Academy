@@ -30,18 +30,21 @@
 <form id="lab-form" class="lab-form" novalidate>
 <label for="lab-adresse">IPv4-Adresse</label>
 <input id="lab-adresse" type="text" value="192.168.1.20" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="lab-stand lab-fehler">
-<label for="lab-praefix">Präfix von /0 bis /32 (Pfeil hoch und runter ändern um 1, Bild hoch und runter um 8)</label>
-<div class="lab-schritte"><button type="button" class="knopf" id="lab-minus" aria-describedby="lab-stand">− /23</button><input id="lab-praefix" type="text" value="/24" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="lab-stand lab-fehler"><button type="button" class="knopf" id="lab-plus" aria-describedby="lab-stand">+ /25</button></div>
 <div class="lab-regler-box">
-<p class="lab-praefix-gross" aria-hidden="true">Gewähltes Präfix: <strong id="lab-praefix-gross">/24</strong></p>
+<div class="lab-praefix-zeile">
+<button type="button" class="knopf" id="lab-minus" aria-label="Präfix um 1 verringern" aria-describedby="lab-stand">Minus</button>
+<p class="lab-praefix-gross">Gewähltes Präfix: <strong id="lab-praefix-gross">/24</strong></p>
+<button type="button" class="knopf" id="lab-plus" aria-label="Präfix um 1 erhöhen" aria-describedby="lab-stand">Plus</button>
+</div>
 <div class="lab-regler-spur" style="--f:.75">
 <output id="lab-regler-wert" class="lab-regler-wert" for="lab-regler" aria-hidden="true">/24</output>
-<input id="lab-regler" class="lab-regler" type="range" min="0" max="32" step="1" value="24" aria-label="Präfix mit dem Regler wählen">
+<input id="lab-regler" class="lab-regler" type="range" min="0" max="32" step="1" value="24" aria-label="Präfix mit dem Regler wählen. Pfeil links und rechts ändern um 1, Bild hoch und runter um 8.">
 <ol class="lab-skala" aria-hidden="true"><li style="--f:0">/0</li><li style="--f:.25">/8</li><li style="--f:.5">/16</li><li style="--f:.75">/24</li><li style="--f:1">/32</li></ol>
 </div>
 <dl class="lab-nah" aria-label="Werte zum gewählten Präfix">
 <dt>Netzmaske</dt><dd id="lab-maske-nah"></dd>
-<dt>Netzbits und Hostbits</dt><dd id="lab-bits-nah"></dd>
+<dt>Netzbits</dt><dd id="lab-netzbits-nah"></dd>
+<dt>Hostbits</dt><dd id="lab-hostbits-nah"></dd>
 <dt>Gesamtadressen</dt><dd id="lab-gesamt-nah"></dd>
 <dt>Nutzbare Adressen (rechnerisch)</dt><dd id="lab-nutzbar-nah"></dd>
 </dl>
