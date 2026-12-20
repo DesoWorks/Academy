@@ -26,8 +26,8 @@
   var AKTIONEN = [
     { id: "link", text: "Verkabelung und Linkstatus prüfen" },
     { id: "config", text: "Netzwerkkonfiguration anzeigen" },
-    { id: "ping-ip", text: "Dienst per IP-Adresse prüfen" },
-    { id: "ping-name", text: "Dienst per Hostname prüfen" },
+    { id: "ping-ip", text: "ICMP-Erreichbarkeit der bekannten IP prüfen" },
+    { id: "ping-name", text: "Namensauflösung und ICMP-Erreichbarkeit des Hostnamens prüfen" },
     { id: "gateway-dns", text: "Gateway und DNS untersuchen" }
   ];
 
@@ -54,10 +54,10 @@
     return teile.length === 4 && teile[0] === "10" && teile[1] === "20" && teile[2] === "30";
   }
 
-  function textVerbindung(ok, ziel) {
+  function textEcho(ok, ziel) {
     return ok
-      ? "Verbindung zu " + ziel + " gelingt."
-      : "Verbindung zu " + ziel + " scheitert.";
+      ? "Echo-Antwort von " + ziel + " kommt an. Das prüft nur ICMP. Ein erfolgreicher Ping beweist nicht, dass ein TCP-Port offen ist oder ein Anwendungsdienst funktioniert."
+      : "Keine Echo-Antwort von " + ziel + ". Ein fehlgeschlagener Ping beweist nicht, dass das Zielsystem oder ein Dienst unerreichbar ist. ICMP kann gefiltert sein, während ein TCP-Port oder die Anwendung noch antwortet.";
   }
 
   function fall(definition) {
@@ -89,15 +89,15 @@
       "ping-ip": [
         {
           id: fakten.pingIp ? "ping-ip-ok" : "ping-ip-fail",
-          text: textVerbindung(fakten.pingIp, NETZ.dienstIp) + " Das ist die bekannte Adresse des Dienstes."
+          text: textEcho(fakten.pingIp, NETZ.dienstIp) + " Die Adresse gehört zum Rechner des Dienstes Auftragskarte. ICMP, ein offener TCP-Port und eine funktionierende Anwendung sind drei verschiedene Befunde."
         }
       ],
       "ping-name": [
         {
           id: fakten.pingName ? "ping-name-ok" : "ping-name-fail",
           text: fakten.pingName
-            ? "Der Name " + NETZ.dienstName + " wird aufgelöst und erreicht."
-            : "Der Name " + NETZ.dienstName + " wird nicht erreicht. Das allein nennt die Ursache nicht."
+            ? "Der Name " + NETZ.dienstName + " wird aufgelöst, und die Echo-Anfrage wird beantwortet. Das prüft Namensauflösung und ICMP, nicht einen TCP-Port und nicht die Anwendung."
+            : "Der Name " + NETZ.dienstName + " liefert keine Echo-Antwort. Das allein nennt die Ursache nicht: Name, Route oder ICMP-Filter können getrennt scheitern."
         }
       ],
       "gateway-dns": [
@@ -158,7 +158,7 @@
           ip: "Die eingetragene Adresse 10.20.30.21/24 passt zum vorgesehenen Netz. Der erste Bruch ist der fehlende Link, nicht die Adresse.",
           dns: "Name und IP scheitern beide, und der Link ist aus. Das isoliert keine Namensauflösung. Ein DNS-Fehler zeigt sich erst, wenn die IP-Prüfung gelingt und der Name scheitert.",
           gateway: "Das Gateway ist mit 10.20.30.1 korrekt eingetragen. Es antwortet nicht, weil der Link inaktiv ist.",
-          dienst: "Mira-02 erreicht 10.20.30.80. Der Dienst antwortet. Ausgefallen ist der Anschluss von Mira-01.",
+          dienst: "Mira-02 erreicht die bekannte IP 10.20.30.80 per ICMP. Das beweist nicht, dass die Anwendung antwortet. Bei Mira-01 fehlt zuerst der Link.",
           dhcp: "Mira-01 hat eine statische Adresse. Es fehlt keine Adressvergabe."
         },
         massnahme: "Die Ursache liegt am Anschluss. Eine neue Adresse, ein anderer DNS-Server oder ein Dienstneustart stellt den Link nicht her."
@@ -192,7 +192,7 @@
           physisch: "Der Link ist aktiv und der Nachbar funktioniert. Ein unterbrochenes Kabel erklärt die falsche Netzzugehörigkeit nicht.",
           dns: "Die Namensprüfung scheitert, aber die IP-Prüfung scheitert ebenfalls. Der DNS-Eintrag ist der vorgesehene. Getrennt ist die Adresse von Mira-01 vom vorgesehenen Netz.",
           gateway: "Das Gateway ist mit 10.20.30.1 korrekt eingetragen. Es ist nicht erreichbar, weil Mira-01 nicht in 10.20.30.0/24 liegt.",
-          dienst: "Mira-02 erreicht den Dienst. Der Dienst antwortet. Mira-01 liegt im falschen Netz.",
+          dienst: "Mira-02 erreicht die bekannte IP per ICMP. Das beweist nicht, dass die Anwendung antwortet. Mira-01 liegt im falschen Netz.",
           dhcp: "Mira-01 hat eine statische Adresse. Die Adresse ist vorhanden und falsch, sie fehlt nicht."
         },
         massnahme: "Die Adresse muss in 10.20.30.0/24 liegen. Ein Kabeltausch oder ein Dienstneustart ändert die Netzzugehörigkeit nicht."
@@ -227,7 +227,7 @@
           physisch: "Der Link ist aktiv. Ein Kabeldefekt würde auch die Prüfung der bekannten IP scheitern lassen. Die IP-Prüfung gelingt.",
           ip: "10.20.30.21/24 liegt im vorgesehenen Netz, und die bekannte IP antwortet. Die Adresse erklärt nicht, warum nur der Name scheitert.",
           gateway: "Das Gateway ist korrekt eingetragen und antwortet. Der Unterschied liegt zwischen gelingender IP-Prüfung und scheiternder Namensprüfung.",
-          dienst: "Die bekannte IP des Dienstes antwortet. Der Dienst ist erreichbar. Unerreichbar ist der Name.",
+          dienst: "Die bekannte IP antwortet auf ICMP. Das beweist nicht, dass die Anwendung funktioniert. Unerreichbar ist in diesem Fall der Name.",
           dhcp: "Mira-01 hat eine passende statische Adresse. DHCP hat hier nichts vorenthalten."
         },
         massnahme: "Zu korrigieren ist der DNS-Server. Eine neue eigene Adresse oder ein neues Kabel ändert die falsche Namensauflösung nicht."

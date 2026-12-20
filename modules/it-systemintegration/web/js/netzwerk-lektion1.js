@@ -69,7 +69,7 @@
         return { gueltig: false, code: "zeichen", hinweis: "Oktett " + nr + " (\u201e" + t + "\u201c) enthält etwas anderes als Ziffern. Erlaubt sind nur die Ziffern 0 bis 9." };
       }
       if (t.length > 1 && t.charAt(0) === "0") {
-        return { gueltig: false, code: "fuehrende-null", hinweis: "Oktett " + nr + " beginnt mit einer 0 (\u201e" + t + "\u201c). In dieser Übung schreiben wir Zahlen ohne führende Null, zum Beispiel 7 statt 007." };
+        return { gueltig: false, code: "fuehrende-null", hinweis: "Oktett " + nr + " beginnt mit einer 0 (\u201e" + t + "\u201c). Die Academy erwartet die eindeutige dezimale Schreibweise ohne führende Null, zum Beispiel 7 statt 007. Die Eingabe wird nicht als Oktalzahl gelesen." };
       }
       if (Number(t) > 255) {
         return { gueltig: false, code: "zu-gross", hinweis: "Oktett " + nr + " ist " + t + ". Ein Oktett besteht aus 8 Bit und kann nur Werte von 0 bis 255 haben." };

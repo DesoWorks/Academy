@@ -4,11 +4,24 @@
   var MAX = 0xffffffffn;
   function groupNumber(value) { return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   function ipToBinary(value) { return [24n,16n,8n,0n].map(function (shift) { return Number((value >> shift) & 255n).toString(2).padStart(8,"0"); }).join("."); }
-  function parseIPv4(text) {
+  function parseIPv4Detailed(text, rolle) {
+    var name = rolle || "IPv4-Adresse";
     var s = String(text == null ? "" : text).trim();
     var parts = s.split(".");
-    if (parts.length !== 4 || parts.some(function (p) { return !/^\d{1,3}$/.test(p) || Number(p) > 255; })) return null;
-    return parts.reduce(function (n, p) { return (n << 8n) | BigInt(Number(p)); }, 0n);
+    if (parts.length !== 4) return { ok:false, code:"anzahl", error: name + " ungültig. Erwartet werden vier dezimale Oktette von 0 bis 255, zum Beispiel 192.168.1.20." };
+    for (var i = 0; i < 4; i++) {
+      var part = parts[i];
+      var nr = i + 1;
+      if (part === "") return { ok:false, code:"leer", error: name + ": Oktett " + nr + " ist leer." };
+      if (!/^\d+$/.test(part)) return { ok:false, code:"zeichen", error: name + ": Oktett " + nr + " („" + part + "“) enthält etwas anderes als Ziffern." };
+      if (part.length > 1 && part.charAt(0) === "0") return { ok:false, code:"fuehrende-null", error: name + ": Oktett " + nr + " beginnt mit einer Null („" + part + "“). Die Academy erwartet die eindeutige dezimale Schreibweise ohne führende Null, zum Beispiel 1 statt 001. Die Eingabe wird nicht als Oktalzahl gelesen." };
+      if (Number(part) > 255) return { ok:false, code:"grenze", error: name + ": Oktett " + nr + " ist " + part + ". Ein Oktett liegt zwischen 0 und 255." };
+    }
+    return { ok:true, code:"ok", value: parts.reduce(function (n, p) { return (n << 8n) | BigInt(Number(p)); }, 0n) };
+  }
+  function parseIPv4(text) {
+    var parsed = parseIPv4Detailed(text, "IPv4-Adresse");
+    return parsed.ok ? parsed.value : null;
   }
   function formatIP(n) { return [24n, 16n, 8n, 0n].map(function (s) { return Number((n >> s) & 255n); }).join("."); }
   function binaryOctets(n) { return [24n,16n,8n,0n].map(function (s) { return Number((n >> s) & 255n).toString(2).padStart(8,"0"); }).join("."); }
@@ -20,50 +33,73 @@
       var mask = p === 0 ? 0n : (MAX << BigInt(32-p)) & MAX;
       return { ok:true, prefix:p, mask:mask };
     }
-    var maskValue = parseIPv4(s);
-    if (maskValue === null) return { ok:false, error:"Gib ein Präfix von /0 bis /32 oder eine Netzmaske wie 255.255.255.0 ein." };
+    var maskParsed = parseIPv4Detailed(s, "Netzmaske");
+    if (!maskParsed.ok) return { ok:false, code: maskParsed.code, error: maskParsed.code === "anzahl" || maskParsed.code === "zeichen" ? "Gib ein Präfix von /0 bis /32 oder eine Netzmaske wie 255.255.255.0 ein. " + maskParsed.error : maskParsed.error };
+    var maskValue = maskParsed.value;
     var bits = maskValue.toString(2).padStart(32,"0");
     if (!/^1*0*$/.test(bits)) return { ok:false, error:"Die Netzmaske ist nicht zusammenhängend. Nach dem ersten 0-Bit dürfen keine 1-Bits mehr folgen." };
     return { ok:true, prefix:(bits.match(/1/g)||[]).length, mask:maskValue };
   }
   function calculate(address, maskText) {
-    var ip = parseIPv4(address);
-    if (ip === null) return { ok:false, error:"IPv4-Adresse ungültig. Gib vier Zahlen von 0 bis 255 ein, zum Beispiel 192.168.1.20." };
+    var parsedAddress = parseIPv4Detailed(address, "IPv4-Adresse");
+    if (!parsedAddress.ok) return parsedAddress;
+    var ip = parsedAddress.value;
     var parsed = parseMask(maskText);
     if (!parsed.ok) return parsed;
     var hostBits = 32 - parsed.prefix;
     var count = 1n << BigInt(hostBits);
     var network = ip & parsed.mask;
-    var broadcast = network | (MAX ^ parsed.mask);
-    var p = parsed.prefix, usable;
-    if (p === 32) usable = "Einzelne Adresse " + formatIP(network) + " (Hostroute; kein gewöhnlicher Hostbereich).";
-    else if (p === 31) usable = formatIP(network) + " bis " + formatIP(broadcast) + " (beide Adressen auf einem Punkt-zu-Punkt-Link gemäß RFC 3021 verwendbar).";
-    else usable = formatIP(network + 1n) + " bis " + formatIP(broadcast - 1n);
-    var usableCount = p === 32 ? "1 (einzelne Adresse; Hostroute)" : p === 31 ? "2 auf Punkt-zu-Punkt-Verbindungen (RFC 3021)" : (count - 2n).toString();
+    var blockEnd = network | (MAX ^ parsed.mask);
+    var p = parsed.prefix;
+    var broadcastPresent = p <= 30;
+    var firstUsable = p >= 31 ? network : network + 1n;
+    var lastUsable = p === 32 ? network : (p === 31 ? blockEnd : blockEnd - 1n);
+    var usableNumber = p === 32 ? 1n : (p === 31 ? 2n : count - 2n);
+    var usable, usableCount, endSteps, rangeNote, countSteps;
+    if (p === 32) {
+      usable = "Einzelne Adresse " + formatIP(network) + " (Hostroute; kein gewöhnlicher Hostbereich).";
+      usableCount = "1 (einzelne Adresse; Hostroute)";
+      endSteps = "Präfix /32 hat keine Subnetz-Broadcastadresse. Die einzige Adresse ist " + formatIP(network) + ". Als Route ist das eine Hostroute.";
+      rangeNote = usable;
+      countSteps = "Adresszahl = 2^0 = 1. Die Formel 2^n − 2 gilt hier nicht. Es gibt keine negative Hostanzahl.";
+    } else if (p === 31) {
+      usable = formatIP(network) + " und " + formatIP(blockEnd) + " (beide Adressen auf einem Punkt-zu-Punkt-Link gemäß RFC 3021 verwendbar).";
+      usableCount = "2 auf Punkt-zu-Punkt-Verbindungen (RFC 3021)";
+      endSteps = "Das Blockende " + formatIP(blockEnd) + " ist die zweite Endpunktadresse, keine gerichtete Broadcastadresse. RFC 3021 erlaubt beide Adressen auf einer Punkt-zu-Punkt-Verbindung.";
+      rangeNote = usable;
+      countSteps = "Adresszahl = 2^1 = 2. Beide Adressen sind verwendbare Endpunkte. Die Formel 2^n − 2 gilt hier nicht.";
+    } else {
+      usable = formatIP(firstUsable) + " bis " + formatIP(lastUsable);
+      usableCount = usableNumber.toString();
+      endSteps = "Broadcast = Netzadresse ODER (OR) alle Gerätebits auf 1. ODER setzt ein Ergebnisbit auf 1, wenn mindestens ein Eingabebit 1 ist. " + formatIP(network) + " OR " + formatIP(MAX ^ parsed.mask) + " = " + formatIP(blockEnd) + ".";
+      rangeNote = "Bei diesem üblichen Präfix bleiben Netz- und Broadcastadresse außerhalb des gewöhnlichen Hostbereichs. Nutzbare Hostadressen = 2^" + hostBits + " − 2 = " + usableNumber.toString() + ".";
+      countSteps = "Adresszahl = 2 hoch Gerätebits = 2^" + hostBits + " = " + groupNumber(count.toString()) + ".";
+    }
     var networkBin = binaryOctets(network), maskBin = binaryOctets(parsed.mask);
     var binary = ipToBinary(ip).split(".").map(function (octet, i) {
       var keep = Math.max(0, Math.min(8, p - i * 8));
       return '<span class="ip-netzbits" aria-label="Netzanteil">' + (octet.slice(0,keep) || "∅") + '</span><span class="ip-geraetebits" aria-label="Geräteanteil">' + (octet.slice(keep) || "∅") + '</span>';
     }).join(".");
-    return { ok:true, input:address.trim(), inputBinary:ipToBinary(ip), prefix:p, mask:parsed.mask, maskText:formatIP(parsed.mask), network:network, networkText:formatIP(network), broadcast:broadcast, broadcastText:formatIP(broadcast), count:count.toString(), hostBits:hostBits, usable:usable, usableCount:usableCount, networkBinary:networkBin, maskBinary:maskBin, coloredBinary:binary,
-      maskSteps: "In der binären NETZMASKE stehen die " + parsed.prefix + " Netzbits auf 1 und die " + hostBits + " Gerätebits auf 0. Das beschreibt die Maske, nicht die Bitwerte der eingegebenen Adresse.",
+    return { ok:true, input:address.trim(), inputBinary:ipToBinary(ip), prefix:p, mask:parsed.mask, maskText:formatIP(parsed.mask), network:network, networkText:formatIP(network), blockEnd:blockEnd, blockEndText:formatIP(blockEnd), broadcastPresent:broadcastPresent, broadcast: broadcastPresent ? blockEnd : null, broadcastText: broadcastPresent ? formatIP(blockEnd) : null, firstUsableText:formatIP(firstUsable), lastUsableText:formatIP(lastUsable), usableNumber:usableNumber.toString(), count:count.toString(), hostBits:hostBits, networkBits:p, usable:usable, usableCount:usableCount, networkBinary:networkBin, maskBinary:maskBin, coloredBinary:binary,
+      maskSteps: "In der binären Netzmaske stehen die " + parsed.prefix + " Netzbits auf 1 und die " + hostBits + " Hostbits auf 0. Das beschreibt die Maske, nicht die Bitwerte der eingegebenen Adresse.",
       networkSteps: "Netzadresse = IPv4-Adresse UND (AND) Netzmaske. UND bedeutet: Das Ergebnisbit ist nur 1, wenn beide Bits 1 sind. " + address.trim() + " AND " + formatIP(parsed.mask) + " = " + formatIP(network) + ".",
-      broadcastSteps: "Broadcast = Netzadresse ODER (OR) alle Gerätebits auf 1. ODER setzt ein Ergebnisbit auf 1, wenn mindestens ein Eingabebit 1 ist. " + formatIP(network) + " OR " + formatIP(MAX ^ parsed.mask) + " = " + formatIP(broadcast) + ".",
-      rangeNote: p >= 31 ? usable : "Bei diesem üblichen Präfix bleiben Netz- und Broadcastadresse außerhalb des gewöhnlichen Hostbereichs." };
+      endSteps: endSteps,
+      countSteps: countSteps,
+      rangeNote: rangeNote };
   }
   function tableRows() { var rows=[]; for(var p=0;p<=32;p++){var r=calculate("192.0.2.1",String(p)); rows.push(r);} return rows; }
-  var api={parseIPv4:parseIPv4,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber};
+  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber};
   root.IPV4_RECHNER=api; if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(!root.document)return;
   var d=root.document, byId=function(id){return d.getElementById(id);};
   function clear(){var out=byId("ip-result"),err=byId("ip-error"); if(out){out.hidden=true;out.textContent="";} if(err){err.hidden=true;err.textContent="";} byId("ip-address").removeAttribute("aria-invalid");byId("ip-prefix-mask").removeAttribute("aria-invalid");}
   function text(tag,content,cls){var e=d.createElement(tag);if(cls)e.className=cls;e.textContent=content;return e;}
-  function render(r){var out=byId("ip-result");out.textContent="";out.appendChild(text("h2","Ergebnis",""));var dl=d.createElement("dl");dl.className="ip-results";[["Präfix","/"+r.prefix],["Netzmaske",r.maskText],["Netzadresse",r.networkText],["Broadcastadresse",r.broadcastText],["Gesamtadresszahl",groupNumber(r.count)],["Nutzbarer Bereich",r.usable]].forEach(function(pair){dl.appendChild(text("dt",pair[0]));dl.appendChild(text("dd",pair[1]));});out.appendChild(dl);
-    out.appendChild(text("h2","Rechenweg mit deinen Werten"));out.appendChild(text("p","Eingegeben: "+r.input+"/"+r.prefix+". Netzbits: "+r.prefix+"; Gerätebits: "+r.hostBits+"."));out.appendChild(text("p","IPv4-Adresse binär: "+r.inputBinary,"ip-mono"));
+  function render(r){var out=byId("ip-result");out.textContent="";out.appendChild(text("h2","Ergebnis",""));var dl=d.createElement("dl");dl.className="ip-results";var pairs=[["Präfix","/"+r.prefix],["Netzmaske",r.maskText],["Netzbits",String(r.networkBits)],["Hostbits",String(r.hostBits)],["Netzadresse",r.networkText],["Gesamtadresszahl",groupNumber(r.count)],["Nutzbare Hostadressen",r.usableCount],["Erste nutzbare Hostadresse",r.firstUsableText],["Letzte nutzbare Hostadresse",r.lastUsableText]]; if(r.broadcastPresent) pairs.push(["Broadcastadresse",r.broadcastText]); else pairs.push(["Broadcastadresse","keine"]); pairs.push(["Nutzbarer Bereich",r.usable]); pairs.forEach(function(pair){dl.appendChild(text("dt",pair[0]));dl.appendChild(text("dd",pair[1]));});out.appendChild(dl);
+    out.appendChild(text("h2","Rechenweg mit deinen Werten"));out.appendChild(text("p","Eingegeben: "+r.input+"/"+r.prefix+". Netzbits: "+r.prefix+"; Hostbits: "+r.hostBits+"."));out.appendChild(text("p","IPv4-Adresse binär: "+r.inputBinary,"ip-mono"));
     var figure=d.createElement("figure");figure.className="ip-binary-figure";
     var cap=text("figcaption","Eingegebene IPv4-Adresse (nicht die Maske): N = Netzanteil, G = Geräteanteil.");figure.appendChild(cap);var binary=d.createElement("p");binary.className="ip-binary";binary.innerHTML=r.coloredBinary;figure.appendChild(binary);figure.appendChild(text("p","Maske binär (1 = Netzbit, 0 = Gerätebit): "+r.maskBinary,"ip-mono"));out.appendChild(figure);
-    out.appendChild(text("ol", "", "ip-steps"));var ol=out.querySelector(".ip-steps");[r.maskSteps,r.networkSteps,r.broadcastSteps,"Adresszahl = 2 hoch Gerätebits = 2^"+r.hostBits+" = "+groupNumber(r.count)+".",r.rangeNote].forEach(function(s){ol.appendChild(text("li",s));});
-    out.appendChild(text("p","Warum das funktioniert: Bei der UND-Verknüpfung bleiben nur die Netzbits der Eingabe erhalten. Für die Broadcastadresse werden alle Gerätebits auf 1 gesetzt; damit ist es die letzte Adresse des Bereichs."));out.hidden=false;
+    out.appendChild(text("ol", "", "ip-steps"));var ol=out.querySelector(".ip-steps");[r.maskSteps,r.networkSteps,r.endSteps,r.countSteps,r.rangeNote].forEach(function(s){ol.appendChild(text("li",s));});
+    out.appendChild(text("p", r.broadcastPresent ? "Warum das funktioniert: Bei der UND-Verknüpfung bleiben nur die Netzbits der Eingabe erhalten. Für die Broadcastadresse werden alle Hostbits auf 1 gesetzt; damit ist es die letzte Adresse des Bereichs." : "Warum das hier anders ist: Die UND-Verknüpfung bestimmt weiter die Netzadresse. Eine Broadcastadresse wird bei diesem Präfix nicht beschriftet und nicht mit 2^n − 2 berechnet."));out.hidden=false;
   }
   function submit(e){e.preventDefault();clear();var r=calculate(byId("ip-address").value,byId("ip-prefix-mask").value);if(!r.ok){var err=byId("ip-error");err.textContent=r.error;err.hidden=false;if(!parseIPv4(byId("ip-address").value))byId("ip-address").setAttribute("aria-invalid","true");else byId("ip-prefix-mask").setAttribute("aria-invalid","true");return;}render(r);}
   function renderTable(){var body=byId("ip-table-body");tableRows().forEach(function(r){var tr=d.createElement("tr");["/"+r.prefix,r.maskText,groupNumber(r.count),r.usableCount.replace(/^\d+/,function(n){return groupNumber(n);})].forEach(function(v){tr.appendChild(text("td",v));});body.appendChild(tr);});}
