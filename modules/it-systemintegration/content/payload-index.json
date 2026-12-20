@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "2a15581e9b5e0f68667198377e172c62ea17dabc905c698c61888852df1d8288",
-      "size": 11523
+      "sha256": "a72c5eedae77fe44f9aac82fc21d6d00d061cc935c252547eab2fba1bf8632cf",
+      "size": 12609
     },
     {
       "path": "web/js/katalog-hilfe.js",
@@ -335,8 +335,8 @@
     },
     {
       "path": "web/js/lf3-diagnose-kern.js",
-      "sha256": "ee896f95c8ce39fa68bae285200f32f0de44cd86bc6929a69b32d01311b49780",
-      "size": 19306
+      "sha256": "d600a74f50ba82a116df87f0118951d71ddb5e3d62f911cb38029b0b925545e9",
+      "size": 19662
     },
     {
       "path": "web/js/lf3-diagnose-labor.js",
@@ -805,8 +805,8 @@
     },
     {
       "path": "web/module/ipv4-rechner.html",
-      "sha256": "d5387323ec20ef5a245195b385d912b80999d38e9ce6a13569b92abd7b149a6c",
-      "size": 4644
+      "sha256": "2ba4bc23a1be57c489aa9d8de336cf053f84d1ae2a2c0bedc6490ea5ac8805f3",
+      "size": 4730
     },
     {
       "path": "web/module/lf1-ausbildungsbetrieb.html",
