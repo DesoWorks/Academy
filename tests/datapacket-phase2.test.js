@@ -147,7 +147,8 @@ test("Limited Broadcast bleibt außerhalb von /32 erkennbar", () => {
   assert.equal(p24.broadcastText, "255.255.255.255");
   assert.equal(p24.lastUsableText, "255.255.255.254");
   assert.equal(p24.endSteps.includes("Limited-Broadcast"), true);
-  assert.equal(p24.endSteps.includes("nicht nur eine gerichtete"), true);
+  assert.equal(p24.endSteps.includes("keine gerichtete Subnetz-Broadcastadresse"), true);
+  assert.equal(p24.endSteps.includes("nicht nur eine gerichtete"), false);
   assert.equal(p24.rangeNote.includes("Limited-Broadcast"), true);
 
   const zero = rechner.tableRows().find((row) => row.prefix === 0);

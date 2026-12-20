@@ -92,7 +92,7 @@
       rangeNote = usable;
       countSteps = "Adresszahl = 2^1 = 2. Eine der beiden Adressen ist die Limited-Broadcast-Adresse und nicht zuweisbar.";
     } else if (p > 0 && p <= 30 && blockEnd === MAX) {
-      endSteps = "Das Blockende 255.255.255.255 ist die Limited-Broadcast-Adresse, nicht nur eine gerichtete Subnetz-Broadcastadresse. Sie ist keine zuweisbare Hostadresse.";
+      endSteps = "Das Blockende 255.255.255.255 ist die Limited-Broadcast-Adresse, keine gerichtete Subnetz-Broadcastadresse und keine zuweisbare Hostadresse.";
       rangeNote = rangeNote + " Das Blockende bleibt die Limited-Broadcast-Adresse und wird nicht als gewöhnliche Geräteadresse beschrieben.";
     }
     var broadcastPresent = p > 0 && p <= 30;
@@ -121,7 +121,7 @@
     var figure=d.createElement("figure");figure.className="ip-binary-figure";
     var cap=text("figcaption","Eingegebene IPv4-Adresse (nicht die Maske): N = Netzanteil, G = Geräteanteil.");figure.appendChild(cap);var binary=d.createElement("p");binary.className="ip-binary";binary.innerHTML=r.coloredBinary;figure.appendChild(binary);figure.appendChild(text("p","Maske binär (1 = Netzbit, 0 = Gerätebit): "+r.maskBinary,"ip-mono"));out.appendChild(figure);
     out.appendChild(text("ol", "", "ip-steps"));var ol=out.querySelector(".ip-steps");[r.maskSteps,r.networkSteps,r.endSteps,r.countSteps,r.rangeNote].forEach(function(s){ol.appendChild(text("li",s));});
-    out.appendChild(text("p", r.blockEndText==="255.255.255.255" ? "Warum das hier anders ist: 255.255.255.255 ist die Limited-Broadcast-Adresse. Sie ist keine zuweisbare Hostadresse, keine Hostroute und kein gewöhnlicher Endpunkt." : (r.broadcastPresent ? "Warum das funktioniert: Bei der UND-Verknüpfung bleiben nur die Netzbits der Eingabe erhalten. Für die Broadcastadresse werden alle Hostbits auf 1 gesetzt; damit ist es die letzte Adresse des Bereichs." : "Warum das hier anders ist: Die UND-Verknüpfung bestimmt die Netzadresse. Dieses Präfix hat keine gerichtete Subnetz-Broadcastadresse.")));out.hidden=false;
+    out.appendChild(text("p", r.blockEndText==="255.255.255.255" ? "Warum das hier anders ist: 255.255.255.255 ist die Limited-Broadcast-Adresse. Sie ist keine gerichtete Subnetz-Broadcastadresse, keine zuweisbare Hostadresse, keine Hostroute und kein gewöhnlicher Endpunkt." : (r.broadcastPresent ? "Warum das funktioniert: Bei der UND-Verknüpfung bleiben nur die Netzbits der Eingabe erhalten. Für die Broadcastadresse werden alle Hostbits auf 1 gesetzt; damit ist es die letzte Adresse des Bereichs." : "Warum das hier anders ist: Die UND-Verknüpfung bestimmt die Netzadresse. Dieses Präfix hat keine gerichtete Subnetz-Broadcastadresse.")));out.hidden=false;
   }
   function submit(e){e.preventDefault();clear();var r=calculate(byId("ip-address").value,byId("ip-prefix-mask").value);if(!r.ok){var err=byId("ip-error");err.textContent=r.error;err.hidden=false;if(parseIPv4(byId("ip-address").value)===null)byId("ip-address").setAttribute("aria-invalid","true");else byId("ip-prefix-mask").setAttribute("aria-invalid","true");return;}render(r);}
   function renderTable(){var body=byId("ip-table-body");tableRows().forEach(function(r){var tr=d.createElement("tr");["/"+r.prefix,r.maskText,groupNumber(r.count),r.prefix===0?"keine übliche LAN-Zahl":r.usableCount.replace(/^\d+/,function(n){return groupNumber(n);})].forEach(function(v){tr.appendChild(text("td",v));});body.appendChild(tr);});}
