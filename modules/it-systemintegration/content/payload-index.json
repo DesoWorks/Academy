@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "eb51208b19a520f51396324b054fc9b6bd43c9e0d2e4a9eef1285a3f72d53bbc",
-      "size": 57930
+      "sha256": "f453cc38e80ad63b59c49c3241ca76ae640070d4d88501a474012fc8e4185d38",
+      "size": 62449
     },
     {
       "path": "web/js/katalog-hilfe.js",
@@ -805,8 +805,8 @@
     },
     {
       "path": "web/module/ipv4-rechner.html",
-      "sha256": "30cc63e5b528ced76901137a6076ddf6d47745828dde705fb5b6ce486444ebda",
-      "size": 14633
+      "sha256": "9ddbe77fc31c20a428c47dad79ed5c2b0c01009938bb1c6341b8c651b49673ac",
+      "size": 14821
     },
     {
       "path": "web/module/lf1-ausbildungsbetrieb.html",
@@ -940,8 +940,8 @@
     },
     {
       "path": "web/module/lf3-dhcp.html",
-      "sha256": "75a65d4fc72cbb39c25bf0012f4e2bd6b854ca83a4d0914dbd75f149f4321cf3",
-      "size": 8590
+      "sha256": "9818528a59de1cafe970e2f455361167b889780bdb2a41eb7b637c8158aeef5f",
+      "size": 8718
     },
     {
       "path": "web/module/lf3-diagnose-labor.html",
@@ -950,8 +950,8 @@
     },
     {
       "path": "web/module/lf3-dns.html",
-      "sha256": "e6645e4c442617337d5d6055b7e5eab20c633116c6126a41a296c65b2d83f70c",
-      "size": 9970
+      "sha256": "128bc03e3c82815badbe87d6b41c034da48964afe555ebaace141f2c01092bae",
+      "size": 10065
     },
     {
       "path": "web/module/lf3-fehlerbild-protokoll.html",
