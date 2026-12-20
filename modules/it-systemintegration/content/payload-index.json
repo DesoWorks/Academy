@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "3aabf262be7d101d80df0d8d7b6888823dc36f26537654f204628898301e0644",
-      "size": 8257
+      "sha256": "2a15581e9b5e0f68667198377e172c62ea17dabc905c698c61888852df1d8288",
+      "size": 11523
     },
     {
       "path": "web/js/katalog-hilfe.js",
@@ -335,8 +335,8 @@
     },
     {
       "path": "web/js/lf3-diagnose-kern.js",
-      "sha256": "dfeab8150dc99424eedb381a314b937990ba92274b308c2276a2f34f97f18617",
-      "size": 18553
+      "sha256": "ee896f95c8ce39fa68bae285200f32f0de44cd86bc6929a69b32d01311b49780",
+      "size": 19306
     },
     {
       "path": "web/js/lf3-diagnose-labor.js",
@@ -715,8 +715,8 @@
     },
     {
       "path": "web/js/netzwerk-lektion1.js",
-      "sha256": "894a5a308319a4cad74e842137f067e8ba93cf6a66dbba9dcc385bb77e5e8a7a",
-      "size": 15002
+      "sha256": "0337560d884c7f345219f08307bca4467c9a47416a3d3ede820a1ff74a32e924",
+      "size": 15068
     },
     {
       "path": "web/js/pc-explorer.js",
@@ -805,8 +805,8 @@
     },
     {
       "path": "web/module/ipv4-rechner.html",
-      "sha256": "7157dfa89f059512d092d8226a2b9db15fd500ade88a69225283441aa0167f41",
-      "size": 4529
+      "sha256": "d5387323ec20ef5a245195b385d912b80999d38e9ce6a13569b92abd7b149a6c",
+      "size": 4644
     },
     {
       "path": "web/module/lf1-ausbildungsbetrieb.html",
