@@ -75,7 +75,7 @@
 
 <div id="panel-subnetting" class="ipt-panel" role="tabpanel" aria-labelledby="tab-subnetting">
 <section class="abschnitt" aria-labelledby="sub-titel"><h2 id="sub-titel">Subnetting: Ein Netz in Teilnetze zerlegen</h2><p class="gross">Du leihst Hostbits aus und machst sie zu Netzbits. Jedes geliehene Bit verdoppelt die Zahl der Teilnetze und halbiert ihre Größe.</p>
-<div class="hinweis-box"><p class="hinweis-titel">Kurz erklärt</p><ul><li>Das Präfix wird größer, die Netzmaske bekommt mehr Einsen, es bleiben weniger Hostbits.</li><li>Jedes Teilnetz hat eine Netzadresse (erste Adresse) und meist eine Broadcastadresse (letzte Adresse). Dazwischen liegt der nutzbare Bereich.</li><li>Die Gesamtzahl der Adressen bleibt gleich. Die Nutzzahl sinkt, weil jedes Teilnetz seine eigenen zwei Sonderadressen behält.</li></ul></div>
+<div class="hinweis-box"><p class="hinweis-titel">Kurz erklärt</p><ul><li>Das Präfix wird größer, die Netzmaske bekommt mehr Einsen, es bleiben weniger Hostbits.</li><li>Jedes Teilnetz hat eine Netzadresse (erste Adresse) und meist eine Broadcastadresse (letzte Adresse). Dazwischen liegt der nutzbare Bereich.</li><li>Die Gesamtzahl der Adressen bleibt gleich. Bei gewöhnlichen Präfixen (bis /30) sinkt die Nutzzahl, weil jedes Teilnetz seine eigenen zwei Sonderadressen behält. Bei /31 und /32 entfällt dieser Abzug; dort muss die Nutzzahl nicht sinken und kann steigen. Der Vergleich unten nennt die Richtung immer in Worten.</li></ul></div>
 <form id="sub-form" class="lab-form" novalidate>
 <label for="sub-adresse">Ausgangsadresse</label>
 <input id="sub-adresse" type="text" value="192.168.1.0" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="sub-stand sub-fehler">

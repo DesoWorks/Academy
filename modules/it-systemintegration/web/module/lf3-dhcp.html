@@ -62,17 +62,19 @@
     <section id="case" class="abschnitt" hidden>
       <h2>Der Übungsablauf: Mira-01</h2>
       <p>Beim ersten Start kennt <strong>Mira-01</strong> noch keinen DHCP-Server. Der Laptop sendet einen Rundruf an alle im lokalen Netz. Das heißt <strong>Broadcast</strong>. Als IPv4-Absender steht dabei 0.0.0.0 im Paket. Die MAC-Adresse des Laptops steht schon im Ethernet-Rahmen.</p>
-      <p>Der Server bietet eine Adresse an. Mira-01 fordert sie an und der Server bestätigt die Zuteilung für eine bestimmte Zeit. Das Bild fasst diese Schritte zusammen.</p>
+      <p>Ein Angebot ist noch keine bestätigte Zuteilung. Mira-01 fordert die angebotene Adresse an. Erst dann bestätigt der Server die Zuteilung für eine bestimmte Zeit.</p>
       <h3>Vereinfachtes Ablaufbild</h3>
-      <div class="skizze" role="img" aria-label="Vereinfachtes Ablaufbild: Mira-01 fragt im Übungsnetz nach Konfiguration, der DHCP-Dienst antwortet mit Adresse, Präfix, Gateway und DNS-Server">1. Mira-01 startet ohne fest eingetragene Adresse.
-2. Mira-01 fragt im isolierten Übungsnetz nach einer Konfiguration.
-3. Der simulierte DHCP-Dienst antwortet mit diesen Übungsangaben:
+      <div class="skizze" role="img" aria-label="Mira-01 sucht per Broadcast einen DHCP-Server. Der Server bietet 192.168.10.25 an. Mira-01 fordert diese Adresse an. Erst jetzt bestätigt der Server die befristete Zuteilung. Präfix /24, Gateway 192.168.10.1, DNS-Server 192.168.10.2.">1. Anfrage: Mira-01 sucht per Broadcast einen DHCP-Server.
+2. Angebot: Der Server bietet 192.168.10.25 an.
+3. Anforderung: Mira-01 fordert diese Adresse an.
+4. Bestätigung: Erst jetzt bestätigt der Server die befristete Zuteilung.
+
+Mira-01 zeigt in der Simulation diese Angaben an:
    · IPv4-Adresse   192.168.10.25
    · Präfix         /24
    · Gateway        192.168.10.1
    · DNS-Server     192.168.10.2
-4. Mira-01 zeigt die Angaben in der simulierten Anzeige.
-   Es wird nichts installiert und nichts reserviert.</div>
+Es wird nichts installiert und nichts reserviert.</div>
       <div class="steps">
         <article class="step"><h3>Wer bin ich?</h3><p>192.168.10.25 ist die Adresse von Mira-01. Die mitgelieferte Netzmaske zeigt der Laptop hier als Präfix /24 an. Es gibt an, wie viele Bit das Netz kennzeichnen.</p></article>
         <article class="step"><h3>Wie komme ich in andere Netze?</h3><p>Ein Router leitet Daten zwischen Netzen weiter. Seine lokale Adresse 192.168.10.1 ist hier als Standardgateway eingetragen.</p></article>
