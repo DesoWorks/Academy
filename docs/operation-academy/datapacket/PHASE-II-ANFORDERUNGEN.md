@@ -46,7 +46,7 @@ Didaktische Erklärung, die im Labor stehen muss: Jedes gewöhnliche Teilnetz be
 
 ## Sonderfälle, keine pauschale Formel
 
-`2ⁿ − 2` gilt nur für gewöhnliche Präfixe `/0` bis `/30`, und auch dort nur als übliche LAN-Rechnung. `/31` und `/32` dürfen nicht mit dieser Formel beschriftet oder berechnet werden.
+`2ⁿ − 2` gilt nur für gewöhnliche Präfixe `/1` bis `/30`, und auch dort nur als übliche LAN-Rechnung. `/0` ist kein gewöhnliches LAN. `255.255.255.255` ist die Limited-Broadcast-Adresse, keine gerichtete Subnetz-Broadcastadresse und keine zuweisbare Hostadresse. `/31` und `/32` dürfen nicht mit `2ⁿ − 2` beschriftet oder berechnet werden.
 
 - `/31`: zwei verwendbare Endpunktadressen auf einer Punkt-zu-Punkt-Verbindung nach RFC 3021. Keine Broadcastadresse. Keine negative Hostanzahl.
 - `/32`: genau eine Adresse, zum Beispiel als Hostroute. Keine Broadcastadresse. Keine negative Hostanzahl.

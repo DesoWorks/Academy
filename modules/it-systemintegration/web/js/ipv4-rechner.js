@@ -51,7 +51,6 @@
     var network = ip & parsed.mask;
     var blockEnd = network | (MAX ^ parsed.mask);
     var p = parsed.prefix;
-    var broadcastPresent = p <= 30;
     var firstUsable = p >= 31 ? network : network + 1n;
     var lastUsable = p === 32 ? network : (p === 31 ? blockEnd : blockEnd - 1n);
     var usableNumber = p === 32 ? 1n : (p === 31 ? 2n : count - 2n);
@@ -61,20 +60,33 @@
       usableCount = "1 (einzelne Adresse; Hostroute)";
       endSteps = "Präfix /32 hat keine Subnetz-Broadcastadresse. Die einzige Adresse ist " + formatIP(network) + ". Als Route ist das eine Hostroute.";
       rangeNote = usable;
-      countSteps = "Adresszahl = 2^0 = 1. Die Formel 2^n − 2 gilt hier nicht. Es gibt keine negative Hostanzahl.";
+      countSteps = "Adresszahl = 2^0 = 1. Es gibt keine negative Hostanzahl.";
     } else if (p === 31) {
       usable = formatIP(network) + " und " + formatIP(blockEnd) + " (beide Adressen auf einem Punkt-zu-Punkt-Link gemäß RFC 3021 verwendbar).";
       usableCount = "2 auf Punkt-zu-Punkt-Verbindungen (RFC 3021)";
       endSteps = "Das Blockende " + formatIP(blockEnd) + " ist die zweite Endpunktadresse, keine gerichtete Broadcastadresse. RFC 3021 erlaubt beide Adressen auf einer Punkt-zu-Punkt-Verbindung.";
       rangeNote = usable;
-      countSteps = "Adresszahl = 2^1 = 2. Beide Adressen sind verwendbare Endpunkte. Die Formel 2^n − 2 gilt hier nicht.";
+      countSteps = "Adresszahl = 2^1 = 2. Beide Adressen sind verwendbare Endpunkte.";
+    } else if (p === 0) {
+      usable = formatIP(firstUsable) + " bis " + formatIP(lastUsable);
+      usableCount = usableNumber.toString() + " (Lehrrechnung, kein gewöhnliches LAN)";
+      endSteps = "Das Blockende " + formatIP(blockEnd) + " ist die Limited-Broadcast-Adresse. Sie ist keine gerichtete Subnetz-Broadcastadresse eines LANs.";
+      rangeNote = "Präfix /0 beschreibt den gesamten IPv4-Raum, kein gewöhnliches Teilnetz. 2^32 − 2 ist nur die übliche Lehrrechnung. Sie ist keine Anzahl zuweisbarer Hostadressen.";
+      countSteps = "Adresszahl = 2^32 = " + groupNumber(count.toString()) + ".";
     } else {
       usable = formatIP(firstUsable) + " bis " + formatIP(lastUsable);
       usableCount = usableNumber.toString();
-      endSteps = "Broadcast = Netzadresse ODER (OR) alle Gerätebits auf 1. ODER setzt ein Ergebnisbit auf 1, wenn mindestens ein Eingabebit 1 ist. " + formatIP(network) + " OR " + formatIP(MAX ^ parsed.mask) + " = " + formatIP(blockEnd) + ".";
+      endSteps = "Broadcast = Netzadresse ODER (OR) alle Hostbits auf 1. ODER setzt ein Ergebnisbit auf 1, wenn mindestens ein Eingabebit 1 ist. " + formatIP(network) + " OR " + formatIP(MAX ^ parsed.mask) + " = " + formatIP(blockEnd) + ".";
       rangeNote = "Bei diesem üblichen Präfix bleiben Netz- und Broadcastadresse außerhalb des gewöhnlichen Hostbereichs. Nutzbare Hostadressen = 2^" + hostBits + " − 2 = " + usableNumber.toString() + ".";
-      countSteps = "Adresszahl = 2 hoch Gerätebits = 2^" + hostBits + " = " + groupNumber(count.toString()) + ".";
+      countSteps = "Adresszahl = 2 hoch Hostbits = 2^" + hostBits + " = " + groupNumber(count.toString()) + ".";
     }
+    if (p === 32 && network === MAX) {
+      usable = "Genau eine Adresse, 255.255.255.255. Das ist die Limited-Broadcast-Adresse, keine zuweisbare Hostadresse und keine Hostroute.";
+      usableCount = "nicht zuweisbar (Limited Broadcast)";
+      endSteps = "255.255.255.255/32 bezeichnet genau diese eine Adresse. Sie bleibt die Limited-Broadcast-Adresse und wird nicht als Hostroute vergeben.";
+      rangeNote = usable;
+    }
+    var broadcastPresent = p > 0 && p <= 30;
     var networkBin = binaryOctets(network), maskBin = binaryOctets(parsed.mask);
     var binary = ipToBinary(ip).split(".").map(function (octet, i) {
       var keep = Math.max(0, Math.min(8, p - i * 8));
@@ -94,14 +106,14 @@
   var d=root.document, byId=function(id){return d.getElementById(id);};
   function clear(){var out=byId("ip-result"),err=byId("ip-error"); if(out){out.hidden=true;out.textContent="";} if(err){err.hidden=true;err.textContent="";} byId("ip-address").removeAttribute("aria-invalid");byId("ip-prefix-mask").removeAttribute("aria-invalid");}
   function text(tag,content,cls){var e=d.createElement(tag);if(cls)e.className=cls;e.textContent=content;return e;}
-  function render(r){var out=byId("ip-result");out.textContent="";out.appendChild(text("h2","Ergebnis",""));var dl=d.createElement("dl");dl.className="ip-results";var pairs=[["Präfix","/"+r.prefix],["Netzmaske",r.maskText],["Netzbits",String(r.networkBits)],["Hostbits",String(r.hostBits)],["Netzadresse",r.networkText],["Gesamtadresszahl",groupNumber(r.count)],["Nutzbare Hostadressen",r.usableCount],["Erste nutzbare Hostadresse",r.firstUsableText],["Letzte nutzbare Hostadresse",r.lastUsableText]]; if(r.broadcastPresent) pairs.push(["Broadcastadresse",r.broadcastText]); else pairs.push(["Broadcastadresse","keine"]); pairs.push(["Nutzbarer Bereich",r.usable]); pairs.forEach(function(pair){dl.appendChild(text("dt",pair[0]));dl.appendChild(text("dd",pair[1]));});out.appendChild(dl);
+  function render(r){var out=byId("ip-result");out.textContent="";out.appendChild(text("h2","Ergebnis",""));var dl=d.createElement("dl");dl.className="ip-results";var hostLabel=r.prefix===0?"Adressen der Lehrrechnung":"Nutzbare Hostadressen";var firstLabel=r.prefix===0?"Erste Adresse der Lehrrechnung":"Erste nutzbare Hostadresse";var lastLabel=r.prefix===0?"Letzte Adresse der Lehrrechnung":"Letzte nutzbare Hostadresse";var pairs=[["Präfix","/"+r.prefix],["Netzmaske",r.maskText],["Netzbits",String(r.networkBits)],["Hostbits",String(r.hostBits)],["Netzadresse",r.networkText],["Gesamtadresszahl",groupNumber(r.count)],[hostLabel,r.usableCount],[firstLabel,r.firstUsableText],[lastLabel,r.lastUsableText]]; if(r.broadcastPresent) pairs.push(["Broadcastadresse",r.broadcastText]); pairs.push(["Bedeutung",r.usable]); pairs.forEach(function(pair){dl.appendChild(text("dt",pair[0]));dl.appendChild(text("dd",pair[1]));});out.appendChild(dl);
     out.appendChild(text("h2","Rechenweg mit deinen Werten"));out.appendChild(text("p","Eingegeben: "+r.input+"/"+r.prefix+". Netzbits: "+r.prefix+"; Hostbits: "+r.hostBits+"."));out.appendChild(text("p","IPv4-Adresse binär: "+r.inputBinary,"ip-mono"));
     var figure=d.createElement("figure");figure.className="ip-binary-figure";
     var cap=text("figcaption","Eingegebene IPv4-Adresse (nicht die Maske): N = Netzanteil, G = Geräteanteil.");figure.appendChild(cap);var binary=d.createElement("p");binary.className="ip-binary";binary.innerHTML=r.coloredBinary;figure.appendChild(binary);figure.appendChild(text("p","Maske binär (1 = Netzbit, 0 = Gerätebit): "+r.maskBinary,"ip-mono"));out.appendChild(figure);
     out.appendChild(text("ol", "", "ip-steps"));var ol=out.querySelector(".ip-steps");[r.maskSteps,r.networkSteps,r.endSteps,r.countSteps,r.rangeNote].forEach(function(s){ol.appendChild(text("li",s));});
-    out.appendChild(text("p", r.broadcastPresent ? "Warum das funktioniert: Bei der UND-Verknüpfung bleiben nur die Netzbits der Eingabe erhalten. Für die Broadcastadresse werden alle Hostbits auf 1 gesetzt; damit ist es die letzte Adresse des Bereichs." : "Warum das hier anders ist: Die UND-Verknüpfung bestimmt weiter die Netzadresse. Eine Broadcastadresse wird bei diesem Präfix nicht beschriftet und nicht mit 2^n − 2 berechnet."));out.hidden=false;
+    out.appendChild(text("p", r.broadcastPresent ? "Warum das funktioniert: Bei der UND-Verknüpfung bleiben nur die Netzbits der Eingabe erhalten. Für die Broadcastadresse werden alle Hostbits auf 1 gesetzt; damit ist es die letzte Adresse des Bereichs." : "Warum das hier anders ist: Die UND-Verknüpfung bestimmt die Netzadresse. Dieses Präfix hat keine gerichtete Subnetz-Broadcastadresse."));out.hidden=false;
   }
-  function submit(e){e.preventDefault();clear();var r=calculate(byId("ip-address").value,byId("ip-prefix-mask").value);if(!r.ok){var err=byId("ip-error");err.textContent=r.error;err.hidden=false;if(!parseIPv4(byId("ip-address").value))byId("ip-address").setAttribute("aria-invalid","true");else byId("ip-prefix-mask").setAttribute("aria-invalid","true");return;}render(r);}
+  function submit(e){e.preventDefault();clear();var r=calculate(byId("ip-address").value,byId("ip-prefix-mask").value);if(!r.ok){var err=byId("ip-error");err.textContent=r.error;err.hidden=false;if(parseIPv4(byId("ip-address").value)===null)byId("ip-address").setAttribute("aria-invalid","true");else byId("ip-prefix-mask").setAttribute("aria-invalid","true");return;}render(r);}
   function renderTable(){var body=byId("ip-table-body");tableRows().forEach(function(r){var tr=d.createElement("tr");["/"+r.prefix,r.maskText,groupNumber(r.count),r.usableCount.replace(/^\d+/,function(n){return groupNumber(n);})].forEach(function(v){tr.appendChild(text("td",v));});body.appendChild(tr);});}
   function init(){if(!byId("ip-form"))return;byId("ip-form").addEventListener("submit",submit);["ip-address","ip-prefix-mask"].forEach(function(id){byId(id).addEventListener("input",clear);});byId("ip-example").addEventListener("click",function(){byId("ip-address").value="192.168.1.70";byId("ip-prefix-mask").value="/26";submit({preventDefault:function(){}});});renderTable();}
   if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else init();

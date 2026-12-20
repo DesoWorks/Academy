@@ -13,7 +13,7 @@ function calc(address, mask) {
 
 test("gewöhnliche Präfixe behalten Netz, Hostbereich und Broadcast", () => {
   const expected = {
-    0: { count: "4294967296", usable: "4294967294", broadcast: "255.255.255.255" },
+    8: { count: "16777216", usable: "16777214", broadcast: "192.255.255.255" },
     8: { count: "16777216", usable: "16777214", broadcast: "192.255.255.255" },
     16: { count: "65536", usable: "65534", broadcast: "192.0.255.255" },
     23: { count: "512", usable: "510", broadcast: "192.0.3.255" },
@@ -65,7 +65,7 @@ test("/31 und /32 sind keine Broadcast-Netze und nicht 2^n - 2", () => {
   assert.equal(p31.endSteps.includes("RFC 3021"), true);
   assert.equal(p31.endSteps.includes("Broadcastadresse"), true);
   assert.equal(p31.rangeNote.includes("− 2"), false);
-  assert.equal(p31.countSteps.includes("2^n − 2"), true);
+  assert.equal(p31.countSteps.includes("2^n"), false);
 
   const mask31 = calc("192.0.2.1", "255.255.255.254");
   assert.equal(mask31.prefix, 31);
@@ -115,8 +115,17 @@ test("ungültige Adressen, Masken und Grenzwerte bleiben Fehler", () => {
   assert.equal(rechner.calculate("192.168.1.1", "255.255.0.255").ok, false);
   assert.equal(rechner.calculate("192.168.1.1", "255.255.255.256").ok, false);
   assert.equal(rechner.calculate("192.168.1.1", "").ok, false);
-  assert.equal(calc("255.255.255.255", "/32").usableNumber, "1");
-  assert.equal(calc("0.0.0.0", "/0").count, "4294967296");
+  const limited = calc("255.255.255.255", "/32");
+  assert.equal(limited.usableNumber, "1");
+  assert.equal(limited.broadcastPresent, false);
+  assert.equal(limited.usableCount.includes("Limited Broadcast"), true);
+  const all = calc("0.0.0.0", "/0");
+  assert.equal(all.count, "4294967296");
+  assert.equal(all.broadcastPresent, false);
+  assert.equal(all.endSteps.includes("Limited-Broadcast"), true);
+  assert.equal(rechner.parseIPv4("0.0.0.0"), 0n);
+  assert.equal(rechner.calculate("0.0.0.0", "255.255.0.255").ok, false);
+  assert.equal(rechner.parseIPv4("0.0.0.0") === null, false);
 });
 
 test("Ping ist ICMP und kein Dienstbeweis", () => {
@@ -134,4 +143,7 @@ test("Ping ist ICMP und kein Dienstbeweis", () => {
   assert.equal(fail.includes("beweist nicht"), true);
   assert.equal(fail.includes("ICMP"), true);
   assert.equal(kern.fallVon("dns").erklaerung.falsche.dienst.includes("beweist nicht"), true);
+  assert.equal(kern.fallVon("dns").hilfen[2].includes("Dienst"), false);
+  assert.equal(kern.fallVon("physisch").erklaerung.tragfaehig.includes("ICMP"), true);
+  assert.equal(kern.fallVon("physisch").erklaerung.tragfaehig.includes("erreicht den Dienst"), false);
 });

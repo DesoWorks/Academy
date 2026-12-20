@@ -74,7 +74,7 @@
         },
         {
           id: "link-mira02-up",
-          text: NETZ.nachbar + " an Port " + NETZ.nachbarPort + ": Link aktiv. " + NETZ.nachbar + " erreicht " + NETZ.dienstIp + "."
+          text: NETZ.nachbar + " an Port " + NETZ.nachbarPort + ": Link aktiv. " + NETZ.nachbar + " erhält eine ICMP-Echo-Antwort von " + NETZ.dienstIp + ". Das beweist nicht, dass die Anwendung antwortet."
         }
       ],
       config: [
@@ -153,10 +153,10 @@
         3: "Ein inaktiver Link bedeutet, dass Rahmen diesen Anschluss nicht verlassen. Adresse und Namensauflösung lassen sich dann nicht sinnvoll als eigene Ursache isolieren. Ein aktiver Link würde einen Konfigurationsfehler nicht ausschließen."
       },
       erklaerung: {
-        tragfaehig: "Der Link an Mira-01 ist aus, der Nachbar am selben Switch erreicht den Dienst. Adresse und DNS sind passend eingetragen, werden aber nicht wirksam, solange der Anschluss keinen Link hat. Die passende Maßnahme ist das Patchkabel, nicht eine neue Adresse.",
+        tragfaehig: "Der Link an Mira-01 ist aus. Der Nachbar am selben Switch erhält eine ICMP-Echo-Antwort von der bekannten IP. Das beweist nicht, dass die Anwendung antwortet. Adresse und DNS sind passend eingetragen, werden aber nicht wirksam, solange der Anschluss keinen Link hat. Die passende Maßnahme ist das Patchkabel, nicht eine neue Adresse.",
         falsche: {
           ip: "Die eingetragene Adresse 10.20.30.21/24 passt zum vorgesehenen Netz. Der erste Bruch ist der fehlende Link, nicht die Adresse.",
-          dns: "Name und IP scheitern beide, und der Link ist aus. Das isoliert keine Namensauflösung. Ein DNS-Fehler zeigt sich erst, wenn die IP-Prüfung gelingt und der Name scheitert.",
+          dns: "Name und IP scheitern beide, und der Link ist aus. Das isoliert keine Namensauflösung. In diesem Labor wird der Namensunterschied erst sichtbar, wenn die Echo-Prüfung der bekannten IP gelingt und der Name scheitert. Ein erfolgreicher Ping ist kein allgemeiner DNS-Beweis und beweist den Dienst nicht.",
           gateway: "Das Gateway ist mit 10.20.30.1 korrekt eingetragen. Es antwortet nicht, weil der Link inaktiv ist.",
           dienst: "Mira-02 erreicht die bekannte IP 10.20.30.80 per ICMP. Das beweist nicht, dass die Anwendung antwortet. Bei Mira-01 fehlt zuerst der Link.",
           dhcp: "Mira-01 hat eine statische Adresse. Es fehlt keine Adressvergabe."
@@ -183,7 +183,7 @@
       },
       hilfen: {
         1: "Ein aktiver Link sagt nur, dass die Leitung trägt. Er sagt nicht, ob die Adresse zum vorgesehenen Netz gehört.",
-        2: "Lies die Netzwerkkonfiguration. Prüfe Adresse und Maske gegen das vorgesehene Netz und teste danach die bekannte IP des Dienstes.",
+        2: "Lies die Netzwerkkonfiguration. Prüfe Adresse und Maske gegen das vorgesehene Netz und prüfe danach die ICMP-Erreichbarkeit der bekannten IP.",
         3: "Zwei Geräte können denselben Switch sehen und trotzdem nicht im selben IP-Netz liegen. Dann scheitert der Weg zur bekannten IP, obwohl der Link aktiv ist. Das ist kein Beweis für einen Fehler der Namensauflösung."
       },
       erklaerung: {
@@ -218,7 +218,7 @@
       },
       hilfen: {
         1: "Ein Hostname und eine IP-Adresse sind nicht derselbe Weg. Prüfe beide getrennt, bevor du eine Ursache festlegst.",
-        2: "Prüfe den Dienst einmal über die bekannte IP-Adresse und einmal über den Hostnamen. Lies danach den eingetragenen DNS-Server.",
+        2: "Prüfe die ICMP-Erreichbarkeit einmal über die bekannte IP und einmal über den Hostnamen. Das prüft weder einen TCP-Port noch die Anwendung. Lies danach den eingetragenen DNS-Server.",
         3: "Wenn die IP-Adresse antwortet und der Hostname nicht aufgelöst wird, liegt der Unterschied in der Namensauflösung. Kabel und eigene Adresse erklären diesen Unterschied nicht. Welcher Server eingetragen ist, steht in der Konfiguration."
       },
       erklaerung: {
