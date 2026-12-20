@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "610ee373390721c58ba3c237d2a882bffd12cac2cf8bcf54e2eee3a21fc90596",
-      "size": 12798
+      "sha256": "353188fe4438c41f68374f4c4d8e54eb74e8022140ac918d6c0829d320dab9f6",
+      "size": 14213
     },
     {
       "path": "web/js/katalog-hilfe.js",
@@ -805,8 +805,8 @@
     },
     {
       "path": "web/module/ipv4-rechner.html",
-      "sha256": "2ba4bc23a1be57c489aa9d8de336cf053f84d1ae2a2c0bedc6490ea5ac8805f3",
-      "size": 4730
+      "sha256": "2994c24cbf65cf7c1240eefd1858a22ac23e87029180f437cfd2e1717adec96e",
+      "size": 4884
     },
     {
       "path": "web/module/lf1-ausbildungsbetrieb.html",
