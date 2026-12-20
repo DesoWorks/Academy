@@ -1,0 +1,54 @@
+# Operation DATAPACKET – Phase II: gezielte fachliche Nachprüfung
+
+**Urteil: nicht bestanden.** Keine Freigabe.  
+**Prüfstand:** 20.12.2026 · GLaDOS · `D:\Desoworks\Workspace\Academy-nav-b` · Branch `feature/academy-nav-b` · HEAD `c357ea2cf4dbb464f28cb7548b22f89a56dd409c`. Arbeitsbaum vor der Prüfung sauber.
+
+Die sieben ursprünglichen Abweichungen wurden gegen die [Anforderungen](PHASE-II-ANFORDERUNGEN.md), im Quelltext und anhand der tatsächlich gerenderten Seiten geprüft. Sechs sind im ursprünglichen Reproduktionsfall behoben. Bei `/0` ist das Einzelergebnis korrekt beschriftet, aber Tabelle und Seitenhinweis widersprechen ihm. Die zusätzliche Limited-Broadcast-Gegenprobe zeigt einen fachlichen Fehler: Mit `/31` bietet der Rechner `255.255.255.255` als verwendbaren Punkt-zu-Punkt-Endpunkt an.
+
+## Die sieben ursprünglichen Abweichungen
+
+| Nr. | Status | Quelldatei und beobachtetes Verhalten |
+|---|---|---|
+| 1 | **Behoben** | [ipv4-rechner.js](../../../modules/it-systemintegration/web/js/ipv4-rechner.js), Z. 49–69, 89–90, 110–115. `192.0.2.1/31` zeigt `192.0.2.0` und `192.0.2.1` als zwei Punkt-zu-Punkt-Endpunkte nach RFC 3021. `192.0.2.1/32` zeigt genau eine Adresse. In beiden Ergebnissen fehlt die Zeile „Broadcastadresse“ vollständig; der Rechenweg enthält `2^1 = 2` bzw. `2^0 = 1`, keine Abzugsformel und keine negative Anzahl. Zur gesonderten Limited-Broadcast-Gegenprobe siehe unten. |
+| 2 | **Behoben** | [lf3-diagnose-kern.js](../../../modules/it-systemintegration/web/js/lf3-diagnose-kern.js), Z. 26–31, 89–101, 219–223. DNS-Hilfe 2 fordert zur ICMP-Prüfung über die IP und über den Namen auf und verneint ausdrücklich eine TCP-Port- oder Anwendungsprüfung. Die Aktionen nennen ICMP bzw. Namensauflösung und ICMP; der DNS-Eintrag wird getrennt geprüft. |
+| 3 | **Behoben** | [lf3-diagnose-kern.js](../../../modules/it-systemintegration/web/js/lf3-diagnose-kern.js), Z. 75–78, 155–161, 345–355. In der Linkbeobachtung und der angezeigten Musterlösung erhält Mira-02 nur eine ICMP-Echo-Antwort von der bekannten IP. Die Musterlösung sagt ausdrücklich, dass das keine Anwendungsantwort belegt. |
+| 4 | **Behoben** | [lf3-diagnose-kern.js](../../../modules/it-systemintegration/web/js/lf3-diagnose-kern.js), Z. 155–161, 95–115, 201–207. Bei Auswahl „DNS“ im physischen Fall sagt das angezeigte Feedback, dass zwei fehlgeschlagene Echos bei inaktivem Link die Namensauflösung nicht isolieren. Der Vergleich mit erfolgreichem IP-Echo wird auf dieses Labor begrenzt, nicht als allgemeine Voraussetzung dargestellt. `gateway-dns` zeigt einen falschen DNS-Eintrag und die ausbleibende DNS-Antwort unabhängig von `ping-ip`. Der erfolgreiche IP-Ping bleibt Teil des vorgesehenen Bewertungswegs dieses simulierten DNS-Falls, nicht Voraussetzung einer echten DNS-Diagnose. |
+| 5 | **Behoben** | [ipv4-rechner.js](../../../modules/it-systemintegration/web/js/ipv4-rechner.js), Z. 7–25, 28–48, 108, 117; [ipv4-rechner.html](../../../modules/it-systemintegration/web/module/ipv4-rechner.html), Z. 13–14. Mit `0.0.0.0` und `255.255.0.255` erscheint der Hinweis auf die nicht zusammenhängende Maske; nur `#ip-prefix-mask` hat `aria-invalid="true"`, `#ip-address` bleibt unmarkiert. Der Parser liefert für die Adresse `0n`; der Handler prüft explizit auf `null`. Mit `/0` wird `0.0.0.0` ohne Feldfehler berechnet. |
+| 6 | **Noch offen** | [ipv4-rechner.js](../../../modules/it-systemintegration/web/js/ipv4-rechner.js), Z. 70–75, 89, 110, 118; [ipv4-rechner.html](../../../modules/it-systemintegration/web/module/ipv4-rechner.html), Z. 16–17. Das Einzelergebnis `0.0.0.0/0` zeigt `4.294.967.296` Gesamtadressen, keine Zeile „Nutzbare Hostadressen“, und nennt `255.255.255.255` ausdrücklich Limited Broadcast. Die Zahl `4.294.967.294` ist dort nur Lehrrechnung, keine Zahl zuweisbarer Adressen. Auf derselben Seite steht sie in der Tabelle jedoch weiterhin unter „Üblicherweise nutzbare Adressen je Teilnetz“, trotz des einschränkenden Zelltexts. Der anschließende Hinweis zählt außerdem `/0` ausdrücklich zur gewöhnlichen LAN-Regel „Bei /0 bis /30 …“. Das widerspricht der verbindlichen Begrenzung auf `/1` bis `/30`. |
+| 7 | **Behoben** | [ipv4-rechner.js](../../../modules/it-systemintegration/web/js/ipv4-rechner.js), Z. 83–90, 110–115. `255.255.255.255/32` zeigt „Gesamtadresszahl: 1“, „Adressbedeutung: nicht zuweisbar (Limited Broadcast)“ und „Adresse: 255.255.255.255“. Das Einzelergebnis verneint die Hostroute; es enthält weder „Nutzbare Hostadressen“ noch gewöhnliche Hostgrenzen oder eine Broadcastzeile. Das gilt für diesen konkreten Fall, nicht für die anderen Präfixe. |
+
+## IPv4-Gegenproben
+
+Formularprobe mit `192.0.2.1`, außer `/0` mit `0.0.0.0`. Die Zahlen sind die beobachteten Werte; Netz-/Hostbitpaare entsprechen `Präfix / (32 − Präfix)`.
+
+| Präfix | Netzmaske | Netzadresse | Gesamt | Hostbereich bzw. Bedeutung | Gerichteter Broadcast |
+|---|---|---|---:|---|---|
+| `/0` | `0.0.0.0` | `0.0.0.0` | 4.294.967.296 | Gesamter IPv4-Raum, kein LAN-Hostbereich; Widerspruch in Tabelle/Hinweis siehe Nr. 6 | keine Zeile; `255.255.255.255` im Rechenweg als Limited Broadcast |
+| `/8` | `255.0.0.0` | `192.0.0.0` | 16.777.216 | `192.0.0.1–192.255.255.254` (16.777.214 in der üblichen Rechnung) | `192.255.255.255` |
+| `/16` | `255.255.0.0` | `192.0.0.0` | 65.536 | `192.0.0.1–192.0.255.254` (65.534) | `192.0.255.255` |
+| `/23` | `255.255.254.0` | `192.0.2.0` | 512 | `192.0.2.1–192.0.3.254` (510) | `192.0.3.255` |
+| `/24` | `255.255.255.0` | `192.0.2.0` | 256 | `192.0.2.1–192.0.2.254` (254) | `192.0.2.255` |
+| `/25` | `255.255.255.128` | `192.0.2.0` | 128 | `192.0.2.1–192.0.2.126` (126) | `192.0.2.127` |
+| `/26` | `255.255.255.192` | `192.0.2.0` | 64 | `192.0.2.1–192.0.2.62` (62) | `192.0.2.63` |
+| `/30` | `255.255.255.252` | `192.0.2.0` | 4 | `192.0.2.1–192.0.2.2` (2) | `192.0.2.3` |
+| `/31` | `255.255.255.254` | `192.0.2.0` | 2 | `192.0.2.0` und `192.0.2.1`, zwei Endpunkte für Punkt-zu-Punkt | keine Zeile |
+| `/32` | `255.255.255.255` | `192.0.2.1` | 1 | genau `192.0.2.1` | keine Zeile |
+
+Die regulären Tupel stimmen mit Maskenbildung, UND-Verknüpfung und Blockende in [ipv4-rechner.js](../../../modules/it-systemintegration/web/js/ipv4-rechner.js), Z. 28–42, 49–56, 76–81, überein. „Nutzbar“ bezeichnet in dieser Tabelle die übliche Subnetzrechnung, keine generelle Prüfung von IANA-Reservierungen oder realer Zuweisbarkeit. Die zusätzliche Teilungsprobe bei `192.168.1.0/24` ergibt 254, bei zwei `/25` jeweils 126, zusammen 252 (gezielter Node-Test).
+
+**Führende Nullen:** `192.168.001.020` wird im Rechner und in Lektion 1 am dritten Oktett (`001`) abgelehnt, nicht als Oktalzahl gelesen und nicht still normalisiert. Das Rechnerergebnis bleibt verborgen und nur das Adressfeld wird markiert; die Lektion zeigt keine binäre Zerlegung. Die punktierte Maske `255.255.255.000` wird am vierten Oktett abgelehnt, nur das Maskenfeld wird markiert. Der einstellige Wert `0` ist gültig. Beide Parser prüfen vor der numerischen Konvertierung: [ipv4-rechner.js](../../../modules/it-systemintegration/web/js/ipv4-rechner.js), Z. 7–20, 36–40; [netzwerk-lektion1.js](../../../modules/it-systemintegration/web/js/netzwerk-lektion1.js), Z. 50–80, 243–254.
+
+## Offene fachliche Befunde
+
+1. **`/0`: widersprüchlicher Lehrtext (mittel).** Auf der Rechnerseite `0.0.0.0` und `/0` berechnen, dann Tabellenkopf, erste Tabellenzeile und „Wichtige Hinweise“ mit dem Rechenweg vergleichen. Die übliche LAN-Nutzadresszahl darf nur für `/1` bis `/30` gelehrt werden. Die getrennte Lehrrechnung darf nicht unter einer gegenteiligen Überschrift stehen. Beleg und Quellen siehe Nr. 6.
+2. **Limited Broadcast außerhalb `/0` und `/32` (mittel).** `255.255.255.255` mit `/31` eingeben: Die Ergebnisliste nennt diese IP „Letzte nutzbare Hostadresse“ und erklärt sie für einen verwendbaren RFC-3021-Endpunkt. Mit `/24` berechnet die Seite `255.255.255.255` als gewöhnliche „Broadcastadresse“, ohne die besondere Adressbedeutung zu nennen. Ursache im Quelltext: Die Sonderbehandlung für die Einzeladresse greift nur bei `p === 32 && network === MAX`; `/0` hat einen getrennten Erklärungszweig. Andere Präfixe fallen in die allgemeinen Regeln ([ipv4-rechner.js](../../../modules/it-systemintegration/web/js/ipv4-rechner.js), Z. 64–90, 110). `255.255.255.255` bleibt Limited Broadcast und ist kein zuweisbarer Endpunkt oder gerichteter Subnetz-Broadcast. Siehe [IANA IPv4 Special-Purpose Address Registry](https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml), [RFC 1122 § 3.2.1.3](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.2.1.3) und [RFC 3021 §§ 2.1–2.2](https://www.rfc-editor.org/rfc/rfc3021.html#section-2.1). Außerdem sollte der pauschale statische `/32`-Hinweis (HTML, Z. 17) die bereits im Einzelergebnis behandelte Ausnahme nennen.
+
+## Diagnose: Was die Befunde tatsächlich tragen
+
+[lf3-diagnose-kern.js](../../../modules/it-systemintegration/web/js/lf3-diagnose-kern.js), Z. 26–31, 57–60, 89–115, trennt drei Befunde: **ICMP-Echo** belegt eine Echo-Antwort; **TCP-Port-Erreichbarkeit** erfordert einen getrennten TCP-Verbindungsversuch; **Dienstfunktion** erfordert eine passende Anfrage und Antwort der Anwendung. Ein erfolgreicher Ping beweist weder einen erreichbaren TCP-Port noch die Dienstfunktion. Ein fehlgeschlagener Ping beweist keine Unerreichbarkeit: ICMP kann gefiltert werden, während TCP oder die Anwendung antworten. Die UI zeigte beide Aussagen in den positiven und negativen Beobachtungen. Ein ausbleibendes Hostnamen-Echo wird nicht allein als DNS-Fehler gewertet; Name, Route und ICMP-Filter sind getrennte Möglichkeiten. Die LF3-Prüfung läuft in der vorhandenen Simulation, nicht gegen echte Hosts oder Dienste.
+
+## Nachweis und Grenzen
+
+- Frische, gezielte Prüfung: `node --test tests/datapacket-phase2.test.js` aus dem Worktree bzw. mit absolutem Dateipfad. **6 bestanden, 0 fehlgeschlagen, Exit 0.** Die **304 dokumentierten bestandenen Regressionstests** sind vorhandener Nachweis, kein neuer Lauf. Die Gesamtsuite wurde nicht erneut ausgeführt.
+- Browsernachweis: lokaler HTTP-Server, unveränderte Seiten `module/ipv4-rechner.html`, `module/netzwerkgrundlagen.html`, `module/lf3-diagnose-labor.html` in separat gestartetem Chrome Headless `159.0.8154.108`; Formular-, Hilfs-, Feedback- und Musterlösungsaktionen sowie gerenderte Texte und ARIA-Feldattribute per DevTools geprüft. Lauf mit Exit 0, keine JavaScript-Ausnahme in der Stichprobe; die zusätzlichen Limited-Broadcast-Eingaben wurden als beobachtete Ist-Ausgaben erfasst, nicht als bestandene Fachassertionen. Keine visuelle Abnahme, kein Pakettest und keine neue Sicherheitsprüfung.
+- [PHASE-II-QA.md](PHASE-II-QA.md) bleibt unverändert. Sie enthält nur den historischen Einzeltest für `255.255.255.255/32` auf `5657be6`, kein Gesamturteil. Kein Anwendungscode geändert, kein Commit, kein Push, kein Merge, keine Produktionsfreigabe. NIGHTFALL nicht berührt.
