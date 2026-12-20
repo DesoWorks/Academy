@@ -129,6 +129,39 @@ test("ungültige Adressen, Masken und Grenzwerte bleiben Fehler", () => {
   assert.equal(rechner.parseIPv4("0.0.0.0") === null, false);
 });
 
+test("Limited Broadcast bleibt außerhalb von /32 erkennbar", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const p31 = calc("255.255.255.255", "/31");
+  assert.equal(p31.assignable, false);
+  assert.equal(p31.broadcastPresent, false);
+  assert.equal(p31.blockEndText, "255.255.255.255");
+  assert.equal(p31.usable.includes("kein verwendbarer Endpunkt"), true);
+  assert.equal(p31.usable.includes("beide Adressen"), false);
+  assert.equal(p31.endSteps.includes("Limited-Broadcast"), true);
+  assert.equal(p31.endSteps.includes("2^"), false);
+  assert.equal(p31.rangeNote.includes("− 2"), false);
+
+  const p24 = calc("255.255.255.255", "/24");
+  assert.equal(p24.broadcastPresent, true);
+  assert.equal(p24.broadcastText, "255.255.255.255");
+  assert.equal(p24.lastUsableText, "255.255.255.254");
+  assert.equal(p24.endSteps.includes("Limited-Broadcast"), true);
+  assert.equal(p24.endSteps.includes("nicht nur eine gerichtete"), true);
+  assert.equal(p24.rangeNote.includes("Limited-Broadcast"), true);
+
+  const zero = rechner.tableRows().find((row) => row.prefix === 0);
+  assert.equal(zero.endSteps.includes("Limited-Broadcast"), true);
+  assert.equal(zero.usableCount.includes("Lehrrechnung"), true);
+  const source = fs.readFileSync(path.join(__dirname, "../modules/it-systemintegration/web/js/ipv4-rechner.js"), "utf8");
+  const page = fs.readFileSync(path.join(__dirname, "../modules/it-systemintegration/web/module/ipv4-rechner.html"), "utf8");
+  assert.equal(source.includes('r.prefix===0?"keine übliche LAN-Zahl"'), true);
+  assert.equal(source.includes('r.blockEndText==="255.255.255.255"?"Blockende":"Broadcastadresse"'), true);
+  assert.equal(page.includes("Bei /0 bis /30"), false);
+  assert.equal(page.includes("Bei /1 bis /30"), true);
+  assert.equal(page.includes("255.255.255.255/32 bleibt die Limited-Broadcast-Adresse und ist keine Hostroute."), true);
+});
+
 test("Ping ist ICMP und kein Dienstbeweis", () => {
   const ip = kern.aktionen.find((aktion) => aktion.id === "ping-ip");
   const name = kern.aktionen.find((aktion) => aktion.id === "ping-name");
