@@ -119,6 +119,7 @@ test("ungültige Adressen, Masken und Grenzwerte bleiben Fehler", () => {
   assert.equal(limited.usableNumber, "1");
   assert.equal(limited.broadcastPresent, false);
   assert.equal(limited.usableCount.includes("Limited Broadcast"), true);
+  assert.equal(limited.assignable, false);
   const all = calc("0.0.0.0", "/0");
   assert.equal(all.count, "4294967296");
   assert.equal(all.broadcastPresent, false);
