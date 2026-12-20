@@ -115,8 +115,8 @@
     },
     {
       "path": "web/css/zahlensysteme.css",
-      "sha256": "d1a0de8b11995972f6e85508ee86b3974b55dd98c5483247455440a59c0f34be",
-      "size": 2402
+      "sha256": "8cd83b3a16981eca0aed238fd504589421c3b83aaae3b83ae6c4296116627a2f",
+      "size": 3938
     },
     {
       "path": "web/fachwissen.html",
@@ -780,8 +780,8 @@
     },
     {
       "path": "web/js/zahlensysteme.js",
-      "sha256": "41781907bcc066f16efd3a96099b9bffc9443994e0f99917317a5b64c518a174",
-      "size": 11431
+      "sha256": "4d630d82de7b4b6b5e8d898e46bb2ebc975f1ad49e12e91a70720fe8bb4f1743",
+      "size": 17418
     },
     {
       "path": "web/lernfelder.html",
@@ -1290,8 +1290,8 @@
     },
     {
       "path": "web/module/zahlensysteme.html",
-      "sha256": "f2caa08102071bf8ef6a2b8b782fa1ad3b4259c391785c39caefa60ea7f3a5e6",
-      "size": 4459
+      "sha256": "4bcb9869d5fe2fb2835053b1dac2c616290dcfb230843ed5b708c8ebf2060be0",
+      "size": 6480
     },
     {
       "path": "web/tests.html",

@@ -21,6 +21,34 @@
     <p class="kopf-dauer">Binär, Oktal, Dezimal und Hexadezimal · kein Zeitdruck</p>
   </div></header>
   <main id="hauptinhalt" tabindex="-1">
+    <section class="abschnitt bl" aria-labelledby="bl-titel">
+      <h2 id="bl-titel">Bit-Labor: ein Oktett aus acht Bits</h2>
+      <p class="gross">Schalte die Bits einzeln um und sieh, wie daraus eine Zahl von 0 bis 255 entsteht. Ein Oktett hat acht Bits. So sind auch die Zahlen einer IPv4-Adresse aufgebaut.</p>
+      <form id="bl-form" class="zs-form" novalidate>
+        <label for="bl-eingabe">Dezimalwert (0 bis 255)</label>
+        <input id="bl-eingabe" type="text" autocomplete="off" spellcheck="false" inputmode="numeric" aria-describedby="bl-hilfe bl-fehler" value="0">
+        <p id="bl-hilfe" class="klein">Die Schalter folgen deiner Eingabe sofort. Du kannst auch die Schalter benutzen, dann folgt das Feld.</p>
+        <div class="knopf-reihe"><button type="button" class="knopf" id="bl-beispiel">Beispiel: 20</button><button type="button" class="knopf" id="bl-null">Zurücksetzen auf 0</button></div>
+      </form>
+      <p id="bl-fehler" class="zs-fehler" role="alert" hidden></p>
+      <div id="bl-bits" class="bl-bits" role="group" aria-label="Acht Bits mit den Stellenwerten 128, 64, 32, 16, 8, 4, 2 und 1. Mit Leertaste oder Enter umschalten."></div>
+      <div class="feedback-box bl-ergebnis" aria-live="polite">
+        <dl class="zs-werte">
+          <dt>Binär</dt><dd id="bl-binaer"></dd>
+          <dt>Dezimal</dt><dd id="bl-dezimal-wert"></dd>
+          <dt>Hexadezimal</dt><dd id="bl-hex"></dd>
+          <dt>Rechenweg</dt><dd id="bl-weg"></dd>
+        </dl>
+        <p id="bl-hinweis" class="klein"></p>
+      </div>
+      <div class="hinweis-box"><p class="hinweis-titel">Was du hier siehst</p>
+        <ul>
+          <li>Ein Bit hat genau zwei Zustände: 0 (Aus) oder 1 (Aktiv).</li>
+          <li>Acht Bits ergeben 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256 verschiedene Werte, von 0 bis 255. Der höchste Wert ist 255, weil 256 schon ein neuntes Bit bräuchte.</li>
+          <li>Der Dezimalwert ist die Summe der aktiven Stellenwerte.</li>
+        </ul>
+      </div>
+    </section>
     <section class="abschnitt" aria-labelledby="zs-titel">
       <h2 id="zs-titel">Zahl umrechnen</h2>
       <p class="gross">Computer rechnen mit <strong>Bits</strong>. Hier siehst du dieselbe Zahl in vier Schreibweisen, mit Stellenwerten und Rechenweg.</p>

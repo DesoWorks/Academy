@@ -131,7 +131,75 @@
     return { ok: true, value: p.value, results: all(p.value), table: placeTable(p.value), bitSum: bitSum(p.value), steps: steps(p.value, base, p.digits), base: base };
   }
 
-  var api = { parse: parse, convert: convert, placeTable: placeTable, bitSum: bitSum, steps: steps, groupBinary: groupBinary, hex: hex, width: width, max: MAX, names: NAMES };
+  /* Bit-Labor: Oktettlogik (8 Bit, 0 bis 255). Ohne DOM, damit Node sie prüfen kann.
+     Sie ergänzt den 32-Bit-Rechner und verengt parse/convert nicht. */
+  var OKTETT_MAX = 255;
+  var OKTETT_GEWICHTE = [128, 64, 32, 16, 8, 4, 2, 1];
+
+  function oktettFehler(msg) { return { ok: false, error: msg }; }
+
+  /* Dezimaleingabe 0 bis 255. Ungültiges wird abgelehnt, nie stillschweigend geändert. */
+  function oktettParse(text) {
+    var s = String(text == null ? "" : text).trim();
+    if (!s) return oktettFehler("Bitte gib eine ganze Zahl von 0 bis 255 ein.");
+    if (!/^[0-9]+$/.test(s)) return oktettFehler("Erlaubt sind nur die Ziffern 0 bis 9: ganze Zahlen ohne Vorzeichen, Komma, Punkt oder Buchstaben. Ein Oktett reicht von 0 bis 255.");
+    var sig = s.replace(/^0+/, "") || "0";
+    if (sig.length > 3 || Number(sig) > OKTETT_MAX) return oktettFehler("Ein Oktett hat nur 8 Bit und reicht von 0 bis 255. " + sig + " passt nicht hinein, dafür wäre ein weiteres Bit nötig.");
+    return { ok: true, value: Number(sig) };
+  }
+
+  function oktettGueltig(value) { return typeof value === "number" && value === Math.floor(value) && value >= 0 && value <= OKTETT_MAX; }
+
+  /* Bits als Liste, Index 0 hat den Stellenwert 128, Index 7 den Stellenwert 1. */
+  function oktettBits(value) {
+    if (!oktettGueltig(value)) throw new RangeError("Oktettwert außerhalb 0 bis 255.");
+    return OKTETT_GEWICHTE.map(function (w) { return (value & w) ? 1 : 0; });
+  }
+
+  /* Wert aus den Schaltern: Summe der aktiven Stellenwerte. */
+  function oktettAusBits(bits) {
+    if (!Array.isArray(bits) || bits.length !== 8) throw new RangeError("Ein Oktett hat genau 8 Bits.");
+    return bits.reduce(function (sum, b, i) { return sum + (b ? OKTETT_GEWICHTE[i] : 0); }, 0);
+  }
+
+  /* Schaltet das Bit mit dem Index 0 (128) bis 7 (1) um und liefert den neuen Wert. */
+  function oktettUmschalten(value, index) {
+    if (!oktettGueltig(value) || index !== Math.floor(index) || index < 0 || index > 7) throw new RangeError("Ungültiges Bit.");
+    return value ^ OKTETT_GEWICHTE[index];
+  }
+
+  /* Kurzer Lernhinweis, abhängig vom Wert. */
+  function oktettHinweis(value) {
+    if (value === 0) return "Alle acht Bits sind aus: das ist der kleinste Wert, 0.";
+    if (value === OKTETT_MAX) return "Alle acht Bits sind an: 255 ist der größte Wert. 256 bräuchte ein neuntes Bit mit dem Stellenwert 256.";
+    return "Die Summe der aktiven Stellenwerte ergibt den Dezimalwert.";
+  }
+
+  /* Alle Anzeigewerte für ein Oktett. */
+  function oktettAnsicht(value) {
+    var bits = oktettBits(value);
+    var aktiv = OKTETT_GEWICHTE.filter(function (w, i) { return bits[i] === 1; });
+    var hexText = value.toString(16);
+    if (hexText.length < 2) hexText = "0" + hexText;
+    return {
+      value: value,
+      bits: bits,
+      weights: OKTETT_GEWICHTE.slice(),
+      active: aktiv,
+      binary: groupBinary(value),
+      decimal: String(value),
+      hex: "0x" + hexText,
+      sum: bitSum(value),
+      hint: oktettHinweis(value)
+    };
+  }
+
+  var oktett = {
+    max: OKTETT_MAX, weights: OKTETT_GEWICHTE, example: 20, reset: 0,
+    parse: oktettParse, bits: oktettBits, fromBits: oktettAusBits, toggle: oktettUmschalten, view: oktettAnsicht, hint: oktettHinweis
+  };
+
+  var api = { parse: parse, convert: convert, placeTable: placeTable, bitSum: bitSum, steps: steps, groupBinary: groupBinary, hex: hex, width: width, max: MAX, names: NAMES, oktett: oktett };
   global.ZAHLENSYSTEME = api;
 
   if (typeof global.document === "undefined") { if (typeof module !== "undefined" && module.exports) module.exports = api; return; }
@@ -191,7 +259,67 @@
     el("zs-system").value = "10"; el("zs-eingabe").value = "192"; submit();
   }
 
+  /* Bit-Labor: acht Schalter, Dezimalfeld und Ergebnis halten immer denselben Zustand. */
+  var lab = { value: 0, tiles: [] };
+
+  function labRender() {
+    var v = oktett.view(lab.value);
+    lab.tiles.forEach(function (t, i) {
+      var on = v.bits[i] === 1;
+      t.btn.setAttribute("aria-pressed", on ? "true" : "false");
+      t.btn.className = "bl-bit " + (on ? "bl-an" : "bl-aus");
+      t.ziffer.textContent = String(v.bits[i]);
+      t.status.textContent = on ? "✓ Aktiv (+" + v.weights[i] + ")" : "Aus";
+    });
+    el("bl-binaer").textContent = v.binary;
+    el("bl-dezimal-wert").textContent = v.decimal;
+    el("bl-hex").textContent = v.hex;
+    el("bl-weg").textContent = v.sum;
+    el("bl-hinweis").textContent = v.hint;
+  }
+
+  function labFehler(msg) {
+    var err = el("bl-fehler"), inp = el("bl-eingabe");
+    if (msg) { err.textContent = msg + " Die Schalter bleiben bei " + lab.value + "."; err.hidden = false; inp.setAttribute("aria-invalid", "true"); }
+    else { err.textContent = ""; err.hidden = true; inp.removeAttribute("aria-invalid"); }
+  }
+
+  /* Setzt einen gültigen Wert: Schalter, Dezimalfeld und Ergebnis folgen sofort. */
+  function labSetzen(value, focusEl) {
+    lab.value = value;
+    el("bl-eingabe").value = String(value);
+    labFehler(null);
+    labRender();
+    if (focusEl) focusEl.focus();
+  }
+
+  function initBitLabor() {
+    var host = el("bl-bits");
+    if (!host) return;
+    oktett.weights.forEach(function (w, i) {
+      var btn = make("button"), wert = make("span", "bl-wert", String(w)), ziffer = make("span", "bl-ziffer", "0"), status = make("span", "bl-status", "Aus");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Stellenwert " + w);
+      btn.setAttribute("aria-pressed", "false");
+      btn.append(wert, ziffer, status);
+      btn.addEventListener("click", function () { labSetzen(oktett.toggle(lab.value, i)); });
+      host.appendChild(btn);
+      lab.tiles.push({ btn: btn, ziffer: ziffer, status: status });
+    });
+    el("bl-eingabe").addEventListener("input", function () {
+      var p = oktett.parse(el("bl-eingabe").value);
+      if (!p.ok) { labFehler(p.error); return; }
+      lab.value = p.value; labFehler(null); labRender();
+    });
+    el("bl-eingabe").addEventListener("blur", function () { if (!el("bl-fehler").hidden) return; el("bl-eingabe").value = String(lab.value); });
+    el("bl-form").addEventListener("submit", function (e) { e.preventDefault(); });
+    el("bl-beispiel").addEventListener("click", function () { labSetzen(oktett.example, el("bl-beispiel")); });
+    el("bl-null").addEventListener("click", function () { labSetzen(oktett.reset, el("bl-null")); });
+    labSetzen(0);
+  }
+
   function init() {
+    initBitLabor();
     el("zs-form").addEventListener("submit", submit);
     el("zs-eingabe").addEventListener("input", clearResult);
     el("zs-system").addEventListener("change", clearResult);
