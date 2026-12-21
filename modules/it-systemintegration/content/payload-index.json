@@ -60,8 +60,8 @@
     },
     {
       "path": "web/css/ipv4-rechner.css",
-      "sha256": "d9456a19ef14bf9f70ec167eb158ad24ab7273214414337a590631ffebad07cc",
-      "size": 16481
+      "sha256": "08ef6e7e958b100bde3266c9bd5f06ee235892b58bcaa39c4fba5bb2cabdd9a6",
+      "size": 18735
     },
     {
       "path": "web/css/lf3-diagnose.css",
@@ -75,8 +75,8 @@
     },
     {
       "path": "web/css/nav-b.css",
-      "sha256": "491d58b93f19d9e9ce7954bf046ac022483836487055284f95dec77b0aa641b5",
-      "size": 12783
+      "sha256": "5ea935f633d76d23d92b56fa57d773bf9edc41fcbdff08062810a79a951f5d49",
+      "size": 14263
     },
     {
       "path": "web/css/netzwerk.css",
@@ -105,8 +105,8 @@
     },
     {
       "path": "web/css/styles.css",
-      "sha256": "8e60c415138937f9c77688cb128dc5052f1aee73d7c747bc8af31f3411f71d5d",
-      "size": 25503
+      "sha256": "d89b82ea3f4a1a1fdd68b1ee109aa9bef6e4a8afb10aaf940d13206894dd3983",
+      "size": 26389
     },
     {
       "path": "web/css/windows-werkzeugkiste.css",
@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "d8fa801678a9029f7864088eb48c8e179ac4c20ae76e1c1ca7e90f4377745040",
-      "size": 31079
+      "sha256": "be41e21fce42e007079a8ce55c393782df0ec39a9489eb260d35b31981b596fa",
+      "size": 32658
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "f453cc38e80ad63b59c49c3241ca76ae640070d4d88501a474012fc8e4185d38",
-      "size": 62449
+      "sha256": "59d399e15b9ac22f3a6244a0d757d82bd55d3ec7fa1d2f82cecb3b7a3fdd47ed",
+      "size": 62981
     },
     {
       "path": "web/js/katalog-hilfe.js",
@@ -325,13 +325,13 @@
     },
     {
       "path": "web/js/lf3-client-anbindung.js",
-      "sha256": "f17e923000014cbab8c866f71ac83a45c484228d4714ceae253e008728af65f1",
-      "size": 9373
+      "sha256": "8acaa5671f2506059c0149de25acb6f7578f03d802c1c70a67370647bfc2815e",
+      "size": 10217
     },
     {
       "path": "web/js/lf3-dhcp.js",
-      "sha256": "32d9ced9664ce309f11cf47a7220c78f9b6ff5c07f68a339f831ca588554e1c7",
-      "size": 9210
+      "sha256": "e6ecbf42ec94aef67538bf3454f656f174beab80e2d2f3046f7f782fe79c4d11",
+      "size": 9952
     },
     {
       "path": "web/js/lf3-diagnose-kern.js",
@@ -340,13 +340,13 @@
     },
     {
       "path": "web/js/lf3-diagnose-labor.js",
-      "sha256": "253cff8e4d424e0249491f983829136853462389ca36045e1d20ff0a3178297d",
-      "size": 13943
+      "sha256": "3c5d41134f7bd1a3db8d7e6020416d7133154cd4b947cc77560b9a098900077f",
+      "size": 14693
     },
     {
       "path": "web/js/lf3-dns.js",
-      "sha256": "2488e5998d611b36d89126dc624b83228b0695581d8582a26098950bddd693db",
-      "size": 9178
+      "sha256": "27f9f0c6c870ebee45543217eaba7a68dcc6a6d1a6096fc5e39fd29881dec797",
+      "size": 9960
     },
     {
       "path": "web/js/lf3-fehlerbild-protokoll.js",
@@ -355,8 +355,8 @@
     },
     {
       "path": "web/js/lf3-ipv4-konfiguration.js",
-      "sha256": "775e8675fb67e7f9e73f19f5054d5396f03ab9a6bffd6c5aeca3a98fda0c3f72",
-      "size": 9282
+      "sha256": "433babf899a0937f1bac47b163333618550c02fd52077b4c411d984005e3b11a",
+      "size": 10139
     },
     {
       "path": "web/js/lf3-lernziel-rest.js",
@@ -370,8 +370,8 @@
     },
     {
       "path": "web/js/lf3-verbindung-eingrenzen.js",
-      "sha256": "1005ca76d521ebbecbb471eb35bdb97c3e434b1e853f4a1d736111fbb6a3d37f",
-      "size": 9993
+      "sha256": "28d47a3be6e7609f0024edb149f14cd775f628fd402e32738352607c529b7c6b",
+      "size": 10841
     },
     {
       "path": "web/js/lf4-handlungen.js",
@@ -705,8 +705,8 @@
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "d7561c52336f7a15a226cc37ad3fad48fbfada2a151a0abda8021236b4dc6962",
-      "size": 14356
+      "sha256": "14b82d0dbe32fb81c13f4134a9ab7f4ae3e44d00548e8f6f87361fdc9c935fa4",
+      "size": 19066
     },
     {
       "path": "web/js/netzmaske.js",
@@ -715,8 +715,8 @@
     },
     {
       "path": "web/js/netzwerk-lektion1.js",
-      "sha256": "0337560d884c7f345219f08307bca4467c9a47416a3d3ede820a1ff74a32e924",
-      "size": 15068
+      "sha256": "6984659f519442e15ecb171c7a4dfc8d954fb4dc4d2afcc8a86cdf4189551a5d",
+      "size": 16223
     },
     {
       "path": "web/js/pc-explorer.js",
@@ -935,23 +935,23 @@
     },
     {
       "path": "web/module/lf3-client-anbindung.html",
-      "sha256": "7cd7b70a27f2446873890d570a42646e895bd8891a69c1999d1c0fc4d7e896a2",
-      "size": 13927
+      "sha256": "ef0d0a8c5ea1dd385aaf7c17ac3dadc21a749d586b6d8e0fc4be15fc8a51f22e",
+      "size": 13935
     },
     {
       "path": "web/module/lf3-dhcp.html",
-      "sha256": "9818528a59de1cafe970e2f455361167b889780bdb2a41eb7b637c8158aeef5f",
-      "size": 8718
+      "sha256": "e45a5e97bde6d3dcb472459291c81743d44e2eec038e96cd697d4bc27cb70a59",
+      "size": 8657
     },
     {
       "path": "web/module/lf3-diagnose-labor.html",
-      "sha256": "a4c90e60a8f900a0471963bd7540ce757c4fc043724368ac479b25f20e5d7712",
-      "size": 2752
+      "sha256": "4f2c686f8a8179c4eaf5c2ef4905995d5167ef4e8c5af948b9be2696a1af0264",
+      "size": 2863
     },
     {
       "path": "web/module/lf3-dns.html",
-      "sha256": "128bc03e3c82815badbe87d6b41c034da48964afe555ebaace141f2c01092bae",
-      "size": 10065
+      "sha256": "e4a53fe5fbd0aa0696bd521314f0fdea40cc4a2c3a8a59b58049575a1b830a3d",
+      "size": 9624
     },
     {
       "path": "web/module/lf3-fehlerbild-protokoll.html",
@@ -960,8 +960,8 @@
     },
     {
       "path": "web/module/lf3-ipv4-konfiguration.html",
-      "sha256": "f50d1cb330892326f43e898c0116b82a686978d866a1b3af5071e6c5f35d8454",
-      "size": 9458
+      "sha256": "3ad24442632acfc6b9bb5540103043e27008ec6005337bb99167bd3ebfe25c2b",
+      "size": 9151
     },
     {
       "path": "web/module/lf3-lernziel.html",
@@ -970,8 +970,8 @@
     },
     {
       "path": "web/module/lf3-verbindung-eingrenzen.html",
-      "sha256": "0a45a77d93f56d22dff4fbc0d5cafa435edf6869b7910ead8f32fd0a04cae19c",
-      "size": 10250
+      "sha256": "27242fcd3830c14ccdfa11b1e0a61241e6b9f8f843509d06aa07ab83d32cc37f",
+      "size": 10215
     },
     {
       "path": "web/module/lf4-handlungen.html",
@@ -1265,8 +1265,8 @@
     },
     {
       "path": "web/module/netzwerkgrundlagen.html",
-      "sha256": "06514f8512b478835788cc99e4a7f35ab8c84bbfe292976f456c4f5fc8880a63",
-      "size": 10438
+      "sha256": "cdb89f2cf2b1e16316b373f6bf3dfe440a290b0750a8ce1810016e3b2a5e486f",
+      "size": 10498
     },
     {
       "path": "web/module/pc-explorer.html",
