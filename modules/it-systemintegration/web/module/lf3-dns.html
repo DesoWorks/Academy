@@ -30,7 +30,7 @@
     <div class="kopf-inhalt">
       <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
       <h1>DNS: Namen und IP-Adressen unterscheiden</h1>
-      <p class="kopf-dauer">Fiktive Übungstabelle · keine echte DNS-Konfiguration</p>
+      <p class="kopf-dauer">Mira-01 · Vom Namen zur IPv4-Adresse</p>
     </div>
   </header>
   <nav class="schritte" aria-label="Lernschritte">
@@ -54,9 +54,8 @@
         <li>Eine vorbereitete Namensauflösung in einer Übungstabelle erklären.</li>
         <li>Eine einfache Anfrage-/Antwortdarstellung lesen.</li>
       </ul>
-      <details class="fachwort-hinweis"><summary>DNS</summary><p>DNS ist die Abkürzung für Domain Name System. Das System ordnet Namen und Adressen einander zu. Der DNS-Server ist der Rechner, der die Anfrage beantwortet. Die Antwort ist der Wert in der Tabelle, hier eine IPv4-Adresse. Name, Server und Antwort sind drei verschiedene Dinge. Diese Übung zeigt nur eine vereinfachte, fiktive Tabelle.</p><a href="../glossar.html?von=lf3-dns.html">Wörter &amp; Begriffe ansehen</a></details>
-      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Mira-01, das Lernnetz und der Name wiki.lernnetz.test sind erfunden. Die Übung verlangt keine Änderung an einem echten DNS-Dienst und keine Einstellung an einem Gerät.</aside>
-      <p>Den DNS-Server 192.168.10.2 liefert die Simulation in der Lektion <a href="lf3-dhcp.html">DHCP: automatische Konfiguration nachvollziehen</a>. Die Adressen des Clients liest du in <a href="lf3-ipv4-konfiguration.html">IPv4-Konfiguration eines Clients lesen</a>.</p>
+      <details class="fachwort-hinweis"><summary>DNS</summary><p>DNS steht für Domain Name System. Der DNS-Server beantwortet die Frage nach dem Namen des Wikis hier mit der IPv4-Adresse des Wiki-Servers. Das ist eine andere Adresse als die des DNS-Servers.</p><a href="../glossar.html?von=lf3-dns.html">Wörter &amp; Begriffe ansehen</a></details>
+      <p>Die Adresse des DNS-Servers (192.168.10.2) kennt Mira-01 aus der <a href="lf3-dhcp.html">DHCP-Antwort</a>. Warum der Laptop ihn direkt erreicht, siehst du in der <a href="lf3-ipv4-konfiguration.html">IPv4-Konfiguration</a>.</p>
       <button class="knopf knopf-haupt" data-next="case">Weiter zur Tabelle</button>
     </section>
     <section id="case" class="abschnitt" hidden>
@@ -65,10 +64,10 @@
       <h3>Vereinfachte Anfrage und Antwort</h3>
       <div class="skizze" role="img" aria-label="Vereinfachte Darstellung: Mira-01 fragt den DNS-Server 192.168.10.2 nach wiki.lernnetz.test, die Antwort lautet 192.168.10.40">1. Mira-01 (192.168.10.25) fragt den DNS-Server 192.168.10.2:
    „Welcher Antwortwert gehört zu wiki.lernnetz.test?“
-2. Der simulierte DNS-Server schaut in seiner Übungstabelle nach.
+2. Der DNS-Server schaut in seiner Tabelle nach.
 3. Antwort: wiki.lernnetz.test → 192.168.10.40
    Damit kennt Mira-01 das Ziel für den Aufruf.</div>
-      <table class="netz-tabelle"><caption>Übungstabelle des fiktiven DNS-Servers</caption><thead><tr><th scope="col">Name</th><th scope="col">Antwortwert (fiktiv)</th></tr></thead><tbody><tr><td>wiki.lernnetz.test</td><td>192.168.10.40</td></tr></tbody></table>
+      <table class="netz-tabelle"><caption>Eintrag des DNS-Servers</caption><thead><tr><th scope="col">Name</th><th scope="col">IPv4-Adresse</th></tr></thead><tbody><tr><td>wiki.lernnetz.test</td><td>192.168.10.40</td></tr></tbody></table>
       <div class="steps">
         <article class="step"><h3>Welcher Rechner?</h3><p>192.168.10.40 liegt im selben /24-Netz wie Mira-01. Der Laptop sendet direkt zum Wiki-Server, ohne Umweg über das Gateway.</p></article>
         <article class="step"><h3>Welcher Dienst?</h3><p>Ein Dienst bietet eine Funktion an. Hier liefert der Webdienst Seiten aus. HTTP ist die Sprache, in der der Browser eine Seite anfordert und der Webdienst antwortet. Für den Raumplan nutzt der Browser HTTPS, also HTTP über eine verschlüsselte Verbindung.</p></article>
@@ -85,22 +84,23 @@
     </section>
     <section id="exercise" class="abschnitt" hidden>
       <h2>Übung: die Tabelle lesen</h2>
-      <p>Wähle pro Aufgabe eine Antwort. Alle Fälle beziehen sich nur auf die fiktive Übungstabelle.</p>
+      <p>Wähle pro Aufgabe eine Antwort. Unterscheide dabei den DNS-Server vom Wiki-Server.</p>
       <div id="questions"></div>
       <button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
-      <div class="knopf-reihe"><button class="knopf" data-next="case">Zur Tabelle</button><button class="knopf" id="reset">Antworten zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zur Tabelle</button><button class="knopf" id="reset">Antworten zurücksetzen und neu mischen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
       <ul>
         <li>Ein Name und eine IP-Adresse sind verschiedene Angaben. DNS kann sie einander zuordnen.</li>
-        <li>In der Übungstabelle gehört zu wiki.lernnetz.test der fiktive Antwortwert 192.168.10.40.</li>
+        <li>Der DNS-Server 192.168.10.2 nennt für wiki.lernnetz.test die Adresse 192.168.10.40.</li>
         <li>Eine Zuordnung beweist nicht, dass die Adresse erreichbar ist.</li>
       </ul>
-      <p><a href="lf3-verbindung-eingrenzen.html">Weiter mit Mira-01: Am nächsten Morgen lädt der Raumplan nicht. Woran liegt es?</a></p>
+      <p>Am nächsten Morgen lädt der Raumplan nicht. Woran liegt es?</p>
+      <p><a class="knopf knopf-haupt" href="lf3-verbindung-eingrenzen.html">Weiter: Verbindung eingrenzen</a></p>
       <p id="done" aria-live="polite"></p>
-      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf" data-next="exercise">Zurück zur Übung</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
     </section>
   </main>

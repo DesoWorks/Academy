@@ -30,7 +30,7 @@
     <div class="kopf-inhalt">
       <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
       <h1>Verbindung systematisch eingrenzen</h1>
-      <p class="kopf-dauer">Fiktive Beobachtungsliste · keine Befehle an echte Geräte</p>
+      <p class="kopf-dauer">Mira-01 · Der Raumplan fehlt</p>
     </div>
   </header>
   <nav class="schritte" aria-label="Lernschritte">
@@ -54,20 +54,20 @@
         <li>Namensauflösung und IP-Erreichbarkeit als verschiedene Beobachtungen unterscheiden.</li>
         <li>Die nächste sinnvolle, risikoarme Beobachtung auswählen.</li>
       </ul>
-      <details class="fachwort-hinweis"><summary>Eingrenzung</summary><p>Eingrenzen heißt, Beobachtungen zu ordnen und daraus die nächste sinnvolle Beobachtung zu wählen. In dieser Übung arbeitest du nur mit einer vorgegebenen, fiktiven Liste. Befehle an echte Geräte gehören nicht dazu.</p><a href="../glossar.html?von=lf3-verbindung-eingrenzen.html">Wörter &amp; Begriffe ansehen</a></details>
-      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Mira-01, das Lernnetz, die Testadresse 192.168.10.40 und der Name wiki.lernnetz.test sind erfunden. Die Übung verlangt keine Änderung an einem Gerät, keine Einstellung und keinen Zugriff auf ein echtes Netz.</aside>
+      <details class="fachwort-hinweis"><summary>Eingrenzung</summary><p>Ordne zuerst die Beobachtungen: Was funktioniert, was bleibt offen? Wähle dann den Vergleich, der dir beim Eingrenzen hilft.</p><a href="../glossar.html?von=lf3-verbindung-eingrenzen.html">Wörter &amp; Begriffe ansehen</a></details>
+      <p>Nutze die vorgegebenen Ergebnisse. Sende keine Befehle an echte Geräte.</p>
       <p>Wie ein Name einem Antwortwert zugeordnet wird, steht in <a href="lf3-dns.html">DNS: Namen und IP-Adressen unterscheiden</a>. Die Adressen des Clients liest du in <a href="lf3-ipv4-konfiguration.html">IPv4-Konfiguration eines Clients lesen</a>.</p>
       <button class="knopf knopf-haupt" data-next="case">Weiter zu den Beobachtungen</button>
     </section>
     <section id="case" class="abschnitt" hidden>
       <h2>Der Fall: Der Ping klappt, die DNS-Antwort fehlt</h2>
       <p>Ein <strong>Ping</strong> schickt eine Echo-Anfrage. Dafür nutzt er das Netzwerkprotokoll <strong>ICMP</strong>, keinen TCP- oder UDP-Port. Bei einem Ping an die IP-Adresse braucht Mira-01 den Wiki-Namen nicht aufzulösen.</p>
-      <h3>Vorgegebene Beobachtungen (fiktiv)</h3>
+      <h3>Was hat Mira-01 beobachtet?</h3>
       <div class="skizze" role="img" aria-label="Mira-01 hat die Adresse 192.168.10.25. Der Ping an 192.168.10.40 klappt. Die DNS-Anfrage zu wiki.lernnetz.test bleibt ohne Antwort. Der Vergleich mit der Übungstabelle steht aus.">1. Mira-01 zeigt die Adresse 192.168.10.25 an.
 2. Der Ping an 192.168.10.40 erhält eine Echo-Antwort.
 3. Die DNS-Anfrage zu wiki.lernnetz.test bleibt ohne Antwort.
 4. Der Antwortwert der Übungstabelle zum Namen ist noch nicht angesehen.</div>
-      <table class="netz-tabelle"><caption>Beobachtungen zu Mira-01 (fiktiv)</caption><thead><tr><th scope="col">Nr.</th><th scope="col">Beobachtung</th><th scope="col">Stand in der Simulation</th></tr></thead><tbody>
+      <table class="netz-tabelle"><caption>Beobachtungen zu Mira-01</caption><thead><tr><th scope="col">Nr.</th><th scope="col">Beobachtung</th><th scope="col">Ergebnis</th></tr></thead><tbody>
         <tr><td>1</td><td>Adresse von Mira-01</td><td>192.168.10.25 wird angezeigt</td></tr>
         <tr><td>2</td><td>Ping an 192.168.10.40</td><td>Echo-Antwort</td></tr>
         <tr><td>3</td><td>DNS-Anfrage zu wiki.lernnetz.test</td><td>keine Antwort</td></tr>
@@ -83,7 +83,7 @@
     </section>
     <section id="exercise" class="abschnitt" hidden>
       <h2>Übung: Beobachtungen ordnen</h2>
-      <p>Wähle pro Aufgabe eine Antwort. Alle Fälle beziehen sich nur auf die fiktive Beobachtungsliste.</p>
+      <p>Wähle pro Aufgabe eine Antwort. Was ist durch die Beobachtungen belegt?</p>
       <details class="fachwort-hinweis">
         <summary>Hilfe: Was hat Mira-01 tatsächlich geprüft?</summary>
         <p>Notiere drei Zeilen: DNS-Anfrage zum Namen, Ping an die Adresse, Abruf der Seite. Schreibe jeweils daneben, welche Antwort du erwartest. In welcher Zeile müsste der Raumplan selbst auftauchen?</p>
@@ -91,7 +91,7 @@
       <div id="questions"></div>
       <button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
-      <div class="knopf-reihe"><button class="knopf" data-next="case">Zu den Beobachtungen</button><button class="knopf" id="reset">Antworten zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zu den Beobachtungen</button><button class="knopf" id="reset">Antworten zurücksetzen und neu mischen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
@@ -110,8 +110,13 @@
         <summary>Mit der Lösung vergleichen</summary>
         <p>Noch nicht. Die Verbindung steht, aber der Inhalt fehlt als Nachweis. Erst wenn der Browser das Zertifikat akzeptiert und der Webdienst die richtige Seite liefert, kannst du melden: „Mira-01 zeigt den Raumplan im Wiki an.“</p>
       </details>
+      <p>Wie gibst du den ursprünglichen Fehler weiter, ohne eine Ursache zu erraten?</p>
+      <div class="knopf-reihe">
+        <a class="knopf knopf-haupt" href="lf3-fehlerbild-protokoll.html">Weiter: Fehlerbild dokumentieren</a>
+        <a class="knopf" href="lf3-diagnose-labor.html">Optional: Diagnoselabor</a>
+      </div>
       <p id="done" aria-live="polite"></p>
-      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf" data-next="exercise">Zurück zur Übung</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
     </section>
   </main>

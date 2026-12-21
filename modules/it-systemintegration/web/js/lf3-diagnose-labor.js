@@ -27,8 +27,17 @@
     button.type = "button";
     return button;
   }
+  function optionenFolge(optionen, alt, neu) {
+    var ids = optionen.map(function (option) { return option.id; });
+    if (neu) return mischen(ids);
+    if (Array.isArray(alt) && alt.length === ids.length && ids.every(function (id) { return alt.includes(id); })) return alt.slice();
+    return ids; // Ältere Aufträge ohne gespeicherte Reihenfolge bleiben unverändert.
+  }
   function leerAuftrag() {
-    return { aktionen: [], befunde: [], ursache: "", massnahme: "", hilfen: [], abgegeben: false, aufgegeben: false, urteil: "" };
+    return {
+      aktionen: [], befunde: [], ursache: "", massnahme: "", hilfen: [], abgegeben: false, aufgegeben: false, urteil: "",
+      folge: { ursache: optionenFolge(kern.ursachen, null, true), massnahme: optionenFolge(kern.massnahmen, null, true) }
+    };
   }
   function zustandSicher(roh) {
     var reihenfolge = mischen(kern.faelle.map(function (fall) { return fall.id; }));
@@ -44,6 +53,10 @@
       var alt = roh.auftraege && roh.auftraege[fall.id];
       if (!alt || typeof alt !== "object") return;
       basis.auftraege[fall.id] = {
+        folge: {
+          ursache: optionenFolge(kern.ursachen, alt.folge && alt.folge.ursache),
+          massnahme: optionenFolge(kern.massnahmen, alt.folge && alt.folge.massnahme)
+        },
         aktionen: Array.isArray(alt.aktionen) ? alt.aktionen.filter(function (id) { return typeof id === "string"; }).slice(0, 20) : [],
         befunde: Array.isArray(alt.befunde) ? alt.befunde.filter(function (id) { return typeof id === "string"; }).slice(0, 20) : [],
         ursache: typeof alt.ursache === "string" ? alt.ursache : "",
@@ -59,10 +72,8 @@
 
   function mischen(liste) {
     var aus = liste.slice();
-    var saat = Date.now() % 233280;
     for (var i = aus.length - 1; i > 0; i -= 1) {
-      saat = (saat * 9301 + 49297) % 233280;
-      var j = saat % (i + 1);
+      var j = Math.floor(Math.random() * (i + 1));
       var tmp = aus[i];
       aus[i] = aus[j];
       aus[j] = tmp;
@@ -276,7 +287,8 @@
   function feld(legend, name, optionen, wert, gesperrt) {
     var gruppe = el("fieldset");
     gruppe.appendChild(el("legend", null, legend));
-    optionen.forEach(function (option) {
+    auftrag().folge[name].forEach(function (id) {
+      var option = optionen.find(function (eintrag) { return eintrag.id === id; });
       var label = el("label", "diagnose-option");
       var input = document.createElement("input");
       input.type = "radio";
@@ -323,5 +335,6 @@
     return gruppe;
   }
 
+  merken();
   zeichnen();
 })();

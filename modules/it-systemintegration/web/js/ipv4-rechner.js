@@ -721,6 +721,7 @@
         bitsBox.appendChild(grp);
       });
       [["Präfix", "/" + t.von + " → /" + t.nach], ["Netzmaske", t.maskeVorher + " → " + t.maskeNachher], ["Netzbits", t.von + " → " + t.nach + " (geliehen: " + t.geliehen + ")"], ["Hostbits", t.hostbitsVorher + " → " + t.hostbitsNachher]].forEach(function (r) { bitsInfo.appendChild(mkEl("dt", "", r[0])); bitsInfo.appendChild(mkEl("dd", "", r[1])); });
+      karten.setAttribute("data-anzahl", String(t.teilnetze.length));
       t.teilnetze.forEach(function (tn, i) {
         var treffer = z.drin && z.index === i;
         var li = mkEl("li", "sub-karte" + (treffer ? " sub-treffer" : ""));
@@ -728,8 +729,14 @@
         li.appendChild(mkEl("h4", "", "Teilnetz " + tn.nummer + ": " + tn.cidr));
         if (treffer) li.appendChild(mkEl("p", "sub-marke", "✓ Prüfadresse liegt hier"));
         if (tn.lehr) li.appendChild(mkEl("p", "klein", tn.lehrText));
+        /* Kennzahl getrennt vom Erklärungstext: Zahl aus nutzZahl (Rechenkern), Text unverändert aus tn.nutzbar. */
+        var kennzahl = mkEl("div", "sub-kennzahl");
+        kennzahl.appendChild(mkEl("span", "sub-kennzahl-zahl", groupNumber(tn.nutzZahl)));
+        kennzahl.appendChild(mkEl("span", "sub-kennzahl-label", tn.nutzLabel));
+        if (tn.nutzbar !== groupNumber(tn.nutzZahl)) kennzahl.appendChild(mkEl("p", "sub-kennzahl-text", tn.nutzbar));
+        li.appendChild(kennzahl);
         var dl = mkEl("dl", "ip-results sub-werte");
-        [["Netzadresse", tn.netz, false], ["Netzmaske", tn.maske, false], [tn.broadcastLabel, tn.broadcast, false], ["Nutzbarer Bereich", tn.bereich, false], ["Gesamtadressen", tn.gesamt, true], [tn.nutzLabel, tn.nutzbar, true], ["Geliehene Bits", tn.geliehenBits, false]].forEach(function (r) {
+        [["Netzadresse", tn.netz, false], ["Netzmaske", tn.maske, false], [tn.broadcastLabel, tn.broadcast, false], ["Nutzbarer Bereich", tn.bereich, false], ["Gesamtadressen", tn.gesamt, false], ["Geliehene Bits", tn.geliehenBits, false]].forEach(function (r) {
           dl.appendChild(mkEl("dt", r[2] ? "lab-wichtig" : "", r[0])); dl.appendChild(mkEl("dd", r[2] ? "lab-wichtig" : "", r[1]));
         });
         li.appendChild(dl);

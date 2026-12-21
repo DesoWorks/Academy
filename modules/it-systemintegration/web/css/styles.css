@@ -23,6 +23,12 @@
   --farbe-leiste: #dde6f2; --farbe-rueckzeile: #f1f5fa; --farbe-kopf-von: #1d5fb4; --farbe-kopf-bis: #164a8c; --farbe-kopf-text: #ffffff;
   --radius: 12px;
   --schatten: 0 2px 8px rgba(20, 40, 70, 0.08);
+  /* Kurze Rollennamen, die die Lektionen und Kontrollen mit hellem Fallback verwenden (var(--flaeche, #fff) usw.).
+     Sie waren im Modul nie definiert, daher griff dort immer der helle Fallback, auch im Dunkel- und Kontrastmodus.
+     Als Aliase auf die Theme-Rollen folgen sie jedem Thema; die Themenblöcke unten ändern nur die --farbe-*-Werte. */
+  --flaeche: var(--farbe-flaeche);
+  --rahmen: var(--farbe-rahmen);
+  --fokus: var(--farbe-fokus, var(--farbe-akzent));
 }
 
 * { box-sizing: border-box; }
@@ -452,7 +458,11 @@ body:is(
 }
 
 
-html[data-theme="dunkel"] {
+/* Die Academy setzt data-academy-theme serverseitig am <html>. Beide Selektoren liefern dieselben Werte,
+   damit jede Seite (auch Lernzielkontrollen ohne anzeige-glossar.js) ohne Skript und ohne Aufblitzen dunkel bleibt.
+   design-tokens.css (spaeter geladen, gleiche Spezifitaet) behaelt fuer die dort gesetzten Rollen den Vorrang. */
+html[data-theme="dunkel"],
+:root[data-academy-theme="dunkel"] {
   --farbe-hintergrund: #111820; --farbe-flaeche: #1c2733; --farbe-text: #f2f5f8;
   --farbe-text-leise: #d2dce7; --farbe-akzent: #80b8ff; --farbe-akzent-dunkel: #b5d5ff;
   --farbe-rahmen: #8293a5; --farbe-ok: #81dfa1; --farbe-ok-flaeche: #203a2b;
@@ -463,7 +473,8 @@ html[data-theme="dunkel"] {
   --farbe-hinweis-flaeche: #22364d; --farbe-hover-flaeche: #2b3d52; --farbe-erklaerung-flaeche: #263544;
   --farbe-leiste: #3a4d61; --farbe-rueckzeile: #18222d; --farbe-kopf-von: #1f4f8f; --farbe-kopf-bis: #163a6b; --farbe-kopf-text: #ffffff;
 }
-html[data-theme="kontrast"] {
+html[data-theme="kontrast"],
+:root[data-academy-theme="kontrast"] {
   --farbe-hintergrund: #fff; --farbe-flaeche: #fff; --farbe-text: #000; --farbe-text-leise: #222;
   --farbe-akzent: #003a70; --farbe-akzent-dunkel: #00284d; --farbe-rahmen: #333;
   --farbe-ok: #075b21; --farbe-ok-flaeche: #e5f5e9; --farbe-fehler: #8a0000;

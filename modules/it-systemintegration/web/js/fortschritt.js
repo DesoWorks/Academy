@@ -500,5 +500,35 @@
     try { global.dispatchEvent(new Event("lernfortschritt-geaendert")); } catch (e) { /* nicht jeder Browser stellt Custom Events bereit */ }
   }
 
-  global.LERNFORTSCHRITT = { abgeschlossen: abgeschlossen, abschlusszeichen: abschlusszeichen, benachrichtigen: benachrichtigen };
+  /* Jede Speicherung oder Löschung eines bekannten Lernzustands meldet den Fortschritt sofort.
+     Bisher riefen nur einzelne Lektionen benachrichtigen() auf, und niemand hörte zu. Der Wächter sitzt
+     zentral am Speicher, damit alle Lektionen und Kontrollen ohne Einzelanpassung abgedeckt sind.
+     Schlüssel, IDs und gespeicherte Werte bleiben unverändert. */
+  var bekannteSchluessel = {};
+  Object.keys(SCHLUESSEL).forEach(function (id) { bekannteSchluessel[SCHLUESSEL[id]] = true; });
+  var meldungOffen = false;
+  function meldeSpaeter() {
+    if (meldungOffen) return;
+    meldungOffen = true;
+    global.setTimeout(function () { meldungOffen = false; benachrichtigen(); }, 0);
+  }
+  try {
+    var Speicher = global.Storage && global.Storage.prototype;
+    if (Speicher && !Speicher.__lernfortschrittWaechter) {
+      var setzen = Speicher.setItem, loeschen = Speicher.removeItem;
+      Speicher.setItem = function (key, value) {
+        var ergebnis = setzen.apply(this, arguments);
+        if (this === global.localStorage && bekannteSchluessel[key]) meldeSpaeter();
+        return ergebnis;
+      };
+      Speicher.removeItem = function (key) {
+        var ergebnis = loeschen.apply(this, arguments);
+        if (this === global.localStorage && bekannteSchluessel[key]) meldeSpaeter();
+        return ergebnis;
+      };
+      Object.defineProperty(Speicher, "__lernfortschrittWaechter", { value: true });
+    }
+  } catch (e) { /* Ohne Wächter bleiben die ausdrücklichen benachrichtigen()-Aufrufe der Lektionen. */ }
+
+  global.LERNFORTSCHRITT = { abgeschlossen: abgeschlossen, abschlusszeichen: abschlusszeichen, benachrichtigen: benachrichtigen, bekannteSchluessel: bekannteSchluessel };
 })(typeof window !== "undefined" ? window : globalThis);

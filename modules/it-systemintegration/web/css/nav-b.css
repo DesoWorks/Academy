@@ -653,3 +653,36 @@ body[data-page="start"] #bereich-inhalt {
     grid-template-columns: 1fr;
   }
 }
+
+/* Zurück nach oben (navigation.js). Nur Theme-Variablen, keine festen Farben; erscheint erst nach Scrollen. */
+.nach-oben {
+  position: fixed;
+  right: max(0.9rem, env(safe-area-inset-right));
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  border: 2px solid var(--farbe-akzent, #1d5fb4);
+  border-radius: 50%;
+  background: var(--farbe-flaeche, #ffffff);
+  color: var(--farbe-akzent, #1d5fb4);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.nach-oben[hidden] { display: none; }
+.nach-oben svg { width: 1.4rem; height: 1.4rem; }
+.nach-oben:hover { background: var(--farbe-akzent, #1d5fb4); color: var(--farbe-aktiv-tekst, #ffffff); }
+.nach-oben:focus-visible { outline: 3px solid var(--farbe-fokus, var(--farbe-akzent, #1d5fb4)); outline-offset: 3px; }
+/* Platzreserve unten, damit die Schaltfläche den letzten Inhalt nie verdeckt. */
+body.hat-nach-oben { padding-bottom: 4.2rem; }
+html.ruhige-ansicht .nach-oben { transition: none; }
+@media (forced-colors: active) { .nach-oben { border-color: ButtonText; color: ButtonText; background: ButtonFace; } }
+@media print { .nach-oben { display: none; } }
+
+/* Lernfeld aus der linken Navigation: geöffneter Block bleibt unterhalb der Kopfzeile sichtbar. */
+.overview-field { scroll-margin-top: 0.75rem; }

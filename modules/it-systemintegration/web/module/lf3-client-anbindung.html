@@ -59,7 +59,7 @@
     <div class="kopf-inhalt">
       <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
       <h1>Client-Anbindung: vom Anschluss bis zur Verbindung</h1>
-      <p class="kopf-dauer">Fiktiver Übungsfall · keine echte Netzwerkkonfiguration</p>
+      <p class="kopf-dauer">Mira-01 · Vom Laptop zum Switch</p>
     </div>
   </header>
   <nav class="schritte" aria-label="Lernschritte">
@@ -84,7 +84,7 @@
         <li>Geräte- und Verbindungskarten passend zuordnen.</li>
       </ul>
       <details class="fachwort-hinweis"><summary>Client</summary><p>Ein Endgerät oder Programm, das einen Dienst oder eine Verbindung im Netzwerk nutzt. In dieser Übung ist der Client der Laptop Mira-01.</p><a href="../glossar.html?von=lf3-client-anbindung.html">Wörter &amp; Begriffe ansehen</a></details>
-      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Mira-01, der Schulungsraum und das Lernnetz sind erfunden. Die Übung verlangt weder eine echte Installation noch eine Verbindung zu einem produktiven Netz.</aside>
+      <aside class="hinweis-box"><strong>Übungsfall:</strong> Mira-01 und das Lernnetz sind erfunden. Nutze die Angaben in den Lektionen. Du brauchst keine Zugangsdaten und änderst nichts an echten Geräten oder Netzen.</aside>
       <button class="knopf knopf-haupt" data-next="case">Weiter zum Auftrag</button>
     </section>
     <section id="case" class="abschnitt" hidden>
@@ -94,7 +94,7 @@
       <figure class="weg">
         <figcaption class="weg-kopf">
           <h3 id="weg-titel">Vom Client zum Lernnetz</h3>
-          <p>Vereinfachter, fiktiver Verbindungsweg</p>
+          <p>Folge dem Kabel vom Laptop zur Dose und weiter zum Switch.</p>
         </figcaption>
         <ol class="weg-kette" aria-labelledby="weg-titel">
           <li class="weg-glied">
@@ -130,7 +130,7 @@
           </li>
         </ol>
         <p class="weg-formel">Client → Anschluss → Vermittlung → Zielnetz</p>
-        <p class="weg-folge">Lesbare Folge: Mira-01, Netzwerkkabel, Netzwerkdose, Gebäudeverkabelung, Switch, fiktives Lernnetz.</p>
+        <p class="weg-folge">Lesbare Folge: Mira-01, Netzwerkkabel, Netzwerkdose, Gebäudeverkabelung, Switch, Lernnetz.</p>
         <p class="weg-hinweis">Schematische Darstellung · kein produktives Netzwerk</p>
       </figure>
       <div class="steps">
@@ -143,18 +143,19 @@
     </section>
     <section id="exercise" class="abschnitt" hidden>
       <h2>Übung: Karten richtig zuordnen</h2>
-      <p>Wähle pro Aufgabe eine Antwort. Alle Fälle beziehen sich nur auf die fiktive Skizze.</p>
+      <p>Wähle pro Aufgabe eine Antwort. Nutze dazu die Verbindungsskizze.</p>
       <div id="questions"></div>
       <button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
-      <div class="knopf-reihe"><button class="knopf" data-next="case">Zur Skizze</button><button class="knopf" id="reset">Antworten zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zur Skizze</button><button class="knopf" id="reset">Antworten zurücksetzen und neu mischen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
       <ul><li>Ein Client ist das Endgerät, das eine Verbindung nutzt.</li><li>Kabel, Netzwerkdose und Switch sind unterschiedliche Teile des dargestellten Verbindungswegs.</li><li>Eine Skizze hilft, Reihenfolge und Aufgabe der Bausteine zu erkennen.</li></ul>
-      <p><a href="lf3-dhcp.html">Weiter mit Mira-01: Wie bekommt der Laptop automatisch eine Adresse?</a></p>
+      <p>Wie bekommt Mira-01 automatisch eine Adresse?</p>
+      <p><a class="knopf knopf-haupt" href="lf3-dhcp.html">Weiter: DHCP</a></p>
       <p id="done" aria-live="polite"></p>
-      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf" data-next="exercise">Zurück zur Übung</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
     </section>
   </main>

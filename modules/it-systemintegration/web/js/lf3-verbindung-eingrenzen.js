@@ -12,18 +12,18 @@
     ]},
     { id: "q2", prompt: "Warum sind Namensauflösung und IP-Erreichbarkeit verschiedene Beobachtungen?", correct: "getrennt", options: [
       { id: "gleich", label: "Ein erfolgreicher Ping bestätigt auch die Namensauflösung und den Webdienst.", feedback: "Der Ping an die IP-Adresse umgeht die Namensauflösung. Seine ICMP-Nachricht spricht auch keinen TCP-Port an. Für den Webdienst brauchst du einen eigenen Nachweis, etwa den geladenen Raumplan." },
-      { id: "kabel", label: "Nur die DNS-Anfrage braucht das Netzwerkkabel. Der Ping bleibt auf dem Laptop.", feedback: "Vergleiche die Adressen: Mira-01 hat die .25 und das Ziel die .40. In unserem Lernnetz geht auch der Ping über das Kabel zum Switch." },
+      { id: "kabel", label: "Ohne DNS-Antwort kann auch ein Ping an die bekannte IP-Adresse nicht starten.", feedback: "Der Ping hat mit 192.168.10.40 schon ein Ziel. Nur wenn du stattdessen den Namen angibst, muss Mira-01 zuerst die Adresse ermitteln." },
       { id: "getrennt", label: "DNS liefert die Adresse zum Namen. Der Ping prüft, ob von der angegebenen Adresse eine Echo-Antwort kommt.", feedback: "Richtig. Die DNS-Anfrage geht hier an 192.168.10.2. Das Ziel des Pings ist dagegen 192.168.10.40." }
     ]},
     { id: "q3", prompt: "Welche Beobachtung ist in dieser Übung als Nächstes sinnvoll?", correct: "tabelle", options: [
       { id: "tabelle", label: "Nachsehen, welchen Antwortwert die Übungstabelle dem Namen zuordnet.", feedback: "Richtig. Vergleiche die erwartete Adresse mit dem Ping-Ziel. Die Tabelle zeigt aber nicht, ob die DNS-Antwort heute beim Laptop ankommt." },
       { id: "kabel", label: "Sofort das Netzwerkkabel tauschen, weil die DNS-Antwort fehlt.", feedback: "Die Echo-Antwort ist über dieses Kabel angekommen. Vergleiche zuerst das Ping-Ziel mit dem Eintrag für das Wiki, ohne etwas zu ändern." },
-      { id: "firewall", label: "Annehmen, dass die Firewall schuld ist, und den Fall damit abschließen.", feedback: "Nein. Das ist eine pauschale Vermutung ohne Beobachtung. Erst die vorhandenen Angaben prüfen, dann weiter eingrenzen." }
+      { id: "firewall", label: "Den Ping an 192.168.10.40 wiederholen, um die DNS-Antwort zu prüfen.", feedback: "Auch der zweite Ping an die IP-Adresse kommt ohne den Namen aus. Eine DNS-Antwort lässt sich damit nicht prüfen." }
     ]},
-    { id: "q4", prompt: "Was gehört nicht zu dieser Übung?", correct: "echt", options: [
-      { id: "ordnen", label: "Eine vorgegebene Beobachtungsliste lesen und in eine Reihenfolge bringen.", feedback: "Doch, das gehört dazu. Genau das übst du hier: Beobachtungen lesen und ordnen." },
-      { id: "echt", label: "Befehle an echte Geräte senden oder pauschal die Firewall beschuldigen.", feedback: "Richtig. Die Übung bleibt bei fiktiven Beobachtungen. Befehle an echte Geräte und pauschale Schuldzuweisungen gehören nicht dazu." },
-      { id: "trennen", label: "Name und Adresse als getrennte Beobachtungen auseinanderhalten.", feedback: "Doch, das gehört dazu. Name und Adresse zu trennen ist der Kern dieser Lektion." }
+    { id: "q4", prompt: "Welche Aussage ist durch die bisherigen Beobachtungen für das Supportprotokoll belegt?", correct: "echt", options: [
+      { id: "ordnen", label: "Der DNS-Server ist ausgefallen.", feedback: "Mira-01 hat keine Antwort erhalten. Ob der Server ausgefallen ist oder die Nachricht unterwegs verloren ging, ist noch offen." },
+      { id: "echt", label: "Die IP-Adresse antwortet auf Ping. Die Ursache der fehlenden DNS-Antwort ist offen.", feedback: "Richtig. Du hältst beide Ergebnisse fest, ohne aus der fehlenden Antwort eine Ursache abzuleiten." },
+      { id: "trennen", label: "Der Wiki-Webdienst funktioniert, weil der Ping erfolgreich ist.", feedback: "Eine ICMP-Antwort zeigt nicht, ob der Webdienst den Raumplan liefert. Dafür fehlt noch der erfolgreiche Seitenaufruf." }
     ]}
   ];
   function evaluate(answers) {
@@ -50,18 +50,37 @@
   function go(id) {
     STEPS.forEach(function (x) { $(x).hidden = x !== id; });
     d.querySelectorAll("[data-step]").forEach(function (b) { if (b.dataset.step === id) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    if (id === "exercise") save();
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst die Beobachtungen erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
   function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  // Nur die Anzeige mischen. Die Bewertung und alte Lernstände verwenden weiterhin die Options-IDs.
+  function displayOptions(q) {
+    var ids = q.options.map(function (o) { return o.id; });
+    var order = s.orders[q.id];
+    if (!Array.isArray(order) || order.length !== ids.length || !ids.every(function (id) { return order.includes(id); })) {
+      order = ids.slice();
+      if (!s.checked && !s.finish && !Object.keys(s.answers).length) {
+        for (var i = order.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+        }
+      }
+      s.orders[q.id] = order;
+    }
+    return order.map(function (id) { return q.options.find(function (o) { return o.id === id; }); });
+  }
   function build() {
+    if (!s.orders || typeof s.orders !== "object" || Array.isArray(s.orders)) s.orders = {};
+    $("questions").textContent = "";
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");
       field.className = "question"; legend.textContent = (index + 1) + ". " + q.prompt; field.appendChild(legend); group.className = "opts";
-      q.options.forEach(function (o) {
+      displayOptions(q).forEach(function (o) {
         var label = d.createElement("label"), input = d.createElement("input"), span = d.createElement("span");
         input.type = "radio"; input.name = q.id; input.value = o.id; span.textContent = o.label; label.className = "opt"; label.append(input, span);
-        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; hide(); save(); update(); }); group.appendChild(label);
+        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; feedback.hidden = true; hide(); save(); update(); }); group.appendChild(label);
       });
       field.appendChild(group); feedback.id = "fb-" + q.id; feedback.hidden = true; feedback.setAttribute("aria-live", "polite"); field.appendChild(feedback); $("questions").appendChild(field);
     });
@@ -82,8 +101,8 @@
     s.checked = true; render(); save(); update();
   }
   function reset() {
-    s = { answers: {}, checked: false, finish: false }; d.querySelectorAll('#questions input[type="radio"]').forEach(function (input) { input.checked = false; }); hide();
-    Q.forEach(function (q) { $("fb-" + q.id).hidden = true; $("fb-" + q.id).textContent = ""; }); $("done").textContent = ""; save(); update();
+    s = { answers: {}, checked: false, finish: false };
+    build(); hide(); $("done").textContent = ""; save(); update();
   }
   d.querySelectorAll("[data-step]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.step); }); });
   d.querySelectorAll("[data-next]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.next); }); });

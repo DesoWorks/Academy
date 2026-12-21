@@ -8,20 +8,20 @@
     { id: "q1", prompt: "Wozu dient DNS in diesem Übungsfall?", correct: "zuordnen", options: [
       { id: "adresse", label: "Es vergibt dem Client automatisch seine IPv4-Adresse.", feedback: "Nein. Die automatische Vergabe von Angaben ist die Aufgabe von DHCP, nicht von DNS." },
       { id: "zuordnen", label: "Es ordnet einem Namen einen Antwortwert zu.", feedback: "Richtig. In der Übungstabelle gehört zu einem Namen ein Antwortwert, hier eine IPv4-Adresse." },
-      { id: "kabel", label: "Es ersetzt das Netzwerkkabel zwischen Laptop und Dose.", feedback: "Nein. DNS ist ein Namensdienst, kein Kabel und keine physische Verbindung." }
+      { id: "kabel", label: "Es ermittelt die MAC-Adresse zur lokalen IPv4-Adresse.", feedback: "Das ist die Aufgabe von ARP. DNS beantwortet hier die Frage nach der IPv4-Adresse zu einem Namen." }
     ]},
     { id: "q2", prompt: "Welchen Antwortwert nennt die Übungstabelle für wiki.lernnetz.test?", correct: "wert", options: [
       { id: "dns", label: "192.168.10.2", feedback: "Nein. 192.168.10.2 ist der DNS-Server, den die DHCP-Simulation nennt, nicht der Antwortwert für den Namen." },
       { id: "gateway", label: "192.168.10.1", feedback: "Nein. 192.168.10.1 ist das Gateway aus der Client-Anzeige, nicht der Antwortwert für den Namen." },
-      { id: "wert", label: "192.168.10.40", feedback: "Richtig. In der Übungstabelle steht für wiki.lernnetz.test der fiktive Antwortwert 192.168.10.40." }
+      { id: "wert", label: "192.168.10.40", feedback: "Richtig. Diese Adresse gehört laut Tabelle zum Wiki, nicht zum DNS-Server." }
     ]},
-    { id: "q3", prompt: "Wer wird in der Simulation nach dem Namen gefragt?", correct: "dnsserver", options: [
-      { id: "dnsserver", label: "Der DNS-Server 192.168.10.2.", feedback: "Richtig. Mira-01 fragt in der Simulation den DNS-Server, den die DHCP-Simulation als Angabe geliefert hat." },
+    { id: "q3", prompt: "Wen fragt Mira-01 nach der IPv4-Adresse zu wiki.lernnetz.test?", correct: "dnsserver", options: [
+      { id: "dnsserver", label: "Der DNS-Server 192.168.10.2.", feedback: "Richtig. Die Adresse dieses DNS-Servers hat Mira-01 bereits per DHCP erhalten." },
       { id: "gateway", label: "Das Gateway 192.168.10.1.", feedback: "Nein. Das Gateway ist der Übergang in andere Netze. Die Namensfrage geht in der Simulation an den DNS-Server." },
       { id: "mira", label: "Der Laptop Mira-01 mit 192.168.10.25.", feedback: "Nein. Mira-01 stellt die Frage, er beantwortet sie nicht. Die Antwort kommt in der Simulation vom DNS-Server." }
     ]},
     { id: "q4", prompt: "Was zeigt die Übungstabelle nicht?", correct: "erreichbar", options: [
-      { id: "name", label: "Dass der Name wiki.lernnetz.test einen Antwortwert hat.", feedback: "Doch, genau das zeigt die Tabelle: Zum Namen gehört der fiktive Antwortwert 192.168.10.40." },
+      { id: "name", label: "Dass der Name wiki.lernnetz.test einen Antwortwert hat.", feedback: "Die Tabelle ordnet dem Namen die IPv4-Adresse 192.168.10.40 zu. Diese Aussage lässt sich also ablesen." },
       { id: "erreichbar", label: "Dass die Adresse 192.168.10.40 gerade antwortet.", feedback: "Richtig. Eine Zuordnung von Name zu Adresse beweist keine Erreichbarkeit. Ob etwas antwortet, ist eine eigene Beobachtung." },
       { id: "getrennt", label: "Dass Name und Adresse zwei verschiedene Angaben sind.", feedback: "Doch. Der Name wiki.lernnetz.test und die Adresse 192.168.10.40 stehen in der Tabelle als getrennte Angaben." }
     ]}
@@ -50,18 +50,37 @@
   function go(id) {
     STEPS.forEach(function (x) { $(x).hidden = x !== id; });
     d.querySelectorAll("[data-step]").forEach(function (b) { if (b.dataset.step === id) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    if (id === "exercise") save();
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst die Tabelle erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
   function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  // Nur die Anzeige mischen. Die Bewertung und alte Lernstände verwenden weiterhin die Options-IDs.
+  function displayOptions(q) {
+    var ids = q.options.map(function (o) { return o.id; });
+    var order = s.orders[q.id];
+    if (!Array.isArray(order) || order.length !== ids.length || !ids.every(function (id) { return order.includes(id); })) {
+      order = ids.slice();
+      if (!s.checked && !s.finish && !Object.keys(s.answers).length) {
+        for (var i = order.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+        }
+      }
+      s.orders[q.id] = order;
+    }
+    return order.map(function (id) { return q.options.find(function (o) { return o.id === id; }); });
+  }
   function build() {
+    if (!s.orders || typeof s.orders !== "object" || Array.isArray(s.orders)) s.orders = {};
+    $("questions").textContent = "";
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");
       field.className = "question"; legend.textContent = (index + 1) + ". " + q.prompt; field.appendChild(legend); group.className = "opts";
-      q.options.forEach(function (o) {
+      displayOptions(q).forEach(function (o) {
         var label = d.createElement("label"), input = d.createElement("input"), span = d.createElement("span");
         input.type = "radio"; input.name = q.id; input.value = o.id; span.textContent = o.label; label.className = "opt"; label.append(input, span);
-        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; hide(); save(); update(); }); group.appendChild(label);
+        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; feedback.hidden = true; hide(); save(); update(); }); group.appendChild(label);
       });
       field.appendChild(group); feedback.id = "fb-" + q.id; feedback.hidden = true; feedback.setAttribute("aria-live", "polite"); field.appendChild(feedback); $("questions").appendChild(field);
     });
@@ -82,8 +101,8 @@
     s.checked = true; render(); save(); update();
   }
   function reset() {
-    s = { answers: {}, checked: false, finish: false }; d.querySelectorAll('#questions input[type="radio"]').forEach(function (input) { input.checked = false; }); hide();
-    Q.forEach(function (q) { $("fb-" + q.id).hidden = true; $("fb-" + q.id).textContent = ""; }); $("done").textContent = ""; save(); update();
+    s = { answers: {}, checked: false, finish: false };
+    build(); hide(); $("done").textContent = ""; save(); update();
   }
   d.querySelectorAll("[data-step]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.step); }); });
   d.querySelectorAll("[data-next]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.next); }); });

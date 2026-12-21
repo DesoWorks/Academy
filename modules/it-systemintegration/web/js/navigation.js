@@ -268,15 +268,98 @@
       });
     }
     if (page === "lernfelder") {
-      window.addEventListener("hashchange", function () {
+      /* Auswahl in der linken Navigation: Lernfeld sofort öffnen, dorthin scrollen, Eintrag markieren.
+         Die Übersicht (startseite.js) baut ihre Blöcke als details#feld-<id>; hier wird nur geöffnet. */
+      var ruhig = function () {
+        return document.documentElement.classList.contains("ruhige-ansicht") ||
+          !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      };
+      var feldId = function (hashWert) {
+        return (hashWert || "").indexOf("#feld-") === 0 ? hashWert.slice(6) : "";
+      };
+      var oeffneFeld = function (id) {
+        var feld = id ? document.getElementById("feld-" + id) : null;
+        if (!feld || feld.tagName !== "DETAILS") return false;
+        var jahr = feld.closest ? feld.closest("details.overview-year") : null;
+        if (jahr) jahr.open = true;
+        feld.open = true;
+        feld.scrollIntoView({ block: "start", behavior: ruhig() ? "auto" : "smooth" });
+        return true;
+      };
+      var lernfeldNeu = function () {
         var alt = document.querySelector(".kontext-nav");
         if (alt) alt.remove();
         body.classList.remove("hat-kontext");
         var neu = lernfeldLeiste();
         if (neu) leiste.insertAdjacentElement("afterend", neu);
+      };
+      window.addEventListener("hashchange", function () {
+        lernfeldNeu();
+        oeffneFeld(feldId(location.hash));
       });
+      document.addEventListener("click", function (event) {
+        var link = event.target && event.target.closest ? event.target.closest(".kontext-nav a[href^='#feld-']") : null;
+        if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        var id = feldId(link.getAttribute("href"));
+        if (!id) return;
+        event.preventDefault();
+        if (location.hash !== "#feld-" + id) { try { history.pushState(null, "", "#feld-" + id); } catch (e) { location.hash = "feld-" + id; return; } }
+        lernfeldNeu();
+        oeffneFeld(id);
+        var neuerLink = document.querySelector('.kontext-nav a[href="#feld-' + id.replace(/"/g, "") + '"]');
+        if (neuerLink && neuerLink.focus) neuerLink.focus({ preventScroll: true });
+      });
+      /* Direktaufruf mit #feld-…: erst nach dem Aufbau der Übersicht öffnen. */
+      var beimStart = function () { oeffneFeld(feldId(location.hash)); };
+      if (document.readyState === "complete") beimStart(); else window.addEventListener("load", beimStart);
     }
+
+    /* Erledigt-Haken sofort aktualisieren, sobald ein Lernzustand gespeichert oder zurückgesetzt wird.
+       Das Ereignis sendet fortschritt.js zentral; die Marken werden hier ohne Neuladen nachgeführt. */
+    var stand = function () {
+      if (!window.LERNFORTSCHRITT) return;
+      document.querySelectorAll("a[data-progress-id]").forEach(function (a) {
+        var id = a.getAttribute("data-progress-id");
+        var marke = a.querySelector(".abschlusszeichen");
+        var fertigJetzt = fertig(id);
+        if (fertigJetzt && !marke) (a.querySelector(".modul-titelzeile") || a).appendChild(window.LERNFORTSCHRITT.abschlusszeichen());
+        else if (!fertigJetzt && marke) marke.remove();
+      });
+    };
+    window.addEventListener("lernfortschritt-geaendert", stand);
+    window.addEventListener("pageshow", function (event) { if (event.persisted) stand(); });
   }
+
+  /* Zurück nach oben: eine zentrale Schaltfläche für alle Seiten dieses Moduls.
+     Erst nach spürbarem Scrollen sichtbar, am Rand, mit Platzreserve unten gegen Überdeckung. */
+  (function nachOben() {
+    var knopf = el("button", "nach-oben");
+    knopf.type = "button";
+    knopf.id = "nach-oben";
+    knopf.hidden = true;
+    knopf.title = "Nach oben";
+    knopf.setAttribute("aria-label", "Zurück zum Seitenanfang");
+    knopf.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11.5l6-6 6 6"/></svg>';
+    body.appendChild(knopf);
+    body.classList.add("hat-nach-oben");
+    var an = false;
+    function pruefen() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var soll = y > Math.max(500, window.innerHeight * 0.8);
+      if (soll !== an) { an = soll; knopf.hidden = !soll; }
+    }
+    window.addEventListener("scroll", pruefen, { passive: true });
+    window.addEventListener("resize", pruefen);
+    knopf.addEventListener("click", function () {
+      var ruhigScroll = document.documentElement.classList.contains("ruhige-ansicht") ||
+        !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      window.scrollTo({ top: 0, behavior: ruhigScroll ? "auto" : "smooth" });
+      /* Fokus auf den Inhalt, weil der Knopf gleich verschwindet. */
+      var haupt = document.getElementById("hauptinhalt");
+      if (haupt && haupt.focus) haupt.focus({ preventScroll: true });
+    });
+    pruefen();
+  })();
 
   /* Darstellungsmodus der Academy (Design Harmony 2B).
      Nur in der Academy (data-academy-theme am <html>) wird der validierte Root-Wert an interne

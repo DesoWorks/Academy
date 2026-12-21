@@ -119,6 +119,7 @@
       var d = JSON.parse(roh);
       return {
         antworten: d.antworten && typeof d.antworten === "object" ? d.antworten : {},
+        reihenfolge: d.reihenfolge && typeof d.reihenfolge === "object" && !Array.isArray(d.reihenfolge) ? d.reihenfolge : {},
         eigeneGueltig: !!d.eigeneGueltig,
         abschlussGesehen: !!d.abschlussGesehen
       };
@@ -144,6 +145,7 @@
     document.querySelectorAll(".schritt-knopf").forEach(function (k) {
       if (k.dataset.ziel === ziel) k.setAttribute("aria-current", "true"); else k.removeAttribute("aria-current");
     });
+    if (ziel === "uebung") speichern();
     if (ziel === "abschluss") { zustand.abschlussGesehen = true; speichern(); aktualisiereAbschluss(); }
     aktualisiereFortschritt();
     var haupt = el("hauptinhalt");
@@ -167,14 +169,31 @@
     });
   }
 
-  function baueFragen() {
+  // Die gespeicherten Indizes beziehen sich immer auf die ursprüngliche Antwortliste.
+  function anzeigeIndizes(frage, neu) {
+    var indizes = frage.antworten.map(function (_, i) { return i; });
+    var alt = zustand.reihenfolge[frage.id];
+    if (Array.isArray(alt) && alt.length === indizes.length && indizes.every(function (i) { return alt.includes(i); })) return alt;
+    if (neu || (!Object.keys(zustand.antworten).length && !zustand.abschlussGesehen && !zustand.eigeneGueltig)) {
+      for (var i = indizes.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = indizes[i]; indizes[i] = indizes[j]; indizes[j] = tmp;
+      }
+    }
+    zustand.reihenfolge[frage.id] = indizes;
+    return indizes;
+  }
+
+  function baueFragen(neu) {
+    zustand.reihenfolge = zustand.reihenfolge || {};
     var liste = el("netz-fragen");
     liste.textContent = "";
     FRAGEN.forEach(function (frage, index) {
       var feld = erzeuge("fieldset", { class: "quiz-frage" });
       feld.appendChild(erzeuge("legend", null, (index + 1) + ". " + frage.frage));
       var optionen = erzeuge("div", { class: "quiz-optionen" });
-      frage.antworten.forEach(function (antwort, ai) {
+      anzeigeIndizes(frage, neu).forEach(function (ai) {
+        var antwort = frage.antworten[ai];
         var label = erzeuge("label", { class: "quiz-option" });
         var input = erzeuge("input", { type: "radio", name: "netz-" + frage.id, value: String(ai) });
         input.addEventListener("change", function () { waehleAntwort(frage, ai, feld); });
@@ -189,8 +208,7 @@
 
       var gespeichert = zustand.antworten[frage.id];
       if (gespeichert != null) {
-        var inputs = feld.querySelectorAll("input");
-        if (inputs[gespeichert]) inputs[gespeichert].checked = true;
+        feld.querySelectorAll("input").forEach(function (input) { input.checked = input.value === String(gespeichert); });
         zeigeAntwort(frage, gespeichert, feld);
       }
     });
@@ -210,8 +228,9 @@
     var labels = feld.querySelectorAll(".quiz-option");
     labels.forEach(function (l) { l.classList.remove("richtig", "falsch"); });
     var antwort = frage.antworten[index];
-    if (!labels[index] || !antwort) return;
-    labels[index].classList.add(antwort.richtig ? "richtig" : "falsch");
+    var label = Array.from(labels).find(function (l) { return l.querySelector("input").value === String(index); });
+    if (!label || !antwort) return;
+    label.classList.add(antwort.richtig ? "richtig" : "falsch");
     var erkl = feld.querySelector(".quiz-erklaerung");
     erkl.textContent = antwort.richtig
       ? antwort.erklaerung
@@ -297,8 +316,9 @@
   function setzeUebungZurueck() {
     zustand.antworten = {};
     zustand.eigeneGueltig = false;
+    zustand.reihenfolge = {};
+    baueFragen(true);
     speichern();
-    baueFragen();
     el("eigene-eingabe").value = "";
     el("eigene-ergebnis").textContent = "";
     el("eigene-ergebnis").className = "rueckmeldung";

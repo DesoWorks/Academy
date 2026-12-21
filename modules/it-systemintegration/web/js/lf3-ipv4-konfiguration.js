@@ -7,23 +7,23 @@
   var Q = [
     { id: "q1", prompt: "Welche Angabe ist in der Client-Anzeige von Mira-01 die IPv4-Adresse?", correct: "adresse", options: [
       { id: "maske", label: "255.255.255.0", feedback: "Das ist die Netzmaske. Sie sagt, welcher Teil der Adresse zum Netz gehört, und ist nicht die Adresse des Clients." },
-      { id: "adresse", label: "192.168.10.25", feedback: "Richtig. Das ist die IPv4-Adresse des Clients Mira-01 in diesem fiktiven Beispiel." },
+      { id: "adresse", label: "192.168.10.25", feedback: "Richtig. Das ist die IPv4-Adresse, die Mira-01 per DHCP erhalten hat." },
       { id: "gateway", label: "192.168.10.1", feedback: "Das ist die Gateway-Angabe, also der Übergang in andere Netze, nicht die Adresse des Clients selbst." }
     ] },
     { id: "q2", prompt: "Was sagt die Angabe „/24“ hinter der Adresse aus?", correct: "praefix", options: [
       { id: "geraete", label: "Im Netz gibt es genau 24 Geräte, die gleichzeitig Verbindungen aufbauen dürfen.", feedback: "Nein. Die Zahl nach dem Schrägstrich zählt Bits, keine Geräte." },
-      { id: "oktett", label: "Die Adresse hat 24 Oktette, von denen die ersten drei zum Netz gehören.", feedback: "Nein. Eine IPv4-Adresse hat vier Oktette. Die 24 zählt Bits des Netzanteils." },
+      { id: "oktett", label: "Die letzten 24 Bit sind der Geräteanteil.", feedback: "Die Präfixlänge zählt von links. Von den 32 Bit bleiben hier 8 für den Geräteanteil übrig." },
       { id: "praefix", label: "Die ersten 24 Bit sind der Netzanteil (255.255.255.0).", feedback: "Richtig. /24 ist die Präfixlänge und bedeutet dasselbe wie die Netzmaske 255.255.255.0." }
     ] },
-    { id: "q3", prompt: "Welche Angabe ist in der Anzeige das Gateway?", correct: "gateway", options: [
-      { id: "gateway", label: "192.168.10.1 – die Adresse, über die Verbindungen in andere Netze laufen.", feedback: "Richtig. In dieser Anzeige ist 192.168.10.1 als Gateway angegeben. Hier wird sie nur gelesen, nicht eingerichtet." },
-      { id: "adresse", label: "192.168.10.25", feedback: "Das ist die Adresse von Mira-01 selbst, nicht die Gateway-Angabe." },
-      { id: "praefix", label: "/24", feedback: "Das ist die Präfixlänge. Sie beschreibt die Größe des Netzanteils, nicht das Gateway." }
+    { id: "q3", prompt: "Mira-01 sendet an 192.168.11.40. Der ARP-Speicher ist leer. Für welche IPv4-Adresse fragt der Laptop nach der MAC-Adresse?", correct: "gateway", options: [
+      { id: "gateway", label: "192.168.10.1", feedback: "Richtig. Das Ziel liegt außerhalb von 192.168.10.0/24. Der erste Rahmen geht an das Gateway, das IP-Ziel bleibt 192.168.11.40." },
+      { id: "adresse", label: "192.168.10.25", feedback: "Das ist Mira-01 selbst. Gesucht ist die MAC-Adresse des nächsten Empfängers, nicht die des Absenders." },
+      { id: "praefix", label: "192.168.11.40", feedback: "Das ist das IP-Ziel im Nachbarnetz. Ein ARP-Rundruf bleibt im lokalen Netz und erreicht dieses Gerät nicht." }
     ] },
     { id: "q4", prompt: "Die Testnetz-Karte nennt das Netz 192.168.10.0/24. Wie passt die Anzeige von Mira-01 dazu?", correct: "passt", options: [
       { id: "praefix", label: "Gar nicht, weil die Adresse mit .25 endet und das Netz mit .0.", feedback: "Nein. Die letzte Zahl gehört zum Geräteanteil und darf sich vom Netz 192.168.10.0 unterscheiden." },
       { id: "netz", label: "Nur die Maske stimmt, die Adresse liegt aber im Nachbarnetz 192.168.11.0/24.", feedback: "Nein. Die ersten drei Oktette 192.168.10 stimmen überein, die Adresse liegt im Netz der Karte." },
-      { id: "passt", label: "Sie passt: gleiche ersten drei Oktette, gleicher Präfix /24.", feedback: "Richtig. 192.168.10.25/24 liegt im Netz 192.168.10.0/24 der Testnetz-Karte." }
+      { id: "passt", label: "Sie passt: Bei /24 stimmen die ersten drei Oktette überein.", feedback: "Richtig. 192.168.10.25/24 liegt im Netz 192.168.10.0/24 der Testnetz-Karte." }
     ] }
   ];
   function evaluate(a) {
@@ -52,18 +52,37 @@
   function go(id) {
     STEPS.forEach(function (x) { $(x).hidden = x !== id; });
     d.querySelectorAll("[data-step]").forEach(function (b) { if (b.dataset.step === id) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    if (id === "exercise") save();
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst die Anzeige erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
   function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  // Nur die Anzeige mischen. Die Bewertung und alte Lernstände verwenden weiterhin die Options-IDs.
+  function displayOptions(q) {
+    var ids = q.options.map(function (o) { return o.id; });
+    var order = s.orders[q.id];
+    if (!Array.isArray(order) || order.length !== ids.length || !ids.every(function (id) { return order.includes(id); })) {
+      order = ids.slice();
+      if (!s.checked && !s.finish && !Object.keys(s.answers).length) {
+        for (var i = order.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+        }
+      }
+      s.orders[q.id] = order;
+    }
+    return order.map(function (id) { return q.options.find(function (o) { return o.id === id; }); });
+  }
   function build() {
+    if (!s.orders || typeof s.orders !== "object" || Array.isArray(s.orders)) s.orders = {};
+    $("questions").textContent = "";
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");
       field.className = "question"; legend.textContent = (index + 1) + ". " + q.prompt; field.appendChild(legend); group.className = "opts";
-      q.options.forEach(function (o) {
+      displayOptions(q).forEach(function (o) {
         var label = d.createElement("label"), input = d.createElement("input"), span = d.createElement("span");
         input.type = "radio"; input.name = q.id; input.value = o.id; span.textContent = o.label; label.className = "opt"; label.append(input, span);
-        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; hide(); save(); update(); }); group.appendChild(label);
+        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; feedback.hidden = true; hide(); save(); update(); }); group.appendChild(label);
       });
       field.appendChild(group); feedback.id = "fb-" + q.id; feedback.hidden = true; feedback.setAttribute("aria-live", "polite"); field.appendChild(feedback); $("questions").appendChild(field);
     });
@@ -84,8 +103,8 @@
     s.checked = true; render(); save(); update();
   }
   function reset() {
-    s = { answers: {}, checked: false, finish: false }; d.querySelectorAll('#questions input[type="radio"]').forEach(function (input) { input.checked = false; }); hide();
-    Q.forEach(function (q) { $("fb-" + q.id).hidden = true; $("fb-" + q.id).textContent = ""; }); $("done").textContent = ""; save(); update();
+    s = { answers: {}, checked: false, finish: false };
+    build(); hide(); $("done").textContent = ""; save(); update();
   }
   d.querySelectorAll("[data-step]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.step); }); });
   d.querySelectorAll("[data-next]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.next); }); });

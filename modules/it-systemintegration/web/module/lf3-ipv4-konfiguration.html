@@ -30,7 +30,7 @@
     <div class="kopf-inhalt">
       <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
       <h1>IPv4-Konfiguration eines Clients lesen</h1>
-      <p class="kopf-dauer">Fiktiver Übungsfall · keine echte Netzwerkkonfiguration</p>
+      <p class="kopf-dauer">Mira-01 · Direkter Weg oder Gateway?</p>
     </div>
   </header>
   <nav class="schritte" aria-label="Lernschritte">
@@ -54,14 +54,14 @@
       </ul>
       <p>Mira-01 hat seine Einstellungen per <a href="lf3-dhcp.html">DHCP</a> bekommen. Der Laptop vergleicht den Netzanteil seiner <a href="netzwerkgrundlagen.html">IPv4-Adresse</a> mit dem des Ziels. Wie viele Bit zählen, legt die <a href="netzmaske.html">Netzmaske</a> fest.</p>
       <details class="fachwort-hinweis"><summary>Gateway</summary><p>Ein Router leitet IP-Pakete zwischen Netzen weiter. Das Standardgateway ist der Router, an den Mira-01 ein Paket schickt, wenn es keinen genaueren Weg zum Ziel kennt.</p><a href="../glossar.html?von=lf3-ipv4-konfiguration.html">Wörter &amp; Begriffe ansehen</a></details>
-      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Mira-01, das Lernnetz und alle Adressen sind erfunden. Die Übung verlangt keine Änderung an einem echten Gerät oder Netz.</aside>
+
       <button class="knopf knopf-haupt" data-next="case">Weiter zum Auftrag</button>
     </section>
     <section id="case" class="abschnitt" hidden>
       <h2>Der Übungsauftrag: Anzeige von Mira-01</h2>
-      <p>Für den fiktiven Übungs-Laptop <strong>Mira-01</strong> liegt eine Anzeige vor. Du liest sie und vergleichst sie mit der Testnetz-Karte des Lernnetzes.</p>
+      <p>Vergleiche die Einstellungen von Mira-01 mit der Testnetz-Karte.</p>
       <h3>Client-Anzeige (vorgegeben)</h3>
-      <div class="karte" role="img" aria-label="Client-Anzeige von Mira-01: IPv4-Adresse 192.168.10.25, Präfix 24, Netzmaske 255.255.255.0, Gateway 192.168.10.1">Mira-01 (fiktiv)
+      <div class="karte" role="img" aria-label="Client-Anzeige von Mira-01: IPv4-Adresse 192.168.10.25, Präfix 24, Netzmaske 255.255.255.0, Gateway 192.168.10.1">Mira-01
 IPv4-Adresse: 192.168.10.25
 Präfix:       /24
 Netzmaske:    255.255.255.0
@@ -91,18 +91,19 @@ Gateway:  192.168.10.1</div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
       <h2>Übung: Anzeige lesen und vergleichen</h2>
-      <p>Wähle pro Aufgabe eine Antwort. Alle Fälle beziehen sich nur auf die fiktive Anzeige und die Testnetz-Karte.</p>
+      <p>Wähle pro Aufgabe eine Antwort. Nutze die Anzeige und die Testnetz-Karte.</p>
       <div id="questions"></div>
       <button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
-      <div class="knopf-reihe"><button class="knopf" data-next="case">Zur Anzeige</button><button class="knopf" id="reset">Antworten zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zur Anzeige</button><button class="knopf" id="reset">Antworten zurücksetzen und neu mischen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
       <ul><li>Eine Client-Anzeige enthält Adresse, Präfix bzw. Netzmaske und Gateway als getrennte Angaben.</li><li>/24 und 255.255.255.0 beschreiben denselben Netzanteil.</li><li>Ein Vergleich mit der Netz-Karte prüft, ob die Adresse im angegebenen Netz liegt.</li></ul>
-      <p><a href="lf3-dns.html">Weiter mit Mira-01: Welche Adresse hat das Wiki?</a></p>
+      <p>Welche Adresse hat das Wiki?</p>
+      <p><a class="knopf knopf-haupt" href="lf3-dns.html">Weiter: DNS</a></p>
       <p id="done" aria-live="polite"></p>
-      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf" data-next="exercise">Zurück zur Übung</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
     </section>
   </main>

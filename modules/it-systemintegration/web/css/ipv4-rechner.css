@@ -161,3 +161,29 @@ dd.lab-wichtig { padding:.1rem .4rem; border:3px solid var(--farbe-akzent); bord
 .sub-werte { grid-template-columns:minmax(0, .45fr) minmax(0, 1fr); gap:.3rem .6rem; }
 .sub-weg { margin:.6rem 0 0; font-size:.9rem; }
 @media (max-width:480px) { .sub-werte { grid-template-columns:1fr; gap:.05rem; } .sub-werte dd { margin-bottom:.5rem; } .sub-bit { font-size:1.25rem; } }
+
+/* UX-Feinschliff Netzwerkwerkzeuge.
+   Ursache der Wortbrüche ("Gesamtadresse n", "Broadcastad resse"): overflow-wrap:anywhere wurde an die Beschriftungen vererbt
+   und die Beschriftungsspalte war mit minmax(0, .4fr) schmaler als das längste Wort. Beschriftungen brechen jetzt nur
+   zwischen Wörtern; die Spalte ist mindestens so breit wie das längste Wort. Lange Werte (z. B. Erklärtexte) dürfen weiter umbrechen. */
+.ip-results, .lab-nah, .sub-werte, .sub-vergleich-liste { grid-template-columns:fit-content(13rem) minmax(0, 1fr); }
+.ip-results dt, .lab-nah dt, .sub-werte dt, .sub-karte dt, #sub-vergleich dt { overflow-wrap:normal; word-break:normal; hyphens:manual; }
+.ip-results dd, .lab-nah dd, .sub-werte dd { overflow-wrap:break-word; }
+#panel-subnetting { overflow-wrap:break-word; }
+
+/* Teilnetzkarten: breit genug für IPv4-Adressen und Beschriftungen, bei vier Netzen 2 × 2 statt 3 + 1. */
+.sub-karten { grid-template-columns:repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.sub-karten[data-anzahl="4"] { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.sub-karten[data-anzahl="2"] { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+@media (max-width:760px) { .sub-karten[data-anzahl="4"], .sub-karten[data-anzahl="2"] { grid-template-columns:minmax(0, 1fr); } }
+
+/* Kennzahl getrennt vom Erklärungstext: die nutzbaren IPs stehen groß oben, die Erklärung klein darunter. */
+.sub-kennzahl { margin:.3rem 0 .6rem; padding:.45rem .6rem; border:2px solid var(--farbe-akzent); border-radius:8px; background:var(--farbe-hinweis-flaeche); }
+.sub-kennzahl-zahl { display:block; font:800 1.9rem/1.1 ui-monospace,Consolas,monospace; color:var(--farbe-text); overflow-wrap:break-word; }
+.sub-kennzahl-label { display:block; font-weight:700; }
+.sub-kennzahl-text { margin:.25rem 0 0; font-size:.9rem; font-weight:400; color:var(--farbe-text); overflow-wrap:break-word; }
+.sub-werte dd.lab-wichtig { border:0; padding:0; font-size:1.05rem; }
+
+/* Kein horizontaler Überlauf: Tabellen scrollen in ihrem eigenen Rahmen, alles andere bleibt in der Spalte. */
+.ip-result, .lab-ergebnis, .sub-karte { min-width:0; max-width:100%; }
+@media (max-width:600px) { .ip-results, .lab-nah, .sub-werte { grid-template-columns:minmax(0, 1fr); } }

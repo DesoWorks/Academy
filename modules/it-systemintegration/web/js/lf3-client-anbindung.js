@@ -8,22 +8,22 @@
     { id: "q1", prompt: "Welches Element ist in der Skizze der Client, der die Verbindung nutzt?", correct: "mira", options: [
       { id: "mira", label: "Der Übungs-Laptop Mira-01.", feedback: "Richtig. Mira-01 ist das Endgerät und damit der Client in diesem Beispiel." },
       { id: "dose", label: "Die Netzwerkdose im Raum.", feedback: "Die Netzwerkdose ist ein Anschluss auf dem Verbindungsweg, aber nicht das Endgerät, das die Verbindung nutzt." },
-      { id: "netz", label: "Das fiktive Testnetz Lernnetz.", feedback: "Das Lernnetz ist das Ziel der dargestellten Verbindung, nicht der Client." }
+      { id: "netz", label: "Der Wiki-Server im Lernnetz.", feedback: "Der Server liefert den Raumplan. Gesucht ist das Gerät, das ihn anfordert." }
     ] },
-    { id: "q2", prompt: "Was verbindet laut Skizze Geräte im lokalen Netz?", correct: "switch", options: [
+    { id: "q2", prompt: "Wer leitet den Ethernet-Rahmen anhand einer bekannten Ziel-MAC-Adresse zum passenden Anschluss weiter?", correct: "switch", options: [
       { id: "kabel", label: "Das Netzwerkkabel allein.", feedback: "Das Kabel überträgt die Verbindung zwischen Anschlusspunkten. Die Skizze ordnet dem Switch die Verbindung von Geräten im lokalen Netz zu." },
       { id: "switch", label: "Der Switch.", feedback: "Richtig. In dieser vereinfachten Skizze verbindet der Switch Geräte im lokalen Netz." },
       { id: "laptop", label: "Der Laptop Mira-01.", feedback: "Mira-01 nutzt die Verbindung. Die Aufgabe, Geräte im lokalen Netz zu verbinden, ist in der Skizze dem Switch zugeordnet." }
     ] },
     { id: "q3", prompt: "Welche Reihenfolge entspricht dem bereitgestellten Weg vom Client zum Testnetz?", correct: "folge", options: [
       { id: "folge", label: "Mira-01 → Netzwerkkabel → Netzwerkdose → Switch → Lernnetz.", feedback: "Richtig. Das ist die vereinfachte Reihenfolge aus der Übungsskizze." },
-      { id: "umkehr", label: "Mira-01 → Lernnetz → Netzwerkdose → Switch.", feedback: "Die Skizze zeigt den Weg über Kabel, Dose und Switch zum Lernnetz; das Netz steht nicht direkt hinter dem Client." },
-      { id: "wlan", label: "Mira-01 → WLAN-Zugangsdaten → Lernnetz.", feedback: "Die Skizze zeigt eine kabelgebundene Übungsdarstellung. WLAN-Konfiguration und Zugangsdaten gehören ausdrücklich nicht zu dieser Aufgabe." }
+      { id: "umkehr", label: "Mira-01 → Netzwerkkabel → Switch → Netzwerkdose → Lernnetz.", feedback: "Das Kabel vom Laptop endet an der Dose im Raum. Der Switch befindet sich erst hinter der Gebäudeverkabelung." },
+      { id: "wlan", label: "Mira-01 → WLAN-Zugangspunkt → Switch → Lernnetz.", feedback: "Ein Zugangspunkt würde zu einer Funkverbindung passen. Hier führt ein Kabel vom Laptop zur Netzwerkdose." }
     ] },
-    { id: "q4", prompt: "Was bedeutet „Lernnetz“ in dieser Lektion?", correct: "fiktiv", options: [
-      { id: "fiktiv", label: "Ein fiktives, isoliertes Testnetz im Übungsfall.", feedback: "Richtig. Das Lernnetz ist ein erfundenes Übungsziel und keine Anleitung zur Verbindung mit einem echten Netz." },
-      { id: "betrieb", label: "Das produktive Netz der eigenen Ausbildungsstelle.", feedback: "Nein. Es geht nur um ein fiktives Testnetz. An produktiven Netzen wird nichts eingerichtet oder verändert." },
-      { id: "zugang", label: "Ein Hinweis, dass Zugangsdaten eingegeben werden müssen.", feedback: "Nein. Die Übung verlangt keine Zugangsdaten. Solche Daten werden hier weder benötigt noch eingegeben." }
+    { id: "q4", prompt: "Mira-01 hat noch keine IPv4-Adresse. Welche Absenderangabe kann der Switch im ersten Ethernet-Rahmen trotzdem lesen?", correct: "fiktiv", options: [
+      { id: "fiktiv", label: "Die MAC-Adresse des Laptop-Anschlusses.", feedback: "Richtig. Die MAC-Adresse steht schon im Rahmen. Der Switch lernt so, an welchem Port Mira-01 angeschlossen ist." },
+      { id: "betrieb", label: "Die MAC-Adresse des Switchports.", feedback: "Der Port empfängt den Rahmen. Als Absender trägt Mira-01 die Adresse des eigenen Anschlusses ein." },
+      { id: "zugang", label: "Die MAC-Adresse des nächsten Routers.", feedback: "Ein Router kann der nächste Empfänger sein. Der Rahmen kommt hier aber vom Laptop, nicht vom Router." }
     ] }
   ];
   function evaluate(a) {
@@ -52,18 +52,37 @@
   function go(id) {
     STEPS.forEach(function (x) { $(x).hidden = x !== id; });
     d.querySelectorAll("[data-step]").forEach(function (b) { if (b.dataset.step === id) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    if (id === "exercise") save();
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst die Skizze erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
   function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  // Nur die Anzeige mischen. Die Bewertung und alte Lernstände verwenden weiterhin die Options-IDs.
+  function displayOptions(q) {
+    var ids = q.options.map(function (o) { return o.id; });
+    var order = s.orders[q.id];
+    if (!Array.isArray(order) || order.length !== ids.length || !ids.every(function (id) { return order.includes(id); })) {
+      order = ids.slice();
+      if (!s.checked && !s.finish && !Object.keys(s.answers).length) {
+        for (var i = order.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+        }
+      }
+      s.orders[q.id] = order;
+    }
+    return order.map(function (id) { return q.options.find(function (o) { return o.id === id; }); });
+  }
   function build() {
+    if (!s.orders || typeof s.orders !== "object" || Array.isArray(s.orders)) s.orders = {};
+    $("questions").textContent = "";
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");
       field.className = "question"; legend.textContent = (index + 1) + ". " + q.prompt; field.appendChild(legend); group.className = "opts";
-      q.options.forEach(function (o) {
+      displayOptions(q).forEach(function (o) {
         var label = d.createElement("label"), input = d.createElement("input"), span = d.createElement("span");
         input.type = "radio"; input.name = q.id; input.value = o.id; span.textContent = o.label; label.className = "opt"; label.append(input, span);
-        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; hide(); save(); update(); }); group.appendChild(label);
+        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; feedback.hidden = true; hide(); save(); update(); }); group.appendChild(label);
       });
       field.appendChild(group); feedback.id = "fb-" + q.id; feedback.hidden = true; feedback.setAttribute("aria-live", "polite"); field.appendChild(feedback); $("questions").appendChild(field);
     });
@@ -84,8 +103,8 @@
     s.checked = true; render(); save(); update();
   }
   function reset() {
-    s = { answers: {}, checked: false, finish: false }; d.querySelectorAll('#questions input[type="radio"]').forEach(function (input) { input.checked = false; }); hide();
-    Q.forEach(function (q) { $("fb-" + q.id).hidden = true; $("fb-" + q.id).textContent = ""; }); $("done").textContent = ""; save(); update();
+    s = { answers: {}, checked: false, finish: false };
+    build(); hide(); $("done").textContent = ""; save(); update();
   }
   d.querySelectorAll("[data-step]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.step); }); });
   d.querySelectorAll("[data-next]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.next); }); });

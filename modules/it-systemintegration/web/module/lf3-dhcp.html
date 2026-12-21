@@ -20,7 +20,9 @@
     .opt input{margin-top:.3rem}
     .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
     .result[hidden]{display:none}
-    .skizze{padding:1rem;border:2px solid var(--farbe-rahmen);border-radius:.75rem;background:var(--farbe-flaeche);color:var(--farbe-text);font-family:monospace;white-space:pre-wrap;line-height:1.7}
+    .dora{padding-inline-start:1.5rem;line-height:1.5;overflow-wrap:anywhere}
+    .dora li{padding-block:.65rem;border-bottom:1px solid var(--farbe-rahmen)}
+    .dora span{display:block;color:var(--farbe-akzent);font-weight:700;margin:.25rem 0}
   </style>
 </head>
 <body data-page="lf3-dhcp" data-base="../">
@@ -30,7 +32,7 @@
     <div class="kopf-inhalt">
       <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
       <h1>DHCP: automatische Konfiguration nachvollziehen</h1>
-      <p class="kopf-dauer">Fiktive Simulation · keine echte DHCP-Konfiguration</p>
+      <p class="kopf-dauer">Mira-01 · Die erste IPv4-Adresse</p>
     </div>
   </header>
   <nav class="schritte" aria-label="Lernschritte">
@@ -51,30 +53,26 @@
       <p>Das Kabel steckt. Damit andere Rechner dem Laptop über IPv4 antworten können, braucht er eine eigene Adresse im Lernnetz. <strong>DHCP</strong> ist das Verfahren, mit dem Mira-01 die passenden Einstellungen automatisch anfordert.</p>
       <ul>
         <li>Den Zweck von DHCP in einem einfachen Satz wiedergeben.</li>
-        <li>Eine vereinfachte fiktive Adressvergabe in einem Ablaufbild lesen.</li>
+        <li>Die vier Nachrichten der ersten Adressvergabe (DORA) unterscheiden.</li>
         <li>Adresse, Präfix, Gateway und DNS-Server als gelieferte Angaben unterscheiden.</li>
       </ul>
-      <details class="fachwort-hinweis"><summary>DHCP</summary><p>Dynamic Host Configuration Protocol: ein Dienst, der einem Client in einem Netz automatisch Konfigurationsangaben geben kann, zum Beispiel eine IPv4-Adresse. Diese Übung zeigt nur eine vereinfachte Simulation.</p><a href="../glossar.html?von=lf3-dhcp.html">Wörter &amp; Begriffe ansehen</a></details>
-      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Mira-01 und das Lernnetz sind erfunden. Die Übung verlangt keine Installation, keine Reservierung und keine Änderung an einem echten DHCP-Server.</aside>
+      <details class="fachwort-hinweis"><summary>DHCP</summary><p>Dynamic Host Configuration Protocol: ein Protokoll, über das ein Client automatisch Netzwerkeinstellungen erhält, zum Beispiel seine IPv4-Adresse.</p><a href="../glossar.html?von=lf3-dhcp.html">Wörter &amp; Begriffe ansehen</a></details>
+
       <p>Die angezeigte Adresse liest du in der Lektion <a href="lf3-ipv4-konfiguration.html">IPv4-Konfiguration eines Clients lesen</a>. Was eine IPv4-Adresse ist, steht in <a href="netzwerkgrundlagen.html">IPv4</a>.</p>
       <button class="knopf knopf-haupt" data-next="case">Weiter zum Ablauf</button>
     </section>
     <section id="case" class="abschnitt" hidden>
       <h2>Der Übungsablauf: Mira-01</h2>
       <p>Beim ersten Start kennt <strong>Mira-01</strong> noch keinen DHCP-Server. Der Laptop sendet einen Rundruf an alle im lokalen Netz. Das heißt <strong>Broadcast</strong>. Als IPv4-Absender steht dabei 0.0.0.0 im Paket. Die MAC-Adresse des Laptops steht schon im Ethernet-Rahmen.</p>
-      <p>Ein Angebot ist noch keine bestätigte Zuteilung. Mira-01 fordert die angebotene Adresse an. Erst dann bestätigt der Server die Zuteilung für eine bestimmte Zeit.</p>
-      <h3>Vereinfachtes Ablaufbild</h3>
-      <div class="skizze" role="img" aria-label="Mira-01 sucht per Broadcast einen DHCP-Server. Der Server bietet 192.168.10.25 an. Mira-01 fordert diese Adresse an. Erst jetzt bestätigt der Server die befristete Zuteilung. Präfix /24, Gateway 192.168.10.1, DNS-Server 192.168.10.2.">1. Anfrage: Mira-01 sucht per Broadcast einen DHCP-Server.
-2. Angebot: Der Server bietet 192.168.10.25 an.
-3. Anforderung: Mira-01 fordert diese Adresse an.
-4. Bestätigung: Erst jetzt bestätigt der Server die befristete Zuteilung.
-
-Mira-01 zeigt in der Simulation diese Angaben an:
-   · IPv4-Adresse   192.168.10.25
-   · Präfix         /24
-   · Gateway        192.168.10.1
-   · DNS-Server     192.168.10.2
-Es wird nichts installiert und nichts reserviert.</div>
+      <h3>DORA: Vier Nachrichten bis zur Zuteilung</h3>
+      <p>Die Anfangsbuchstaben der englischen Begriffe ergeben DORA. Lies von oben nach unten. Der Pfeil zeigt jeweils vom Absender zum Empfänger.</p>
+      <ol class="dora">
+        <li><strong lang="en">Discover</strong><span aria-hidden="true">Mira-01 ⟶ DHCP-Server</span> Mira-01 sucht per Broadcast einen DHCP-Server.</li>
+        <li><strong lang="en">Offer</strong><span aria-hidden="true">Mira-01 ⟵ DHCP-Server</span> Der Server bietet Mira-01 eine Konfiguration mit der Adresse 192.168.10.25 an.</li>
+        <li><strong lang="en">Request</strong><span aria-hidden="true">Mira-01 ⟶ DHCP-Server</span> Mira-01 wählt das Angebot aus und fordert diese Konfiguration an.</li>
+        <li><strong lang="en">Acknowledgment</strong> (ACK)<span aria-hidden="true">Mira-01 ⟵ DHCP-Server</span> Der Server bestätigt die Zuteilung. Mira-01 darf die Adresse für eine bestimmte Zeit nutzen. Diese Zeit heißt Lease.</li>
+      </ol>
+      <p>Ein <strong>Offer</strong> allein reicht also nicht. Erst nach dem <strong>ACK</strong> übernimmt Mira-01 hier die folgenden Einstellungen:</p>
       <div class="steps">
         <article class="step"><h3>Wer bin ich?</h3><p>192.168.10.25 ist die Adresse von Mira-01. Die mitgelieferte Netzmaske zeigt der Laptop hier als Präfix /24 an. Es gibt an, wie viele Bit das Netz kennzeichnen.</p></article>
         <article class="step"><h3>Wie komme ich in andere Netze?</h3><p>Ein Router leitet Daten zwischen Netzen weiter. Seine lokale Adresse 192.168.10.1 ist hier als Standardgateway eingetragen.</p></article>
@@ -84,22 +82,23 @@ Es wird nichts installiert und nichts reserviert.</div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
       <h2>Übung: den Ablauf lesen</h2>
-      <p>Wähle pro Aufgabe eine Antwort. Alle Fälle beziehen sich nur auf die fiktive Simulation.</p>
+      <p>Wähle pro Aufgabe eine Antwort. Achte darauf, wer die Nachricht sendet.</p>
       <div id="questions"></div>
       <button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
-      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Ablauf</button><button class="knopf" id="reset">Antworten zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Ablauf</button><button class="knopf" id="reset">Antworten zurücksetzen und neu mischen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
       <ul>
         <li>DHCP kann einem Client automatisch Konfigurationsangaben geben.</li>
-        <li>In der Simulation sind das Adresse, Präfix, Gateway und DNS-Server, nicht nur die Adresse.</li>
-        <li>Ein Ablaufbild ersetzt keine Server-Installation und keine Sicherheitsbewertung.</li>
+        <li>Hier erhält Mira-01 Adresse, Netzmaske, Gateway und DNS-Server.</li>
+        <li>Discover und Request sendet der Client. Der Server antwortet mit Offer und Acknowledgment.</li>
       </ul>
-      <p><a href="lf3-ipv4-konfiguration.html">Weiter mit Mira-01: Erreicht der Laptop den DNS-Server direkt oder über das Gateway?</a></p>
+      <p>Erreicht Mira-01 den DNS-Server direkt oder über das Gateway?</p>
+      <p><a class="knopf knopf-haupt" href="lf3-ipv4-konfiguration.html">Weiter: IPv4 und ARP</a></p>
       <p id="done" aria-live="polite"></p>
-      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf" data-next="exercise">Zurück zur Übung</button>
       <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
     </section>
   </main>
