@@ -361,6 +361,63 @@
     pruefen();
   })();
 
+  /* Antwortreihenfolge mischen: eine zentrale Komponente für die Übungsseiten mit statischer Optionsreihenfolge.
+     Es wird nur die Anzeige umgeordnet. Options-IDs (input.value), Speicherschlüssel und Bewertung bleiben unverändert.
+     Die Reihenfolge bleibt je Sitzung stabil (sessionStorage, nicht der Lernspeicher). Seiten mit eigener Mischung
+     (LF3-Lektionen, LF8, LF9) und alle Lernzielkontrollen sind ausgenommen. */
+  /*MISCH-START*/
+  function mischOrdnung(werte, gespeichert, zufall) {
+    var gleich = Array.isArray(gespeichert) && gespeichert.length === werte.length &&
+      werte.every(function (w) { return gespeichert.indexOf(w) !== -1; }) &&
+      gespeichert.every(function (w, i) { return gespeichert.indexOf(w) === i; });
+    if (gleich) return gespeichert.slice();
+    var rnd = typeof zufall === "function" ? zufall : Math.random;
+    var ordnung = werte.slice();
+    var verschieden = function () { return ordnung.some(function (w, k) { return w !== werte[k]; }); };
+    for (var versuch = 0; versuch < 3 && (versuch === 0 || !verschieden()); versuch++) {
+      for (var i = ordnung.length - 1; i > 0; i--) {
+        var j = Math.floor(rnd() * (i + 1));
+        var t = ordnung[i]; ordnung[i] = ordnung[j]; ordnung[j] = t;
+      }
+    }
+    /* Rückfall: blieb die Reihenfolge trotzdem gleich, um eine Stelle drehen. */
+    if (ordnung.length > 1 && !verschieden()) ordnung.push(ordnung.shift());
+    return ordnung;
+  }
+  /*MISCH-ENDE*/
+  (function antwortenMischen() {
+    var lernfeld = body.getAttribute("data-lernfeld") || "";
+    var erlaubt = /^lf(1|2|4|5|6|7)$/.test(lernfeld) || page === "lf3-fehlerbild-protokoll";
+    if (!erlaubt || /(lernziel|kontrolle|abnahme)/.test(page)) return;
+    var wurzel = document.getElementById("questions");
+    if (!wurzel || !window.MutationObserver) return;
+    function lesen(schluessel) {
+      try { return JSON.parse(window.sessionStorage.getItem(schluessel)); } catch (e) { return null; }
+    }
+    function schreiben(schluessel, wert) {
+      try { window.sessionStorage.setItem(schluessel, JSON.stringify(wert)); } catch (e) { /* ohne Sitzungsspeicher: Reihenfolge nur für diesen Aufbau */ }
+    }
+    function gruppeMischen(gruppe) {
+      if (gruppe.getAttribute("data-gemischt")) return;
+      var eintraege = Array.prototype.filter.call(gruppe.children, function (kind) {
+        return kind.querySelector && kind.querySelector('input[type="radio"]');
+      });
+      if (eintraege.length < 2) return;
+      var wert = function (kind) { return kind.querySelector('input[type="radio"]').value; };
+      var name = eintraege[0].querySelector('input[type="radio"]').name;
+      var schluessel = "academy.antwortordnung." + page + "." + name;
+      var ordnung = mischOrdnung(eintraege.map(wert), lesen(schluessel));
+      schreiben(schluessel, ordnung);
+      ordnung.forEach(function (w) {
+        for (var i = 0; i < eintraege.length; i++) if (wert(eintraege[i]) === w) { gruppe.appendChild(eintraege[i]); break; }
+      });
+      gruppe.setAttribute("data-gemischt", "1");
+    }
+    function alle() { Array.prototype.forEach.call(wurzel.querySelectorAll(".opts"), gruppeMischen); }
+    new MutationObserver(alle).observe(wurzel, { childList: true, subtree: true });
+    alle();
+  })();
+
   /* Darstellungsmodus der Academy (Design Harmony 2B).
      Nur in der Academy (data-academy-theme am <html>) wird der validierte Root-Wert an interne
      HTML-Ziele dieses Moduls weitergegeben. Kein Nachrichtenkanal, kein Skript im Host, keine externen Ziele. */
