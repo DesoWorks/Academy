@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "be41e21fce42e007079a8ce55c393782df0ec39a9489eb260d35b31981b596fa",
-      "size": 32658
+      "sha256": "d176d59e5e0f6bf856de3073f978cd010882c59b450ec83166e62ed49f10a41a",
+      "size": 32655
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -330,8 +330,8 @@
     },
     {
       "path": "web/js/lf3-dhcp.js",
-      "sha256": "e6ecbf42ec94aef67538bf3454f656f174beab80e2d2f3046f7f782fe79c4d11",
-      "size": 9952
+      "sha256": "365939016e76977b61a9cca7e731cbf8704ff803122fbea4f180e8aa4e5e1c3f",
+      "size": 9946
     },
     {
       "path": "web/js/lf3-diagnose-kern.js",
@@ -705,8 +705,8 @@
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "14b82d0dbe32fb81c13f4134a9ab7f4ae3e44d00548e8f6f87361fdc9c935fa4",
-      "size": 19066
+      "sha256": "30cdf6e2357b591b27fbfbf40c1d1e4198fd54ebe41cdf7ce1ed96381ef3a146",
+      "size": 19164
     },
     {
       "path": "web/js/netzmaske.js",
@@ -745,8 +745,8 @@
     },
     {
       "path": "web/js/startseite.js",
-      "sha256": "3754d9793ee9a43cf85c448e37bfeafb944211ec09a1106b1e48636fad048f8a",
-      "size": 9694
+      "sha256": "f6d895de05b880074aea820c044f6880d51ec9ab63cab22b247758070f38cb17",
+      "size": 11060
     },
     {
       "path": "web/js/subnetting.js",

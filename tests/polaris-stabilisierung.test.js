@@ -95,3 +95,32 @@ test("Netzwerkwerkzeuge: /31 und /32 bleiben fachlich unveraendert (RFC 3021, ke
   assert.equal(t32.nutzZahl, 1);
   assert.match(t32.broadcast, /keine/);
 });
+
+test("Fortschritt: DHCP-Abschluss verlangt q3=dora und q4=ack, alter Datensatz gilt nicht mehr", () => {
+  class Storage {
+    constructor() { this.m = new Map(); }
+    setItem(k, v) { this.m.set(k, String(v)); }
+    getItem(k) { return this.m.has(k) ? this.m.get(k) : null; }
+    removeItem(k) { this.m.delete(k); }
+  }
+  const ctx = { Storage, Event: class { constructor(t) { this.type = t; } }, setTimeout, document: {} };
+  ctx.window = ctx;
+  ctx.localStorage = new Storage();
+  ctx.dispatchEvent = () => {};
+  vm.runInNewContext(fs.readFileSync(path.join(web, "js", "fortschritt.js"), "utf8"), ctx);
+  const L = ctx.LERNFORTSCHRITT;
+  const key = "it-ausbildung.lf3-dhcp.v1";
+  const setze = (state) => ctx.localStorage.setItem(key, JSON.stringify(state));
+  const q = (q3, q4) => ({ finish: true, checked: true, answers: { q1: "automatisch", q2: "adresse", q3, q4 } });
+
+  setze(q("vier", "grenze"));
+  assert.equal(L.abgeschlossen("lf3-dhcp"), false, "alter Datensatz q3=vier q4=grenze gilt nicht als abgeschlossen");
+  setze(q("dora", "ack"));
+  assert.equal(L.abgeschlossen("lf3-dhcp"), true, "q3=dora q4=ack mit finish und checked gilt als abgeschlossen");
+  setze({ finish: false, checked: true, answers: q("dora", "ack").answers });
+  assert.equal(L.abgeschlossen("lf3-dhcp"), false, "ohne finish nicht abgeschlossen");
+  setze({ finish: true, checked: false, answers: q("dora", "ack").answers });
+  assert.equal(L.abgeschlossen("lf3-dhcp"), false, "ohne checked nicht abgeschlossen");
+  setze(q("dora", "grenze"));
+  assert.equal(L.abgeschlossen("lf3-dhcp"), false, "gemischter Datensatz gilt nicht");
+});

@@ -119,6 +119,30 @@
     if (entry.beschreibung) a.appendChild(erzeuge("span", "modul-beschreibung", entry.beschreibung));
     a.appendChild(erzeuge("span", "modul-status", "▸ Jetzt lernen")); li.appendChild(a); return li;
   }
+  /* Feldzähler ohne Neuladen nachführen: dieselbe Zählung wie beim Aufbau (completionCount/feldzeile). */
+  function aktualisiereFeldzaehler() {
+    var target = document.getElementById("jahre");
+    if (!target || !window.UEBERSICHT_STATUS) return;
+    var fields = {};
+    (window.MODULE_DATEN || []).forEach(function (year) {
+      (year.module || []).forEach(function (field) { fields[field.id] = field; });
+    });
+    target.querySelectorAll("details.overview-field[data-field-id]").forEach(function (details) {
+      var field = fields[details.dataset.fieldId];
+      var count = details.querySelector(".overview-field-count");
+      if (!field || !count) return;
+      count.textContent = window.UEBERSICHT_STATUS.feldzeile(field, completionCount(allLessons(field), field));
+      /* Zugänglicher Name muss dem sichtbaren Zähler folgen, sonst widerspricht aria-label dem Lernstand. */
+      var summary = count.closest("summary");
+      if (summary) {
+        summary.dataset.baseLabel = summary.textContent.trim();
+        summary.setAttribute("aria-label", summary.dataset.baseLabel + (details.open ? " – schließen" : " – öffnen"));
+      }
+    });
+  }
+  window.addEventListener("lernfortschritt-geaendert", aktualisiereFeldzaehler);
+  window.addEventListener("pageshow", function (event) { if (event.persisted) aktualisiereFeldzaehler(); });
+
   function init() {
     var target = document.getElementById("jahre");
     var years = window.MODULE_DATEN || [];

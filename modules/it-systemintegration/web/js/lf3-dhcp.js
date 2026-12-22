@@ -15,13 +15,13 @@
       { id: "gateway", label: "192.168.10.1", feedback: "Nein. 192.168.10.1 ist in der Simulation das Gateway, nicht die Adresse des Clients." },
       { id: "dns", label: "192.168.10.2", feedback: "Nein. 192.168.10.2 ist in der Simulation der DNS-Server, nicht die Adresse des Clients." }
     ]},
-    { id: "q3", prompt: "Welche Reihenfolge zeigt DORA beim ersten Start von Mira-01?", correct: "vier", options: [
-      { id: "vier", label: "Discover → Offer → Request → Acknowledgment", feedback: "Richtig. Mira-01 sucht, der Server bietet an, Mira-01 fordert an und der Server bestätigt." },
+    { id: "q3", prompt: "Welche Reihenfolge zeigt DORA beim ersten Start von Mira-01?", correct: "dora", options: [
+      { id: "dora", label: "Discover → Offer → Request → Acknowledgment", feedback: "Richtig. Mira-01 sucht, der Server bietet an, Mira-01 fordert an und der Server bestätigt." },
       { id: "nur", label: "Discover → Request → Offer → Acknowledgment", feedback: "Mit dem Request wählt Mira-01 ein Angebot aus. Das Offer muss dafür bereits vorliegen." },
       { id: "wlan", label: "Request → Offer → Discover → Acknowledgment", feedback: "Beim ersten Start sucht Mira-01 zunächst mit Discover nach einem Server. Request bezieht sich hier schon auf ein bestimmtes Angebot." }
     ]},
-    { id: "q4", prompt: "Woran erkennt Mira-01, dass der Server die Adresse 192.168.10.25 verbindlich zugeteilt hat?", correct: "grenze", options: [
-      { id: "grenze", label: "Am Acknowledgment des Servers.", feedback: "Richtig. Mit dem ACK bestätigt der Server die Zuteilung für die Dauer der Lease." },
+    { id: "q4", prompt: "Woran erkennt Mira-01, dass der Server die Adresse 192.168.10.25 verbindlich zugeteilt hat?", correct: "ack", options: [
+      { id: "ack", label: "Am Acknowledgment des Servers.", feedback: "Richtig. Mit dem ACK bestätigt der Server die Zuteilung für die Dauer der Lease." },
       { id: "zweck", label: "Am Offer des Servers.", feedback: "Das Offer enthält schon die Adresse. Es ist aber nur ein Angebot, das Mira-01 erst auswählen muss." },
       { id: "lesen", label: "Am gesendeten Request des Laptops.", feedback: "Mit dem Request fordert Mira-01 selbst die Adresse an. Die Bestätigung der Gegenseite steht noch aus." }
     ]}

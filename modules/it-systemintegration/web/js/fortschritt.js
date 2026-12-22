@@ -237,7 +237,7 @@
       }
       if (id === "lf3-dhcp") {
         var dhcp = state.answers || {};
-        return !!state.finish && !!state.checked && dhcp.q1 === "automatisch" && dhcp.q2 === "adresse" && dhcp.q3 === "vier" && dhcp.q4 === "grenze";
+        return !!state.finish && !!state.checked && dhcp.q1 === "automatisch" && dhcp.q2 === "adresse" && dhcp.q3 === "dora" && dhcp.q4 === "ack";
       }
       if (id === "lf3-dns") {
         var dns = state.answers || {};

@@ -355,7 +355,7 @@
         !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       window.scrollTo({ top: 0, behavior: ruhigScroll ? "auto" : "smooth" });
       /* Fokus auf den Inhalt, weil der Knopf gleich verschwindet. */
-      var haupt = document.getElementById("hauptinhalt");
+      var haupt = document.getElementById("hauptinhalt") || document.querySelector("main#main[tabindex]") || document.querySelector("main[tabindex='-1']");
       if (haupt && haupt.focus) haupt.focus({ preventScroll: true });
     });
     pruefen();
