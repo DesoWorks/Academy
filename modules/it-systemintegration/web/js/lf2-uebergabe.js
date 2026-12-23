@@ -52,7 +52,7 @@
         { id: "schuld", label: "„Der Lieferant hat wieder geschlampt, deshalb fehlt der Filter und die Übergabe verzögert sich, das ist nicht unser Fehler.“", feedback: "Eine Schuldzuweisung gehört nicht ins Protokoll. Es zählen überprüfbare Tatsachen, nicht Bewertungen." }
       ] },
     { id: "q4", correct: "ehrlich",
-      prompt: "Frau Keller von der Praxis am Park (fiktiv) fragt, ob sie Platz 3 schon nutzen kann. Was antwortest du?",
+      prompt: "Frau Keller von der Praxis am Park fragt, ob sie Platz 3 schon nutzen kann. Was antwortest du?",
       options: [
         { id: "zusage", label: "„Ja, alles fertig, Sie können den Platz nutzen.“ Der Filter lässt sich ja später einfach nachrüsten. Das merkt kaum jemand.", feedback: "Das entscheidest nicht du, und es stimmt so nicht. Die Praxis würde einen Platz nutzen, ohne zu wissen, dass ein Teil fehlt." },
         { id: "ehrlich", label: "Du sagst sachlich: Geprüfte Punkte laufen, der Filter fehlt, die Übergabe ist zurückgestellt. Weiteres klärt die Teamleitung.", feedback: "Richtig. Du sagst, was geprüft wurde und was fehlt, ohne etwas zuzusagen, das du nicht entscheiden darfst." },

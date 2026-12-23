@@ -24,7 +24,7 @@
       options: [
         { id: "guenstig", label: "Der Arbeitsplatz soll möglichst günstig sein.", feedback: "„Möglichst günstig“ lässt offen, ab wann das Kriterium erfüllt ist. Es fehlt ein prüfbarer Wert." },
         { id: "schick", label: "Der Arbeitsplatz soll modern wirken.", feedback: "„Modern“ ist Geschmackssache. Ohne Maßstab lässt sich nicht entscheiden, ob es erfüllt ist." },
-        { id: "messbar", label: "Die Gesamtkosten betragen höchstens 1.200 Euro (fiktives Beispielbudget).", feedback: "Richtig. Der Grenzwert macht das Kriterium eindeutig prüfbar." }
+        { id: "messbar", label: "Die Gesamtkosten betragen höchstens 1.200 Euro.", feedback: "Richtig. Der Grenzwert macht das Kriterium eindeutig prüfbar." }
       ] },
     { id: "q4", correct: "ausscheiden",
       prompt: "Eine Lösung erfüllt viele Wünsche, aber ein Pflichtkriterium nicht. Was folgt daraus?",

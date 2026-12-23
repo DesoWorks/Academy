@@ -250,6 +250,10 @@
   }
 
   if (hilfe) {
+    if (page) {
+      var aktuelleLektion = hilfe.findeId(page) || hilfe.findeSeite(page);
+      if (aktuelleLektion && aktuelleLektion.lesson.fortschritt !== "isoliert") hilfe.merkeLektion(aktuelleLektion.lesson.id);
+    }
     document.addEventListener("click", function (event) {
       var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
       if (!link) return;
@@ -339,20 +343,65 @@
     knopf.hidden = true;
     knopf.title = "Nach oben";
     knopf.setAttribute("aria-label", "Zurück zum Seitenanfang");
-    knopf.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11.5l6-6 6 6"/></svg>';
+    knopf.innerHTML = '<svg class="nach-oben-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="nach-oben-spur" cx="22" cy="22" r="20"/><circle class="nach-oben-fortschritt" cx="22" cy="22" r="20" pathLength="100"/></svg>' +
+      '<svg class="nach-oben-pfeil" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11.5l6-6 6 6"/></svg>';
     body.appendChild(knopf);
     body.classList.add("hat-nach-oben");
-    var an = false;
+    var an = false, rueckweg = false, rueckStart = 0, ausblendTimer = 0;
+    var ring = knopf.querySelector(".nach-oben-fortschritt");
+    function ruhigAktiv() {
+      return document.documentElement.classList.contains("ruhige-ansicht") ||
+        !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+    function scrollPos() {
+      return window.pageYOffset || document.documentElement.scrollTop || 0;
+    }
+    /* Ring: Anteil der noch verbleibenden Strecke. Beim Rückscrollen leert er sich vom Startpunkt bis zum Seitenanfang. */
+    function ringSetzen(y) {
+      if (!ring) return;
+      var gesamt = rueckweg && rueckStart > 0 ? rueckStart : Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var rest = Math.min(1, Math.max(0, y / gesamt));
+      ring.style.strokeDashoffset = String(Math.round((1 - rest) * 1000) / 10);
+    }
+    function einblenden() {
+      window.clearTimeout(ausblendTimer);
+      knopf.hidden = false;
+      void knopf.offsetWidth;
+      knopf.classList.add("sichtbar");
+    }
+    function ausblenden() {
+      knopf.classList.remove("sichtbar");
+      window.clearTimeout(ausblendTimer);
+      if (ruhigAktiv()) { knopf.hidden = true; return; }
+      ausblendTimer = window.setTimeout(function () { if (!an) knopf.hidden = true; }, 260);
+    }
+    function ruecksetzen() {
+      rueckweg = false;
+      rueckStart = 0;
+      knopf.classList.remove("faehrt");
+      knopf.removeAttribute("aria-busy");
+    }
     function pruefen() {
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var y = scrollPos();
       var soll = y > Math.max(500, window.innerHeight * 0.8);
-      if (soll !== an) { an = soll; knopf.hidden = !soll; }
+      if (rueckweg && y <= 1) ruecksetzen();
+      ringSetzen(y);
+      if (soll !== an) {
+        an = soll;
+        if (soll) einblenden(); else { ausblenden(); if (rueckweg) ruecksetzen(); }
+      }
     }
     window.addEventListener("scroll", pruefen, { passive: true });
     window.addEventListener("resize", pruefen);
+    /* Greift die Person selbst ein, endet der Rückweg und die Anzeige folgt wieder der Position. */
+    ["wheel", "touchstart", "keydown"].forEach(function (name) {
+      window.addEventListener(name, function () { if (rueckweg) { ruecksetzen(); ringSetzen(scrollPos()); } }, { passive: true });
+    });
     knopf.addEventListener("click", function () {
-      var ruhigScroll = document.documentElement.classList.contains("ruhige-ansicht") ||
-        !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var ruhigScroll = ruhigAktiv();
+      rueckStart = scrollPos();
+      rueckweg = !ruhigScroll && rueckStart > 1;
+      if (rueckweg) { knopf.classList.add("faehrt"); knopf.setAttribute("aria-busy", "true"); }
       window.scrollTo({ top: 0, behavior: ruhigScroll ? "auto" : "smooth" });
       /* Fokus auf den Inhalt, weil der Knopf gleich verschwindet. */
       var haupt = document.getElementById("hauptinhalt") || document.querySelector("main#main[tabindex]") || document.querySelector("main[tabindex='-1']");
@@ -477,6 +526,28 @@
     return THEMES.indexOf(value) !== -1 ? value : "hell";
   })();
 
+  /* Die Shell überträgt außer dem Theme auch Akzent, Skalierung, Zeilenabstand und Schriftart per Query.
+     Der Protokoll-Handler wertet bei jedem Seitenaufruf alle fünf Parameter aus. Ein Link ohne sie fiel bisher
+     auf "standard" (Rot) zurück. Weitergegeben wird nur, was der Host selbst gesetzt hat, validiert gegen dieselben
+     Listen wie src/protocol.js. Es wird nichts erfunden und nichts gespeichert. */
+  var DISPLAY = [
+    { param: "academy-accent", attr: "data-academy-accent", fallback: "standard",
+      erlaubt: ["standard", "industrial-dark", "steel-blue", "forest-green", "champagne-sand", "bordeaux-pearl", "comic-breeze", "retro"] },
+    { param: "academy-scale", attr: "data-academy-scale", fallback: "100", erlaubt: ["100", "125", "150", "200"] },
+    { param: "academy-leading", attr: "data-academy-leading", fallback: "normal", erlaubt: ["normal", "weit"] },
+    { param: "academy-font", attr: "data-academy-font", fallback: "standard", erlaubt: ["standard", "comic", "segoe"] }
+  ];
+  var rootDisplay = (function () {
+    var root = document.documentElement, out = [];
+    if (!rootTheme) return out;
+    DISPLAY.forEach(function (d) {
+      var value = root.getAttribute(d.attr);
+      if (value === null) return;
+      out.push({ param: d.param, wert: d.erlaubt.indexOf(value) !== -1 ? value : d.fallback });
+    });
+    return out;
+  })();
+
   function withTheme(href) {
     if (!rootTheme || href == null) return null;
     var url, here;
@@ -485,11 +556,15 @@
     if (/\.[A-Za-z0-9]+$/.test(url.pathname) && !/\.html?$/i.test(url.pathname)) return null;
     var sameSearch = function (a, b) {
       var x = new URLSearchParams(a), y = new URLSearchParams(b);
-      x.delete(THEME_PARAM); y.delete(THEME_PARAM);
+      [x, y].forEach(function (p) {
+        p.delete(THEME_PARAM);
+        DISPLAY.forEach(function (d) { p.delete(d.param); });
+      });
       return x.toString() === y.toString();
     };
     if (url.hash && url.pathname === here.pathname && sameSearch(url.search, here.search)) return null;
     url.searchParams.set(THEME_PARAM, rootTheme);
+    rootDisplay.forEach(function (d) { url.searchParams.set(d.param, d.wert); });
     return url.href;
   }
 
@@ -513,9 +588,11 @@
       var next = withTheme(form.getAttribute("action"));
       if (!next) return;
       if (String(form.method).toLowerCase() === "get") {
-        var field = form.querySelector('input[type="hidden"][name="' + THEME_PARAM + '"]');
-        if (!field) { field = document.createElement("input"); field.type = "hidden"; field.name = THEME_PARAM; form.appendChild(field); }
-        field.value = rootTheme;
+        [{ param: THEME_PARAM, wert: rootTheme }].concat(rootDisplay).forEach(function (d) {
+          var field = form.querySelector('input[type="hidden"][name="' + d.param + '"]');
+          if (!field) { field = document.createElement("input"); field.type = "hidden"; field.name = d.param; form.appendChild(field); }
+          field.value = d.wert;
+        });
         var target = new URL(next); target.search = ""; form.setAttribute("action", target.href);
       } else {
         form.setAttribute("action", next);

@@ -38,21 +38,21 @@
 
   var Q = [
     { id: "q1", correct: "ablegen",
-      prompt: "Die Praxis am Park schreibt (fiktive Nachricht): „Wir nehmen Ihr Angebot an.“ Was tust du als Nächstes im Ablauf?",
+      prompt: "Die Praxis am Park schreibt: „Wir nehmen Ihr Angebot an.“ Was tust du als Nächstes im Ablauf?",
       options: [
         { id: "sofort", label: "Sofort alle Waren beim Lieferanten bestellen, damit keine Zeit verloren geht und die Lieferung früher kommt.", feedback: "Zu früh. Vor der Bestellung kommt noch die interne Freigabe. Erst wenn eine zuständige Person Positionen, Mengen und Preise geprüft hat, wird bestellt." },
         { id: "ablegen", label: "Die Nachricht mit Datum und Bezug ablegen und die Bestellung vorbereiten, noch nicht abschicken.", feedback: "Richtig. Die Annahme wird nachvollziehbar festgehalten: wer, wann, auf welches Angebot. Danach wird die Bestellung vorbereitet und zur Freigabe vorgelegt." },
         { id: "merken", label: "Nichts ablegen. Alle im Team wissen ja, dass die Praxis zugesagt hat, das genügt als Beleg.", feedback: "Gemeinsames Wissen im Kopf reicht nicht. Wenn später jemand nachfragt, braucht das Team einen Beleg mit Datum und Bezug zum Angebot." }
       ] },
     { id: "q2", correct: "abgleich",
-      prompt: "Die Bestellung ist vorbereitet: je 3 Rechner, Bildschirme, Filter und Tastatur-Maus-Sets. Was prüft die Freigabe durch die Teamleitung (fiktiv: Frau Brandt)?",
+      prompt: "Die Bestellung ist vorbereitet: je 3 Rechner, Bildschirme, Filter und Tastatur-Maus-Sets. Was prüft die Freigabe durch die Teamleitung (Frau Brandt)?",
       options: [
         { id: "sympathie", label: "Ob der Lieferant im Vergleich einen guten Eindruck gemacht hat.", feedback: "Das kann beim Vergleich eine Rolle gespielt haben. Die Freigabe prüft aber die Bestellung selbst, nicht die Sympathie." },
         { id: "nurpreis", label: "Nur, ob der Gesamtpreis der Bestellung niedrig genug aussieht.", feedback: "Der Preis ist wichtig, aber nicht allein. Auch Mengen, Typen und Lieferzeit müssen stimmen, sonst wird das Falsche günstig bestellt." },
         { id: "abgleich", label: "Ob Positionen, Mengen und Preise zu Angebot und Budget passen.", feedback: "Richtig. Die Freigabe ist ein zweiter Blick vor dem Abschicken. Sie vergleicht die Bestellung mit dem Angebot und dem vorgegebenen Budget." }
       ] },
     { id: "q3", correct: "mittwoch",
-      prompt: "Die Bestellung wird am Mittwoch abgeschickt (Tag 0, fiktiv). Laut Auftragsbestätigung beträgt die Lieferzeit 5 Werktage. Werktage sind hier Montag bis Freitag, Feiertage werden ignoriert. Wann ist die Lieferung zugesagt?",
+      prompt: "Die Bestellung wird am Mittwoch abgeschickt (Tag 0). Laut Auftragsbestätigung beträgt die Lieferzeit 5 Werktage. Werktage sind hier Montag bis Freitag, Feiertage werden ignoriert. Wann ist die Lieferung zugesagt?",
       options: [
         { id: "mittwoch", label: "Mittwoch der nächsten Woche", feedback: "Richtig. Donnerstag ist Werktag 1, Freitag 2, Montag 3, Dienstag 4, Mittwoch 5. Das Wochenende zählt nicht mit." },
         { id: "montag", label: "Montag der nächsten Woche", feedback: "Hier wurden fünf Kalendertage gezählt, also auch Samstag und Sonntag. Die Lieferzeit ist aber in Werktagen angegeben. Montag wäre erst Werktag 3." },
@@ -70,7 +70,7 @@
       options: [
         { id: "vorwurf", label: "Der Lieferant hat wieder schlampig gepackt. Der Bildschirm ist Schrott, bitte sofort Ersatz oder Geld zurück.", feedback: "Das ist eine Wertung und eine Forderung, keine Beschreibung. Ein Mängelbericht hält fest, was zu sehen ist, und überlässt Entscheidungen der zuständigen Person." },
         { id: "defekt", label: "Bildschirm 2 ist defekt, das Gehäuse ist beschädigt und der Bildschirm muss ausgetauscht werden.", feedback: "Ob der Bildschirm defekt ist, weißt du nicht, sichtbar ist ein Kratzer. Außerdem fehlen Ort, Zeitpunkt und Beleg. Der Austausch ist eine Entscheidung für später." },
-        { id: "sachlich", label: "Bildschirm 2 von 3, SN-F-0452 (fiktiv): Kratzer, etwa 8 cm, rechter Gehäuserand, beim Auspacken entdeckt, Foto 1.", feedback: "Richtig. Der Eintrag nennt, was genau, wo, wann und mit welchem Beleg. Er enthält keine Schuldzuweisung und keine Forderung." }
+        { id: "sachlich", label: "Bildschirm 2 von 3, SN-F-0452: Kratzer, etwa 8 cm, rechter Gehäuserand, beim Auspacken entdeckt, Foto 1.", feedback: "Richtig. Der Eintrag nennt, was genau, wo, wann und mit welchem Beleg. Er enthält keine Schuldzuweisung und keine Forderung." }
       ] },
     { id: "q6", correct: "melden",
       prompt: "Der Mängelbericht ist fertig. Was passiert als Nächstes?",
@@ -180,7 +180,7 @@
       fb.hidden = false;
     });
     var p = d.createElement("p");
-    p.textContent = ev.empty ? ev.empty + " Aufgabe(n) sind unbeantwortet." : ev.allCorrect ? "Du hast den fiktiven Ablauf von der Annahme bis zum Mängelbericht nachvollziehbar dokumentiert." : "Lies die Erklärungen und versuche es erneut. Kein Zeitdruck.";
+    p.textContent = ev.empty ? ev.empty + " Aufgabe(n) sind unbeantwortet." : ev.allCorrect ? "Du hast den Ablauf von der Annahme bis zum Mängelbericht nachvollziehbar dokumentiert." : "Lies die Erklärungen und versuche es erneut. Kein Zeitdruck.";
     box.appendChild(p);
     box.hidden = false;
   }

@@ -37,6 +37,16 @@
     return window.LERNFORTSCHRITT && window.LERNFORTSCHRITT.abgeschlossen(id);
   }
 
+  function begonnen(id) {
+    return window.LERNFORTSCHRITT && window.LERNFORTSCHRITT.begonnen && window.LERNFORTSCHRITT.begonnen(id);
+  }
+
+  function lernstatus(id) {
+    if (fortschritt(id)) return "Abgeschlossen";
+    if (begonnen(id)) return "Begonnen";
+    return "Offen";
+  }
+
   function jahrUndFeld(row) {
     var jahr = row.year ? row.year.titel : "";
     var feld = row.field && row.field.lernfeld ? row.field.lernfeld : "";
@@ -101,13 +111,13 @@
       var karte = el("article", "bereich-karte");
       karte.appendChild(el("p", "bereich-meta", jahrUndFeld(row)));
       karte.appendChild(el("h3", null, row.lesson.titel));
-      var aktion = zielStand.art === "weiter" ? "Weiterlernen" : "Nächste offene Lektion";
+      var aktion = zielStand.art === "weiter" ? "Fortsetzen" : zielStand.art === "zuletzt" ? "Zuletzt bearbeitete Lektion ansehen" : "Nächste offene Lektion";
       var link = el("a", "bereich-hauptaktion", aktion);
       link.href = hilfe.pfad(base, row.lesson.datei);
       link.setAttribute("data-progress-id", row.lesson.id);
       link.setAttribute("data-herkunft", "start");
       karte.appendChild(link);
-      karte.appendChild(el("p", "bereich-status", fortschritt(row.lesson.id) ? "Geschafft" : "Offen"));
+      karte.appendChild(el("p", "bereich-status", lernstatus(row.lesson.id)));
       var feldLink = el("a", "bereich-textlink", "Zum Lernfeld");
       feldLink.href = hilfe.pfad(base, "lernfelder.html") + "#feld-" + row.field.id;
       karte.appendChild(feldLink);
@@ -120,15 +130,25 @@
     var standTitel = el("h2", null, "Lernfortschritt");
     standTitel.id = "stand-titel";
     stand.appendChild(standTitel);
-    if (row && row.field) {
+    var offenFelder = hilfe.felder().filter(function (entry) {
+      return (entry.field.unterthemen || []).some(function (lesson) {
+        return lesson.typ === "lektion" && lesson.fortschritt !== "isoliert" && hilfe.offen(lesson, entry.field);
+      });
+    });
+    if (!offenFelder.length) {
+      stand.appendChild(el("p", "bereich-hinweis", "Noch kein freigegebenes Lernfeld."));
+    }
+    offenFelder.forEach(function (entry) {
       var imFeld = hilfe.lektionen().filter(function (item) {
-        return item.field.id === row.field.id && item.lesson.typ === "lektion" && item.lesson.fortschritt !== "isoliert" && hilfe.offen(item.lesson, item.field);
+        return item.field.id === entry.field.id && item.lesson.typ === "lektion" && item.lesson.fortschritt !== "isoliert" && hilfe.offen(item.lesson, item.field);
       });
       var done = imFeld.filter(function (item) { return fortschritt(item.lesson.id); }).length;
-      stand.appendChild(zaehler(done, imFeld.length, row.field.lernfeld || row.field.titel));
-    } else {
-      stand.appendChild(el("p", "bereich-hinweis", "Noch kein gespeicherter Lernstand."));
-    }
+      var angefangen = imFeld.filter(function (item) { return begonnen(item.lesson.id); }).length;
+      stand.appendChild(zaehler(done, imFeld.length, entry.field.lernfeld || entry.field.titel));
+      stand.appendChild(el("p", "bereich-status", angefangen + " begonnen, " + done + " abgeschlossen."));
+    });
+    var geplant = hilfe.felder().length - offenFelder.length;
+    if (geplant > 0) stand.appendChild(el("p", "bereich-hinweis", geplant + " Lernfelder sind noch nicht freigegeben."));
     board.appendChild(stand);
     ziel.appendChild(board);
 

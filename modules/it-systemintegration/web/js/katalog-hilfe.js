@@ -58,9 +58,9 @@
     var id = "";
     try { id = localStorage.getItem(LETZTE) || ""; } catch (e) { id = ""; }
     var letzte = id ? findeId(id) : null;
-    if (letzte && regulareLektion(letzte) && offen(letzte.lesson, letzte.field) &&
-        !(global.LERNFORTSCHRITT && global.LERNFORTSCHRITT.abgeschlossen(letzte.lesson.id))) {
-      return { art: "weiter", row: letzte };
+    if (letzte && regulareLektion(letzte) && offen(letzte.lesson, letzte.field)) {
+      var fertig = !!(global.LERNFORTSCHRITT && global.LERNFORTSCHRITT.abgeschlossen(letzte.lesson.id));
+      return { art: fertig ? "zuletzt" : "weiter", row: letzte };
     }
     var naechste = naechsteOffene();
     if (naechste) return { art: "naechste", row: naechste };
@@ -117,7 +117,7 @@
       frage: "Wie erreicht mein Rechner einen Dienst?",
       zeichen: "Verbundene Rechner",
       lektionen: ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste",
-        "lf3-ipv6", "lf3-client-anbindung", "lf3-dns", "lf3-verbindung-eingrenzen", "lf3-netzmaske", "lf3-subnetting"],
+        "lf3-ipv6", "lf3-client-anbindung", "lf3-dhcp", "lf3-dns", "lf3-verbindung-eingrenzen", "lf3-netzmaske", "lf3-subnetting"],
       werkzeuge: ["lf3-ipv4-rechner", "lf3-zahlensysteme"]
     },
     {

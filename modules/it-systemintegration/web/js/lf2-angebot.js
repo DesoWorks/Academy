@@ -51,14 +51,14 @@
         { id: "n2850", label: "2.850,00 Euro", feedback: "Richtig. 1.920 + 450 + 90 + 120 + 0 + 270 = 2.850 Euro. Jede Position wird erst mit ihrer Menge multipliziert, danach werden alle Gesamtpreise addiert." }
       ] },
     { id: "q2", correct: "z19950",
-      prompt: "Auf die Positionssumme von 2.850,00 Euro kommt ein Handlungskostenzuschlag von 7 % (fiktiver Satz). Wie hoch ist der Zuschlagsbetrag?",
+      prompt: "Auf die Positionssumme von 2.850,00 Euro kommt ein Handlungskostenzuschlag von 7 %. Wie hoch ist der Zuschlagsbetrag?",
       options: [
         { id: "z19950", label: "199,50 Euro (2.850,00 × 7 ÷ 100)", feedback: "Richtig. 7 Prozent bedeuten 7 von 100 Teilen: 2.850 × 7 = 19.950, geteilt durch 100 ergibt 199,50 Euro." },
         { id: "z1995", label: "19,95 Euro (2.850,00 × 7 ÷ 1.000)", feedback: "Das Komma ist um eine Stelle verrutscht. Überschlag: 10 % von 2.850 Euro wären 285 Euro, 7 % liegen etwas darunter, also bei rund 200 Euro und nicht bei 19,95 Euro." },
         { id: "z304950", label: "3.049,50 Euro (2.850,00 + 199,50)", feedback: "Das ist nicht der Zuschlag, sondern schon die Summe aus Positionen und Zuschlag (2.850,00 + 199,50). Gefragt ist nur der Zuschlagsbetrag." }
       ] },
     { id: "q3", correct: "g15248",
-      prompt: "Die Selbstkosten betragen 3.049,50 Euro. Darauf wird ein Gewinnzuschlag von 5 % gerechnet (fiktiver Satz, Basis sind die Selbstkosten). Wie lautet der Zuschlagsbetrag, kaufmännisch auf volle Cent gerundet?",
+      prompt: "Die Selbstkosten betragen 3.049,50 Euro. Darauf wird ein Gewinnzuschlag von 5 % gerechnet (Basis: Selbstkosten). Wie lautet der Zuschlagsbetrag, kaufmännisch auf volle Cent gerundet?",
       options: [
         { id: "g14250", label: "142,50 Euro (5 % von 2.850,00 Euro)", feedback: "Hier wurde die falsche Basis genommen. Im Übungsfall bezieht sich der Gewinnzuschlag auf die Selbstkosten, also auf 3.049,50 Euro, nicht auf die reine Positionssumme." },
         { id: "g15248", label: "152,48 Euro (152,475 kaufmännisch gerundet)", feedback: "Richtig. 3.049,50 × 5 ÷ 100 = 152,475. Die dritte Nachkommastelle ist eine 5, deshalb wird kaufmännisch aufgerundet auf 152,48 Euro." },

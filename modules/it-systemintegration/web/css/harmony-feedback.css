@@ -1,0 +1,18 @@
+/* Semantische Rückmeldung bleibt vom gewählten Akzent unabhängig. */
+#questions .opt[data-feedback-state] {
+  --status-farbe: var(--farbe-ok);
+  border-color: var(--status-farbe);
+  background: var(--farbe-ok-flaeche);
+}
+#questions .opt[data-feedback-state="falsch"] {
+  --status-farbe: var(--farbe-fehler);
+  background: var(--farbe-fehler-flaeche);
+}
+#questions .opt[data-feedback-state="fehlt"] { border-style: dashed; }
+#questions .opt[data-feedback-state] input { accent-color: var(--status-farbe); }
+#questions .antwort-status {
+  display: block;
+  margin-block-start: .25rem;
+  color: var(--status-farbe);
+  font-weight: 700;
+}

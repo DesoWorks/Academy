@@ -70,14 +70,17 @@
         <li><strong lang="en">Discover</strong><span aria-hidden="true">Mira-01 ⟶ DHCP-Server</span> Mira-01 sucht per Broadcast einen DHCP-Server.</li>
         <li><strong lang="en">Offer</strong><span aria-hidden="true">Mira-01 ⟵ DHCP-Server</span> Der Server bietet Mira-01 eine Konfiguration mit der Adresse 192.168.10.25 an.</li>
         <li><strong lang="en">Request</strong><span aria-hidden="true">Mira-01 ⟶ DHCP-Server</span> Mira-01 wählt das Angebot aus und fordert diese Konfiguration an.</li>
-        <li><strong lang="en">Acknowledgment</strong> (ACK)<span aria-hidden="true">Mira-01 ⟵ DHCP-Server</span> Der Server bestätigt die Zuteilung. Mira-01 darf die Adresse für eine bestimmte Zeit nutzen. Diese Zeit heißt Lease.</li>
+        <li><strong lang="en">Acknowledge</strong> (ACK)<span aria-hidden="true">Mira-01 ⟵ DHCP-Server</span> Der Server bestätigt die Zuteilung. Mira-01 darf die Adresse für eine bestimmte Zeit nutzen. Diese Zeit heißt Lease.</li>
       </ol>
       <p>Ein <strong>Offer</strong> allein reicht also nicht. Erst nach dem <strong>ACK</strong> übernimmt Mira-01 hier die folgenden Einstellungen:</p>
       <div class="steps">
-        <article class="step"><h3>Wer bin ich?</h3><p>192.168.10.25 ist die Adresse von Mira-01. Die mitgelieferte Netzmaske zeigt der Laptop hier als Präfix /24 an. Es gibt an, wie viele Bit das Netz kennzeichnen.</p></article>
+        <article class="step"><h3>Wer bin ich?</h3><p>192.168.10.25 ist die Adresse von Mira-01. Die mitgelieferte Netzmaske 255.255.255.0 zeigt der Laptop hier als Präfix /24 an. Das bedeutet: Die ersten 24 Bit kennzeichnen das Netz.</p></article>
         <article class="step"><h3>Wie komme ich in andere Netze?</h3><p>Ein Router leitet Daten zwischen Netzen weiter. Seine lokale Adresse 192.168.10.1 ist hier als Standardgateway eingetragen.</p></article>
         <article class="step"><h3>Wen frage ich nach dem Wiki?</h3><p>DHCP nennt Mira-01 die Adresse des DNS-Servers: 192.168.10.2. Erst diesen Server fragt der Laptop nach der Adresse des Wikis.</p></article>
       </div>
+      <h3>Was passiert vor Ablauf der Lease?</h3>
+      <p>Bei der Erstvergabe sucht Mira-01 mit Discover nach einem Server. Zur <strong>Verlängerung</strong> kennt der Laptop den Server bereits und schickt ihm normalerweise direkt einen Request. Mit einem ACK verlängert der Server die Lease. Discover und Offer sind dafür nicht nötig.</p>
+      <p>Bleibt die Antwort aus, fragt Mira-01 später per Broadcast auch andere DHCP-Server. Läuft die Lease ohne Bestätigung ab, darf der Laptop die Adresse nicht mehr verwenden und muss eine neue Zuteilung anfordern.</p>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>

@@ -105,10 +105,28 @@
   function abgeschlossen(id) {
     var key = SCHLUESSEL[id];
     if (!key) return false;
+    return zustandVorhanden(key) && abgeschlossenAusSpeicher(id);
+  }
+
+  function begonnen(id) {
+    var key = SCHLUESSEL[id];
+    return !!key && zustandVorhanden(key);
+  }
+
+  function zustandVorhanden(key) {
     try {
       var raw = global.localStorage.getItem(key);
       if (!raw) return false;
-      var state = JSON.parse(raw);
+      JSON.parse(raw);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function abgeschlossenAusSpeicher(id) {
+    var key = SCHLUESSEL[id];
+    try {
+      var state = JSON.parse(global.localStorage.getItem(key) || "null");
+      if (!state) return false;
       if (id === "computer-grundlagen") {
         var cards = ["computer", "bildschirm", "tastatur", "maus", "netzwerk"];
         var exercise = [
@@ -530,5 +548,5 @@
     }
   } catch (e) { /* Ohne Wächter bleiben die ausdrücklichen benachrichtigen()-Aufrufe der Lektionen. */ }
 
-  global.LERNFORTSCHRITT = { abgeschlossen: abgeschlossen, abschlusszeichen: abschlusszeichen, benachrichtigen: benachrichtigen, bekannteSchluessel: bekannteSchluessel };
+  global.LERNFORTSCHRITT = { abgeschlossen: abgeschlossen, begonnen: begonnen, abschlusszeichen: abschlusszeichen, benachrichtigen: benachrichtigen, bekannteSchluessel: bekannteSchluessel };
 })(typeof window !== "undefined" ? window : globalThis);

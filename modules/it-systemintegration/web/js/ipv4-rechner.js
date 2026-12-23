@@ -407,6 +407,46 @@
   function hochzahlHtml(s) {
     return escapeHtml(s).replace(/\b2\^(\d+)/g, '2<sup class="lab-hoch" aria-hidden="true">$1</sup><span class="lab-sr"> hoch $1</span>');
   }
+  /* Präfix-Schild: macht die Wertblase eines range-Inputs ziehbar (Maus, Stift, Touch). Tastatur bedient weiter der Regler selbst.
+     Das Schild schreibt nur in den range-Input und löst dessen "input" aus; Zustand, Tabelle und Rechnung bleiben beim Aufrufer.
+     Ein zweiter Finger übernimmt einen aktiven Zug nicht. Grenzen kommen aus min/max des Reglers, damit /0 und /32 genauso
+     erreichbar sind wie der eingeschränkte Bereich im Subnetting. */
+  function schildZiehbar(regler, schild, aktuell) {
+    if (!schild || !root.PointerEvent) return;
+    var zieht = null;
+    var wertAusX = function (clientX, versatz) {
+      var min = Number(regler.min || 0), max = Number(regler.max || 32);
+      var r = regler.getBoundingClientRect(), daumen = 1.25 * (parseFloat(root.getComputedStyle(d.documentElement).fontSize) || 16);
+      var f = (clientX - versatz - r.left - daumen / 2) / Math.max(1, r.width - daumen);
+      return Math.max(min, Math.min(max, min + Math.round(f * (max - min))));
+    };
+    var ziehe = function (e) {
+      if (regler.disabled) return;
+      var p = wertAusX(e.clientX, zieht.versatz);
+      if (p === aktuell()) return;
+      regler.value = String(p);
+      regler.dispatchEvent(new Event("input", { bubbles:true }));
+    };
+    schild.addEventListener("pointerdown", function (e) {
+      if (zieht || regler.disabled) return;
+      if (e.button !== undefined && e.button > 0) return;
+      e.preventDefault();
+      var b = schild.getBoundingClientRect();
+      zieht = { id:e.pointerId, versatz:e.clientX - (b.left + b.width / 2) };
+      try { schild.setPointerCapture(e.pointerId); } catch (x) { /* Capture optional */ }
+      schild.classList.add("lab-zieht");
+      ziehe(e);
+    });
+    schild.addEventListener("pointermove", function (e) { if (zieht && e.pointerId === zieht.id) ziehe(e); });
+    var ende = function (e) {
+      if (!zieht || e.pointerId !== zieht.id) return;
+      try { schild.releasePointerCapture(e.pointerId); } catch (x) { /* schon frei */ }
+      zieht = null; schild.classList.remove("lab-zieht");
+    };
+    schild.addEventListener("pointerup", ende);
+    schild.addEventListener("pointercancel", ende);
+    schild.addEventListener("lostpointercapture", ende);
+  }
   /* Netzmasken-Labor (DOM). Zustand = { address, prefix }; jede gültige Änderung rechnet sofort neu. */
   function initLab() {
     if (!byId("lab-form")) return null;
@@ -495,39 +535,7 @@
     plus.addEventListener("click", function () { if (state.prefix < 32) setPrefix(stepPrefix(state.prefix, 1)); });
     regler.addEventListener("input", function () { setPrefix(Number(regler.value)); });
     /* Wertblase ziehbar: nur Eingabeweg. Sie schreibt in den range-Input und löst dessen "input" aus; die Zustandsquelle bleibt setPrefix. */
-    if (reglerWert && root.PointerEvent) {
-      var zieht = null;
-      var praefixAusX = function (clientX, versatz) {
-        var r = regler.getBoundingClientRect(), daumen = 1.25 * (parseFloat(root.getComputedStyle(d.documentElement).fontSize) || 16);
-        var f = (clientX - versatz - r.left - daumen / 2) / Math.max(1, r.width - daumen);
-        return Math.max(0, Math.min(32, Math.round(f * 32)));
-      };
-      var ziehe = function (e) {
-        var p = praefixAusX(e.clientX, zieht.versatz);
-        if (p === state.prefix) return;
-        regler.value = String(p);
-        regler.dispatchEvent(new Event("input", { bubbles:true }));
-      };
-      reglerWert.addEventListener("pointerdown", function (e) {
-        if (zieht) return;
-        if (e.button !== undefined && e.button > 0) return;
-        e.preventDefault();
-        var b = reglerWert.getBoundingClientRect();
-        zieht = { id:e.pointerId, versatz:e.clientX - (b.left + b.width / 2) };
-        try { reglerWert.setPointerCapture(e.pointerId); } catch (x) { /* Capture optional */ }
-        reglerWert.classList.add("lab-zieht");
-        ziehe(e);
-      });
-      reglerWert.addEventListener("pointermove", function (e) { if (zieht && e.pointerId === zieht.id) ziehe(e); });
-      var ende = function (e) {
-        if (!zieht || e.pointerId !== zieht.id) return;
-        try { reglerWert.releasePointerCapture(e.pointerId); } catch (x) { /* schon frei */ }
-        zieht = null; reglerWert.classList.remove("lab-zieht");
-      };
-      reglerWert.addEventListener("pointerup", ende);
-      reglerWert.addEventListener("pointercancel", ende);
-      reglerWert.addEventListener("lostpointercapture", ende);
-    }
+    schildZiehbar(regler, reglerWert, function () { return state.prefix; });
     regler.addEventListener("keydown", function (e) {
       var delta = e.key === "PageUp" ? 8 : e.key === "PageDown" ? -8 : 0;
       if (!delta) return;
@@ -682,6 +690,17 @@
     var bitsBox = byId("sub-bits"), bitsInfo = byId("sub-bits-info"), karten = byId("sub-karten"), vergleich = byId("sub-vergleich"), schritteBox = byId("sub-schritte"), erklaerung = byId("sub-erklaerung"), probeText = byId("sub-probe-text"), ergebnisBox = byId("sub-ergebnis");
     var ex = subnet.example, state = { address:ex.address, von:ex.von, nach:ex.nach, probe:ex.probe };
     byId("sub-form").addEventListener("submit", function (e) { e.preventDefault(); });
+    /* Präfix-Schild über dem Schieber, wie im Netzmasken-Labor. Das Gerüst entsteht hier, die Seite bleibt unverändert. */
+    var spur = mkEl("div", "lab-regler-spur lab-regler-spur-sub");
+    var host = regler.parentNode;
+    if (host && host.insertBefore) host.insertBefore(spur, regler);
+    var schild = mkEl("output", "lab-regler-wert", "/" + state.nach);
+    schild.id = "sub-regler-wert"; schild.setAttribute("for", "sub-regler"); schild.setAttribute("aria-hidden", "true");
+    spur.appendChild(schild); spur.appendChild(regler);
+    var nutzZeile = mkEl("p", "lab-nutz-zeile");
+    nutzZeile.id = "sub-nutz-zeile"; nutzZeile.setAttribute("aria-live", "polite");
+    if (host && host.insertBefore) host.insertBefore(nutzZeile, spur.nextSibling);
+    schildZiehbar(regler, schild, function () { return state.nach; });
     function grenzen(von) { return von >= 32 ? null : { min:von + 1, max:Math.min(32, von + 4) }; }
     function klemme(von, nach) { var g = grenzen(von); return g ? Math.max(g.min, Math.min(g.max, nach)) : nach; }
     function refreshErrors() {
@@ -698,6 +717,8 @@
       regler.disabled = !g;
       if (g) { regler.min = String(g.min); regler.max = String(g.max); regler.value = String(nach); regler.setAttribute("aria-valuetext", "Neues Präfix /" + nach); }
       nachGross.textContent = "/" + nach;
+      schild.textContent = "/" + nach;
+      if (spur.style) spur.style.setProperty("--f", g && g.max > g.min ? String((nach - g.min) / (g.max - g.min)) : "0");
       minus.setAttribute("aria-disabled", !g || nach <= g.min ? "true" : "false");
       plus.setAttribute("aria-disabled", !g || nach >= g.max ? "true" : "false");
       stand.textContent = "Zuletzt gültig: " + state.address + "/" + state.von + " nach /" + nach + ", Prüfadresse " + state.probe;
@@ -705,6 +726,7 @@
       [bitsBox, bitsInfo, karten, vergleich, schritteBox, erklaerung, probeText, summary].forEach(function (e) { e.textContent = ""; });
       ergebnisBox.hidden = !t.ok;
       meldung.hidden = t.ok; meldung.textContent = t.ok ? "" : t.error;
+      nutzZeile.textContent = t.ok ? "Nutzbare Adressen je Teilnetz (rechnerisch): " + groupNumber(t.teilnetze[0].nutzZahl) + " bei " + t.anzahl + " Teilnetzen /" + nach + "." : "";
       if (!t.ok) return;
       summary.textContent = t.ausgang.cidr + " → " + t.anzahl + " Teilnetze /" + nach + " · " + (z.drin ? "Prüfadresse " + z.probe + " liegt in Teilnetz " + z.nummer : "Prüfadresse " + z.probe + " liegt außerhalb");
       probeText.textContent = z.text;

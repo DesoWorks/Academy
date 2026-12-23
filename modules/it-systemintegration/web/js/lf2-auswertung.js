@@ -4,7 +4,7 @@
   var ID = "lf2-auswertung", KEY = "it-ausbildung.lf2-auswertung.v1";
   var STEPS = ["start", "case", "exercise", "finish"];
   var Q = [
-    { id: "q1", correct: "kriterium", prompt: "Woran richtest du die Auswertung des fiktiven Auftrags zuerst aus?", options: [
+    { id: "q1", correct: "kriterium", prompt: "Woran richtest du die Auswertung des Auftrags zuerst aus?", options: [
       { id: "gefuehl", label: "Nur daran, ob die beteiligte Person den Ablauf spontan gut fand und zufrieden wirkte.", feedback: "Eine Einschätzung ist nützlich, ersetzt aber kein vorher bekanntes Ziel. Benenne zuerst, was erreicht werden sollte." },
       { id: "preis", label: "Ausschließlich am niedrigsten genannten Einzelpreis, weil er leicht zu vergleichen ist.", feedback: "Der Einzelpreis sagt nicht, ob alle Bestandteile geliefert und geprüft wurden. Nutze die Kriterien des gesamten Auftrags." },
       { id: "kriterium", label: "An vorher genannten Kriterien, etwa vollständiger Lieferung und dokumentierter Prüfung.", feedback: "Richtig. Vorab bekannte Kriterien machen sichtbar, woran der Auftrag gemessen wird." }
@@ -19,12 +19,12 @@
       { id: "schneller", label: "Beim nächsten Aufbau sollen sich alle deutlich mehr beeilen, dann passt die Zeit schon sicher.", feedback: "Das ist unklar und liefert kein überprüfbares Kriterium. Eine konkrete Vorbereitung ist besser prüfbar." },
       { id: "ignorieren", label: "Die Rückmeldung nicht beachten, weil alle sechs Prüfpunkte bestanden waren und das genügt.", feedback: "Ein bestandener Check schließt Verbesserungen am Ablauf nicht aus. Die Rückmeldung ist ein Hinweis, den du prüfen kannst." }
     ] },
-    { id: "q4", correct: "einordnen", prompt: "Was darfst du aus der einen fiktiven Rückmeldung schließen?", options: [
+    { id: "q4", correct: "einordnen", prompt: "Was darfst du aus der einen Rückmeldung schließen?", options: [
       { id: "allgemein", label: "Alle Kundinnen und Kunden finden die Anmeldung verständlich und brauchen keine Hilfe.", feedback: "Eine einzelne Rückmeldung belegt nicht die Meinung aller Kundinnen und Kunden." },
       { id: "wertlos", label: "Die Rückmeldung ist wertlos, weil sie von nur einer Seite stammt, und wird nicht berücksichtigt.", feedback: "Sie ist kein allgemeiner Beweis, kann aber einen Anlass für eine gezielte Prüfung liefern." },
       { id: "einordnen", label: "In diesem Fall wurde die Erklärung als hilfreich erlebt; für ein Muster fehlen weitere Fälle.", feedback: "Richtig. Du hältst den konkreten Hinweis fest und verallgemeinerst ihn nicht." }
     ] },
-    { id: "q5", correct: "pruefen", prompt: "Wie erkennst du beim nächsten fiktiven Auftrag, ob die Maßnahme geholfen hat?", options: [
+    { id: "q5", correct: "pruefen", prompt: "Wie erkennst du beim nächsten Auftrag, ob die Maßnahme geholfen hat?", options: [
       { id: "annahme", label: "Annehmen, dass es besser wird, weil die Schrittliste neu ist und sorgfältig gestaltet wurde.", feedback: "Eine neue Liste beweist noch keine Verbesserung. Prüfe die Ergebnisse." },
       { id: "pruefen", label: "Die Liste anwenden und Vollständigkeit sowie Zeit mit den festgelegten Kriterien vergleichen.", feedback: "Richtig. So wird die Maßnahme an beobachtbaren Kriterien überprüft." },
       { id: "loeschen", label: "Frühere Prüfergebnisse löschen, damit nur der neue Eindruck zählt und nichts vergleichbar bleibt, auch später.", feedback: "Das verhindert einen nachvollziehbaren Vergleich. Bewahre die relevanten Übungsbefunde auf." }

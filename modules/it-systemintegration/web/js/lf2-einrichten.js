@@ -24,7 +24,7 @@
 
   var Q = [
     { id: "q1", correct: "vorbereiten",
-      prompt: "Du sollst den fiktiven Musterarbeitsplatz 3 einrichten. Was gehört zur Vorbereitung, bevor du etwas zusammensteckst?",
+      prompt: "Du sollst den Musterarbeitsplatz 3 einrichten. Was gehört zur Vorbereitung, bevor du etwas zusammensteckst?",
       options: [
         { id: "losgehts", label: "Sofort alles auspacken und anschließen, denn Fehlendes fällt beim Aufbau schon von selbst auf.", feedback: "Zu früh. Ohne Vergleich mit dem Auftrag merkst du Lücken erst spät und weißt nicht mehr, was vorher schon beschädigt oder unvollständig war." },
         { id: "vorbereiten", label: "Auftrag und Befund bereitlegen, Platz freiräumen, Teile mit der Komponentenliste vergleichen.", feedback: "Richtig. Du weißt, was verlangt ist und was geliefert wurde. Der Platz ist frei, und Abweichungen sind vor dem Aufbau bekannt." },
@@ -38,7 +38,7 @@
         { id: "melden", label: "Den Punkt als offen eintragen, übrige Teile weiter aufbauen und die Abweichung melden.", feedback: "Richtig. Du bleibst ehrlich bei der Checkliste, arbeitest an dem, was möglich ist, und gibst die Abweichung weiter." }
       ] },
     { id: "q3", correct: "stoppen",
-      prompt: "Bei der Sichtprüfung siehst du am Netzkabel des Bildschirms (fiktiv) eine stark geknickte Stelle, an der die Isolierung aufgerissen ist. Was tust du?",
+      prompt: "Bei der Sichtprüfung siehst du am Netzkabel des Bildschirms eine stark geknickte Stelle, an der die Isolierung aufgerissen ist. Was tust du?",
       options: [
         { id: "stoppen", label: "Nicht anschließen, Kabel kennzeichnen und getrennt weglegen, zuständige Person informieren.", feedback: "Richtig. Ein sichtbar beschädigtes Kabel nimmst du nicht in Betrieb. Du sicherst den Befund und meldest ihn, die Entscheidung trifft die zuständige Person." },
         { id: "klebeband", label: "Die Stelle mit Klebeband umwickeln und das Kabel danach ganz normal weiter verwenden.", feedback: "Eine Reparatur am Kabel gehört nicht zu deiner Aufgabe. Die Stelle bleibt ein Risiko, und der Mangel wird nicht dokumentiert." },
