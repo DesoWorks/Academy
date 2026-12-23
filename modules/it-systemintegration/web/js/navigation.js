@@ -364,7 +364,12 @@
   /* Antwortreihenfolge mischen: eine zentrale Komponente für die Übungsseiten mit statischer Optionsreihenfolge.
      Es wird nur die Anzeige umgeordnet. Options-IDs (input.value), Speicherschlüssel und Bewertung bleiben unverändert.
      Die Reihenfolge bleibt je Sitzung stabil (sessionStorage, nicht der Lernspeicher). Seiten mit eigener Mischung
-     (LF3-Lektionen, LF8, LF9) und alle Lernzielkontrollen sind ausgenommen. */
+     (LF3-Lektionen, LF8, LF9) und alle Lernzielkontrollen sind ausgenommen.
+     Das Lernfeld folgt aus dem Seitennamen (lfN-...), weil nur wenige Seiten data-lernfeld tragen. Erfasst wird jede
+     Radiogruppe, deren Optionen als label in einem gemeinsamen Container liegen (.opts, .options, .quiz-options,
+     .answers, .rollen-optionen). Eine Gruppe mit positionsabhängigen Optionen (zum Beispiel "alle oben genannten")
+     bleibt in der Datenreihenfolge. data-ohne-mischung am Container oder davor nimmt eine Gruppe ausdrücklich aus;
+     data-gemischt zeigt eine bereits gemischte Gruppe an und verhindert eine zweite Mischung. */
   /*MISCH-START*/
   function mischOrdnung(werte, gespeichert, zufall) {
     var gleich = Array.isArray(gespeichert) && gespeichert.length === werte.length &&
@@ -384,36 +389,77 @@
     if (ordnung.length > 1 && !verschieden()) ordnung.push(ordnung.shift());
     return ordnung;
   }
+  /* Positionsabhängig: eine Option verweist auf andere Optionen oder auf ihren Platz. Solche Gruppen werden nicht gemischt. */
+  var POSITION_MUSTER = [
+    /\b(alle|keine|beide|beides|nichts)\b[^.;:]{0,40}\b(oben|obigen|genannten|vorigen|vorherigen|anderen|davon|aussagen|antworten|optionen)\b/i,
+    /\b(antwort|option|aussage|variante|auswahl)\s*[a-d1-4]\b/i,
+    /^\s*[a-dA-D][.):]\s/,
+    /\b[A-D]\s*(und|oder|sowie)\s*[A-D]\b/,
+    /\b(siehe|wie)\s+oben\b|\bobige[nrsm]?\b|\boben\s+(genannt|stehend|aufgeführt)\w*/i,
+    /\b(erste|zweite|dritte|letzte)[nrsm]?\s+(antwort|option|aussage|variante)\b/i
+  ];
+  function positionsabhaengig(texte) {
+    return texte.some(function (text) {
+      return POSITION_MUSTER.some(function (muster) { return muster.test(text); });
+    });
+  }
   /*MISCH-ENDE*/
   (function antwortenMischen() {
-    var lernfeld = body.getAttribute("data-lernfeld") || "";
+    var lernfeld = body.getAttribute("data-lernfeld") || (page.match(/^(lf\d+)-/) || [])[1] || "";
     var erlaubt = /^lf(1|2|4|5|6|7)$/.test(lernfeld) || page === "lf3-fehlerbild-protokoll";
     if (!erlaubt || /(lernziel|kontrolle|abnahme)/.test(page)) return;
-    var wurzel = document.getElementById("questions");
-    if (!wurzel || !window.MutationObserver) return;
+    var wurzel = document.querySelector("main") || body;
+    if (!window.MutationObserver) return;
     function lesen(schluessel) {
       try { return JSON.parse(window.sessionStorage.getItem(schluessel)); } catch (e) { return null; }
     }
     function schreiben(schluessel, wert) {
       try { window.sessionStorage.setItem(schluessel, JSON.stringify(wert)); } catch (e) { /* ohne Sitzungsspeicher: Reihenfolge nur für diesen Aufbau */ }
     }
+    function ausnahme(gruppe, grund) {
+      /* Nur eine Markierung für Diagnose und Tests. Sie löst keine neue Beobachtung aus und verhindert keine spätere Prüfung. */
+      gruppe.setAttribute("data-gemischt-ausnahme", grund);
+    }
     function gruppeMischen(gruppe) {
       if (gruppe.getAttribute("data-gemischt")) return;
+      if (gruppe.closest("[data-ohne-mischung]")) { ausnahme(gruppe, "ohne-mischung"); return; }
       var eintraege = Array.prototype.filter.call(gruppe.children, function (kind) {
-        return kind.querySelector && kind.querySelector('input[type="radio"]');
+        return kind.tagName === "LABEL" && kind.querySelectorAll('input[type="radio"]').length === 1;
       });
-      if (eintraege.length < 2) return;
-      var wert = function (kind) { return kind.querySelector('input[type="radio"]').value; };
-      var name = eintraege[0].querySelector('input[type="radio"]').name;
+      if (eintraege.length < 2) { ausnahme(gruppe, "zu-wenige-optionen"); return; }
+      var radio = function (kind) { return kind.querySelector('input[type="radio"]'); };
+      var wert = function (kind) { return radio(kind).value; };
+      var name = radio(eintraege[0]).getAttribute("name");
+      var werte = eintraege.map(wert);
+      var gleicheGruppe = eintraege.every(function (kind) { return radio(kind).getAttribute("name") === name; });
+      var eindeutig = werte.every(function (w, i) { return w !== "" && werte.indexOf(w) === i; });
+      if (!gleicheGruppe || !eindeutig) { ausnahme(gruppe, "uneindeutige-ids"); return; }
+      if (positionsabhaengig(eintraege.map(function (kind) { return kind.textContent || ""; }))) { ausnahme(gruppe, "positionsabhaengig"); return; }
       var schluessel = "academy.antwortordnung." + page + "." + name;
-      var ordnung = mischOrdnung(eintraege.map(wert), lesen(schluessel));
+      var ordnung = mischOrdnung(werte, lesen(schluessel));
       schreiben(schluessel, ordnung);
-      ordnung.forEach(function (w) {
-        for (var i = 0; i < eintraege.length; i++) if (wert(eintraege[i]) === w) { gruppe.appendChild(eintraege[i]); break; }
+      /* Die Einträge wechseln nur ihre Plätze. Andere Geschwister (Legende, Hinweise) behalten ihre Stelle. */
+      var platzhalter = eintraege.map(function (eintrag) {
+        var marke = document.createComment("antwort");
+        gruppe.replaceChild(marke, eintrag);
+        return marke;
       });
+      ordnung.forEach(function (w, i) {
+        var treffer = eintraege.filter(function (eintrag) { return wert(eintrag) === w; })[0];
+        gruppe.replaceChild(treffer, platzhalter[i]);
+      });
+      gruppe.removeAttribute("data-gemischt-ausnahme");
       gruppe.setAttribute("data-gemischt", "1");
     }
-    function alle() { Array.prototype.forEach.call(wurzel.querySelectorAll(".opts"), gruppeMischen); }
+    function alle() {
+      var gruppen = [];
+      Array.prototype.forEach.call(wurzel.querySelectorAll('input[type="radio"]'), function (eingabe) {
+        var zeile = eingabe.closest("label");
+        var gruppe = zeile ? zeile.parentElement : null;
+        if (gruppe && gruppen.indexOf(gruppe) === -1) gruppen.push(gruppe);
+      });
+      gruppen.forEach(gruppeMischen);
+    }
     new MutationObserver(alle).observe(wurzel, { childList: true, subtree: true });
     alle();
   })();

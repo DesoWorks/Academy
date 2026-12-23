@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Fixture: Antwortmischung</title></head>
+<body data-base="/">
+<script>document.body.setAttribute("data-page", new URLSearchParams(location.search).get("page") || "lf2-fixture-mischung");</script>
+<main id="main" tabindex="-1">
+<div id="questions"></div>
+</main>
+<script>
+/* Testseite mit Gruppen verschiedener Art. Alle Gruppen sind Radiogruppen aus label-Zeilen. */
+(function () {
+  var host = document.getElementById("questions");
+  function gruppe(id, klasse, optionen, mitLegende) {
+    var feld = document.createElement("fieldset");
+    feld.id = id;
+    if (mitLegende) { var l = document.createElement("legend"); l.textContent = "Frage " + id; feld.appendChild(l); }
+    var box = document.createElement("div");
+    box.className = klasse;
+    optionen.forEach(function (o) {
+      var label = document.createElement("label"), input = document.createElement("input"), span = document.createElement("span");
+      input.type = "radio"; input.name = id; input.value = o[0]; span.textContent = o[1];
+      label.append(input, span); box.appendChild(label);
+    });
+    feld.appendChild(box); host.appendChild(feld);
+    return box;
+  }
+  var normal = [["a1", "Erste neutrale Option"], ["a2", "Zweite neutrale Option"], ["a3", "Dritte neutrale Option"], ["a4", "Vierte neutrale Option"], ["a5", "Fuenfte neutrale Option"], ["a6", "Sechste neutrale Option"]];
+  gruppe("normal", "opts", normal);
+  gruppe("optionen-klasse", "options", normal.map(function (o) { return ["o" + o[0], o[1]]; }));
+  gruppe("rollen", "rollen-optionen", normal.map(function (o) { return ["r" + o[0], o[1]]; }));
+  /* positionsabhaengig: die letzte Option verweist auf die anderen */
+  gruppe("positional", "opts", [["p1", "Nur Variante eins ist richtig."], ["p2", "Nur Variante zwei ist richtig."], ["p3", "Variante eins und zwei sind richtig."], ["p4", "Alle oben genannten Aussagen sind richtig."]]);
+  gruppe("buchstabe", "opts", [["b1", "A) erste"], ["b2", "B) zweite"], ["b3", "C) dritte"]]);
+  /* ausdruecklich ausgenommen */
+  var aus = gruppe("ausgenommen", "opts", normal.map(function (o) { return ["x" + o[0], o[1]]; }));
+  aus.setAttribute("data-ohne-mischung", "");
+  /* eigene Mischung bereits erfolgt: Reihenfolge bewusst nicht die Datenreihenfolge */
+  var eigene = gruppe("eigene", "opts", normal.map(function (o) { return ["e" + o[0], o[1]]; }));
+  eigene.appendChild(eigene.firstElementChild);
+  eigene.setAttribute("data-gemischt", "1");
+  /* Legende im selben Container: die Legende bleibt an ihrer Stelle */
+  var mitLeg = gruppe("mit-legende", "opts", normal.map(function (o) { return ["l" + o[0], o[1]]; }));
+  var hinweis = document.createElement("p"); hinweis.id = "hinweis-mitte"; hinweis.textContent = "Hinweis";
+  mitLeg.insertBefore(hinweis, mitLeg.children[1]);
+  /* vorab gewaehlte Antwort muss die Mischung ueberstehen */
+  var vorgewaehlt = gruppe("vorgewaehlt", "opts", normal.map(function (o) { return ["v" + o[0], o[1]]; }));
+  vorgewaehlt.querySelector('input[value="va4"]').checked = true;
+})();
+</script>
+<script src="/js/navigation.js"></script>
+</body></html>
