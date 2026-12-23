@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Fixture: keine zweite Mischung</title></head>
+<body data-base="/">
+<script>document.body.setAttribute("data-page", new URLSearchParams(location.search).get("page") || "lf2-fixture-doppelt");</script>
+<main id="main" tabindex="-1">
+<div id="questions"></div>
+</main>
+<script>
+/* Testseite fuer data-gemischt: leeres Attribut, gesetztes Attribut, Einzelgruppe, mehrere Gruppen.
+   Die vorgegebene Reihenfolge der markierten Gruppen ist bewusst nicht die Datenreihenfolge (erste Option ans Ende). */
+(function () {
+  var host = document.getElementById("questions");
+  var basis = [["1", "Erste neutrale Option"], ["2", "Zweite neutrale Option"], ["3", "Dritte neutrale Option"], ["4", "Vierte neutrale Option"], ["5", "Fuenfte neutrale Option"], ["6", "Sechste neutrale Option"]];
+  window.gruppeBauen = function (id, praefix, markierung, vorwahl) {
+    var feld = document.createElement("fieldset");
+    feld.id = "f-" + id;
+    var box = document.createElement("div");
+    box.className = "opts";
+    box.id = "g-" + id;
+    basis.forEach(function (o) {
+      var label = document.createElement("label"), input = document.createElement("input"), span = document.createElement("span");
+      input.type = "radio"; input.name = id; input.value = praefix + o[0]; span.textContent = o[1];
+      label.append(input, span); box.appendChild(label);
+    });
+    if (vorwahl) box.querySelector('input[value="' + praefix + vorwahl + '"]').checked = true;
+    if (markierung !== null) {
+      box.appendChild(box.firstElementChild);
+      box.setAttribute("data-gemischt", markierung);
+    }
+    feld.appendChild(box); host.appendChild(feld);
+    return box;
+  };
+  gruppeBauen("leer", "l", "", "3");
+  gruppeBauen("gesetzt", "g", "1", "3");
+  gruppeBauen("einfach", "e", null, "4");
+  gruppeBauen("mehr-a", "a", null, null);
+  gruppeBauen("mehr-b", "b", null, "2");
+  gruppeBauen("mehr-c", "c", null, "5");
+})();
+</script>
+<script src="/js/navigation.js"></script>
+</body></html>

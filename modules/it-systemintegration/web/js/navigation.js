@@ -421,7 +421,8 @@
       gruppe.setAttribute("data-gemischt-ausnahme", grund);
     }
     function gruppeMischen(gruppe) {
-      if (gruppe.getAttribute("data-gemischt")) return;
+      /* Schon das Vorhandensein des Attributs zählt: ein leeres data-gemischt ist in JavaScript falsy und würde sonst nicht schützen. */
+      if (gruppe.hasAttribute("data-gemischt")) return;
       if (gruppe.closest("[data-ohne-mischung]")) { ausnahme(gruppe, "ohne-mischung"); return; }
       var eintraege = Array.prototype.filter.call(gruppe.children, function (kind) {
         return kind.tagName === "LABEL" && kind.querySelectorAll('input[type="radio"]').length === 1;

@@ -710,8 +710,8 @@
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "3df5740ddd297a939474c7adab926799be28e80a822fc648437bf72eeff3514e",
-      "size": 25413
+      "sha256": "7c20ab4a48f378322e79a663c535d4196b6d73209115ef15ab902e7efbbff1e1",
+      "size": 25554
     },
     {
       "path": "web/js/netzmaske.js",
