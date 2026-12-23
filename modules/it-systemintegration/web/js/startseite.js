@@ -39,7 +39,8 @@
     if (isAvailable(lesson, field)) {
       var a = erzeuge("a", "overview-lesson-link");
       a.href = lesson.datei;
-      a.setAttribute("data-progress-id", lesson.id);
+      if (lesson.fortschritt === "isoliert") a.setAttribute("data-herkunft", "");
+      else a.setAttribute("data-progress-id", lesson.id);
       a.classList.add("unterthema-link");
       var line = erzeuge("span", "modul-titelzeile");
       line.appendChild(erzeuge("span", "unterthema-titel", lesson.titel));

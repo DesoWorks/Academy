@@ -1,0 +1,13 @@
+/* Spur und Lösungsklappen der LF3-Leseseiten. Farben folgen dem Modul-Theme. */
+.lesepfad { overflow-wrap: anywhere; }
+.lesepfad :is(p, li, figcaption) { max-width: 74ch; }
+.lesepfad :is(li, summary) { padding-block: .4rem; }
+.lesepfad summary { font-weight: 700; cursor: pointer; }
+.lesepfad details { border-top: 1px solid var(--farbe-rahmen); }
+.lesepfad:focus, .lesepfad summary:focus-visible { outline: 3px solid var(--farbe-akzent); outline-offset: -3px; }
+.lf3-spur { margin: 1rem 0; break-inside: avoid; }
+.lf3-spur svg { display: block; width: min(100%, 24rem); margin: 0 auto .75rem; }
+.lf3-spur path, .lf3-spur rect { stroke: currentColor; fill: none; stroke-width: 1.6; }
+.lf3-spur text { fill: currentColor; font: 16px 'Segoe UI', sans-serif; text-anchor: middle; }
+.lf3-spur .bezug { fill: var(--farbe-akzent); font-weight: 700; }
+.lf3-spur figcaption { margin-inline: auto; }

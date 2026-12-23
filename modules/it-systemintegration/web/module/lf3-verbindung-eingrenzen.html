@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vorgegebene Beobachtungen zu einer fiktiven Verbindung ordnen und die nächste sinnvolle Beobachtung auswählen.">
+  <meta name="description" content="Netzwerkdiagnose mit Mira-01: Konfiguration, Ping, DNS, TCP und Webantwort vergleichen und den nächsten Schritt begründen.">
   <title>Verbindung systematisch eingrenzen · Lernfeld 3</title>
   <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf3-lesepfad.css">
   <style>
     .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
     .step{border:2px solid var(--farbe-rahmen);border-radius:.75rem;padding:1rem;background:var(--farbe-flaeche);color:var(--farbe-text)}
@@ -56,6 +57,39 @@
       </ul>
       <details class="fachwort-hinweis"><summary>Eingrenzung</summary><p>Ordne zuerst die Beobachtungen: Was funktioniert, was bleibt offen? Wähle dann den Vergleich, der dir beim Eingrenzen hilft.</p><a href="../glossar.html?von=lf3-verbindung-eingrenzen.html">Wörter &amp; Begriffe ansehen</a></details>
       <p>Nutze die vorgegebenen Ergebnisse. Sende keine Befehle an echte Geräte.</p>
+      <h3>Netzwerkdiagnose: Was genau fehlt?</h3>
+      <p>Notiere beim Eingrenzen (<span lang="en">troubleshooting</span>) immer Uhrzeit, Gerät, Ziel und Ergebnis. Ändere beim Vergleichen nur eine Sache. Hier siehst du zwei gespeicherte Aufrufe von Mira-01 am Vortag. Der eine öffnet die Startseite, der andere einen alten Link zum Raumplan.</p>
+      <figure class="lf3-spur">
+        <svg viewBox="0 0 320 198" role="img" aria-labelledby="vergleich">
+          <title id="vergleich">Mira-01 erreicht das Wiki über dieselbe HTTPS-Verbindung. Der Pfad Schrägstrich liefert 200 OK, der Pfad Schrägstrich plan-alt liefert 404 Not Found.</title>
+          <text x="160" y="21" class="bezug">Mira-01 · 192.168.10.25/24</text>
+          <path d="M160 33v28l-6 -9m6 9l6 -9"/>
+          <text x="160" y="83">wiki.lernnetz.test · HTTPS</text>
+          <path d="M160 93v12H76v19 M160 105H244v19"/>
+          <rect x="3" y="124" width="146" height="68" rx="6"/><rect x="171" y="124" width="146" height="68" rx="6"/>
+          <text x="76" y="148">/</text><text x="244" y="148">/plan-alt</text>
+          <text x="76" y="177" class="bezug">200 OK</text><text x="244" y="177" class="bezug">404 Not Found</text>
+        </svg>
+        <figcaption>Beide Anfragen liefen über dieselbe Verbindung. Auch 404 ist eine Antwort. Für den alten Link lohnt sich zuerst der Vergleich mit dem aktuellen Pfad im Wiki.</figcaption>
+      </figure>
+      <p>Heute fehlt schon früher eine Antwort. Die folgenden Werkzeuge zeigen jeweils nur einen Teil des Weges. Die Beispiele sind gekürzte, fiktive Windows-Ausgaben, keine Live-Messungen.</p>
+      <dl>
+        <dt><strong>Konfiguration lesen:</strong> <code>ipconfig /all</code></dt>
+        <dd>IPv4 192.168.10.25, Maske 255.255.255.0, Gateway 192.168.10.1, DNS 192.168.10.2. Vergleiche diese Werte mit dem Netzplan. Die Anzeige allein belegt nicht, dass die Gegenstelle antwortet.</dd>
+        <dt><strong>IP-Erreichbarkeit:</strong> <code>ping 192.168.10.40</code></dt>
+        <dd>Eine Echo-Antwort zeigt einen funktionierenden Hin- und Rückweg für diese Nachricht. Eine Zeitüberschreitung (<span lang="en">timeout</span>) bedeutet nur, dass die Antwort nicht rechtzeitig ankam.</dd>
+        <dt><strong>Namensauflösung:</strong> <code>nslookup wiki.lernnetz.test</code></dt>
+        <dd>Unterscheide eine fehlende Antwort von einer negativen Antwort. <span lang="en">NXDOMAIN</span> heißt: Der befragte DNS-Dienst meldet den Namen als nicht vorhanden. Bei einer Zeitüberschreitung fehlt auch diese Aussage.</dd>
+        <dt><strong>Weg zum Ziel:</strong> <code>tracert 192.168.11.40</code></dt>
+        <dd>Für das entfernte Archiv statt des lokalen Wikis ist im <a href="lf3-switching-routing.html">Netzplan</a> ein Router vorgesehen. <code>tracert</code> erhöht die IPv4-TTL schrittweise. Ein Stern an einer Station (<span lang="en">hop</span>) bedeutet, dass für diesen Versuch keine rechtzeitige Antwort kam. Spätere Stationen können trotzdem antworten.</dd>
+        <dt><strong>Dienst und Inhalt:</strong> TCP, TLS und HTTP getrennt lesen</dt>
+        <dd>Prüfe im Protokoll zuerst die verwendete Zieladresse, bei <a href="lf3-ipv6.html">Dual Stack</a> auch die Adressfamilie. Kam eine Verbindung zu <a href="lf3-ports-dienste.html">TCP 443</a> zustande? Hat der Browser das Zertifikat akzeptiert? Welchen Status und welchen Inhalt lieferte das Wiki für den genauen Pfad?</dd>
+      </dl>
+      <details class="fachwort-hinweis">
+        <summary>Freiwilliger Vergleich: Der alte Link liefert 404. Wie dokumentierst du das?</summary>
+        <p>„Gestern, 14:10 Uhr, Mira-01: Startseite des Wikis sichtbar, /plan-alt über dieselbe HTTPS-Verbindung mit 404 beantwortet. Nächster Schritt: Link auf der Startseite mit dem Lesezeichen vergleichen.“ Ob jemand den Plan gelöscht hat, ist damit nicht geklärt.</p>
+      </details>
+      <p><strong>Jetzt zurück zum heutigen Fall:</strong> Für die Übung zählen nur die vier Beobachtungen im nächsten Schritt. Übertrage die gestrige Webantwort nicht auf den heutigen Fehler.</p>
       <p>Wie ein Name einem Antwortwert zugeordnet wird, steht in <a href="lf3-dns.html">DNS: Namen und IP-Adressen unterscheiden</a>. Die Adressen des Clients liest du in <a href="lf3-ipv4-konfiguration.html">IPv4-Konfiguration eines Clients lesen</a>.</p>
       <button class="knopf knopf-haupt" data-next="case">Weiter zu den Beobachtungen</button>
     </section>

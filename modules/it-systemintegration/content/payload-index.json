@@ -69,6 +69,11 @@
       "size": 2197
     },
     {
+      "path": "web/css/lf3-lesepfad.css",
+      "sha256": "22a6de45f3bbfea6e6b336c7fc9d8b1bd36977d82c084e567103899a5be7a167",
+      "size": 893
+    },
+    {
       "path": "web/css/lf89-praxis.css",
       "sha256": "d426ff96bcaf81b06c7c8102e65544e7d0c6d31ce37eacc17ba7be1323563370",
       "size": 1697
@@ -180,8 +185,8 @@
     },
     {
       "path": "web/js/katalog-hilfe.js",
-      "sha256": "748081208f63b6a2765df5873025c72ed39a2311583d7f1613e42fbbc7d3f113",
-      "size": 5230
+      "sha256": "04216dd56198a937806643afa536b362efa4777c07bc5289ea3520ea4e1d7667",
+      "size": 5391
     },
     {
       "path": "web/js/lernziel-reset.js",
@@ -700,8 +705,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "bb380b1b69e7f371fad0901f6fcda916fe269bfb31a824cff66d3eda0da7855a",
-      "size": 33525
+      "sha256": "416c9ccb6a3f3b08854af8fc0ae51adcedb39a674d79f659b07bcfacf8eca1e4",
+      "size": 35594
     },
     {
       "path": "web/js/navigation.js",
@@ -745,8 +750,8 @@
     },
     {
       "path": "web/js/startseite.js",
-      "sha256": "f6d895de05b880074aea820c044f6880d51ec9ab63cab22b247758070f38cb17",
-      "size": 11060
+      "sha256": "79a595c3773517c0f36b6d272da034f8a3054981fd2ecc79727093d82df251ce",
+      "size": 11147
     },
     {
       "path": "web/js/subnetting.js",
@@ -954,6 +959,11 @@
       "size": 9624
     },
     {
+      "path": "web/module/lf3-ethernet-mac-arp.html",
+      "sha256": "bd641026d29b2ffb6abdabd4c3c0392cb91aec609296692e0074378c0b2a5a6f",
+      "size": 12039
+    },
+    {
       "path": "web/module/lf3-fehlerbild-protokoll.html",
       "sha256": "5b8cb1b896b6599621f5cd553d84b7263c77b219e77625da2cd0b36a42c84d62",
       "size": 8795
@@ -964,14 +974,39 @@
       "size": 9151
     },
     {
+      "path": "web/module/lf3-ipv6.html",
+      "sha256": "ef1dea5012217beab4a258aea75f27bf01b64c99a15df434bc8ee9ee8cb10541",
+      "size": 6974
+    },
+    {
       "path": "web/module/lf3-lernziel.html",
       "sha256": "73690ccda3573d170259b86adf4af59d0c0ae8dfe9992d4f43b314abd93e9e8e",
       "size": 3955
     },
     {
+      "path": "web/module/lf3-osi.html",
+      "sha256": "a04a889ad9a5a1e67f41a48bda7381d28426795ccaeffffd60041cf2cb4ea955",
+      "size": 15240
+    },
+    {
+      "path": "web/module/lf3-ports-dienste.html",
+      "sha256": "4e5541480d39fb749004fb093ef9fb109071cef12e4a98edb0b939c80682f602",
+      "size": 6470
+    },
+    {
+      "path": "web/module/lf3-switching-routing.html",
+      "sha256": "7faa1fe0136d7b0182cfe5eec319f9ff6027cda60f77c9e0eae175e2ab8909bb",
+      "size": 14397
+    },
+    {
+      "path": "web/module/lf3-tcp-udp.html",
+      "sha256": "f7ae2bb72559ae1ce3d8422758a54e3003be5654b4cd323251d244e05f5806a7",
+      "size": 6693
+    },
+    {
       "path": "web/module/lf3-verbindung-eingrenzen.html",
-      "sha256": "27242fcd3830c14ccdfa11b1e0a61241e6b9f8f843509d06aa07ab83d32cc37f",
-      "size": 10215
+      "sha256": "97c56744d7ab496bd30a7386c80fa235ad7ce17f2e3b494f6f2ff08ad5b4ad7d",
+      "size": 14378
     },
     {
       "path": "web/module/lf4-handlungen.html",

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Begleite eine Anfrage von Mira-01 zum Wiki durch die sieben Schichten des ISO/OSI-Modells und vergleiche sie mit TCP/IP.">
+  <title>Das ISO/OSI-Modell: sieben Schichten · Lernfeld 3</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    #main:focus { outline: 3px solid var(--farbe-akzent); outline-offset: -3px; }
+    #main { overflow-wrap: anywhere; }
+    .osi-bild { margin: 1.25rem 0; break-inside: avoid; }
+    .osi-bild svg { display: block; width: min(100%, 24rem); margin: 0 auto 1rem; }
+    .osi-bild rect { fill: none; stroke: var(--farbe-rahmen); stroke-width: 1.5; }
+    .osi-bild path { fill: none; stroke: var(--farbe-akzent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .osi-bild text { fill: currentColor; font-size: 18px; font-weight: 700; }
+    .osi-bild text[lang] { font-size: 16px; font-weight: 400; }
+    .osi-bild .nummer { font-size: 24px; }
+    @media print {
+      body.hat-kontext { display: block; }
+      body nav, .kopf-werkzeuge, .skip-link, .knopf-reihe { display: none !important; }
+      body, .kopf, .kopf h1, .kopf p, #main, #main * { color: CanvasText !important; background: transparent !important; box-shadow: none; }
+      #main, .abschnitt { padding: 0; border: 0; }
+      .osi-bild path, .osi-bild rect { stroke: currentColor; }
+      .osi-bild svg { width: 75mm; }
+      h2, h3 { break-after: avoid; }
+      tr, .hinweis-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-page="lf3-osi" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
+      <h1>Das ISO/OSI-Modell: sieben Schichten</h1>
+      <p class="kopf-dauer">Mira-01 · Vom Browser zum Netzwerkkabel</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt" id="start">
+      <h2>Das Kabel steckt, aber der Raumplan fehlt</h2>
+      <p>Du öffnest auf dem Laptop <strong>Mira-01</strong> das interne Wiki. An der Netzwerkbuchse leuchtet die Anzeige für die Verbindung. Trotzdem meldet der Browser: „Seite nicht gefunden“. Wie passt das zusammen?</p>
+      <p>Im fiktiven Lernnetz hat der Wiki-Server geantwortet. Er hat die angeforderte Seite unter diesem Pfad nicht gefunden. Das Kabel hat also gerade dabei geholfen, dir die Fehlermeldung zu liefern.</p>
+      <p>Das <strong>ISO/OSI-Referenzmodell</strong> hilft dir, diese Aufgaben zu trennen. Die internationale Normungsorganisation ISO hat darin beschrieben, wie unterschiedliche Systeme miteinander kommunizieren können. OSI steht für <span lang="en">Open Systems Interconnection</span>.</p>
+      <p>Eine <strong>Schicht</strong> fasst verwandte Aufgaben zusammen. Sie nutzt den Dienst der Schicht unter ihr und bietet der Schicht darüber einen Dienst an. So kann der Browser eine Seite anfordern, ohne selbst elektrische Signale erzeugen zu müssen.</p>
+      <figure class="osi-bild">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" aria-labelledby="osi-titel osi-beschreibung">
+          <title id="osi-titel">Die sieben OSI-Schichten auf Deutsch und Englisch</title>
+          <desc id="osi-beschreibung">Von oben nach unten: 7 Anwendung, 6 Darstellung, 5 Sitzung, 4 Transport, 3 Vermittlung, 2 Sicherung, 1 Bitübertragung. Die Aufgaben folgen unter der Grafik.</desc>
+          <g transform="translate(0 2)">
+            <rect x="1" y="0" width="358" height="55" rx="8"/>
+            <text class="nummer" x="12" y="36">7</text>
+            <path d="M39 16h28v23H39z M39 23h28 M44 19h1 M50 19h1 M45 29h16 M45 34h10"/>
+            <text x="80" y="23">Anwendungsschicht</text><text x="80" y="44" lang="en">Application Layer</text>
+          </g>
+          <g transform="translate(0 62)">
+            <rect x="1" y="0" width="358" height="55" rx="8"/>
+            <text class="nummer" x="12" y="36">6</text>
+            <path d="M40 38l7-21 7 21 M43 31h8 M57 20h10 M57 27h7 M57 34h10"/>
+            <text x="80" y="23">Darstellungsschicht</text><text x="80" y="44" lang="en">Presentation Layer</text>
+          </g>
+          <g transform="translate(0 122)">
+            <rect x="1" y="0" width="358" height="55" rx="8"/>
+            <text class="nummer" x="12" y="36">5</text>
+            <path d="M39 15h19v12H48l-5 5v-5h-4z M61 23h6v13h-4v5l-5-5H48v-5"/>
+            <text x="80" y="23">Sitzungsschicht</text><text x="80" y="44" lang="en">Session Layer</text>
+          </g>
+          <g transform="translate(0 182)">
+            <rect x="1" y="0" width="358" height="55" rx="8"/>
+            <text class="nummer" x="12" y="36">4</text>
+            <path d="M39 26v-7h6v7z M50 26v-7h6v7z M61 26v-7h6v7z M39 35h28l-5-5 M67 35l-5 5"/>
+            <text x="80" y="23">Transportschicht</text><text x="80" y="44" lang="en">Transport Layer</text>
+          </g>
+          <g transform="translate(0 242)">
+            <rect x="1" y="0" width="358" height="55" rx="8"/>
+            <text class="nummer" x="12" y="36">3</text>
+            <path d="M40 39v-7h7v7z M47 35h6V19h14l-5-5 M67 19l-5 5 M53 35h14l-5-5 M67 35l-5 5"/>
+            <text x="80" y="23">Vermittlungsschicht</text><text x="80" y="44" lang="en">Network Layer</text>
+          </g>
+          <g transform="translate(0 302)">
+            <rect x="1" y="0" width="358" height="55" rx="8"/>
+            <text class="nummer" x="12" y="36">2</text>
+            <path d="M38 19h30v17H38z M44 19v17 M62 19v17 M48 27l4 4 6-7"/>
+            <text x="80" y="23">Sicherungsschicht</text><text x="80" y="44" lang="en">Data Link Layer</text>
+          </g>
+          <g transform="translate(0 362)">
+            <rect x="1" y="0" width="358" height="55" rx="8"/>
+            <text class="nummer" x="12" y="36">1</text>
+            <path d="M38 35h5V19h7v16h7V19h7v16h5"/>
+            <text x="80" y="23">Bitübertragungsschicht</text><text x="80" y="44" lang="en">Physical Layer</text>
+          </g>
+        </svg>
+        <figcaption>Beim Senden liest du das Modell von 7 nach 1. Beim Empfangen geht es von 1 nach 7. Die Zahlen bezeichnen Aufgaben, keine sieben Geräte auf dem Weg zum Wiki.</figcaption>
+      </figure>
+    </section>
+    <section class="abschnitt" id="schichten">
+      <h2>Wie die Anfrage ins Kabel kommt</h2>
+      <p>Begleite die Anfrage nach dem Raumplan. Die Adresse des Wiki-Servers kennt Mira-01 hier schon. Die Regeln, nach denen zwei Seiten Nachrichten austauschen, heißen <strong>Protokolle</strong>.</p>
+      <h3>7 · Anwendungsschicht (<span lang="en">Application Layer</span>)</h3>
+      <p>Sie legt fest, welche Nachrichten Programme miteinander austauschen und was sie bedeuten. Das Webprotokoll HTTP beschreibt zum Beispiel, wie der Browser eine Seite anfordert. Die Antwort <strong>404 Not Found</strong> bedeutet, dass der Server die angeforderte Ressource nicht gefunden hat. Das ist die Meldung aus unserem Beispiel.</p>
+      <p>Mira-01 ruft das Wiki über <strong>HTTPS</strong> auf, hier also HTTP über <strong>TLS</strong> (<span lang="en">Transport Layer Security</span>). TLS verschlüsselt die Anfrage und die Antwort auf dem Weg zwischen Browser und Wiki. Der Browser entschlüsselt die Antwort und zeigt dir die Meldung 404 an.</p>
+      <h3>6 · Darstellungsschicht (<span lang="en">Presentation Layer</span>)</h3>
+      <p>Sie regelt, wie Daten dargestellt und umgewandelt werden. Ein „ü“ in „Tür“ muss auf beiden Seiten gleich lesbar sein. Eine Zeichenkodierung wie UTF-8 legt fest, welche Zahlenfolge für das Zeichen steht. Auch das Komprimieren von Daten gehört im Modell zu diesen Aufgaben.</p>
+      <h3>5 · Sitzungsschicht (<span lang="en">Session Layer</span>)</h3>
+      <p>Sie organisiert einen längeren Dialog. Sie eröffnet und beendet Sitzungen und kann gemeinsame Zwischenstände vereinbaren. Stell dir vor, du überträgst ein ganzes Planarchiv. Haben beide Seiten den Stand nach Plan 20 bestätigt, können sie bei einer Unterbrechung dort fortsetzen, sofern der Dienst das unterstützt.</p>
+      <h3>4 · Transportschicht (<span lang="en">Transport Layer</span>)</h3>
+      <p>Sie bringt Daten zwischen den passenden Programmen auf den beiden Rechnern ans Ziel. Ein <strong>Port</strong> ist hier eine Nummer für einen Kommunikationsendpunkt, keine Buchse. Für die HTTPS-Verbindung zum Wiki nutzt Mira-01 in diesem Beispiel den TCP-Zielport 443.</p>
+      <p><strong>TCP</strong> baut eine Verbindung auf, sendet fehlende Daten erneut und liefert die Daten in der richtigen Reihenfolge an das Programm. <strong>UDP</strong> sendet einzelne Nachrichten ohne Verbindungsaufbau und garantiert weder Zustellung noch Reihenfolge.</p>
+      <h3>3 · Vermittlungsschicht (<span lang="en">Network Layer</span>)</h3>
+      <p>Sie adressiert Datenpakete und ermöglicht den Weg über Netzgrenzen hinweg. Das Internetprotokoll <strong>IP</strong> nennt im Paket unter anderem die Zieladresse. Für das Wiki ist das <strong>192.168.10.40</strong>. Liegt ein Ziel in einem anderen Netz, leitet ein Router das Paket anhand der Zieladresse weiter. Das nennt man <strong>Routing</strong>.</p>
+      <h3>2 · Sicherungsschicht (<span lang="en">Data Link Layer</span>)</h3>
+      <p>Sie organisiert die Übertragung im lokalen Netz. Bei <strong>Ethernet</strong>, einer Technik für kabelgebundene Netze, steckt das IP-Paket in einem <strong>Rahmen</strong>. Er enthält lokale Anschlussadressen, die <strong>MAC-Adressen</strong>, und eine Prüfsumme, mit der der Empfänger Übertragungsfehler erkennen kann.</p>
+      <p>Ein <strong>Switch</strong> verbindet Anschlüsse im lokalen Netz. Kennt er die Ziel-MAC-Adresse in seiner Tabelle, leitet er den Rahmen gezielt zum passenden Anschluss weiter. Das ist <strong>Switching</strong>.</p>
+      <h3>1 · Bitübertragungsschicht (<span lang="en">Physical Layer</span>)</h3>
+      <p>Ein <strong>Bit</strong> hat den Wert 0 oder 1. Diese Schicht beschreibt, wie Signale solche Bits übertragen. Bei Mira-01 laufen elektrische Signale über ein Kupferkabel. Bei Glasfaser sind es Lichtsignale, bei WLAN Funkwellen.</p>
+      <aside class="hinweis-box"><strong>Merkhilfe von 1 nach 7:</strong> „<strong>B</strong>en <strong>s</strong>chickt <strong>v</strong>iele <strong>t</strong>olle <strong>S</strong>kizzen <strong>d</strong>irekt <strong>a</strong>b.“ Die Anfangsbuchstaben stehen für Bitübertragung, Sicherung, Vermittlung, Transport, Sitzung, Darstellung und Anwendung.</aside>
+    </section>
+    <section class="abschnitt" id="tcp-ip">
+      <h2>Wo TCP/IP ins Bild passt</h2>
+      <p>OSI ordnet Aufgaben. <strong>TCP/IP</strong> ist eine Familie von Protokollen, die Rechner im Internet tatsächlich nutzen. Ihr Name stammt von zwei dieser Protokolle: TCP und IP. Auch UDP gehört dazu. Das verbreitete TCP/IP-Modell mit vier Schichten zieht die Grenzen anders als OSI.</p>
+      <table class="netz-tabelle">
+        <caption>Grobe Zuordnung nach Aufgaben, keine feste Übersetzung</caption>
+        <thead><tr><th scope="col">TCP/IP</th><th scope="col">OSI-Schichten</th><th scope="col">Beispiel</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Anwendung</th><td data-label="OSI-Schichten">7 bis 5</td><td data-label="Beispiel">Der Browser fordert den Raumplan an und verarbeitet die Antwort.</td></tr>
+          <tr><th scope="row">Transport</th><td data-label="OSI-Schichten">4</td><td data-label="Beispiel">TCP liefert dem Browser die Daten in der richtigen Reihenfolge.</td></tr>
+          <tr><th scope="row">Internet</th><td data-label="OSI-Schichten">3</td><td data-label="Beispiel">Das IP-Paket trägt die Adresse des Wiki-Servers als Ziel.</td></tr>
+          <tr><th scope="row">Netzzugang</th><td data-label="OSI-Schichten">2 und 1</td><td data-label="Beispiel">Ethernet überträgt den Rahmen über das Kabel.</td></tr>
+        </tbody>
+      </table>
+      <p>Im Browser übernehmen das Programm und seine Softwarebibliotheken auch Aufgaben der Darstellung und der Sitzung. Du musst deshalb auf dem Laptop keine getrennten Programme für Schicht 5 und 6 finden.</p>
+      <h3>Eine Anfrage, mehrere Verpackungen</h3>
+      <p>Beim Senden verschlüsselt TLS die HTTP-Anfrage nach dem Raumplan. TCP teilt den Datenstrom in Segmente und ergänzt Angaben wie die Portnummern. IP verpackt jedes Segment mit den IP-Adressen in ein Paket. Ethernet setzt den Rahmen darum. Dieses Verpacken heißt <strong>Kapselung</strong>. Beim Empfang wertet der Rechner die Angaben von außen nach innen aus und reicht den Inhalt weiter.</p>
+    </section>
+    <section class="abschnitt" id="lernnetz">
+      <h2>Zurück zum Raumplan</h2>
+      <p>Bevor Mira-01 die Seite anfordern kann, muss der Laptop einige Adressen kennen. Dabei helfen ihm unterschiedliche Protokolle:</p>
+      <ul>
+        <li><a href="lf3-dhcp.html">DHCP und DORA</a>: Mira-01 erhält seine eigenen Netzwerkeinstellungen. DORA bezeichnet die vier Nachrichten der ersten IPv4-Zuteilung. DHCP ist ein Anwendungsprotokoll.</li>
+        <li><a href="lf3-dns.html">DNS und der Weg zum Webdienst</a>: Der Namensdienst DNS liefert zu <strong>wiki.lernnetz.test</strong> die IP-Adresse des Wikis. Auch DNS gehört zur Anwendungsschicht und nutzt zum Beispiel UDP oder TCP auf Port 53.</li>
+        <li><a href="lf3-ipv4-konfiguration.html">IPv4 und ARP</a>: Für den Ethernet-Rahmen braucht Mira-01 die passende MAC-Adresse. ARP ermittelt sie zu einer IPv4-Adresse im lokalen Netz. Beim Wiki im selben Netz ist es die MAC-Adresse des Servers, bei einem entfernten Ziel die des nächsten Routers.</li>
+      </ul>
+      <p>Bei der Antwort 404 lohnt sich zuerst ein Blick auf den angeforderten Pfad. Vielleicht hat jemand den Raumplan verschoben. Bleibt dagegen schon die Anzeige an der Buchse dunkel, beginnst du mit dem Anschluss. Wie du solche Beobachtungen trennst, zeigt <a href="lf3-verbindung-eingrenzen.html">Verbindung systematisch eingrenzen</a>.</p>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-ethernet-mac-arp.html">Weiter: Ethernet, MAC und ARP</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 3 · Lernorientierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

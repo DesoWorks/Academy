@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ports und Dienste: Wohin geht die Antwort? · Lernfeld 3</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf3-lesepfad.css">
+</head>
+<body data-page="lf3-ports-dienste" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
+      <h1>Ports und Dienste: Wohin geht die Antwort?</h1>
+      <p class="kopf-dauer">Mira-01 · Zwei Verbindungen zum selben Wiki</p>
+    </div>
+  </header>
+  <main class="lesepfad" id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Eine IP-Adresse, mehrere Programme</h2>
+      <p>Auf Mira-01 (<strong>192.168.10.25/24</strong>) lädt der Browser den Raumplan. Gleichzeitig holt ein zweites Programm eine Datei vom selben Wiki. Beide Antworten kommen von <strong>192.168.10.40</strong>. Wie ordnet das Betriebssystem sie zu?</p>
+      <p>Ein Dienst (<span lang="en">service</span>) bietet anderen Programmen etwas an, zum Beispiel eine Webseite. Ein <strong>Port</strong> ist bei <a href="lf3-tcp-udp.html">TCP oder UDP</a> eine Nummer im Kopf der Transportdaten. Sie hilft dem Betriebssystem, die Daten an den passenden Kommunikationsendpunkt (<span lang="en">socket</span>) zu geben. Mit der Buchse am <a href="lf3-switching-routing.html">Switch</a> hat diese Nummer nichts zu tun.</p>
+      <p>Das Portfeld hat 16 Bit. Es kann Werte von 0 bis 65535 enthalten. Port 0 ist reserviert. TCP und UDP führen getrennte Nummernräume: TCP 53 und UDP 53 sind zwei verschiedene Ziele.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Hinweg und Rückweg lesen</h2>
+      <p>Der Webdienst wartet hier auf TCP-Port <strong>443</strong>. Beim Aufbau vergibt das Betriebssystem für den Browser einen vorübergehenden Port (<span lang="en">ephemeral port</span>), hier <strong>53124</strong>. In der Schreibweise <code>192.168.10.25:53124</code> trennt der Doppelpunkt die IPv4-Adresse vom Port.</p>
+      <figure class="lf3-spur">
+        <svg viewBox="0 0 324 205" role="img" aria-labelledby="rueckweg">
+          <title id="rueckweg">TCP: Mira-01 sendet von Port 53124 zum Wiki an Port 443. Das Wiki antwortet von 443 an 53124.</title>
+          <text x="70" y="20" class="bezug">Mira-01</text><text x="254" y="20" class="bezug">Wiki</text>
+          <text x="70" y="43">192.168.10.25</text><text x="254" y="43">192.168.10.40</text>
+          <rect x="21" y="63" width="98" height="42" rx="6"/><rect x="205" y="63" width="98" height="42" rx="6"/>
+          <text x="70" y="90">53124</text><text x="254" y="90">443</text>
+          <path d="M119 84H205l-10 -6m10 6l-10 6"/>
+          <text x="162" y="133">TCP-Antwort</text>
+          <rect x="21" y="150" width="98" height="42" rx="6"/><rect x="205" y="150" width="98" height="42" rx="6"/>
+          <text x="70" y="177">53124</text><text x="254" y="177">443</text>
+          <path d="M205 171H119l10 -6m-10 6l10 6"/>
+        </svg>
+        <figcaption>Am Pfeilanfang steht der Quellport (<span lang="en">source port</span>), an der Spitze der Zielport (<span lang="en">destination port</span>). Die Nummern bleiben bei ihrem Rechner. Ihre Rollen wechseln.</figcaption>
+      </figure>
+      <p>Das zweite Programm nutzt für seine eigene TCP-Verbindung zum Wiki den lokalen Port <strong>53125</strong>. Eine Antwort an 53125 gehört also nicht zur Verbindung des Browsers. Für die Zuordnung zählen zusammen das Protokoll, beide IP-Adressen und beide Ports. Diese fünf Angaben heißen auch <span lang="en">five-tuple</span>.</p>
+      <p>Ein Browser kann mehrere Anfragen über eine Verbindung schicken. Für jeden Tab einen eigenen Port zu erwarten, wäre deshalb falsch.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Welche Portnummer passt zum Dienst?</h2>
+      <p>Standardports sind Vereinbarungen. Sie helfen einem Client, den ersten Kontakt aufzunehmen, ohne dass du die Portnummer angeben musst.</p>
+      <ul>
+        <li><strong>DNS, UDP oder TCP 53:</strong> Mira-01 fragt hier den DNS-Server 192.168.10.2 über UDP. Meldet dieser, dass die Antwort gekürzt ist, kann der Client dieselbe Frage über TCP stellen.</li>
+        <li><strong>HTTP, TCP 80:</strong> Hier wäre eine unverschlüsselte Webanfrage üblich. Ein Server kann sie auf HTTPS umleiten.</li>
+        <li><strong>HTTPS, TCP 443:</strong> Das Wiki nutzt hier TLS über TCP. HTTP/3 verwendet dagegen QUIC über UDP, häufig auf UDP 443.</li>
+        <li><strong>DHCP für IPv4, UDP 67 und 68:</strong> Beim ersten <a href="lf3-dhcp.html">DHCP Discover</a> sendet der Client von 68 an den Serverport 67. Ein Clientport muss also nicht immer eine hohe Nummer sein.</li>
+      </ul>
+      <p>Ein Webdienst kann auch auf einem anderen Port warten, etwa bei <code>https://wiki.lernnetz.test:8443/</code>. Umgekehrt beweist ein erfolgreicher TCP-Aufbau zu 443 noch nicht, dass dort das richtige Wiki antwortet. Dafür prüft der Browser unter anderem das Zertifikat und die Antwort auf den angeforderten Pfad.</p>
+      <details>
+        <summary>Freiwillig: Mira-01 fragt von UDP 54001 an UDP 53. Welcher Port empfängt die Antwort?</summary>
+        <p>Im direkten Austausch geht die Antwort von 192.168.10.2:53 an 192.168.10.25:54001. 53 ist auf dem Rückweg der Quellport. Die parallelen TCP-Verbindungen zum Wiki gehören nicht zu diesem Austausch.</p>
+      </details>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-ipv6.html">Weiter: IPv6-Grundlagen</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 3 · Version <span data-version></span></p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

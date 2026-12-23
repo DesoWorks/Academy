@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verfolge mit Mira-01 den Weg zum Wiki und zum Archiv. Lies die MAC-Tabelle eines Switches und die Routingtabellen von Laptop und Router.">
+  <title>Switching und Routing: Wie kommt der Plan ins Archiv? · Lernfeld 3</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    #main { overflow-wrap: anywhere; }
+    #main:focus, #main section:focus { outline: 3px solid var(--farbe-akzent); outline-offset: -3px; }
+    .wegplan { margin: 1.25rem 0; break-inside: avoid; }
+    .wegplan svg { display: block; width: min(100%, 24rem); margin: 0 auto 1rem; }
+    .wegplan rect { fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .wegplan path { fill: none; stroke: var(--farbe-akzent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .wegplan text { fill: currentColor; text-anchor: middle; font-size: 17px; }
+    .wegplan .geraet { font-weight: 700; font-size: 19px; }
+    @media print {
+      body.hat-kontext { display: block; }
+      body nav, .kopf-werkzeuge, .skip-link, .knopf-reihe, .sprung { display: none !important; }
+      body, .kopf, .kopf h1, .kopf p, #main, #main * { color: CanvasText !important; background: transparent !important; box-shadow: none; outline: none; }
+      #main, .abschnitt { padding: 0; border: 0; }
+      .wegplan path { stroke: currentColor; }
+      .wegplan svg { width: 85mm; }
+      h2, h3, caption { break-after: avoid; }
+      tr, .hinweis-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-page="lf3-switching-routing" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
+      <h1>Switching und Routing: Wie kommt der Plan ins Archiv?</h1>
+      <p class="kopf-dauer">Mira-01 · Zwei Ziele, ein Netzwerkkabel</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt" id="start" tabindex="-1">
+      <h2>Das Wiki öffnet sich, das Archiv bleibt unerreichbar</h2>
+      <p class="sprung"><a href="#english" lang="en" hreflang="en">Read this lesson in English</a></p>
+      <p>Du lädst den Raumplan aus dem Wiki auf <strong>Mira-01</strong>. Als du ihn im Archiv speichern willst, meldet der Laptop: „Netzwerk nicht erreichbar“. Beide Anfragen gehen doch über dasselbe Kabel. Wo trennen sich die Wege?</p>
+      <p>Im Lernnetz hängt Mira-01 am Anschluss 1 des Switches. Zum Wiki führt Anschluss 2. Zum Archiv führt der Weg über Anschluss 3 und den Router. Die Pfeile zeigen jeweils den Hinweg vom Laptop.</p>
+      <figure class="wegplan" id="plan">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 386" role="img" aria-labelledby="plan-titel plan-text">
+          <title id="plan-titel">Mira-01 erreicht das Wiki direkt und das Archiv über den Router</title>
+          <desc id="plan-text">Vom Laptop an Port 1 führt der Switch über Port 2 zum Wiki oder über Port 3 zum Router. Der Router verbindet 192.168.10.0/24 mit dem Archivnetz 192.168.11.0/24.</desc>
+          <rect x="79" y="2" width="202" height="58" rx="8"/>
+          <text class="geraet" x="180" y="26">Mira-01</text><text x="180" y="48">192.168.10.25/24</text>
+          <path d="M180 60v44m-6-7 6 7 6-7"/><text x="218" y="88">Port 1</text>
+          <rect x="82" y="107" width="196" height="44" rx="8"/>
+          <text class="geraet" x="180" y="136">Switch</text>
+          <path d="M100 151v53m-6-7 6 7 6-7 M260 151v53m-6-7 6 7 6-7"/>
+          <text x="62" y="183">Port 2</text><text x="298" y="183">Port 3</text>
+          <rect x="2" y="207" width="170" height="62" rx="8"/>
+          <text class="geraet" x="87" y="233">Wiki</text><text x="87" y="256">192.168.10.40/24</text>
+          <rect x="188" y="207" width="170" height="86" rx="8"/>
+          <text x="273" y="229">192.168.10.1/24</text><text class="geraet" x="273" y="256">Router</text><text x="273" y="280">192.168.11.1/24</text>
+          <path d="M260 293v28m-6-7 6 7 6-7"/>
+          <rect x="188" y="324" width="170" height="60" rx="8"/>
+          <text class="geraet" x="273" y="348">Archiv</text><text x="273" y="372">192.168.11.40/24</text>
+        </svg>
+        <figcaption>Links endet der Weg im Netz von Mira-01. Rechts hat der Router je einen Anschluss in beiden Netzen. Er ist hier das Standardgateway für Mira-01.</figcaption>
+      </figure>
+    </section>
+    <section class="abschnitt" id="switching">
+      <h2>Switching: An welchen Anschluss geht der Rahmen?</h2>
+      <p>Das Wiki liegt mit <strong>192.168.10.40</strong> im selben /24-Netz wie Mira-01. Der Laptop verpackt das IP-Paket in einen Ethernet-Rahmen. Als Ziel trägt er die MAC-Adresse des Wikis ein. Falls sie fehlt, ermittelt er sie per ARP.</p>
+      <p>Der Switch arbeitet hier auf <a href="lf3-osi.html">OSI-Schicht 2</a>. Er lernt aus der <strong>Quell-MAC</strong> jedes eingehenden Rahmens, über welchen Anschluss er den Absender erreicht. Für die Weiterleitung schaut er dann nach der <strong>Ziel-MAC</strong>. Ein Anschluss heißt hier <span lang="en">port</span>.</p>
+      <table class="netz-tabelle">
+        <caption>MAC-Tabelle, nachdem alle drei Geräte gesendet haben (Namen statt MAC-Adressen)</caption>
+        <thead><tr><th scope="col">Gelernte MAC-Adresse</th><th scope="col">Anschluss am Switch</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mira-01</th><td data-label="Anschluss am Switch">1</td></tr>
+          <tr><th scope="row">Wiki</th><td data-label="Anschluss am Switch">2</td></tr>
+          <tr><th scope="row">Router im Netz 192.168.10.0/24</th><td data-label="Anschluss am Switch">3</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Ziel bekannt:</strong> Für die nächste Anfrage an das Wiki findet der Switch Port 2. Nur dort sendet er den Rahmen weiter. Das Archiv taucht in dieser Tabelle nicht auf: Es liegt hinter dem Router.</p>
+      <p><strong>Ziel unbekannt:</strong> Nach einer Pause kann der Eintrag für das Wiki ablaufen, obwohl Mira-01 die MAC-Adresse noch kennt. Der Switch verteilt den Rahmen dann an alle anderen freigegebenen Ports desselben virtuellen LANs (VLAN), hier 2 und 3. Das heißt <span lang="en">flooding</span>. Der Rahmen bleibt an das Wiki adressiert. Der Router verwirft die Kopie. Sobald das Wiki antwortet, lernt der Switch dessen Anschluss wieder.</p>
+    </section>
+    <section class="abschnitt" id="routing">
+      <h2>Routing: Welcher Weg passt zur Ziel-IP?</h2>
+      <p>Für das Archiv lautet die Ziel-IP <strong>192.168.11.40</strong>. Schon der Laptop wählt anhand seiner Routingtabelle den nächsten Schritt. Eine Route ordnet einem Zielnetz einen Weg zu.</p>
+      <table class="netz-tabelle">
+        <caption>So sieht die funktionierende Konfiguration von Mira-01 aus (Auszug)</caption>
+        <thead><tr><th scope="col">Zielnetz</th><th scope="col">Weg</th><th scope="col">Beispiel</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">192.168.10.0/24</th><td data-label="Weg">Direkt über Ethernet</td><td data-label="Beispiel">Wiki: 192.168.10.40</td></tr>
+          <tr><th scope="row">0.0.0.0/0</th><td data-label="Weg">Über 192.168.10.1</td><td data-label="Beispiel">Archiv: 192.168.11.40</td></tr>
+        </tbody>
+      </table>
+      <p>Die Standardroute (<span lang="en">default route</span>) mit /0 passt zu jeder IPv4-Adresse. Für das Wiki passen also beide Zeilen. Dann gewinnt die Route mit dem längsten passenden Präfix (<span lang="en">longest prefix match</span>): /24 legt 24 Anfangsbits fest, /0 keines. Für das Archiv passt hier nur /0.</p>
+      <h3>Vom Laptop über den Router zum Archiv</h3>
+      <ol>
+        <li><strong>Mira-01:</strong> Der nächste Zwischenstopp (<span lang="en">next hop</span>) ist 192.168.10.1. Der Laptop ermittelt bei Bedarf per ARP die MAC-Adresse dieses Gateways. Der Switch leitet den Rahmen anhand dieser MAC-Adresse an Port 3 weiter.</li>
+        <li><strong>Router:</strong> Er entfernt den Ethernet-Rahmen und prüft auf OSI-Schicht 3 die Ziel-IP des Pakets. Seine Routingtabelle enthält beide direkt angeschlossenen Netze. Für 192.168.11.40 passt 192.168.11.0/24. Der Ausgang ist die Schnittstelle 192.168.11.1.</li>
+        <li><strong>Im Archivnetz:</strong> Beim Weiterleiten verringert ein Router die IPv4-Lebensdauer (<span lang="en">Time to Live</span>, TTL) um mindestens eins, in diesem Beispiel um eins. Er ermittelt bei Bedarf die MAC-Adresse des Archivs per ARP und sendet einen neuen Rahmen. Dessen Absender ist die MAC-Adresse seiner Schnittstelle im Archivnetz.</li>
+      </ol>
+      <aside class="hinweis-box"><strong>Vergleiche die Ziele:</strong> Vor dem Router trägt der Rahmen die Ziel-MAC des Gateways, danach die des Archivs. Die Ziel-IP bleibt in diesem Beispiel ohne Adressübersetzung 192.168.11.40. Für die Antwort nutzt das Archiv den Router unter 192.168.11.1.</aside>
+    </section>
+    <section class="abschnitt" id="fehler">
+      <h2>Typische Fehler: Warum klappt nur der Weg zum Wiki?</h2>
+      <p>Im Ausgangsfall siehst du auf Mira-01 nur die erste der beiden gezeigten Routen. Es gibt auch keine eigene Route zum Archivnetz. Damit steht die Ursache fest: Der Laptop hat keinen Weg zu 192.168.11.40. Er kann für das Archiv gar keinen Datenrahmen an das Gateway senden.</p>
+      <p>Der Netzplan nennt 192.168.10.1 als Standardgateway. Mit der passenden Standardroute erreicht Mira-01 im Lernnetz wieder das Archiv. Dass das Wiki funktioniert, hätte allein noch nicht bewiesen, wo der Fehler liegt.</p>
+      <ul>
+        <li><strong>Falsche Netzmaske:</strong> Mit /16 statt /24 hält Mira-01 auch die Archiv-IP für lokal und fragt am falschen Ort nach ihrer MAC-Adresse. Vergleiche das Präfix mit dem <a href="lf3-ipv4-konfiguration.html">Netzplan</a>.</li>
+        <li><strong>Falsche Tabelle:</strong> Fehlt die Ziel-MAC in der Tabelle des Switches, kann er den Rahmen im VLAN verteilen. Fehlt dem Router eine passende IP-Route, kann er das Paket nicht weiterleiten.</li>
+        <li><strong>Rückweg vergessen:</strong> Selbst wenn die Anfrage das Archiv erreicht, braucht der Server eine Route zurück zu Mira-01. Prüfe deshalb auch das Gateway auf der Archivseite.</li>
+      </ul>
+    </section>
+    <section class="abschnitt" lang="en" id="english" tabindex="-1">
+      <h2>Switching and routing: Why can Mira-01 reach only the wiki?</h2>
+      <p class="sprung"><a href="#start" lang="de" hreflang="de">Zur deutschen Fassung</a></p>
+      <p>You download a floor plan from the wiki to Mira-01. When you try to save the plan to the archive, the laptop reports “Network unreachable”. Both requests use the same cable. The <a href="#plan">network diagram</a> shows where the paths split. “Archiv” means archive.</p>
+      <h3>Switching: Which port leads to the destination?</h3>
+      <p>Mira-01 (192.168.10.25/24) and the wiki (192.168.10.40/24) share a subnet. If Mira-01 needs the MAC address of the wiki, it uses ARP to find it. It sends an Ethernet frame to that address.</p>
+      <p>The switch learns the source MAC address and the incoming port. Its MAC table lists Mira-01 on port 1, the wiki on port 2 and the router on port 3. The switch uses the destination MAC address to forward the frame to port 2.</p>
+      <p>If the wiki entry expires, the switch sends a copy to every other eligible port in the same VLAN. Here these are ports 2 and 3. This is called flooding. The destination MAC address still identifies the wiki. The router discards its copy. The reply from the wiki teaches the switch which port to use again.</p>
+      <h3>Routing: Which route matches the destination IP address?</h3>
+      <p>The laptop normally has a direct route to 192.168.10.0/24 and a default route (0.0.0.0/0) via 192.168.10.1. Both routes match the wiki. The longer prefix wins: /24 matches 24 initial bits, while /0 matches any IPv4 address. Only the default route matches the archive at 192.168.11.40.</p>
+      <p>Mira-01 sends the frame to the MAC address of its gateway. The switch forwards it to port 3. The router removes the frame and looks up the destination IP address. Its route to 192.168.11.0/24 points to the interface at 192.168.11.1.</p>
+      <p>A router reduces the IPv4 TTL by at least one when it forwards a packet. In this example it reduces the TTL by one. It sends a new frame from that interface to the MAC address of the archive. The destination IP address remains 192.168.11.40 in this example without address translation.</p>
+      <h3>Common mistakes</h3>
+      <p>In this case, Mira-01 has only the direct route. The missing default route explains why the laptop cannot reach the archive. The correct default gateway is 192.168.10.1.</p>
+      <ul>
+        <li>With /16 instead of /24, Mira-01 treats the archive as a local device. It sends an ARP request on the wrong network.</li>
+        <li>A destination MAC address that is not in the switch's MAC table can cause flooding. A router without a matching route cannot forward the packet.</li>
+        <li>The archive also needs a return route. Its gateway is 192.168.11.1.</li>
+      </ul>
+    </section>
+    <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-tcp-udp.html">Weiter: TCP und UDP</a></div>
+  </main>
+  <footer class="fuss"><p>Lernfeld 3 · Lernorientierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

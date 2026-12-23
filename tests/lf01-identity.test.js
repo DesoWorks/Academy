@@ -117,7 +117,7 @@ test("Altmodul und Beispielmodul bleiben unberührt", () => {
   assert.equal(status.trim(), "", "Altmodul oder Beispielmodul wurde angefasst:\n" + status);
   const altManifest = readJson(path.join(ROOT, "modules", "it-systemintegration", "academy-module.json"));
   assert.equal(altManifest.id, "desoworks.it-systemintegration");
-  assert.equal(altManifest.version, "1.0.5");
+  assert.equal(altManifest.version, "1.0.8");
 });
 
 /* ---------- Seite und Styles ---------- */

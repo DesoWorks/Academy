@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCP und UDP: Was passiert bei Verlust? · Lernfeld 3</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf3-lesepfad.css">
+</head>
+<body data-page="lf3-tcp-udp" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
+      <h1>TCP und UDP: Was passiert bei Verlust?</h1>
+      <p class="kopf-dauer">Mira-01 · Der Raumplan lädt nur zur Hälfte</p>
+    </div>
+  </header>
+  <main class="lesepfad" id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Wer schickt die fehlenden Daten noch einmal?</h2>
+      <p>Mira-01 (<strong>192.168.10.25/24</strong>) fragt zuerst nach der Adresse von <strong>wiki.lernnetz.test</strong>. Dann lädt der Browser den Raumplan vom Wiki unter <strong>192.168.10.40</strong>. Auf beiden Wegen kann ein IP-Paket verloren gehen. Wer kümmert sich um die Lücke?</p>
+      <p>IP bringt Pakete auf den Weg zum Ziel. Wie die Programme dort Daten austauschen, regeln unter anderem die Transportprotokolle der <a href="lf3-osi.html">OSI-Schicht 4</a>. Für die Namensanfrage verwendet Mira-01 hier UDP, für den Download TCP.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>UDP: Jede Nachricht steht für sich</h2>
+      <p>Das <span lang="en">User Datagram Protocol</span> (UDP) verschickt eine einzelne Nachricht, ein <strong>Datagramm</strong> (<span lang="en">datagram</span>), ohne vorher eine Verbindung aufzubauen. Die Nachrichtengrenzen bleiben erhalten. Zwei getrennt versandte Datagramme kommen nicht als eine einzige Nachricht bei der Anwendung an.</p>
+      <p>Mira-01 sendet die <a href="lf3-dns.html">DNS-Anfrage</a> an 192.168.10.2. Bleibt die Antwort aus, verschickt UDP die Frage nicht noch einmal. Der DNS-Client kann nach einer Wartezeit selbst erneut fragen. Die erste Antwort könnte auch nur verspätet sein. Deshalb muss der Client prüfen, zu welcher Anfrage eine Antwort gehört.</p>
+      <p>UDP garantiert weder Zustellung noch Reihenfolge und schließt doppelte Nachrichten nicht aus. Bei einem Live-Gespräch kann ein Audioprogramm eine verspätete Silbe verwerfen, statt die nächste Silbe warten zu lassen.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>TCP: Erst die Verbindung, dann der Datenstrom</h2>
+      <p>Für den Raumplan nutzt der Browser hier HTTPS mit HTTP über TLS und TCP. Das <span lang="en">Transmission Control Protocol</span> (TCP) baut eine Verbindung auf. Beide Seiten teilen einander mit, bei welcher Nummer sie mit dem Zählen beginnen. Das nennt man Drei-Wege-Handshake (<span lang="en">three-way handshake</span>).</p>
+      <figure class="lf3-spur">
+        <svg viewBox="0 0 320 199" role="img" aria-labelledby="aufbau">
+          <title id="aufbau">Mira-01 sendet SYN. Das Wiki antwortet mit SYN und ACK. Mira-01 bestätigt mit ACK.</title>
+          <text x="45" y="20" class="bezug">Mira-01</text><text x="275" y="20" class="bezug">Wiki</text>
+          <path d="M45 32V191 M275 32V191" stroke-dasharray="4 5"/>
+          <path d="M45 65H275l-10 -6m10 6l-10 6 M275 117H45l10 -6m-10 6l10 6 M45 169H275l-10 -6m10 6l-10 6"/>
+          <text x="160" y="54">1 · SYN</text><text x="160" y="106">2 · SYN + ACK</text><text x="160" y="158">3 · ACK</text>
+        </svg>
+        <figcaption>Lies von oben nach unten. SYN kündigt eine Startnummer an. ACK bestätigt den Empfang. Die mittlere Nachricht erledigt beides zugleich.</figcaption>
+      </figure>
+      <p>Danach handelt TLS den geschützten Kanal aus. TCP selbst verschlüsselt nichts. Für TCP sind die Daten eine Folge von Bytes (<span lang="en">byte stream</span>). Es verteilt sie auf Abschnitte, die <strong>Segmente</strong>. Die Anwendung bekommt die Bytes in der richtigen Reihenfolge, aber nicht unbedingt in denselben Portionen wie beim Senden.</p>
+      <h3>Aus dem Download fehlen genau 100 Bytes</h3>
+      <p>Wir zählen die Nutzdaten vereinfacht ab 1. Die Bytes 1 bis 100 sind da. Als Nächstes treffen 201 bis 300 ein. An den Sequenznummern (<span lang="en">sequence numbers</span>) erkennt Mira-01 die Lücke.</p>
+      <ol>
+        <li>Mira-01 kann den späteren Teil puffern. Die fortlaufende Bestätigung (<span lang="en">acknowledgment</span>) nennt weiter <strong>101</strong> als nächstes erwartetes Byte.</li>
+        <li>Das Wiki erkennt den Verlust etwa nach Ablauf einer Wartezeit und sendet die fehlenden Daten erneut (<span lang="en">retransmission</span>).</li>
+        <li>Treffen 101 bis 200 ein und liegen 201 bis 300 noch im Puffer, kann Mira-01 nun bis einschließlich 300 bestätigen. Als Nächstes erwartet es <strong>301</strong>.</li>
+      </ol>
+      <p>Eine unterbrochene Verbindung kann trotzdem scheitern. Ein TCP-ACK bestätigt empfangene Bytes, nicht dass der Browser den Plan darstellen konnte.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Ist UDP also immer schneller?</h2>
+      <p>UDP spart den TCP-Verbindungsaufbau. Wenn die Anwendung aber lange auf eine ausgebliebene Antwort wartet, kann der Vorgang länger dauern. Auch die Zuordnung zum Dienst ist nicht starr: DNS kann TCP nutzen, und HTTP/3 nutzt QUIC über UDP. QUIC sorgt selbst für zuverlässige Datenströme.</p>
+      <details>
+        <summary>Freiwillig: Die DNS-Frage taucht zweimal auf. Hat UDP sie wiederholt?</summary>
+        <p>UDP selbst wiederholt nichts. Der Client könnte nach einer Wartezeit erneut gefragt haben. Auch eine doppelte Übertragung im Netz ist möglich. Zwei Beobachtungen allein erklären die Ursache noch nicht.</p>
+      </details>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-ports-dienste.html">Weiter: Ports und Dienste</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 3 · Version <span data-version></span></p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>
