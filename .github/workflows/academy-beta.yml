@@ -71,6 +71,9 @@ jobs:
         shell: bash
         run: |
           node -e "require('fs').writeFileSync('build/build-info.json', JSON.stringify({commit: process.env.GITHUB_SHA, builtAt: new Date().toISOString()}, null, 2))"
+      - name: Release-Gate
+        shell: bash
+        run: node scripts/release-gate.js --release --version "${{ steps.meta.outputs.version }}" --commit "$GITHUB_SHA" --built-at "$(node -p "require('./build/build-info.json').builtAt")"
       - name: Windows-Installer bauen
         shell: bash
         run: npx electron-builder --win nsis -c.extraMetadata.version="${{ steps.meta.outputs.version }}"

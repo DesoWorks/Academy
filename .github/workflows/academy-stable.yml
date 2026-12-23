@@ -101,6 +101,9 @@ jobs:
         shell: bash
         run: |
           node -e "const fs=require('fs');fs.writeFileSync('build/build-info.json', JSON.stringify({commit: process.env.GITHUB_SHA, builtAt: new Date().toISOString()}, null, 2));fs.writeFileSync('channel.json', JSON.stringify({channel:'stable'}, null, 2)+'\n')"
+      - name: Release-Gate
+        shell: bash
+        run: node scripts/release-gate.js --release --version "${{ steps.meta.outputs.version }}" --commit "$GITHUB_SHA" --built-at "$(node -p "require('./build/build-info.json').builtAt")"
       - name: Signierten Windows-Installer bauen
         shell: bash
         env:
