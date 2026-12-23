@@ -6,7 +6,7 @@ const test = require("node:test");
 const vm = require("node:vm");
 const root = path.join(__dirname, "..", "modules", "it-systemintegration", "web");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-const ids = ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste"];
+const ids = ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste", "lf3-ipv6"];
 const client = "lf3-client-anbindung";
 
 function katalog(letzte) {
@@ -52,4 +52,20 @@ test("LF3: Leseseiten bleiben ohne Abschluss, auch bei gespeichertem Lesezeichen
       if (hash) assert.ok(target.includes(`id="${hash}"`), ref);
     }
   }
+});
+
+test("LF3: Netzwerkdiagnose erweitert die bestehende Übung vor der Aufgabenstellung", () => {
+  const k = katalog();
+  const id = "lf3-verbindung-eingrenzen";
+  const row = k.findeId(id);
+  assert.equal(k.lektionen().filter(x => x.lesson.datei === row.lesson.datei).length, 1);
+  assert.ok(k.themen.find(t => t.id === "netzwerke").lektionen.includes(id));
+  assert.notEqual(row.lesson.fortschritt, "isoliert");
+  const html = read(row.lesson.datei);
+  const [vorher, danach] = html.split('<section id="exercise"');
+  for (const begriff of ["ipconfig", "ping", "nslookup", "tracert", "NXDOMAIN", "404 Not Found"]) {
+    assert.ok(vorher.includes(begriff), begriff);
+  }
+  assert.ok(danach.includes('id="questions"'));
+  assert.ok(danach.includes(`src="../js/${id}.js"`));
 });

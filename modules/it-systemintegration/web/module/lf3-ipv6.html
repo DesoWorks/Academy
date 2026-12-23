@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPv6-Grundlagen: Zwei Adressen für das Wiki · Lernfeld 3</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf3-lesepfad.css">
+</head>
+<body data-page="lf3-ipv6" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
+      <h1>IPv6-Grundlagen: Zwei Adressen für das Wiki</h1>
+      <p class="kopf-dauer">Mira-01 · Ein Name, zwei mögliche Wege</p>
+    </div>
+  </header>
+  <main class="lesepfad" id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Muss die alte Adresse weg?</h2>
+      <p>Mira-01 behält <strong>192.168.10.25/24</strong>. In der Netzwerkanzeige steht jetzt zusätzlich <strong>2001:db8:10:1::25/64</strong>. Der Laptop kann IPv4 und IPv6 nebeneinander verwenden. Das heißt <span lang="en">Dual Stack</span>.</p>
+      <p>IPv4 hat 32 Bit pro Adresse. Für weltweit eindeutige Anschlüsse wurde der Adressvorrat knapp. IPv6 nutzt 128 Bit und damit einen viel größeren Adressraum. Die Adressen mit <code>2001:db8:</code> in diesem Beispiel gehören zum Dokumentationsbereich <code>2001:db8::/32</code>. Sie sind keine Ziele für einen echten Verbindungstest.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Wie aus acht Gruppen eine kurze Zeile wird</h2>
+      <p>In der Langform stehen zwischen den Doppelpunkten jeweils vier Hexadezimalstellen. Die Ziffern 0 bis 9 und die Buchstaben a bis f stehen für die Werte 0 bis 15. Eine Stelle trägt vier Bit, eine Gruppe also 16. Acht Gruppen ergeben 128 Bit.</p>
+      <p>So sieht die vollständige Adresse von Mira-01 aus:<br><code>2001:0db8:0010:0001:0000:0000:0000:0025</code></p>
+      <ol>
+        <li>Lass in jeder Gruppe führende Nullen weg. Eine reine Nullgruppe bleibt zunächst als 0 stehen:<br><code>2001:db8:10:1:0:0:0:25</code>.</li>
+        <li>Ersetze die längste zusammenhängende Folge von Nullgruppen durch <code>::</code>. In der empfohlenen Kurzform kürzt du so mindestens zwei Gruppen. Bei Gleichstand nimmst du die erste Folge:<br><code>2001:db8:10:1::25</code>.</li>
+      </ol>
+      <figure class="lf3-spur">
+        <svg viewBox="0 0 320 178" role="img" aria-labelledby="gruppen">
+          <title id="gruppen">Acht Gruppen, vier für das Präfix und vier für den Schnittstellenanteil. Die Gruppen fünf, sechs und sieben sind null.</title>
+          <text x="160" y="19">Präfix · erste 64 Bit</text>
+          <path d="M8 30H312V70H8Z M84 30V70 M160 30V70 M236 30V70"/>
+          <text x="46" y="56">2001</text><text x="122" y="56">db8</text><text x="198" y="56">10</text><text x="274" y="56">1</text>
+          <text x="160" y="98">Schnittstellenanteil · letzte 64 Bit</text>
+          <path d="M8 109H312V149H8Z M84 109V149 M160 109V149 M236 109V149"/>
+          <text class="bezug" x="46" y="135">0</text><text class="bezug" x="122" y="135">0</text><text class="bezug" x="198" y="135">0</text><text x="274" y="135">25</text>
+          <path d="M8 155v8H236v-8"/>
+        </svg>
+        <figcaption>Beide Zeilen bilden eine Adresse. Die Klammer zeigt die drei Gruppen, für die hier der doppelte Doppelpunkt steht.</figcaption>
+      </figure>
+      <p>Zum Ausschreiben zählst du fünf sichtbare Gruppen. Bis acht fehlen drei. Darum darf <code>::</code> nur einmal vorkommen. Bei zwei Lücken wüsstest du nicht, wie viele Gruppen jeweils fehlen.</p>
+      <p><strong>Achtung:</strong> Die 25 am Ende sieht aus wie bei IPv4. Hexadezimal 25 bedeutet aber 2 × 16 + 5 = 37. Die ähnlichen Endungen sind eine Merkhilfe im Netzplan, keine Umrechnung.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Woran erkennt Mira-01 einen Nachbarn?</h2>
+      <p><strong>/64</strong> ist die Präfixlänge (<span lang="en">prefix length</span>) in Bit. In unserem Netz hat der Router das Präfix <code>2001:db8:10:1::/64</code> als direkt erreichbar (<span lang="en">on-link</span>) angekündigt. Auch das Wiki <code>2001:db8:10:1::40</code> passt zu den ersten vier Gruppen. Mira-01 erreicht es hier direkt über Ethernet.</p>
+      <p>Bei IPv4 half <a href="lf3-ethernet-mac-arp.html">ARP</a> beim Ermitteln der MAC-Adresse. IPv6 nutzt die Nachbarerkennung (<span lang="en">Neighbor Discovery</span>, ND) über ICMPv6. Ohne passenden Cache-Eintrag fragt Mira-01 eine Multicast-Gruppe zum Ziel an (<span lang="en">Neighbor Solicitation</span>). Das Wiki antwortet mit einem <span lang="en">Neighbor Advertisement</span>. IPv6 kennt keinen Broadcast an alle wie IPv4.</p>
+      <p>Eine Adresse wie <code>fe80::25</code> gilt nur auf dem lokalen Verbindungsabschnitt (<span lang="en">link-local</span>). Router leiten Pakete mit solchen Quell- oder Zieladressen nicht in andere Netze weiter. Trotzdem kann <code>fe80::1</code> als Adresse des nächsten Routers auf genau dieser Schnittstelle dienen. <code>::1</code> dagegen verweist auf den eigenen Rechner (<span lang="en">loopback</span>).</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Welchen Weg hat der Browser genommen?</h2>
+      <p>Für <strong>wiki.lernnetz.test</strong> liefert <a href="lf3-dns.html">DNS</a> im erweiterten Beispiel einen A-Eintrag mit <code>192.168.10.40</code> und einen AAAA-Eintrag mit <code>2001:db8:10:1::40</code>. Das sind zwei mögliche Ziele. Eine funktionierende IPv4-Verbindung belegt nicht, dass auch der IPv6-Weg funktioniert. Schau deshalb in der <a href="lf3-verbindung-eingrenzen.html">Diagnose</a> auf die tatsächlich verwendete Zieladresse.</p>
+      <details>
+        <summary>Freiwillig: Sind 2001:db8:10:1::40 und 2001:db8:10:1:0:0:0:400 gleich?</summary>
+        <p>Nein. Beim ersten Ziel wird die letzte Gruppe zu 0040, beim zweiten zu 0400. Nur Nullen am Anfang einer Gruppe darfst du streichen. Beide Ziele passen zwar zum selben /64-Präfix, aber die Adressen unterscheiden sich.</p>
+      </details>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-client-anbindung.html">Weiter: Client-Anbindung</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 3 · Version <span data-version></span></p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>
