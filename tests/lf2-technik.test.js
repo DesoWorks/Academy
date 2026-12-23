@@ -7,6 +7,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..", "modules", "it-systemintegration");
 const read = file => fs.readFileSync(path.join(root, "web", file), "utf8");
 const fachseiten = ["lf2-cpu-ram", "lf2-mainboard", "lf2-massenspeicher", "lf2-strom-kuehlung"];
+const transfer = ["lf2-monitore", "lf2-betriebssystem", "lf2-wirtschaftlichkeit", "lf2-praxisfall"];
 const bestand = ["kundenbedarf", "kriterien", "sichere-auswahl", "technische-daten", "varianten", "energie",
   "angebote", "angebot", "beschaffung", "einrichten", "uebergabe", "auswertung", "lernziel"].map(id => `lf2-${id}`);
 
@@ -22,7 +23,7 @@ function katalog() {
 test("LF2: Der Hardwarepfad ergänzt den Kundenauftrag zwischen Datenblatt und Varianten", () => {
   const k = katalog();
   const feld = k.findeId(bestand[0]).field;
-  assert.deepEqual(Array.from(feld.unterthemen, x => x.id), [...bestand.slice(0, 4), ...fachseiten, ...bestand.slice(4)]);
+  assert.deepEqual(Array.from(feld.unterthemen, x => x.id), [...bestand.slice(0, 4), ...fachseiten, ...bestand.slice(4, -1), ...transfer, bestand.at(-1)]);
   assert.equal(feld.unterthemen.at(-1).typ, "lernzielkontrolle");
   const hardware = k.themen.find(t => t.id === "hardware");
   assert.deepEqual(Array.from(hardware.lektionen).filter(id => fachseiten.includes(id)), fachseiten);
@@ -35,7 +36,7 @@ test("LF2: Der Hardwarepfad ergänzt den Kundenauftrag zwischen Datenblatt und V
 
 test("LF2: Fachseiten sind lokal erreichbar und die freiwillige Übung verlangt keine Abgabe", () => {
   const k = katalog();
-  for (const id of fachseiten) {
+  for (const id of [...fachseiten, ...transfer]) {
     const { lesson, field } = k.findeId(id);
     assert.equal(k.lektionen().filter(x => x.lesson.id === id).length, 1);
     assert.equal(k.offen(lesson, field), true);
@@ -58,8 +59,23 @@ test("LF2: Fachseiten sind lokal erreichbar und die freiwillige Übung verlangt 
 test("LF2: Auch Zugriffe aus dem Fachwissen verdrängen das Lesezeichen nicht", () => {
   const k = katalog();
   k.merkeLektion("lf2-kriterien");
-  for (const id of fachseiten) {
+  for (const id of [...fachseiten, ...transfer]) {
     k.merkeLektion(id);
     assert.equal(k.weiterZiel().row.lesson.id, "lf2-kriterien");
   }
+});
+
+test("LF2: Der Zusatzauftrag verknüpft die Fachseiten mit dem Bestand, ohne die Kontrolle zu starten", () => {
+  const k = katalog();
+  for (const [i, id] of transfer.entries()) {
+    const html = read(k.findeId(id).lesson.datei);
+    assert.ok(k.themen.some(t => t.lektionen.includes(id)), id);
+    assert.doesNotMatch(html, /lf2-lernziel|type="radio"|type="checkbox"/);
+    if (i < transfer.length - 1) assert.ok(html.includes(`href="${transfer[i + 1]}.html">Weiter:`), id);
+  }
+  const fall = read(k.findeId("lf2-praxisfall").lesson.datei);
+  for (const id of [...transfer.slice(0, -1), "lf2-kundenbedarf", "lf2-beschaffung", "lf2-einrichten", "lf2-uebergabe", "lf2-auswertung"]) {
+    assert.ok(fall.includes(`href="${id}.html"`), id);
+  }
+  assert.match(fall, /Soll[\s\S]+Ist[\s\S]+Nachprüfung/);
 });
