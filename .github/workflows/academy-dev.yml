@@ -63,9 +63,13 @@ jobs:
         shell: bash
         run: |
           node -e "require('fs').writeFileSync('build/build-info.json', JSON.stringify({commit: process.env.GITHUB_SHA, builtAt: new Date().toISOString()}, null, 2))"
-      - name: Release-Gate
+      - name: Release-Vorpruefung und Release-Gate (vor dem Packaging)
         shell: bash
-        run: node scripts/release-gate.js --release --version "${{ steps.meta.outputs.version }}" --commit "$GITHUB_SHA" --built-at "$(node -p "require('./build/build-info.json').builtAt")" --base 0.3.1-dev.10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Prueft Tag-Belegung, Payload-Index und Modulversionen und ruft dann das Gate auf.
+        # Ein Fehlschlag beendet den Job vor dem Installer-Bau.
+        run: node scripts/release-preflight.js --github --version "${{ steps.meta.outputs.version }}" --commit "$GITHUB_SHA" --built-at "$(node -p "require('./build/build-info.json').builtAt")" --base 0.3.1-dev.10
       - name: Windows-Installer bauen
         shell: bash
         # CI erkennt sonst eine implizite Veroeffentlichung. Veroeffentlicht wird nur im Job publish.
