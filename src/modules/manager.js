@@ -463,6 +463,28 @@ function createModuleManager(options) {
     close() {
       registry.close();
     },
+    // Not exposed through IPC. Pin permissions and installation for the life of the port.
+    classroomTarget() {
+      const { MODULE_ID, createTarget } = require("../classroom/d1-target");
+      const entry = row(MODULE_ID);
+      const manifest = JSON.parse(entry?.manifest_json || "null");
+      if (entry?.state !== "active" || manifest?.id !== MODULE_ID || manifest.publisher?.id !== "publisher.desoworks" ||
+          !hasPermission(manifest, "content.read") || !hasPermission(manifest, "progress.write") ||
+          manifest.runtime?.kind !== "hosted-web" || manifest.runtime.entry !== "index.html" ||
+          !compatibilityOf(manifest).compatible || compare(entry.version, "0.1.2") < 0) {
+        fail("classroom-denied", "Bitte das aktuelle Classroom-Modul mit Schreibrecht aus dem lokalen Katalog installieren.");
+      }
+      const target = createTarget(registry);
+      function allowed() {
+        const now = row(MODULE_ID);
+        return now?.state === "active" && now.installed_at === entry.installed_at && now.manifest_json === entry.manifest_json;
+      }
+      return {
+        migrate(inputs, live) { return target.migrate(inputs, undefined, undefined, () => live() && allowed()); },
+        load() { if (!allowed()) throw new Error("frame-denied"); return target.load(); },
+        save(text, previous) { if (!allowed()) throw new Error("frame-denied"); return target.save(text, previous); }
+      };
+    },
     installPath(id) {
       requireRegistry();
       const current = row(id);

@@ -2,6 +2,29 @@
 
 const { contextBridge, ipcRenderer } = require("electron");
 
+// Isolated app world only. Never expose a port factory or an IPC primitive to web content.
+if (process.isMainFrame && location.origin === "academy://app" && location.pathname === "/module.html") {
+  const origin = "academy://desoworks.fachinformatiker-systemintegration";
+  const offered = new WeakSet();
+  window.addEventListener("message", event => {
+    if (event.origin !== origin || event.data !== "classroom:d1" || event.ports.length !== 1) return;
+    const frame = document.querySelector("#inhalt > iframe.modul-frame");
+    if (!frame || event.source !== frame.contentWindow || offered.has(frame) ||
+        !frame.src.startsWith(origin + "/index.html?") || document.querySelectorAll("iframe").length !== 1) {
+      event.ports[0].close();
+      return;
+    }
+    offered.add(frame);
+    const observer = new MutationObserver(() => {
+      if (frame.isConnected) return;
+      observer.disconnect();
+      ipcRenderer.send("classroom:removed");
+    });
+    observer.observe(document, { childList: true, subtree: true });
+    ipcRenderer.postMessage("classroom:offer", null, [event.ports[0]]);
+  });
+}
+
 contextBridge.exposeInMainWorld("academyDesktop", {
   storageLoadAll() {
     return ipcRenderer.sendSync("academy:storage-load-all");
