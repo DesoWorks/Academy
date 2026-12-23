@@ -6,7 +6,7 @@ const test = require("node:test");
 const vm = require("node:vm");
 const root = path.join(__dirname, "..", "modules", "it-systemintegration", "web");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-const ids = ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing"];
+const ids = ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste"];
 const client = "lf3-client-anbindung";
 
 function katalog(letzte) {

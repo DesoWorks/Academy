@@ -112,7 +112,8 @@
       titel: "Netzwerke",
       frage: "Wie erreicht mein Rechner einen Dienst?",
       zeichen: "Verbundene Rechner",
-      lektionen: ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-client-anbindung", "lf3-dns", "lf3-netzmaske", "lf3-subnetting"],
+      lektionen: ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste",
+        "lf3-client-anbindung", "lf3-dns", "lf3-netzmaske", "lf3-subnetting"],
       werkzeuge: ["lf3-ipv4-rechner", "lf3-zahlensysteme"]
     },
     {

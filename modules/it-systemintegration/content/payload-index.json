@@ -69,6 +69,11 @@
       "size": 2197
     },
     {
+      "path": "web/css/lf3-lesepfad.css",
+      "sha256": "22a6de45f3bbfea6e6b336c7fc9d8b1bd36977d82c084e567103899a5be7a167",
+      "size": 893
+    },
+    {
       "path": "web/css/lf89-praxis.css",
       "sha256": "d426ff96bcaf81b06c7c8102e65544e7d0c6d31ce37eacc17ba7be1323563370",
       "size": 1697
@@ -180,8 +185,8 @@
     },
     {
       "path": "web/js/katalog-hilfe.js",
-      "sha256": "8a35eb7543949163c537a6b9d2ec46bc6d356157e86350ce8e67a5d0a3abdb87",
-      "size": 5306
+      "sha256": "e7a0b85b2924776102f69d3ec4e652c076a6e64abc85594ec0a0ac7cc74faa6b",
+      "size": 5350
     },
     {
       "path": "web/js/lernziel-reset.js",
@@ -700,8 +705,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "b2cfc5a0786d54139a9445ebc833e8529c940e4a9ff2c4ed69d95462ddaca33c",
-      "size": 34551
+      "sha256": "0a36c39d5aea1000d585721dfee7a88c806416170bad877f3b89f25f11bb4f3c",
+      "size": 35260
     },
     {
       "path": "web/js/navigation.js",
@@ -979,9 +984,19 @@
       "size": 15240
     },
     {
+      "path": "web/module/lf3-ports-dienste.html",
+      "sha256": "410332605fc272d99b4c47423dd3a499bb5d56038f186ed8f96bae6a6c22c228",
+      "size": 6483
+    },
+    {
       "path": "web/module/lf3-switching-routing.html",
-      "sha256": "1123c1b18c3110e6bf35cec4f11ec4b92b13e83c4a05bbb3e2c5febdf9452956",
-      "size": 14411
+      "sha256": "7faa1fe0136d7b0182cfe5eec319f9ff6027cda60f77c9e0eae175e2ab8909bb",
+      "size": 14397
+    },
+    {
+      "path": "web/module/lf3-tcp-udp.html",
+      "sha256": "f7ae2bb72559ae1ce3d8422758a54e3003be5654b4cd323251d244e05f5806a7",
+      "size": 6693
     },
     {
       "path": "web/module/lf3-verbindung-eingrenzen.html",
