@@ -345,7 +345,15 @@ function registerIpc(options) {
     if (!fromApp(event)) return reject(event, false);
     if (!options.modules) return { ok: false, code: "unavailable", message: "Die Modulverwaltung ist nicht geladen." };
     try {
-      return ok(options.modules.open(String(id || "")));
+      const classroom = require("./classroom/d1-product");
+      classroom.revoke(event.sender);
+      const opened = options.modules.open(String(id || ""));
+      if (opened.module?.id === classroom.MODULE_ID && opened.runtime?.kind === "hosted-web") {
+        // null = installed version predates D-1 (0.1.1): open as before, arm nothing.
+        const target = options.modules.classroomTarget();
+        if (target) classroom.arm(event, target);
+      }
+      return ok(opened);
     } catch (error) {
       return fail(error);
     }
