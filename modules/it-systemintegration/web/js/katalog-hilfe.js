@@ -71,6 +71,9 @@
 
   function merkeLektion(id) {
     if (!id) return;
+    // Auch Fachwissen-Links können eine reine Leseseite als Ziel haben.
+    var row = findeId(id);
+    if (row && row.lesson.fortschritt === "isoliert") return;
     try { localStorage.setItem(LETZTE, id); } catch (e) {}
   }
 
@@ -104,7 +107,8 @@
       titel: "Hardware und Speicher",
       frage: "Welche Bauteile brauche ich?",
       zeichen: "Geöffnetes PC-Gehäuse",
-      lektionen: ["computer-grundlagen", "lf2-technische-daten"],
+      lektionen: ["computer-grundlagen", "lf2-technische-daten", "lf2-cpu-ram", "lf2-mainboard",
+        "lf2-massenspeicher", "lf2-strom-kuehlung"],
       werkzeuge: ["pc-explorer", "raid-labor"]
     },
     {

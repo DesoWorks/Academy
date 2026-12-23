@@ -64,6 +64,11 @@
       "size": 18735
     },
     {
+      "path": "web/css/lf2-technik.css",
+      "sha256": "4d6abb50f707129287d426b997e521f776d09a351bcbfc966f321d7ad2811d0c",
+      "size": 1162
+    },
+    {
       "path": "web/css/lf3-diagnose.css",
       "sha256": "f0bf11b2dda034339017e76be904395699efc0d1ff212027a5d6498eadc193fb",
       "size": 2197
@@ -185,8 +190,8 @@
     },
     {
       "path": "web/js/katalog-hilfe.js",
-      "sha256": "04216dd56198a937806643afa536b362efa4777c07bc5289ea3520ea4e1d7667",
-      "size": 5391
+      "sha256": "f4ff3086b13cc54fee6b4c559421fa47a2a753675339367485dcec7fdf61cc6d",
+      "size": 5638
     },
     {
       "path": "web/js/lernziel-reset.js",
@@ -705,8 +710,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "416c9ccb6a3f3b08854af8fc0ae51adcedb39a674d79f659b07bcfacf8eca1e4",
-      "size": 35594
+      "sha256": "633189ce63a4e20859f25b45ed1e4fc98be531fff5d7ef1f89deeece403ed346",
+      "size": 36838
     },
     {
       "path": "web/js/navigation.js",
@@ -889,6 +894,11 @@
       "size": 16929
     },
     {
+      "path": "web/module/lf2-cpu-ram.html",
+      "sha256": "e1964c0cd361b08810a730311fdefd9711c72a0ff36edc794345ec6351e3cb08",
+      "size": 5642
+    },
+    {
       "path": "web/module/lf2-einrichten.html",
       "sha256": "3e0b24d556932987cfa8be99c78941fedc8fa2a55d5446e421000d533bc83824",
       "size": 14963
@@ -914,14 +924,29 @@
       "size": 3974
     },
     {
+      "path": "web/module/lf2-mainboard.html",
+      "sha256": "c45ae50804b2d822131303d4768a987581da0e737390102d1c99fc7a0614d446",
+      "size": 5648
+    },
+    {
+      "path": "web/module/lf2-massenspeicher.html",
+      "sha256": "dbc4d9fee3e2ca649101ff0b09aa8e7dba85d1dfc084d6cccd7eb818d68fe5c6",
+      "size": 5540
+    },
+    {
       "path": "web/module/lf2-sichere-auswahl.html",
       "sha256": "db8f819276815b1edcfab17ba74942692c19084326512f0d77a8a6732acaccd2",
       "size": 9304
     },
     {
+      "path": "web/module/lf2-strom-kuehlung.html",
+      "sha256": "e8ba3ae608113bc286177433a9a2e7ad9d2fcd559b7d7a4d3710c77b5d236298",
+      "size": 5794
+    },
+    {
       "path": "web/module/lf2-technische-daten.html",
-      "sha256": "8d7f572eee7c72dd34220c1e8e0b1405961a6647ac3232e71bcfb94914078ff6",
-      "size": 9893
+      "sha256": "9dedc3cd4cddd901d134ed2fe438377defaecf665b56bcda9aa2cfb43e85022c",
+      "size": 10095
     },
     {
       "path": "web/module/lf2-uebergabe.html",

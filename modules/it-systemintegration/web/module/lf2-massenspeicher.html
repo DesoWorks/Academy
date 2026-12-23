@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SSD und HDD vergleichen, Kapazität planen und für die Praxis am Park M.2, SATA, PCIe und NVMe unterscheiden.">
+  <title>Massenspeicher · Lernfeld 2</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf2-technik.css">
+</head>
+<body data-page="lf2-massenspeicher" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt"><p class="kopf-marke">IT-Ausbildung · Lernfeld 2</p><h1>Massenspeicher</h1>
+      <p class="kopf-dauer">Praxis am Park · Fiktiver Kundenauftrag</p></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Was bleibt nach Feierabend auf dem Rechner?</h2>
+      <p>Der Empfang schaltet den Rechner aus. Am nächsten Morgen sind die installierten Programme noch da. Sie liegen auf dem <strong>Massenspeicher</strong> (<span lang="en">storage</span>). Er hält Daten ohne Strom. Zum Arbeiten lädt der Rechner benötigte Teile in den Arbeitsspeicher (<span lang="en">memory</span>).</p>
+      <p>Eine magnetische Festplatte (<span lang="en">Hard Disk Drive</span>, HDD) bewegt einen Lesekopf über rotierende Scheiben. Bei vielen verstreuten Dateien kostet das Positionieren Zeit. Ein <span lang="en">Solid State Drive</span> (SSD) speichert Daten typischerweise in Flash-Chips ohne bewegliche Teile. Dadurch reagiert es beim Start vieler kleiner Programmdateien meist schneller und arbeitet geräuschlos.</p>
+      <p>Die <strong>Zugriffszeit</strong> (<span lang="en">access time</span>) beschreibt, wie lange es bis zum Zugriff dauert. Die <strong>Übertragungsrate</strong> (<span lang="en">transfer rate</span>) gibt die Datenmenge pro Zeit an, etwa Megabyte pro Sekunde (MB/s). Ein Spitzenwert beim Lesen einer großen Datei sagt wenig darüber aus, wie schnell der Kalender startet.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Passt die angebotene SSD?</h2>
+      <p>Im Datenblatt des Brisa M5 steht nur „512 GB SSD“. Für eine spätere Erweiterung fehlt die genaue Bezeichnung. Ein fiktives Ersatzteil trägt das Etikett <strong>M.2 2280 · PCIe 4.0 ×4 · NVMe</strong>. So liest du die drei Angaben:</p>
+      <dl class="befund">
+        <dt>Bauform (<span lang="en">form factor</span>)</dt><dd>M.2 beschreibt hier die Bauform der Steckkarte. 2280 steht für 22 mm Breite und 80 mm Länge. Die Karte braucht den passenden Steckplatz, eine passende Kerbung und einen Befestigungspunkt für diese Länge.</dd>
+        <dt>Anbindung (<span lang="en">interface</span>)</dt><dd>PCI Express (PCIe) überträgt die Daten, hier in Generation 4 mit bis zu vier Datenpfaden (<span lang="en">lanes</span>). Andere M.2-SSDs nutzen stattdessen SATA (<span lang="en">Serial ATA</span>). Welche Anbindung ein Steckplatz unterstützt, steht im Handbuch des <a href="lf2-mainboard.html">Mainboards</a>.</dd>
+        <dt>Protokoll (<span lang="en">protocol</span>)</dt><dd>NVMe (<span lang="en">Non-Volatile Memory Express</span>) ist ein Protokoll für Speicherbefehle wie Lesen und Schreiben. Die Beispiel-SSD nutzt es über PCIe. Die Aufschrift M.2 allein verspricht kein NVMe.</dd>
+      </dl>
+      <aside class="hinweis-box"><strong>Gegenprobe:</strong> Steht im Handbuch „M.2 2280, SATA only“, stimmt die Größe. Der Steckplatz bietet aber keine PCIe-Verbindung für die NVMe-SSD. Auch wenn die Karte mechanisch passt, kann sie dort nicht arbeiten.</aside>
+    </section>
+    <section class="abschnitt">
+      <h2>Freiwillige Übung: Platz für drei Jahre</h2>
+      <p>Die Praxis fordert mindestens 256 GB. Für dieses Rechenbeispiel brauchen System und Anwendungen 110 GB und lokale Arbeitsdateien 75 GB. Pro Jahr kommen 20 GB hinzu. Für Updates sollen am Ende 40 GB frei bleiben. Reichen 256 GB, oder lohnt sich die Variante mit 512 GB? Alle Angaben verwenden dieselbe Einheit.</p>
+      <details><summary>Bedarf nachrechnen</summary><p>110 + 75 + 3 × 20 + 40 = <strong>285 GB</strong>. Dem kleineren Laufwerk fehlen schon vor weiteren Abzügen 29 GB. Es erfüllt zwar die ursprüngliche Mindestangabe, aber nicht die neue Planung. Mit 512 GB bleiben rechnerisch 227 GB über dem geplanten Bedarf. Vor der Zusage prüfe ich die tatsächlich nutzbare Kapazität.</p><p>Eine Reserve schützt nicht vor einem Laufwerksdefekt. Eine getrennte Datensicherung (<span lang="en">backup</span>) mit geprüfter Wiederherstellung bleibt nötig.</p></details>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf2-strom-kuehlung.html">Weiter: Stromversorgung und Kühlung</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 2 · Hardware · Version <span data-version></span></p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

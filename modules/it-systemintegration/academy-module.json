@@ -8,7 +8,7 @@
     "id": "publisher.desoworks",
     "name": "DesoWorks"
   },
-  "version": "1.0.8",
+  "version": "1.0.9",
   "license": "UNLICENSED",
   "language": "de",
   "core": ">=0.3.0 <0.4.0",
@@ -17,7 +17,7 @@
     "content.read",
     "progress.write"
   ],
-  "sizeBytes": 65272,
+  "sizeBytes": 66090,
   "subject": "IT-Systemintegration",
   "audience": "Ausbildung",
   "status": "private",

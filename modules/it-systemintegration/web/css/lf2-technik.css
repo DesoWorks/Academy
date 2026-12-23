@@ -1,0 +1,18 @@
+/* Leseseiten: Beispielwerte neben dem Befund, auf schmalen Geräten darunter. */
+#main { overflow-wrap: anywhere; }
+#main:focus, #main summary:focus-visible { outline: 3px solid var(--fokus); outline-offset: -3px; }
+#main p, #main li { max-width: 74ch; }
+.befund { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; margin: 1.25rem 0; }
+.befund dt, .befund dd { margin: 0; padding: .65rem .8rem; border-top: 1px solid var(--farbe-rahmen); }
+.befund dt { font-weight: 700; background: var(--farbe-hinweis-flaeche); }
+#main summary { cursor: pointer; font-weight: 700; padding: .55rem; color: var(--farbe-akzent-dunkel); }
+#main details { border-left: .25rem solid var(--farbe-akzent); padding-inline: .6rem; }
+#main figure { margin: 1rem 0; break-inside: avoid; }
+#main svg { display: block; width: min(100%, 24rem); margin: auto; }
+#main svg text { fill: currentColor; font-weight: 600; font-size: 16px; }
+#main svg path, #main svg rect { fill: none; stroke: var(--farbe-akzent); stroke-width: 2; stroke-linejoin: round; }
+@media (max-width: 48rem) {
+  .befund { display: block; }
+  .befund dd { border: 0; }
+  #main .knopf { white-space: normal; }
+}

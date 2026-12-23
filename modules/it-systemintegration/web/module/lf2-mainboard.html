@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hauptplatine, Prozessor und Arbeitsspeicher aufeinander abstimmen und zwei unabhängige Bildschirme für die Praxis am Park planen.">
+  <title>Mainboard und Schnittstellen · Lernfeld 2</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf2-technik.css">
+</head>
+<body data-page="lf2-mainboard" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt"><p class="kopf-marke">IT-Ausbildung · Lernfeld 2</p><h1>Mainboard und Schnittstellen</h1>
+      <p class="kopf-dauer">Praxis am Park · Fiktiver Kundenauftrag</p></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Ein freier Steckplatz ist erst der Anfang</h2>
+      <p>Die Praxis möchte später mehr <a href="lf2-cpu-ram.html">Arbeitsspeicher</a> ergänzen können. Auf der <strong>Hauptplatine</strong> (<span lang="en">mainboard</span> oder <span lang="en">motherboard</span>) verbinden Leiterbahnen den Prozessor mit Speicher und weiteren Bauteilen. Die Schnittstelle (<span lang="en">interface</span>) legt fest, wie Geräte miteinander verbunden sind und Signale austauschen.</p>
+      <dl class="befund">
+        <dt>Prozessorsockel (<span lang="en">socket</span>)</dt><dd>Er nimmt bei austauschbaren Prozessoren die CPU auf. Auch bei gleichem Sockel muss der Hersteller das genaue Modell für diese Platine freigeben. Die Liste nennt oft eine Mindestversion der Startsoftware (Firmware).</dd>
+        <dt>Speichersteckplatz (<span lang="en">memory slot</span>)</dt><dd>DDR4 und DDR5 sind unterschiedliche Generationen von Arbeitsspeicher. Ein DDR4-Modul passt nicht in einen DDR5-Steckplatz. Auch die Bauform zählt: Ein langes DIMM und ein kurzes SO-DIMM sind nicht austauschbar.</dd>
+        <dt>Erweiterung (<span lang="en">expansion slot</span>)</dt><dd>Über PCI Express (PCIe) tauschen etwa Netzwerkkarten Daten mit dem System aus. Mechanische Länge und Zahl der tatsächlich angeschlossenen Datenleitungen können sich unterscheiden. Das Handbuch nennt außerdem Anschlüsse, die sich Leitungen teilen.</dd>
+      </dl>
+      <p>Beim Brisa M5 sind 16 GB verbaut und ein Platz ist frei. Für insgesamt 32 GB mit einem weiteren 16-GB-Modul fehlen noch Angaben: Welche Bauform und Generation unterstützt das Gerät? Erlaubt der Hersteller genau diese Kombination pro Steckplatz? Die Obergrenze von 64 GB allein beantwortet das nicht.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Zwei Bildschirme, zwei verschiedene Inhalte</h2>
+      <p>Der Empfang braucht links den Kalender, rechts die Anmeldung. Im <strong>erweiterten Desktop</strong> (<span lang="en">extended desktop</span>) zeigt jeder Monitor einen eigenen Arbeitsbereich. Beim Spiegeln (<span lang="en">mirroring</span>) sehen beide dasselbe Bild.</p>
+      <p>DisplayPort (DP) und HDMI übertragen digitale Bildsignale. Der Brisa M5 nennt zwei DP-Ausgänge und einen HDMI-Ausgang. Falls die vorhandenen Monitore je einen DP-Eingang haben, kommen zwei direkte DP-Kabel infrage. Die Grafik des bestellten Systems muss beide Ausgänge gleichzeitig mit der benötigten Auflösung und Bildwiederholrate unterstützen.</p>
+      <aside class="hinweis-box"><strong>Beispiel für die Anfrage:</strong> „Können wir an beiden DisplayPort-Ausgängen gleichzeitig je 1920 × 1080 Bildpunkte bei 60 Hertz im erweiterten Betrieb nutzen?“ 60 Hertz (Hz) bedeutet hier 60 Bildaktualisierungen pro Sekunde. Eine Buchse auf der Hauptplatine bleibt unter Umständen ohne Signal, etwa wenn die dafür erforderliche Prozessorgrafik fehlt.</aside>
+      <p>USB-C bezeichnet die Steckerform. Datenübertragung, Laden und Bildausgabe sind getrennte Funktionen. Für direktes DisplayPort-Video über USB-C braucht der Ausgang zum Beispiel den <span lang="en">DisplayPort Alternate Mode</span> und ein dafür geeignetes Kabel zum passenden Eingang.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Freiwillige Übung: Ein Ausgang, zwei Kabel</h2>
+      <p>Ein Alternativangebot nennt einen HDMI-Ausgang, einen USB-C-Anschluss nur für Daten und einen HDMI-Verteiler, der das Bild dupliziert. Kann die Praxis damit Kalender und Anmeldung getrennt anzeigen?</p>
+      <details><summary>Die Signalwege prüfen</summary><p>Nein. Der Verteiler kopiert das HDMI-Bild. Über den genannten USB-C-Anschluss kommt kein direktes Videosignal. Für diesen Aufbau fehlt ein zweiter unabhängiger Bildausgang. Ich fordere eine bestätigte Lösung für zwei getrennte Anzeigen an.</p></details>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf2-massenspeicher.html">Weiter: Massenspeicher</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 2 · Hardware · Version <span data-version></span></p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>
