@@ -349,7 +349,9 @@ function registerIpc(options) {
       classroom.revoke(event.sender);
       const opened = options.modules.open(String(id || ""));
       if (opened.module?.id === classroom.MODULE_ID && opened.runtime?.kind === "hosted-web") {
-        classroom.arm(event, options.modules.classroomTarget());
+        // null = installed version predates D-1 (0.1.1): open as before, arm nothing.
+        const target = options.modules.classroomTarget();
+        if (target) classroom.arm(event, target);
       }
       return ok(opened);
     } catch (error) {

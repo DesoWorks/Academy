@@ -464,14 +464,17 @@ function createModuleManager(options) {
       registry.close();
     },
     // Not exposed through IPC. Pin permissions and installation for the life of the port.
+    // Returns null for installed versions older than 0.1.2: those keep their previous path
+    // (no D-1 channel, nothing is armed, nothing is deleted). Opening them must not fail here.
     classroomTarget() {
       const { MODULE_ID, createTarget } = require("../classroom/d1-target");
       const entry = row(MODULE_ID);
+      if (entry && compare(entry.version, "0.1.2") < 0) return null;
       const manifest = JSON.parse(entry?.manifest_json || "null");
       if (entry?.state !== "active" || manifest?.id !== MODULE_ID || manifest.publisher?.id !== "publisher.desoworks" ||
           !hasPermission(manifest, "content.read") || !hasPermission(manifest, "progress.write") ||
           manifest.runtime?.kind !== "hosted-web" || manifest.runtime.entry !== "index.html" ||
-          !compatibilityOf(manifest).compatible || compare(entry.version, "0.1.2") < 0) {
+          !compatibilityOf(manifest).compatible) {
         fail("classroom-denied", "Bitte das aktuelle Classroom-Modul mit Schreibrecht aus dem lokalen Katalog installieren.");
       }
       const target = createTarget(registry);

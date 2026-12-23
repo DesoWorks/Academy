@@ -7,11 +7,15 @@ if (process.isMainFrame && location.origin === "academy://app" && location.pathn
   const origin = "academy://desoworks.fachinformatiker-systemintegration";
   const offered = new WeakSet();
   window.addEventListener("message", event => {
-    if (event.origin !== origin || event.data !== "classroom:d1" || event.ports.length !== 1) return;
+    if (event.origin !== origin || event.data !== "classroom:d1" || event.ports.length !== 1) {
+      // Every discarded port is closed actively before returning. No second bind.
+      for (const port of event.ports || []) port.close();
+      return;
+    }
     const frame = document.querySelector("#inhalt > iframe.modul-frame");
     if (!frame || event.source !== frame.contentWindow || offered.has(frame) ||
         !frame.src.startsWith(origin + "/index.html?") || document.querySelectorAll("iframe").length !== 1) {
-      event.ports[0].close();
+      for (const port of event.ports) port.close();
       return;
     }
     offered.add(frame);

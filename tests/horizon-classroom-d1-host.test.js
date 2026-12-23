@@ -182,3 +182,52 @@ test("Preload öffnet nur im App-Hauptframe module.html und legt keinen Speicher
   const exposed = source.slice(source.indexOf("exposeInMainWorld"));
   assert.doesNotMatch(exposed, /classroom:|MessageChannel|\bport\b/i);
 });
+
+test("Nachbesserung A-QA-02: das mitgelieferte LF01 0.1.1 öffnet über academy:modules-open, ohne D-1 zu armieren", t => {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "academy-lf01-011-"));
+  const modules = createModuleManager({ dataDir, coreVersion: "0.3.1", hostedWebRoots: [path.dirname(SOURCE_MODULE)] });
+  const host = { origin: "academy://app", url: "academy://app/module.html#" + MODULE_ID, ipc: new EventEmitter() };
+  const contents = Object.assign(new EventEmitter(), { mainFrame: host, isDestroyed: () => false });
+  t.after(() => {
+    contents.emit("destroyed");
+    modules.close();
+    fs.rmSync(dataDir, { recursive: true, force: true });
+  });
+  const installed = modules.installFromDirectory(SOURCE_MODULE);
+  assert.equal(installed.version, "0.1.1");
+  // Direct target request stays closed for the old version; the opener must not depend on it.
+  assert.equal(modules.classroomTarget(), null);
+  const handlers = {};
+  registerIpc({ ipcMain: { on() {}, handle(name, fn) { handlers[name] = fn; } }, storeRef: {}, modules });
+  const result = handlers["academy:modules-open"]({ senderFrame: host, sender: contents }, MODULE_ID);
+  assert.equal(result.ok, true, result.message);
+  assert.equal(result.code, undefined);
+  assert.equal(result.module.version, "0.1.1");
+  assert.equal(result.runtime.entry, "index.html");
+  assert.equal(host.ipc.listenerCount("classroom:offer"), 0, "no D-1 channel for 0.1.1");
+  assert.equal(host.ipc.listenerCount("classroom:removed"), 0);
+  // Nothing is deleted: the module stays installed and active.
+  assert.equal(modules.list().installed.find(item => item.id === MODULE_ID).version, "0.1.1");
+});
+
+test("Nachbesserung A-QA-01: jeder verworfene Port wird vor der Rückkehr geschlossen, kein zweiter Bind", t => {
+  const p = product(t);
+  p.start();
+  const offers = [];
+  p.contents.mainFrame.ipc.on("classroom:offer", () => offers.push(1));
+  const spy = () => { const port = { closed: 0, close() { this.closed += 1; } }; return port; };
+  const cases = [
+    { name: "fremde Origin", build: ports => ({ source: p.w, origin: "academy://evil", data: "classroom:d1", ports }) },
+    { name: "falsche Nachricht", build: ports => ({ source: p.w, origin: ORIGIN, data: "other", ports }) },
+    { name: "zwei Ports", build: ports => ({ source: p.w, origin: ORIGIN, data: "classroom:d1", ports }), count: 2 },
+    { name: "fremde Quelle", build: ports => ({ source: {}, origin: ORIGIN, data: "classroom:d1", ports }) }
+  ];
+  for (const item of cases) {
+    const ports = Array.from({ length: item.count || 1 }, spy);
+    p.receive(item.build(ports));
+    for (const port of ports) assert.equal(port.closed, 1, item.name + ": Port genau einmal geschlossen");
+  }
+  // No port at all must not throw.
+  p.receive({ source: p.w, origin: ORIGIN, data: "classroom:d1", ports: [] });
+  assert.equal(offers.length, 0, "verworfene Ports werden nicht an den Core angeboten");
+});
