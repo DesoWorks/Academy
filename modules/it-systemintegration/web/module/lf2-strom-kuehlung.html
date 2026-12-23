@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Netzteil, Wirkungsgrad und Kühlung am Empfang der Praxis am Park: Leistungswerte lesen und einen geeigneten Stellplatz auswählen.">
+  <title>Stromversorgung und Kühlung · Lernfeld 2</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf2-technik.css">
+</head>
+<body data-page="lf2-strom-kuehlung" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt"><p class="kopf-marke">IT-Ausbildung · Lernfeld 2</p><h1>Stromversorgung und Kühlung</h1>
+      <p class="kopf-dauer">Praxis am Park · Fiktiver Kundenauftrag</p></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Warum steht auf dem Netzteil eine andere Wattzahl?</h2>
+      <p>Der Brisa M5 nimmt laut <a href="lf2-technische-daten.html">Datenblatt</a> im Büroalltag 28 Watt (W) auf, in der Spitze 95 W. Die Praxis möchte wissen, ob ein stärkeres Netzteil automatisch die Stromrechnung erhöht.</p>
+      <p>Das <strong>Netzteil</strong> (<span lang="en">power supply unit</span>, PSU) wandelt die Wechselspannung aus der Steckdose in die Gleichspannungen um, die der Rechner braucht. Seine <strong>Nennleistung</strong> (<span lang="en">rated output power</span>) nennt die Ausgangsleistung, die es unter festgelegten Bedingungen dauerhaft liefern kann. Die tatsächliche Leistungsaufnahme an der Steckdose hängt von der Last und den Verlusten ab.</p>
+      <p>Der <strong>Wirkungsgrad</strong> (<span lang="en">efficiency</span>) beschreibt den Anteil der aufgenommenen Leistung, der am Ausgang ankommt. Ein eigenes Rechenbeispiel bei konstanter Last:</p>
+      <figure>
+        <svg viewBox="0 0 320 158" role="img" aria-labelledby="leistung-titel leistung-text">
+          <title id="leistung-titel">Leistungsbilanz eines Netzteils</title>
+          <desc id="leistung-text">Von 100 Watt aus der Steckdose gehen 90 Watt an die Bauteile. 10 Watt werden im Netzteil zu Wärme.</desc>
+          <rect x="110" y="18" width="100" height="58" rx="6"/>
+          <path d="M8 47H109m-9 -7 9 7 -9 7M210 47H310m-9 -7 9 7 -9 7M160 76V117m-7 -9 7 9 7 -9"/>
+          <g text-anchor="middle"><text x="51" y="32">100 W</text><text x="160" y="53">Netzteil</text><text x="264" y="32">90 W</text><text x="160" y="143">10 W Wärme</text></g>
+        </svg>
+        <figcaption>90 W Ausgangsleistung geteilt durch 100 W Eingangsleistung ergeben 0,90, also 90 % Wirkungsgrad. Die übrigen 10 W heizen das Netzteil auf.</figcaption>
+      </figure>
+      <p>Für die Auswahl zählen der Leistungsbedarf der Bauteile unter Last, kurzzeitige Spitzen, die passenden Anschlüsse und die Freigabe des Herstellers. Die 28 W aus dem Büroalltag reichen zur Dimensionierung nicht aus. Für den <a href="lf2-energie.html">Energievergleich</a> zählt dagegen, wie lange das System in welchem Betriebszustand läuft.</p>
+      <aside class="hinweis-box"><strong>Sicherheit:</strong> Netzteile niemals öffnen. Auch nach dem Trennen vom Stromnetz können gefährliche Spannungen anliegen. Bei einem Defekt das Gerät außer Betrieb lassen und den zuständigen Fachservice informieren.</aside>
+    </section>
+    <section class="abschnitt">
+      <h2>Der Platz unter dem Empfangstresen</h2>
+      <p>Ein Kühlkörper (<span lang="en">heat sink</span>) nimmt Wärme vom Prozessor auf und gibt sie über seine Oberfläche an die Luft ab. Ein Lüfter (<span lang="en">fan</span>) unterstützt den Luftstrom (<span lang="en">airflow</span>). Auch ein leiser Rechner braucht Platz für Zuluft und Abluft.</p>
+      <p>In einem geschlossenen Fach kann die warme Abluft wieder am Einlass landen. Der Lüfter dreht dann schneller und wird lauter. Wird der Prozessor zu heiß, kann er seine Leistung drosseln (<span lang="en">thermal throttling</span>). Ein kurzer Test im offenen Raum zeigt daher nicht, wie sich das System bei langen Scanaufträgen im Möbel verhält.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Freiwillige Übung: Wo darf der Rechner stehen?</h2>
+      <p>Das fiktive Handbuch fordert hinter dem Luftauslass mindestens 10 cm freien Platz. Im geschlossenen Schrank bleiben 4 cm, im offenen Regal 15 cm. Vorn ist der Einlass bei beiden Plätzen frei. Welche Variante nimmst du in den Vergleich auf?</p>
+      <details><summary>Empfehlung für die Praxis</summary><p>Das offene Regal erfüllt die Vorgabe mit 5 cm Reserve. Im Schrank fehlen 6 cm und die Abwärme kann sich stauen. Für das Regal prüfe ich zusätzlich die übrigen Herstellerabstände und ob bei längeren Scanaufträgen das Lüftergeräusch Gespräche am Empfang stört.</p></details>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf2-varianten.html" data-progress-id="lf2-varianten">Weiter: Arbeitsplatzvarianten vergleichen</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 2 · Hardware · Version <span data-version></span></p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

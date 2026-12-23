@@ -71,6 +71,9 @@
 
   function merkeLektion(id) {
     if (!id) return;
+    // Auch Fachwissen-Links können eine reine Leseseite als Ziel haben.
+    var row = findeId(id);
+    if (row && row.lesson.fortschritt === "isoliert") return;
     try { localStorage.setItem(LETZTE, id); } catch (e) {}
   }
 
@@ -96,7 +99,7 @@
       titel: "Betrieb und Wirtschaft",
       frage: "Wie entsteht ein Angebot?",
       zeichen: "Gebäude",
-      lektionen: ["lf1-wertschoepfung", "lf2-angebot"],
+      lektionen: ["lf1-wertschoepfung", "lf2-angebot", "lf2-wirtschaftlichkeit"],
       werkzeuge: ["bwl-werkstatt"]
     },
     {
@@ -104,7 +107,8 @@
       titel: "Hardware und Speicher",
       frage: "Welche Bauteile brauche ich?",
       zeichen: "Geöffnetes PC-Gehäuse",
-      lektionen: ["computer-grundlagen", "lf2-technische-daten"],
+      lektionen: ["computer-grundlagen", "lf2-technische-daten", "lf2-cpu-ram", "lf2-mainboard",
+        "lf2-massenspeicher", "lf2-strom-kuehlung", "lf2-monitore"],
       werkzeuge: ["pc-explorer", "raid-labor"]
     },
     {
@@ -137,7 +141,7 @@
       titel: "Service und Support",
       frage: "Wie grenze ich eine Störung ein?",
       zeichen: "Sprechblasen",
-      lektionen: ["lf6-fragen", "lf3-verbindung-eingrenzen"],
+      lektionen: ["lf6-fragen", "lf3-verbindung-eingrenzen", "lf2-betriebssystem", "lf2-praxisfall"],
       werkzeuge: ["windows-werkzeugkiste"]
     }
   ];

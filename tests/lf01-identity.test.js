@@ -117,7 +117,10 @@ test("Altmodul und Beispielmodul bleiben unberührt", () => {
   assert.equal(status.trim(), "", "Altmodul oder Beispielmodul wurde angefasst:\n" + status);
   const altManifest = readJson(path.join(ROOT, "modules", "it-systemintegration", "academy-module.json"));
   assert.equal(altManifest.id, "desoworks.it-systemintegration");
-  assert.equal(altManifest.version, "1.0.8");
+  // Für die Isolation zählt der eingecheckte Stand; die Zielversion prüft knowledge-pilot.
+  const eingecheckt = JSON.parse(execFileSync("git", ["show", "HEAD:modules/it-systemintegration/academy-module.json"], { cwd: ROOT, encoding: "utf8" }));
+  spec.validateManifest(eingecheckt);
+  assert.equal(altManifest.version, eingecheckt.version);
 });
 
 /* ---------- Seite und Styles ---------- */

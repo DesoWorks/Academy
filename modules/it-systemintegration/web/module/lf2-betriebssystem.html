@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eine freigegebene Systemumgebung für den Empfang planen, mit einem Standardkonto testen und Abweichungen dokumentieren.">
+  <title>Betriebssystem und Arbeitsplatzbereitstellung · Lernfeld 2</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf2-technik.css">
+</head>
+<body data-page="lf2-betriebssystem" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt"><p class="kopf-marke">IT-Ausbildung · Lernfeld 2</p><h1>Betriebssystem und Arbeitsplatzbereitstellung</h1>
+      <p class="kopf-dauer">Praxis am Park · Zusatzauftrag am Empfang</p></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Beim Techniker klappt es, beim Empfang nicht</h2>
+      <p>Der Techniker hat Kalender und Anmeldung auf zwei Bildschirme verteilt. Nach der Anmeldung mit dem Testkonto des Empfangs liegen beide Fenster wieder links. Muss die Praxis einen neuen Bildschirm kaufen?</p>
+      <dl class="befund">
+        <dt>Betriebssystem (<span lang="en">operating system</span>, OS)</dt><dd>Es teilt Programmen Rechenzeit und Speicher zu, verwaltet Dateien und prüft Zugriffsrechte. Anwendungen wie der Kalender nutzen diese Dienste.</dd>
+        <dt>Treiber (<span lang="en">driver</span>)</dt><dd>Er vermittelt zwischen Betriebssystem und Gerät. Der Grafiktreiber ermöglicht etwa die unterstützten Anzeigemodi. Ein mechanisch passender Stecker garantiert noch keinen passenden Treiber.</dd>
+        <dt>Benutzerprofil (<span lang="en">user profile</span>)</dt><dd>Es enthält persönliche Einstellungen. Manche Anwendungen merken sich Fensterpositionen je Profil. Ein Administrator kann deshalb eine andere Ansicht sehen als das Empfangsteam.</dd>
+      </dl>
+      <p>Prüfe zuerst: Erkennt das System unter dem Standardkonto zwei Anzeigen? Lässt sich ein Testfenster auf die zweite ziehen? Falls ja, funktioniert die erweiterte Anzeige grundsätzlich. Untersuche danach die gespeicherte Fensterposition der Anwendung. Aus der Beobachtung allein folgt noch kein Gerätedefekt.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Bereitstellung planen</h2>
+      <p>Bei der Bereitstellung (<span lang="en">deployment</span>) erhält ein Arbeitsplatz die vereinbarte Software und Konfiguration. Hier planst du nur einen fiktiven Ablauf. Du änderst nichts an einem echten Gerät.</p>
+      <ol>
+        <li><strong>Freigaben klären.</strong> Welche Systemversion unterstützt der Hersteller der Praxissoftware? Gibt es Sicherheitsupdates, Nutzungsrechte und passende Treiber für Grafik und Scanner? Fehlt ein Nachweis, kläre ihn vor der Umstellung.</li>
+        <li><strong>Rückweg festlegen.</strong> Bei einem vorhandenen Platz sichert die zuständige IT zuerst Daten und Einstellungen. Sie prüft die Wiederherstellung in einer Testumgebung und vereinbart mit der Praxis ein Zeitfenster und einen Abbruchzeitpunkt.</li>
+        <li><strong>System vorbereiten.</strong> Die IT nutzt ein freigegebenes Systemabbild, also eine vorbereitete Kopie der Grundinstallation. Sie ergänzt zugelassene Updates, Treiber und Anwendungen und prüft nach dem Neustart den Versionsstand. Ein Grundabbild enthält nicht automatisch die aktuellen Benutzerdaten.</li>
+        <li><strong>Rolle zuweisen.</strong> Am Empfang genügt ein persönliches Standardkonto mit den benötigten Rechten. Für die Systempflege nutzt die IT ein getrenntes Konto. Ein fehlendes Anwendungsrecht ist kein Grund für dauerhafte Administratorrechte.</li>
+      </ol>
+      <h3>Wie weist du das Ergebnis nach?</h3>
+      <p>Ergänze die <a href="lf2-einrichten.html">Checkliste zur Einrichtung</a> um einen Test mit der vorgesehenen Rolle. Beispiel: Testtermin anlegen, abmelden, wieder anmelden, Termin aufrufen und beide Anzeigen prüfen. Notiere Systemstand, Testrolle, Erwartung und Beobachtung. Nutze erfundene Daten, keine Passwörter oder Patientendaten.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Freiwillige Übung: Was ist tatsächlich geprüft?</h2>
+      <p>Das Standardkonto kann den Kalender öffnen und ein Fenster auf den zweiten Monitor ziehen. Beim Speichern eines Testtermins erscheint „Zugriff verweigert“. Formuliere den Befund und die nächste Prüfung.</p>
+      <details><summary>Eintrag im Prüfprotokoll vergleichen</summary><p>Die erweiterte Anzeige funktioniert. Der Testtermin lässt sich mit der Empfangsrolle nicht speichern. Die IT gleicht die zugewiesene Rolle mit der vorgesehenen Berechtigung in der Praxissoftware ab. Die Ursache bleibt bis dahin offen. Nach einer freigegebenen Korrektur muss dasselbe Standardkonto den Testtermin speichern und nach erneuter Anmeldung wieder aufrufen können.</p></details>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf2-wirtschaftlichkeit.html">Weiter: Wirtschaftlichkeit über die Nutzungsdauer</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 2 · Arbeitsplatz · Version <span data-version></span></p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

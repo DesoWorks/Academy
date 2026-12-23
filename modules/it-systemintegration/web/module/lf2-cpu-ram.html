@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CPU und RAM am Empfang der Praxis am Park: Takt, Kerne und Speicherbedarf für gleichzeitig genutzte Programme einordnen.">
+  <title>Prozessor und Arbeitsspeicher · Lernfeld 2</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf2-technik.css">
+</head>
+<body data-page="lf2-cpu-ram" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt"><p class="kopf-marke">IT-Ausbildung · Lernfeld 2</p><h1>Prozessor und Arbeitsspeicher</h1>
+      <p class="kopf-dauer">Praxis am Park · Fiktiver Kundenauftrag</p></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Wenn der Kalender beim Scannen stockt</h2>
+      <p>Am Empfang bleibt der Kalender offen, während die Software einen Brief scannt und den Text erkennt. Beim Wechsel zurück zum Kalender wartet das Team mehrere Sekunden. Der Anbieter empfiehlt einen schnelleren Prozessor. Ob das hilft, hängt davon ab, wo die Wartezeit entsteht.</p>
+      <p>Der <strong>Prozessor</strong> (<span lang="en">Central Processing Unit</span>, CPU) führt Programmbefehle aus. Zum Beispiel berechnet er bei der Texterkennung, welche Buchstaben zum Bild passen. Der <strong>Arbeitsspeicher</strong> (<span lang="en">Random Access Memory</span>, RAM) hält gerade benötigte Daten wie das Bild und den geöffneten Kalender bereit. Ohne Strom verliert gewöhnlicher RAM seinen Inhalt. Erst eine gespeicherte Datei bleibt nach dem Ausschalten auf dem Laufwerk erhalten.</p>
+      <h3>Was die CPU-Angaben verraten</h3>
+      <dl class="befund">
+        <dt>Kern (<span lang="en">core</span>)</dt><dd>Ein Rechenbereich der CPU. Mehrere Kerne können parallel arbeiten, wenn sich die Arbeit aufteilen lässt.</dd>
+        <dt>Ausführungsstrang (<span lang="en">thread</span>)</dt><dd>Eine Folge von Programmschritten. Manche Kerne bearbeiten mehrere Threads gleichzeitig. Sie teilen sich dabei Teile des Kerns. Vier Kerne mit acht Hardware-Threads sind keine acht vollwertigen Kerne.</dd>
+        <dt>Takt (<span lang="en">clock speed</span>)</dt><dd>3 Gigahertz (GHz) entsprechen drei Milliarden Takten pro Sekunde. Wie viele Befehle die CPU je Takt schafft, hängt vom Aufbau und vom Programm ab. Einen hohen Spitzentakt hält sie unter Dauerlast nicht unbedingt.</dd>
+      </dl>
+      <p>Für die Praxis zählt die Zeit pro Brief. Ein Vergleich mit demselben Testdokument, derselben Software und gleichen Einstellungen ist aussagekräftiger als die höhere GHz-Zahl. Auch der Kalender muss währenddessen bedienbar bleiben.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Wie viel RAM steht wirklich bereit?</h2>
+      <p>Die Praxis fordert mindestens 16 Gigabyte (GB) RAM. Die <a href="lf2-technische-daten.html">Datenblätter</a> nennen für Brisa M5 16 GB und einen freien Steckplatz (<span lang="en">free slot</span>). Die Angabe <span lang="en">up to 64 GB</span> beschreibt die mögliche Gesamtkapazität nach einem Ausbau. Beim Kern T7 sind nur 8 GB fest verlötet (<span lang="en">soldered</span>) und laut Anbieter nicht erweiterbar. Damit scheidet er aus.</p>
+      <p>Ein Beispiel für den Bedarf: Betriebssystem und Hintergrunddienste belegen zusammen 5 GB, die Praxissoftware 4 GB und die Texterkennung zusätzlich 3 GB. Das ergibt vereinfacht <strong>5 + 4 + 3 = 12 GB</strong>. Bei 16 GB bleiben rechnerisch 4 GB Reserve. Die tatsächliche Belegung schwankt.</p>
+      <p>Wird RAM knapp, kann das Betriebssystem Daten vorübergehend auf das langsamere Laufwerk auslagern (<span lang="en">paging</span>). Muss es beim Wechsel zum Kalender viele Seiten zurückholen, dauert das. Ein voller Speicher allein beweist den Engpass nicht: Das System nutzt freien Platz auch als Zwischenspeicher.</p>
+    </section>
+    <section class="abschnitt">
+      <h2>Freiwillige Übung: Was gehört in die Rückfrage?</h2>
+      <p>Beim Stocken ist die CPU kaum beschäftigt. Gleichzeitig meldet das Testsystem wenig verfügbaren RAM und liest häufig ausgelagerte Daten zurück. Der Anbieter wirbt mit 4,5 statt 4,0 GHz. Welche Alternative würdest du vor dem Kauf testen?</p>
+      <details><summary>Begründung vergleichen</summary><p>Ich würde denselben Ablauf mit mehr freigegebenem RAM wiederholen und die Wartezeit sowie die Auslagerung vergleichen. Beide Beobachtungen sprechen für Speicherdruck. Eine höhere Taktrate beseitigt das Warten auf das Laufwerk nicht. Bleibt die Verzögerung, muss ich die Ursache weiter eingrenzen.</p></details>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf2-mainboard.html">Weiter: Mainboard und Schnittstellen</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 2 · Hardware · Version <span data-version></span></p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>
