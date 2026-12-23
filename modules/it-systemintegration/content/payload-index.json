@@ -750,8 +750,8 @@
     },
     {
       "path": "web/js/startseite.js",
-      "sha256": "f6d895de05b880074aea820c044f6880d51ec9ab63cab22b247758070f38cb17",
-      "size": 11060
+      "sha256": "79a595c3773517c0f36b6d272da034f8a3054981fd2ecc79727093d82df251ce",
+      "size": 11147
     },
     {
       "path": "web/js/subnetting.js",

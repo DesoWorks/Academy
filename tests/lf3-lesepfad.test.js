@@ -69,3 +69,23 @@ test("LF3: Netzwerkdiagnose erweitert die bestehende Übung vor der Aufgabenstel
   assert.ok(danach.includes('id="questions"'));
   assert.ok(danach.includes(`src="../js/${id}.js"`));
 });
+
+test("LF3: Lernfeld-Links zu Leseseiten überschreiben kein reguläres Lesezeichen", () => {
+  const k = katalog();
+  const src = read("js/startseite.js");
+  const code = src.slice(src.indexOf("function erzeuge("), src.indexOf("function configureDisclosure("));
+  function element() {
+    return {
+      children: [], classList: { add() {} },
+      appendChild(child) { this.children.push(child); },
+      setAttribute(key, value) { this[key] = value; }
+    };
+  }
+  const makeLesson = vm.runInNewContext(code + "\nmakeLesson", { window: {}, document: { createElement: element } });
+  for (const id of [...ids, client]) {
+    const { lesson, field } = k.findeId(id);
+    const [link] = makeLesson(lesson, field).children;
+    assert.equal(link["data-progress-id"], id === client ? client : undefined);
+    if (id !== client) assert.equal(link["data-herkunft"], "");
+  }
+});
