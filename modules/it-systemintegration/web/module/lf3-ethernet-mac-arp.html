@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lies einen Ethernet-Rahmen und verfolge, wie Mira-01 per ARP die Ziel-MAC für das Wiki oder das Gateway findet.">
+  <title>Ethernet, MAC und ARP: Wer bekommt den Rahmen? · Lernfeld 3</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    #main { overflow-wrap: anywhere; }
+    #main:focus, #main summary:focus-visible { outline: 3px solid var(--farbe-akzent); outline-offset: -3px; }
+    #main summary { padding: .6rem; font-weight: 700; cursor: pointer; }
+    #main details { border-block-start: 1px solid var(--farbe-rahmen); }
+    .rahmenbild { margin: 1rem 0; break-inside: avoid; }
+    .rahmenbild svg { display: block; width: min(100%, 22rem); margin: 0 auto .75rem; }
+    .rahmenbild rect, .rahmenbild path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .rahmenbild text { fill: currentColor; font: 16px 'Segoe UI', sans-serif; }
+    .rahmenbild .ziel { fill: var(--farbe-akzent); font-weight: 700; }
+    .spur { padding-inline-start: 1.6rem; }
+    .spur li { padding: .5rem 0; }
+    .spur li::marker { color: var(--farbe-akzent); font-weight: bold; }
+    @media print {
+      body.hat-kontext { display: block; }
+      body nav, .kopf-werkzeuge, .skip-link, .knopf-reihe { display: none !important; }
+      body, .kopf, .kopf h1, .kopf p, #main, #main * { color: CanvasText !important; background: transparent !important; box-shadow: none; }
+      #main, .abschnitt { padding: 0; border: 0; }
+      .rahmenbild .ziel { fill: currentColor; }
+      h2, h3 { break-after: avoid; }
+      li, details { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-page="lf3-ethernet-mac-arp" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 3</p>
+      <h1>Ethernet, MAC und ARP: Wer bekommt den Rahmen?</h1>
+      <p class="kopf-dauer">Mira-01 · Der erste Weg zum Wiki</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt" id="start">
+      <h2>Die IP-Adresse ist da. Ein Feld fehlt noch.</h2>
+      <p>Du willst auf <strong>Mira-01</strong> den Raumplan öffnen. Der Namensdienst <a href="lf3-dns.html">DNS</a> hat für <strong>wiki.lernnetz.test</strong> die IPv4-Adresse <strong>192.168.10.40</strong> geliefert. Der Laptop kennt also das Ziel des IP-Pakets. Aber welche Adresse schreibt er ganz vorne auf den Ethernet-Rahmen?</p>
+      <p>Am Ende kannst du die beiden Adressarten im Rahmen auseinanderhalten, eine ARP-Anfrage von der Antwort unterscheiden und den nächsten Empfänger für ein Ziel in einem anderen Netz bestimmen.</p>
+      <h3>Eine Adresse für den Anschluss</h3>
+      <p><strong>Ethernet</strong> regelt hier die Übertragung im kabelgebundenen lokalen Netz. Die Netzwerkkarte verpackt ein IP-Paket in einen <strong>Rahmen</strong> (<span lang="en">frame</span>). Seine beiden Adressfelder nennen die Netzwerkschnittstellen, die auf diesem Abschnitt empfangen und senden.</p>
+      <p>Eine <strong>MAC-Adresse</strong> (<span lang="en">Media Access Control address</span>) sieht bei Mira-01 so aus: <code>02:4B:81:03:AC:72</code>. Jedes Paar besteht aus zwei Hexadezimalziffern (0 bis 9 und A bis F) und steht für ein Byte. Sechs Paare ergeben 48 Bit. Die WLAN-Schnittstelle desselben Laptops kann eine andere MAC-Adresse haben.</p>
+      <figure class="rahmenbild">
+        <svg viewBox="0 0 304 242" role="img" aria-labelledby="rahmen-titel rahmen-text">
+          <title id="rahmen-titel">Entwurf des Ethernet-II-Rahmens von Mira-01</title>
+          <desc id="rahmen-text">Die Ziel-MAC fehlt. Es folgen die Quell-MAC 02:4B:81:03:AC:72, der Typ IPv4, das Paket von 192.168.10.25 an 192.168.10.40 und die abschließende Prüfsumme.</desc>
+          <rect x="3" y="3" width="298" height="236" rx="8"/>
+          <path d="M3 42H301 M3 81H301 M3 120H301 M3 200H301"/>
+          <text x="14" y="28" class="ziel">Ziel-MAC</text><text x="124" y="28" class="ziel">noch unbekannt</text>
+          <text x="14" y="67">Quell-MAC</text><text x="124" y="67">02:4B:81:03:AC:72</text>
+          <text x="14" y="106">EtherType</text><text x="124" y="106">0x0800 (IPv4)</text>
+          <rect x="14" y="130" width="276" height="60" rx="4"/>
+          <text x="24" y="154">IP-Quelle</text><text x="124" y="154">192.168.10.25</text>
+          <text x="24" y="178">IP-Ziel</text><text x="124" y="178">192.168.10.40</text>
+          <text x="14" y="225">Prüfsumme (FCS)</text>
+        </svg>
+        <figcaption>Lies von oben nach unten. Der innere Kasten zeigt zwei Felder des IP-Pakets. Außen steht die Ziel-MAC vor der Quell-MAC. Die Feldgrößen sind vereinfacht.</figcaption>
+      </figure>
+      <p>Das Typfeld (<span lang="en">EtherType</span>) verrät, was in den Nutzdaten steckt: <code>0x0800</code> steht für IPv4, <code>0x0806</code> für ARP. Am Ende hilft eine Prüfsumme (<span lang="en">Frame Check Sequence</span>, FCS), Übertragungsfehler zu erkennen. Sie repariert keine Daten.</p>
+    </section>
+    <section class="abschnitt" id="arp">
+      <h2>Wie Mira-01 das leere Feld füllt</h2>
+      <p>Zuerst prüft der Laptop den Weg. Mira-01 hat <strong>192.168.10.25/24</strong>. Bei <a href="netzmaske.html">dieser Netzmaske</a> bilden die ersten drei Zahlen den Netzanteil. Auch die Adresse des Wikis beginnt mit 192.168.10. Beide Anschlüsse liegen hier im selben lokalen Netz. Der nächste Empfänger ist der Wiki-Server selbst.</p>
+      <p>Im Zwischenspeicher (<span lang="en">ARP cache</span>) findet Mira-01 noch keinen passenden Eintrag. Deshalb nutzt der Laptop das <strong>Adressauflösungsprotokoll</strong> (<span lang="en">Address Resolution Protocol</span>, ARP). Verfolge die ersten drei Rahmen:</p>
+      <ol class="spur">
+        <li><strong>Anfrage an alle (<span lang="en">ARP Request</span>).</strong> „Wer hat 192.168.10.40? Antworte an 192.168.10.25.“ Mira-01 schickt dafür einen eigenen Rahmen mit Typ <code>0x0806</code> an <code>FF:FF:FF:FF:FF:FF</code>. Diesen Rundruf (<span lang="en">broadcast</span>) verteilt der Switch an die anderen Anschlüsse desselben lokalen Netzsegments. Die gesuchte IPv4-Adresse steht in der ARP-Nachricht.</li>
+        <li><strong>Antwort an Mira-01 (<span lang="en">ARP Reply</span>).</strong> Der Wiki-Server meldet: „192.168.10.40 gehört zu <code>00:00:5E:00:53:40</code>.“ Er kennt die Quell-MAC aus der Anfrage und antwortet gezielt an <code>02:4B:81:03:AC:72</code>. Eine Sendung an einen einzelnen Empfänger heißt <span lang="en">Unicast</span>.</li>
+        <li><strong>IPv4-Paket zum Wiki.</strong> Mira-01 merkt sich die Zuordnung vorübergehend. Jetzt kommt <code>00:00:5E:00:53:40</code> in das leere Zielfeld der Skizze. Diesmal steht im Typfeld <code>0x0800</code>. Im Paket bleibt das Ziel <strong>192.168.10.40</strong>.</li>
+      </ol>
+      <p>Solange der Eintrag nutzbar ist, kann Mira-01 weitere Rahmen an das Wiki senden, ohne erneut zu fragen. Eine fehlende ARP-Anfrage beim zweiten Seitenaufruf ist also für sich genommen kein Fehler.</p>
+      <aside class="hinweis-box"><strong>Zwei verschiedene Tabellen:</strong> Mira-01 merkt sich, welche MAC zu einer IPv4-Adresse gehört. Der Switch lernt aus der Quell-MAC jedes eingehenden Rahmens, an welchem Anschluss er diese MAC erreichen kann. Seine Tabelle ordnet MAC-Adressen den Switch-Ports zu.</aside>
+    </section>
+    <section class="abschnitt" id="gateway">
+      <h2>Wenn das Ziel hinter dem Router liegt</h2>
+      <p>Der Raumplan verweist auf ein Archiv mit der Adresse <strong>192.168.11.40</strong>. Die dritte Zahl ist jetzt 11 statt 10. Das Archiv liegt außerhalb des /24-Netzes. In der <a href="lf3-ipv4-konfiguration.html">Konfiguration von Mira-01</a> führt der einzige Weg dorthin über das Standardgateway <strong>192.168.10.1</strong>.</p>
+      <p>Der nächste Empfänger (<span lang="en">next hop</span>) ist jetzt der Router. Falls nötig, fragt Mira-01 per ARP nach <strong>192.168.10.1</strong>. Die lokale Schnittstelle des Routers antwortet mit <code>00:00:5E:00:53:01</code>.</p>
+      <ul>
+        <li><strong>Außen im Rahmen:</strong> Ziel-MAC <code>00:00:5E:00:53:01</code> – der Router.</li>
+        <li><strong>Innen im Paket:</strong> Ziel-IP <code>192.168.11.40</code> – das Archiv.</li>
+      </ul>
+      <p>Der Router entfernt den ersten Rahmen, bestimmt anhand der Ziel-IP den weiteren Weg und verpackt das Paket für den nächsten Abschnitt neu. Den ARP-Rundruf leitet er nicht ins Archivnetz weiter.</p>
+      <h3>Typische Fehler beim Lesen</h3>
+      <ul>
+        <li><strong>„Der erste Empfänger ist der Switch.“</strong> Das Kabel führt zum Switch. Als Ziel-MAC brauchst du hier aber die Adresse des Wikis oder des Routers. Der Switch vermittelt den Rahmen.</li>
+        <li><strong>„Die IP endet auf .40, also muss die MAC auf :40 enden.“</strong> Aus der IPv4-Adresse lässt sich die MAC nicht ableiten. Die ähnliche Endung beim Wiki ist nur eine Merkhilfe im Beispiel.</li>
+        <li><strong>„ARP antwortet, also funktioniert die Webseite.“</strong> Die Antwort liefert eine lokale Adresszuordnung. Ob der Webdienst den Raumplan liefert, ist eine andere Frage.</li>
+      </ul>
+    </section>
+    <section class="abschnitt" id="transfer">
+      <h2>Zum Ausprobieren: Lies die Spur rückwärts</h2>
+      <p>Du kannst die Lösungen einzeln aufklappen oder direkt weiterlesen.</p>
+      <details>
+        <summary>Der Typ ist 0x0806, die Ziel-MAC ist FF:FF:FF:FF:FF:FF. Wo in unserem Ablauf bist du?</summary>
+        <p>Bei der ersten Nachricht: Mira-01 fragt per ARP alle im lokalen Segment. Prüfe zur Sicherheit den ARP-Opcode: 1 steht für die Anfrage (<span lang="en">Request</span>), 2 für die Antwort (<span lang="en">Reply</span>). Die Ziel-IPv4 in der Anfrage verrät, wessen MAC gesucht wird.</p>
+      </details>
+      <details>
+        <summary>Das Wiki schickt den Raumplan zurück. Welche MAC-Adressen stehen jetzt im Rahmen?</summary>
+        <p>Das Wiki sendet mit der Quell-MAC <code>00:00:5E:00:53:40</code>. Die Ziel-MAC ist <code>02:4B:81:03:AC:72</code> von Mira-01. Weil beide direkt im selben Netz liegen, tauschen die beiden Adressen gegenüber dem Hinweg die Rollen.</p>
+      </details>
+      <details>
+        <summary>Ein zweiter Archivserver hat die IP 192.168.11.41. Muss Mira-01 seine MAC erfragen?</summary>
+        <p>Nein. Auch dieser Weg führt über 192.168.10.1. Ist die MAC des Gateways noch gespeichert, kann Mira-01 sie sofort verwenden. Im Paket steht diesmal 192.168.11.41.</p>
+      </details>
+      <p><strong>Merke:</strong> Bestimme zuerst den Weg zum IP-Ziel. Suche dann die MAC-Adresse des nächsten Empfängers auf diesem Ethernet-Abschnitt.</p>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-switching-routing.html">Weiter: Switching und Routing</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 3 · Lernorientierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+</body>
+</html>

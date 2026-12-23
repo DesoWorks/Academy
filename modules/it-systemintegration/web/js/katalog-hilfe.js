@@ -110,9 +110,9 @@
     {
       id: "netzwerke",
       titel: "Netzwerke",
-      frage: "Wie teile ich ein Netz?",
+      frage: "Wie erreicht mein Rechner einen Dienst?",
       zeichen: "Verbundene Rechner",
-      lektionen: ["lf3-subnetting", "lf3-netzmaske", "lf3-dns", "lf3-client-anbindung"],
+      lektionen: ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-client-anbindung", "lf3-dns", "lf3-netzmaske", "lf3-subnetting"],
       werkzeuge: ["lf3-ipv4-rechner", "lf3-zahlensysteme"]
     },
     {
