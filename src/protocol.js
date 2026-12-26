@@ -84,9 +84,21 @@ function injectWorkshopHost(html) {
 
 function injectMeldung(html) {
   const source = String(html);
-  if (source.includes('id="fehler"') || source.includes("/__academy/fehlerbericht.js")) return source;
+  if (hatMeldung(source)) return source;
   if (/<\/body>/i.test(source)) return source.replace(/<\/body>/i, `${MELDUNG_SCRIPT}</body>`);
   return source + MELDUNG_SCRIPT;
+}
+
+// Eine Seite gilt als versorgt, wenn sie den Melde-Skript-Tag, den neuen
+// Meldeknopf oder den Legacy-Meldeknopf (button#fehler mit aria-controls="meldung")
+// schon besitzt. Ein reiner Inhaltsabschnitt mit id="fehler" zählt nicht.
+function hatMeldung(source) {
+  if (source.includes("/__academy/fehlerbericht.js")) return true;
+  if (/\bid\s*=\s*["']academy-meldung["']/i.test(source)) return true;
+  const buttons = source.match(/<button\b[^>]*>/gi) || [];
+  return buttons.some((tag) =>
+    /\bid\s*=\s*["']fehler["']/i.test(tag) && /\baria-controls\s*=\s*["']meldung["']/i.test(tag)
+  );
 }
 
 function injectKi(html) {

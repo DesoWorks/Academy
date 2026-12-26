@@ -50,8 +50,10 @@
 
   function anbieten(doc) {
     var kontext = kontextAusSeite(doc);
-    if (!kontext || !doc || typeof doc.dispatchEvent !== "function") return null;
-    doc.dispatchEvent(new doc.defaultView.CustomEvent("academy-ki-angebot", { detail: kontext }));
+    // Der KI-Kern hört direkt am window des Moduls (document.defaultView).
+    var fenster = doc && doc.defaultView;
+    if (!kontext || !fenster || typeof fenster.dispatchEvent !== "function") return null;
+    fenster.dispatchEvent(new fenster.CustomEvent("academy-ki-angebot", { detail: kontext }));
     return kontext;
   }
 
@@ -64,10 +66,19 @@
   function senden() { anbieten(doc); }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", senden);
   else senden();
+  // Das Labor setzt den Regler auch ohne input. Erst nach den Labor-Handlern auslesen.
+  var klickZiele = "[data-weiter], .schritt-knopf, .ipt-tab, #lab-plus, #lab-minus, #lab-beispiel, #ip-table-body, .ip-pfx";
   doc.addEventListener("click", function (event) {
-    var ziel = event.target && event.target.closest ? event.target.closest("[data-weiter], .schritt-knopf, .ipt-tab") : null;
+    var ziel = event.target && event.target.closest ? event.target.closest(klickZiele) : null;
     if (ziel) global.setTimeout(senden, 0);
   });
   var regler = doc.getElementById("lab-regler");
-  if (regler) regler.addEventListener("input", senden);
+  if (regler) {
+    regler.addEventListener("input", senden);
+    regler.addEventListener("keydown", function (event) {
+      if (["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) {
+        global.setTimeout(senden, 0);
+      }
+    });
+  }
 })(typeof window !== "undefined" ? window : globalThis);

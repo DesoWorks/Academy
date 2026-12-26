@@ -209,6 +209,7 @@
     var alt = root.document.getElementById("academy-ki");
     if (alt) alt.remove();
   }
+  // ki-seite.js sendet direkt auf dieses window (document.defaultView).
   root.addEventListener("academy-ki-angebot", function (event) {
     var ergebnis = setzen(sitzung, event.detail, beobachtet());
     knopfEntfernen();

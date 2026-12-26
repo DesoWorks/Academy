@@ -205,8 +205,8 @@
     },
     {
       "path": "web/js/ki-seite.js",
-      "sha256": "238b3494ab0ba6f349861cbfed30630a4acdd7d7c454417a18134db54f5773b0",
-      "size": 2729
+      "sha256": "0a93504cd5e86dfdbaad1efdeae13ef4dbd1495357494fbef813bd395af85ae4",
+      "size": 3251
     },
     {
       "path": "web/js/lernziel-reset.js",
@@ -780,7 +780,7 @@
     },
     {
       "path": "web/js/version.js",
-      "sha256": "930ba65a559d7be88a5f21e46979cc7fa25e4236a48609cb2db6c49250071686",
+      "sha256": "2522cf7e0c62c778791dcb4088e605c80227e70bf390fcdeef6367627d2e2ab6",
       "size": 1200
     },
     {

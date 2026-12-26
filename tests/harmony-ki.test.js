@@ -4,6 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const ki = require("../src/core/ki.js");
 const seite = require("../modules/it-systemintegration/web/js/ki-seite.js");
 
@@ -75,6 +76,91 @@ test("Seitenwechsel verwirft den vorherigen Kontext", () => {
   ki.setzen(sitzung, seite.kontextAusSeite(doc("ipv4-rechner")), { seitenId: "ipv4-rechner", modus: "ueben" });
   assert.equal(sitzung.kontext.seitenId, "ipv4-rechner");
   assert.equal(JSON.stringify(sitzung.kontext).includes("lf3-subnetting"), false);
+});
+
+test("KI-Angebote erreichen über das Modulfenster die Sitzung und den freigegebenen Testanbieter", async () => {
+  const kanal = new EventTarget();
+  const fenster = vm.createContext({
+    location: { hostname: "it-systemintegration" }, CustomEvent, setTimeout,
+    addEventListener: kanal.addEventListener.bind(kanal),
+    dispatchEvent: kanal.dispatchEvent.bind(kanal)
+  });
+  fenster.window = fenster;
+  const laden = (datei) => vm.runInContext(fs.readFileSync(require.resolve(datei), "utf8"), fenster, { filename: datei });
+  const regler = Object.assign(new EventTarget(), { value: "24" });
+  const angebote = [];
+  fenster.addEventListener("academy-ki-angebot", (event) => angebote.push(event.detail));
+
+  // Wie im Modul: Seitenskript vor dem injizierten Kern, dann DOMContentLoaded.
+  // Dieselbe Sitzung über den Seitenwechsel behalten, damit alte Daten auffallen.
+  function navigieren(page) {
+    const document = Object.assign(new EventTarget(), doc(page, {
+      "lab-regler": page === "ipv4-rechner" ? regler : null
+    }), { defaultView: fenster, readyState: "loading" });
+    fenster.document = document;
+    laden("../modules/it-systemintegration/web/js/ki-seite.js");
+    if (!fenster.ACADEMY_KI) laden("../src/renderer/ki-kern.js");
+    document.dispatchEvent(new Event("DOMContentLoaded"));
+  }
+
+  navigieren("subnetting");
+  const { ACADEMY_KI: kern, ACADEMY_KI_SITZUNG: sitzung } = fenster;
+  assert.equal(angebote.length, 1, "LF3-Angebot fehlt am Fenster");
+  assert.equal(sitzung.kontext.lektion, "lf3-subnetting");
+  assert.equal(kern.standardAnbieter(), null);
+  assert.equal(kern.buttonSichtbar(kern.standardAnbieter(), sitzung.kontext.modus), false);
+  assert.equal(kern.simulierterAnbieter(), null);
+  assert.equal((await kern.anfrage(sitzung, kern.simulierterAnbieter(false), "Hilfe")).code, "kein-anbieter");
+  const simulation = kern.simulierterAnbieter(true);
+  assert.equal(kern.buttonSichtbar(simulation, sitzung.kontext.modus), false);
+  const antwort = await kern.anfrage(sitzung, simulation, "Hilfe");
+  assert.equal(antwort.test, true);
+  assert.match(antwort.text, /Testantwort, kein echter KI-Dienst.*subnetting/);
+
+  navigieren("ipv4-rechner");
+  assert.equal(sitzung.kontext.lektion, "lf3-ipv4-rechner");
+  assert.equal("lernziel" in sitzung.kontext, false);
+  assert.equal(sitzung.kontext.laborZustand.praefix, 24);
+
+  // Das Labor schreibt den Regler auch ohne input. Node hat keinen DOM-Baum:
+  // Den hochgereichten Klick mit seinem ursprünglichen Ziel am Dokument zustellen.
+  const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+  const plus = { closest: selector => selector.split(/,\s*/).includes("#lab-plus") ? plus : null };
+  const klick = new Event("click", { bubbles: true });
+  Object.defineProperty(klick, "target", { value: plus });
+  regler.value = "25";
+  fenster.document.dispatchEvent(klick);
+  await tick();
+  assert.equal(sitzung.kontext.laborZustand.praefix, 25, "Plus ohne input");
+
+  regler.dispatchEvent(Object.assign(new Event("keydown"), { key: "PageDown" }));
+  regler.value = "16";
+  await tick();
+  assert.equal(sitzung.kontext.laborZustand.praefix, 16, "PageDown ohne input");
+
+  const vorInput = angebote.length;
+  regler.value = "27";
+  regler.dispatchEvent(new Event("input"));
+  assert.equal(angebote.length, vorInput + 1);
+  assert.equal(sitzung.kontext.laborZustand.praefix, 27);
+  assert.match((await kern.anfrage(sitzung, simulation, "Hilfe")).text, /Testantwort.*ipv4-rechner/);
+
+  // Ein verspätetes Angebot der vorigen Seite darf auch den Laborkontext nicht stehen lassen.
+  fenster.dispatchEvent(new CustomEvent("academy-ki-angebot", { detail: { ...angebote[0], modus: "ueben" } }));
+  assert.equal(sitzung.seitenId, null);
+  assert.equal(sitzung.kontext, null);
+  assert.equal((await kern.anfrage(sitzung, simulation, "Hilfe")).code, "kein-kontext");
+
+  regler.dispatchEvent(new Event("input"));
+  assert.equal(sitzung.seitenId, "ipv4-rechner");
+  fenster.document.body = doc("lf3-lernziel").body;
+  fenster.dispatchEvent(new CustomEvent("academy-ki-angebot", { detail: {
+    version: "v1", modul: "it-systemintegration", seitenId: "lf3-lernziel", modus: "pruefung"
+  } }));
+  assert.equal(sitzung.seitenId, "lf3-lernziel");
+  assert.equal(sitzung.kontext, null);
+  assert.equal(kern.buttonSichtbar({ echt: true, fragen() {} }, "pruefung"), false);
+  assert.equal((await kern.anfrage(sitzung, simulation, "Hilfe")).code, "kein-kontext");
 });
 
 test("KI-Kern wird eingehängt, die Shell zeigt den Button nicht", () => {
