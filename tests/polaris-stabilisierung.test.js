@@ -65,7 +65,10 @@ test("Navigation: Lernfeld oeffnet sofort, Haken folgen dem Ereignis, Back-to-To
   assert.match(js, /feld\.open = true/);
   assert.match(js, /scrollIntoView\(\{ block: "start"/);
   assert.match(js, /addEventListener\("lernfortschritt-geaendert", stand\)/);
-  assert.match(js, /window\.scrollTo\(\{ top: 0/);
+  assert.match(js, /function fahreNachOben/);
+  assert.match(js, /requestAnimationFrame\(schritt\)/);
+  assert.match(js, /fokusNachOben/);
+  assert.equal(js.includes("scrollTo({ top: 0"), false);
   assert.match(js, /Math\.max\(500, window\.innerHeight \* 0\.8\)/);
   const css = read("css", "nav-b.css");
   assert.match(css, /\.nach-oben\s*\{[^}]*position:\s*fixed/);

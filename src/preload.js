@@ -63,6 +63,9 @@ contextBridge.exposeInMainWorld("academyDesktop", {
   exportFile() {
     return ipcRenderer.invoke("academy:export-file");
   },
+  saveReport(text) {
+    return ipcRenderer.invoke("academy:save-report", String(text || ""));
+  },
   pickImport() {
     return ipcRenderer.invoke("academy:pick-import");
   },

@@ -125,32 +125,54 @@
     }
     board.appendChild(weiter);
 
+    var zaehlbar = hilfe.lektionen().filter(function (item) {
+      return item.lesson.typ === "lektion" && item.lesson.fortschritt !== "isoliert" && hilfe.offen(item.lesson, item.field);
+    });
+    var geschafft = zaehlbar.filter(function (item) { return fortschritt(item.lesson.id); }).length;
     var stand = el("section", "start-spalte");
     stand.setAttribute("aria-labelledby", "stand-titel");
     var standTitel = el("h2", null, "Lernfortschritt");
     standTitel.id = "stand-titel";
     stand.appendChild(standTitel);
-    var offenFelder = hilfe.felder().filter(function (entry) {
-      return (entry.field.unterthemen || []).some(function (lesson) {
-        return lesson.typ === "lektion" && lesson.fortschritt !== "isoliert" && hilfe.offen(lesson, entry.field);
-      });
-    });
-    if (!offenFelder.length) {
-      stand.appendChild(el("p", "bereich-hinweis", "Noch kein freigegebenes Lernfeld."));
-    }
-    offenFelder.forEach(function (entry) {
-      var imFeld = hilfe.lektionen().filter(function (item) {
-        return item.field.id === entry.field.id && item.lesson.typ === "lektion" && item.lesson.fortschritt !== "isoliert" && hilfe.offen(item.lesson, item.field);
-      });
-      var done = imFeld.filter(function (item) { return fortschritt(item.lesson.id); }).length;
-      var angefangen = imFeld.filter(function (item) { return begonnen(item.lesson.id); }).length;
-      stand.appendChild(zaehler(done, imFeld.length, entry.field.lernfeld || entry.field.titel));
-      stand.appendChild(el("p", "bereich-status", angefangen + " begonnen, " + done + " abgeschlossen."));
-    });
-    var geplant = hilfe.felder().length - offenFelder.length;
-    if (geplant > 0) stand.appendChild(el("p", "bereich-hinweis", geplant + " Lernfelder sind noch nicht freigegeben."));
+    stand.appendChild(zaehler(geschafft, zaehlbar.length, "den freigegebenen Lektionen"));
+    stand.appendChild(el("p", "bereich-hinweis", "Das ist dein Lernstand. Der Entwicklungsstatus der Lernfelder steht darunter und ist etwas anderes."));
     board.appendChild(stand);
     ziel.appendChild(board);
+
+    var jahre = el("section", "start-jahre");
+    jahre.setAttribute("aria-labelledby", "jahre-titel");
+    var jahreTitel = el("h2", null, "Alle Lernfelder");
+    jahreTitel.id = "jahre-titel";
+    jahre.appendChild(jahreTitel);
+    var jahrRaster = el("div", "start-jahr-raster");
+    (window.MODULE_DATEN || []).forEach(function (year) {
+      var block = el("section", "start-jahr");
+      block.appendChild(el("h3", null, year.titel));
+      var liste = el("ul", "start-feldliste");
+      (year.module || []).forEach(function (field) {
+        var info = window.UEBERSICHT_STATUS ? window.UEBERSICHT_STATUS.statusInfo(field) : { key: "geplant", label: "Geplant", offen: false };
+        var li = el("li", "start-feld");
+        li.appendChild(el("span", "start-feld-name", field.lernfeld || field.titel));
+        var dev = el("span", "start-feld-status", info.label);
+        dev.setAttribute("data-status", info.key || "geplant");
+        li.appendChild(dev);
+        if (info.offen) {
+          var imFeld = hilfe.lektionen().filter(function (item) {
+            return item.field.id === field.id && item.lesson.typ === "lektion" && item.lesson.fortschritt !== "isoliert" && hilfe.offen(item.lesson, item.field);
+          });
+          var done = imFeld.filter(function (item) { return fortschritt(item.lesson.id); }).length;
+          li.appendChild(el("span", "start-feld-fortschritt", done + " von " + imFeld.length + " geschafft"));
+          var oeffnen = el("a", "start-feld-link", "Öffnen");
+          oeffnen.href = hilfe.pfad(base, "lernfelder.html") + "#feld-" + field.id;
+          li.appendChild(oeffnen);
+        }
+        liste.appendChild(li);
+      });
+      block.appendChild(liste);
+      jahrRaster.appendChild(block);
+    });
+    jahre.appendChild(jahrRaster);
+    ziel.appendChild(jahre);
 
     var schnell = el("section", "bereich-schnell");
     schnell.setAttribute("aria-labelledby", "schnell-titel");
@@ -158,6 +180,34 @@
     schnellTitel.id = "schnell-titel";
     schnell.appendChild(schnellTitel);
     var liste = el("div", "schnell-leiste");
+    [
+      ["lernfelder.html", "Lernfelder"],
+      ["fachwissen.html", "Fachwissen"],
+      ["uebungen.html", "Übungen"],
+      ["werkzeuge.html", "Werkzeuge"],
+      ["tests.html", "Tests"]
+    ].forEach(function (paar) {
+      var a = el("a", "ui-funktion", paar[1]);
+      a.href = hilfe.pfad(base, paar[0]);
+      liste.appendChild(a);
+    });
+    var letzteId = "";
+    try { letzteId = localStorage.getItem(hilfe.LETZTE) || ""; } catch (e) { letzteId = ""; }
+    if (letzteId) {
+      var letzte = hilfe.findeId(letzteId);
+      if (letzte && hilfe.offen(letzte.lesson, letzte.field)) {
+        var zuletzt = el("a", "ui-funktion", "Zuletzt: " + letzte.lesson.titel);
+        zuletzt.href = hilfe.pfad(base, letzte.lesson.datei);
+        zuletzt.setAttribute("data-progress-id", letzte.lesson.id);
+        liste.appendChild(zuletzt);
+      }
+    }
+    (window.WERKSTATT_LISTE ? window.WERKSTATT_LISTE() : []).forEach(function (tool) {
+      if (!tool.oeffenbar || !tool.datei) return;
+      var a = el("a", "ui-funktion", tool.titel);
+      a.href = hilfe.pfad(base, tool.datei);
+      liste.appendChild(a);
+    });
     [
       { id: "lf3-netzmaske", label: "Netzmaske nachlesen" },
       { id: "lf3-subnetting", label: "Subnetting üben" }
@@ -170,17 +220,26 @@
       a.setAttribute("data-herkunft", "start");
       liste.appendChild(a);
     });
-    var rechner = hilfe.werkzeug("lf3-ipv4-rechner");
-    if (rechner) {
-      var a = el("a", "ui-funktion", "IPv4-Subnetzrechner");
-      a.href = hilfe.pfad(base, rechner.datei);
-      liste.appendChild(a);
-    }
     var g = el("a", "ui-funktion", "Glossar");
     g.href = hilfe.pfad(base, "glossar.html");
     liste.appendChild(g);
     schnell.appendChild(liste);
     ziel.appendChild(schnell);
+
+    var pfade = el("details", "start-pfade");
+    var pfadeTitel = el("summary", null, "Geplante Ausbildungspfade");
+    pfade.appendChild(pfadeTitel);
+    var pfadListe = el("ul", "start-pfadliste");
+    (window.AUSBILDUNGSPFADE || []).forEach(function (pfad) {
+      if (pfad.stand === "aktiv") return;
+      var li = el("li");
+      li.appendChild(el("span", "start-feld-name", pfad.fachrichtung || pfad.beruf));
+      li.appendChild(el("span", "start-feld-status", "Geplant"));
+      li.appendChild(el("p", "bereich-hinweis", pfad.hinweis));
+      pfadListe.appendChild(li);
+    });
+    pfade.appendChild(pfadListe);
+    ziel.appendChild(pfade);
 
     if (!localStorage.getItem(hilfe.LETZTE)) {
       var erst = el("section", "bereich-erstbesuch");
@@ -305,16 +364,20 @@
   function werkzeuge() {
     ziel.appendChild(el("p", "bereich-hinweis", "Rechner und Labore zum Ausprobieren. Sie ersetzen keine Lektion."));
     var raster = el("div", "thema-raster");
-    (window.MODULE_TOOLS || []).forEach(function (tool) {
-      var a = el("a", "thema-kachel werkzeug-kachel");
-      a.href = hilfe.pfad(base, tool.datei);
+    var eintraege = window.WERKSTATT_LISTE ? window.WERKSTATT_LISTE() : (window.MODULE_TOOLS || []);
+    eintraege.forEach(function (tool) {
+      var karte = tool.oeffenbar && tool.datei ? el("a", "thema-kachel werkzeug-kachel") : el("div", "thema-kachel werkzeug-kachel werkzeug-geplant");
+      if (tool.oeffenbar && tool.datei) karte.href = hilfe.pfad(base, tool.datei);
+      else karte.setAttribute("aria-disabled", "true");
       var zeichen = el("span", "thema-piktogramm");
       zeichen.setAttribute("aria-hidden", "true");
       zeichen.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + (WERKZEUG[tool.id] || "") + "</svg>";
-      a.appendChild(zeichen);
-      a.appendChild(el("span", "thema-titel", tool.titel));
-      if (tool.beschreibung) a.appendChild(el("span", "thema-frage", tool.beschreibung));
-      raster.appendChild(a);
+      karte.appendChild(zeichen);
+      karte.appendChild(el("span", "thema-titel", tool.titel));
+      if (tool.beschreibung) karte.appendChild(el("span", "thema-frage", tool.beschreibung));
+      var statusLabel = tool.oeffenbar ? "Verfügbar" : (tool.status === "geplant" ? "Geplant" : "Nicht freigegeben");
+      karte.appendChild(el("span", "thema-status", statusLabel));
+      raster.appendChild(karte);
     });
     ziel.appendChild(raster);
     ziel.classList.add("ist-kacheln");

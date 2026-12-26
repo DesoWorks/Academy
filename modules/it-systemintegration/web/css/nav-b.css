@@ -372,10 +372,6 @@ body[data-page="fachwissen"] > main > .gross {
   text-decoration: none;
 }
 
-.thema-kachel:nth-child(even) {
-  background: var(--farbe-akzent-dunkel, #164a8c);
-}
-
 .thema-kachel:hover {
   filter: brightness(1.08);
 }
@@ -628,6 +624,29 @@ body[data-page="start"] #bereich-inhalt {
   text-decoration: none;
 }
 
+.start-jahre { margin: 0 0 1.1rem; }
+.start-jahr-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+.start-jahr {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--farbe-rahmen, #c9d4e4);
+  border-radius: 8px;
+  background: var(--farbe-flaeche, #ffffff);
+}
+.start-feldliste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.start-feld { display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: baseline; }
+.start-feld-name { font-weight: 700; }
+.start-feld-status, .start-feld-fortschritt, .thema-status { font-size: 0.85rem; }
+.start-feld-link { margin-left: auto; }
+.werkzeug-geplant { cursor: not-allowed; border-style: dashed; }
+.start-pfade { margin: 0.6rem 0 1rem; }
+.start-pfadliste { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+
 .overview-legend {
   margin: 0.8rem 0 0;
   padding: 0;
@@ -705,6 +724,7 @@ body[data-page="start"] #bereich-inhalt {
   stroke-linecap: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.12s linear;
 }
 .nach-oben.faehrt { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
 .nach-oben:hover { background: var(--farbe-akzent, #1d5fb4); color: var(--farbe-aktiv-tekst, #ffffff); }
@@ -712,8 +732,10 @@ body[data-page="start"] #bereich-inhalt {
 /* Platzreserve unten, damit die Schaltfläche den letzten Inhalt nie verdeckt. */
 body.hat-nach-oben { padding-bottom: 4.2rem; }
 html.ruhige-ansicht .nach-oben,
-html.bewegung-reduziert .nach-oben { transition: none; transform: none; }
-@media (prefers-reduced-motion: reduce) { .nach-oben, .nach-oben.sichtbar { transition: none; transform: none; } }
+html.bewegung-reduziert .nach-oben,
+html.ruhige-ansicht .nach-oben-fortschritt,
+html.bewegung-reduziert .nach-oben-fortschritt { transition: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nach-oben, .nach-oben.sichtbar, .nach-oben-fortschritt { transition: none; transform: none; } }
 @media (forced-colors: active) { .nach-oben { border-color: ButtonText; color: ButtonText; background: ButtonFace; } }
 @media print { .nach-oben { display: none; } }
 

@@ -25,8 +25,12 @@ const HOST_ASSETS = {
   "/__academy/learn/order.js": "learn/order.js",
   "/__academy/learn/round.js": "learn/round.js",
   "/__academy/learn/render.js": "learn/render.js",
-  "/__academy/learn/update-state.js": "learn/update-state.js"
+  "/__academy/learn/update-state.js": "learn/update-state.js",
+  "/__academy/fehlerbericht.js": "fehlerbericht.js",
+  "/__academy/ki-kern.js": "ki-kern.js"
 };
+const MELDUNG_SCRIPT = '<script src="/__academy/fehlerbericht.js"></script>';
+const KI_SCRIPT = '<script src="/__academy/ki-kern.js"></script>';
 const DISPLAY_ATTRS = ["data-academy-accent", "data-academy-scale", "data-academy-leading", "data-academy-font"];
 
 function declareScheme() {
@@ -76,6 +80,20 @@ function injectWorkshopHost(html) {
   const link = '<link rel="stylesheet" href="/__academy/host.css">';
   if (/<\/head>/i.test(source)) return source.replace(/<\/head>/i, `${link}</head>`);
   return link + source;
+}
+
+function injectMeldung(html) {
+  const source = String(html);
+  if (source.includes('id="fehler"') || source.includes("/__academy/fehlerbericht.js")) return source;
+  if (/<\/body>/i.test(source)) return source.replace(/<\/body>/i, `${MELDUNG_SCRIPT}</body>`);
+  return source + MELDUNG_SCRIPT;
+}
+
+function injectKi(html) {
+  const source = String(html);
+  if (source.includes("/__academy/ki-kern.js")) return source;
+  if (/<\/body>/i.test(source)) return source.replace(/<\/body>/i, `${KI_SCRIPT}</body>`);
+  return source + KI_SCRIPT;
 }
 
 function themeFromUrl(url) {
@@ -172,7 +190,7 @@ function serveWorkshop(options, url) {
     "cache-control": "no-store"
   };
   if (path.extname(file).toLowerCase() === ".html") {
-    const page = injectWorkshopHost(fs.readFileSync(file, "utf8"));
+    const page = injectMeldung(injectWorkshopHost(fs.readFileSync(file, "utf8")));
     return new Response(applyDisplay(applyTheme(page, themeFromUrl(url)), url), { headers });
   }
   return new Response(Readable.toWeb(fs.createReadStream(file)), { headers });
@@ -198,7 +216,7 @@ function serveModule(options, url) {
     "cache-control": "no-store"
   };
   if (path.extname(file).toLowerCase() === ".html") {
-    const page = injectHost(fs.readFileSync(file, "utf8"));
+    const page = injectKi(injectMeldung(injectHost(fs.readFileSync(file, "utf8"))));
     return new Response(applyDisplay(page, url), { headers });
   }
   return new Response(Readable.toWeb(fs.createReadStream(file)), { headers });
@@ -262,6 +280,8 @@ module.exports = {
   injectBridge,
   injectHost,
   injectWorkshopHost,
+  injectMeldung,
+  injectKi,
   applyTheme,
   applyDisplay,
   themeFromUrl,

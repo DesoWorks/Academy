@@ -231,11 +231,67 @@
     lektionOffen: lektionOffen,
     feldzeile: feldzeile
   };
+
+  /* Langfristige Pfade. Lernfelder 1 bis 9 bleiben eine gemeinsame Quelle. */
+  global.AUSBILDUNGSPFADE = [
+    { id: "fi-systemintegration", beruf: "Fachinformatiker", fachrichtung: "Systemintegration", stand: "aktiv", hinweis: "Aktueller Ausbildungspfad bis zur Beta am 17.01.2027." },
+    { id: "fi-anwendungsentwicklung", beruf: "Fachinformatiker", fachrichtung: "Anwendungsentwicklung", stand: "geplant", hinweis: "Langfristig geplant. Lernfelder 1 bis 9 werden nicht kopiert. Lernfelder 10 bis 12 kommen später und bleiben fachrichtungsspezifisch." },
+    { id: "fi-daten-prozessanalyse", beruf: "Fachinformatiker", fachrichtung: "Daten- und Prozessanalyse", stand: "geplant", hinweis: "Langfristig geplant. Keine eigene Inhaltsbibliothek in dieser Mission." },
+    { id: "fi-digitale-vernetzung", beruf: "Fachinformatiker", fachrichtung: "Digitale Vernetzung", stand: "geplant", hinweis: "Langfristig geplant. Keine eigene Inhaltsbibliothek in dieser Mission." },
+    { id: "verwaltungsausbildung", beruf: "Verwaltungsausbildung", fachrichtung: "", stand: "geplant", hinweis: "Bleibt Teil der Plattformstrategie und ist kein zweiter Systemintegrationskatalog." }
+  ];
+
+  /* Eine Liste. Vorhandene Werkzeuge behalten Status und Datei in MODULE_TOOLS. Geplante Einträge haben keine Seite. */
+  global.WERKSTATT_KATALOG = [
+    { id: "raid-labor", quelle: "werkzeug" },
+    { id: "windows-werkzeugkiste", quelle: "werkzeug" },
+    { id: "lf3-zahlensysteme", quelle: "werkzeug" },
+    { id: "lf3-einheiten", quelle: "werkzeug" },
+    { id: "lf3-ipv4-rechner", quelle: "werkzeug" },
+    { id: "bwl-werkstatt", quelle: "werkzeug" },
+    { id: "pc-explorer", quelle: "werkzeug" },
+    { id: "ipv6-erweiterung", status: "geplant", titel: "IPv6-Erweiterung", beschreibung: "Geplante Ergänzung der vorhandenen Netzwerkwerkzeuge. Noch kein eigenes Labor.", fachrichtungen: ["systemintegration", "digitale-vernetzung"] },
+    { id: "mac-labor", status: "geplant", titel: "MAC-Labor", beschreibung: "Geplantes Labor zu MAC-Adressen. Die Lektion bleibt die Quelle, bis ein Labor gebaut ist.", fachrichtungen: ["systemintegration"] },
+    { id: "switch-labor", status: "geplant", titel: "Switch-Labor", beschreibung: "Geplantes Labor zu Switching. Noch nicht gebaut.", fachrichtungen: ["systemintegration"] },
+    { id: "router-labor", status: "geplant", titel: "Router-Labor", beschreibung: "Geplantes Labor zu Routing. Noch nicht gebaut.", fachrichtungen: ["systemintegration"] },
+    { id: "osi-labor", status: "geplant", titel: "OSI-Labor", beschreibung: "Geplantes Labor zum Schichtenmodell. Die Lektion bleibt die Quelle.", fachrichtungen: ["systemintegration", "digitale-vernetzung"] },
+    { id: "programmierwerkstatt", status: "geplant", titel: "Programmierwerkstatt", beschreibung: "Gemeinsames Ausbildungswerkzeug zum Schreiben und Prüfen von Code. Die kleine IDE wäre nur die erste Stufe. Noch nicht gebaut.", fachrichtungen: ["systemintegration", "anwendungsentwicklung", "daten-prozessanalyse", "digitale-vernetzung", "verwaltung"] }
+  ];
+
+  function werkstattListe() {
+    return global.WERKSTATT_KATALOG.map(function (eintrag) {
+      if (eintrag.quelle === "werkzeug") {
+        var tool = (global.MODULE_TOOLS || []).find(function (item) { return item.id === eintrag.id; });
+        if (!tool || !tool.datei) return null;
+        return { id: tool.id, titel: tool.titel, beschreibung: tool.beschreibung, status: tool.status, datei: tool.datei, oeffenbar: tool.status === "verfuegbar" };
+      }
+      return { id: eintrag.id, titel: eintrag.titel, beschreibung: eintrag.beschreibung, status: eintrag.status || "geplant", datei: "", oeffenbar: false, fachrichtungen: eintrag.fachrichtungen || [] };
+    }).filter(Boolean);
+  }
+  global.WERKSTATT_LISTE = werkstattListe;
+
+  /* Seiten ohne id="questions". Lektionen mit diesem Element gelten als Übung. Lernzielkontrollen sind keine Lektionen. */
+  global.REINE_LERNINHALTE = [
+    "lf1-ausbildungsbetrieb", "lf1-leitbild", "lf1-wertschoepfung", "lf1-weiterbildung", "lf1-praesentation", "lf1-qualitaet", "lf1-reflexion",
+    "lf2-cpu-ram", "lf2-mainboard", "lf2-massenspeicher", "lf2-strom-kuehlung", "lf2-monitore", "lf2-betriebssystem", "lf2-wirtschaftlichkeit", "lf2-praxisfall",
+    "lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste", "lf3-ipv6",
+    "netzwerkgrundlagen", "netzmaske", "subnetting", "lf3-diagnose-labor"
+  ];
+  function lektionArt(lesson) {
+    if (!lesson || lesson.typ !== "lektion") return "";
+    return global.REINE_LERNINHALTE.indexOf(lesson.page) !== -1 ? "Lerninhalt" : "Mit Übung";
+  }
+  global.LEKTION_ART = lektionArt;
 })(typeof window !== "undefined" ? window : globalThis);
 if (typeof module !== "undefined" && module.exports) {
   var academyRoot = typeof window !== "undefined" ? window : globalThis;
   module.exports = {
     MODULE_DATEN: academyRoot.MODULE_DATEN,
-    UEBERSICHT_STATUS: academyRoot.UEBERSICHT_STATUS
+    UEBERSICHT_STATUS: academyRoot.UEBERSICHT_STATUS,
+    AUSBILDUNGSPFADE: academyRoot.AUSBILDUNGSPFADE,
+    WERKSTATT_KATALOG: academyRoot.WERKSTATT_KATALOG,
+    WERKSTATT_LISTE: academyRoot.WERKSTATT_LISTE,
+    REINE_LERNINHALTE: academyRoot.REINE_LERNINHALTE,
+    LEKTION_ART: academyRoot.LEKTION_ART
   };
 }

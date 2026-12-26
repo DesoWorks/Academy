@@ -199,7 +199,13 @@
     parse: oktettParse, bits: oktettBits, fromBits: oktettAusBits, toggle: oktettUmschalten, view: oktettAnsicht, hint: oktettHinweis
   };
 
-  var api = { parse: parse, convert: convert, placeTable: placeTable, bitSum: bitSum, steps: steps, groupBinary: groupBinary, hex: hex, width: width, max: MAX, names: NAMES, oktett: oktett };
+  /* Dieselbe Zahl 192 in jedem System. Der Knopf übernimmt das gewählte System und schaltet es nicht auf Dezimal zurück. */
+  var BEISPIELE = { 2: "11000000", 8: "300", 10: "192", 16: "C0" };
+  function beispielFuer(basis) {
+    var n = Number(basis);
+    return Object.prototype.hasOwnProperty.call(BEISPIELE, n) ? BEISPIELE[n] : BEISPIELE[10];
+  }
+  var api = { parse: parse, convert: convert, placeTable: placeTable, bitSum: bitSum, steps: steps, groupBinary: groupBinary, hex: hex, width: width, max: MAX, names: NAMES, oktett: oktett, beispielFuer: beispielFuer, beispiele: BEISPIELE };
   global.ZAHLENSYSTEME = api;
 
   if (typeof global.document === "undefined") { if (typeof module !== "undefined" && module.exports) module.exports = api; return; }
@@ -256,7 +262,10 @@
   }
 
   function example() {
-    el("zs-system").value = "10"; el("zs-eingabe").value = "192"; submit();
+    el("zs-eingabe").value = beispielFuer(el("zs-system").value);
+    var knopf = el("zs-beispiel");
+    if (knopf) knopf.textContent = "Beispiel: " + el("zs-eingabe").value;
+    submit();
   }
 
   /* Bit-Labor: acht Schalter, Dezimalfeld und Ergebnis halten immer denselben Zustand. */
@@ -323,6 +332,10 @@
     el("zs-form").addEventListener("submit", submit);
     el("zs-eingabe").addEventListener("input", clearResult);
     el("zs-system").addEventListener("change", clearResult);
+    el("zs-system").addEventListener("change", function () {
+      var knopf = el("zs-beispiel");
+      if (knopf) knopf.textContent = "Beispiel: " + beispielFuer(el("zs-system").value);
+    });
     el("zs-beispiel").addEventListener("click", example);
     el("zs-leeren").addEventListener("click", function () { el("zs-eingabe").value = ""; clearResult(); el("zs-eingabe").focus(); });
   }

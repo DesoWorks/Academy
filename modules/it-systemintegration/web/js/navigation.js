@@ -201,6 +201,10 @@
         if (lesson.fortschritt !== "isoliert") a.setAttribute("data-progress-id", lesson.id);
         if (herkunft) a.setAttribute("data-herkunft", herkunft);
         if (lesson.page === page) a.setAttribute("aria-current", "page");
+        if (window.LEKTION_ART) {
+          var art = window.LEKTION_ART(lesson);
+          if (art) a.appendChild(el("span", "ui-seite-art", " " + art));
+        }
         mitStand(a, lesson.id);
         li.appendChild(a);
       }
@@ -378,17 +382,47 @@
     function ruecksetzen() {
       rueckweg = false;
       rueckStart = 0;
+      if (lauf) { window.cancelAnimationFrame(lauf); lauf = 0; }
       knopf.classList.remove("faehrt");
       knopf.removeAttribute("aria-busy");
+    }
+    var lauf = 0;
+    function scroller() { return document.scrollingElement || document.documentElement; }
+    function setY(y) {
+      var elScroll = scroller();
+      if (elScroll === document.documentElement || elScroll === document.body) window.scrollTo(0, y);
+      else elScroll.scrollTop = y;
+    }
+    function fokusNachOben() {
+      var haupt = document.getElementById("hauptinhalt") || document.querySelector("main#main[tabindex]") || document.querySelector("main[tabindex='-1']");
+      if (haupt && haupt.focus) haupt.focus({ preventScroll: true });
+    }
+    /* Smooth-Scroll der Plattform bricht im Electron-iframe ab, wenn im selben Takt der Fokus wandert.
+       Der vorhandene Knopf fährt die Position deshalb selbst. Reduzierte Bewegung bleibt der harte Sprung. */
+    function fahreNachOben() {
+      if (lauf) window.cancelAnimationFrame(lauf);
+      var start = scrollPos();
+      var t0 = 0;
+      function schritt(now) {
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / 420);
+        var ease = 1 - Math.pow(1 - p, 3);
+        var y = Math.round(start * (1 - ease));
+        setY(y);
+        ringSetzen(y);
+        if (p < 1 && rueckweg) lauf = window.requestAnimationFrame(schritt);
+        else { lauf = 0; setY(0); ringSetzen(0); ruecksetzen(); fokusNachOben(); }
+      }
+      lauf = window.requestAnimationFrame(schritt);
     }
     function pruefen() {
       var y = scrollPos();
       var soll = y > Math.max(500, window.innerHeight * 0.8);
-      if (rueckweg && y <= 1) ruecksetzen();
+      if (rueckweg && y <= 1 && !lauf) ruecksetzen();
       ringSetzen(y);
       if (soll !== an) {
         an = soll;
-        if (soll) einblenden(); else { ausblenden(); if (rueckweg) ruecksetzen(); }
+        if (soll) einblenden(); else ausblenden();
       }
     }
     window.addEventListener("scroll", pruefen, { passive: true });
@@ -402,10 +436,8 @@
       rueckStart = scrollPos();
       rueckweg = !ruhigScroll && rueckStart > 1;
       if (rueckweg) { knopf.classList.add("faehrt"); knopf.setAttribute("aria-busy", "true"); }
-      window.scrollTo({ top: 0, behavior: ruhigScroll ? "auto" : "smooth" });
-      /* Fokus auf den Inhalt, weil der Knopf gleich verschwindet. */
-      var haupt = document.getElementById("hauptinhalt") || document.querySelector("main#main[tabindex]") || document.querySelector("main[tabindex='-1']");
-      if (haupt && haupt.focus) haupt.focus({ preventScroll: true });
+      if (ruhigScroll) { setY(0); ringSetzen(0); ruecksetzen(); fokusNachOben(); return; }
+      fahreNachOben();
     });
     pruefen();
   })();

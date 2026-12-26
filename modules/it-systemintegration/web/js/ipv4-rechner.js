@@ -386,8 +386,25 @@
     return { ok:true, drin:false, index:-1, nummer:0, teilnetz:null, probe:probeText, netz:netz,
       text:"Prüfadresse " + probeText + " liegt außerhalb des Ausgangsnetzes " + t.ausgang.cidr + ". Mit /" + nachPrefix + " gehört sie zum Netz " + netz + "/" + nachPrefix + ", und das ist keines der " + t.anzahl + " Teilnetze." };
   }
-  var subnet = { example:{ address:"192.168.1.0", von:24, nach:25, probe:"192.168.1.20" }, max:SUB_MAX, teile:teile, zuordnung:zuordnung };
-  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber,explorer:explorer,labor:labor,teile:teile,zuordnung:zuordnung,subnet:subnet};
+  /* Zielpräfix nur oberhalb des Ausgangs und höchstens vier geliehene Bits. /32 hat kein Ziel. */
+  function zielGrenze(von) {
+    if (typeof von !== "number" || !Number.isInteger(von) || von < 0 || von > 32) {
+      return { ok:false, teilbar:false, min:null, max:null, hinweis:"Das Ausgangspräfix muss eine ganze Zahl von 0 bis 32 sein." };
+    }
+    if (von >= 32) {
+      return { ok:true, teilbar:false, min:null, max:null, hinweis:"Ein /32 ist eine einzelne Adresse. Eine weitere Teilung ist nicht möglich. Es gibt kein Zielpräfix." };
+    }
+    return { ok:true, teilbar:true, min:von + 1, max:Math.min(32, von + 4), hinweis:"" };
+  }
+  function klemmeZiel(von, nach) {
+    var g = zielGrenze(von);
+    if (!g.ok || !g.teilbar) return null;
+    var n = Number(nach);
+    if (!Number.isInteger(n)) return g.min;
+    return Math.max(g.min, Math.min(g.max, n));
+  }
+  var subnet = { example:{ address:"192.168.1.0", von:24, nach:25, probe:"192.168.1.20" }, max:SUB_MAX, teile:teile, zuordnung:zuordnung, zielGrenze:zielGrenze, klemmeZiel:klemmeZiel };
+  var api={parseIPv4:parseIPv4,parseIPv4Detailed:parseIPv4Detailed,parseMask:parseMask,calculate:calculate,tableRows:tableRows,formatIP:formatIP,groupNumber:groupNumber,explorer:explorer,labor:labor,teile:teile,zuordnung:zuordnung,zielGrenze:zielGrenze,klemmeZiel:klemmeZiel,subnet:subnet};
   root.IPV4_RECHNER=api; if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(!root.document)return;
   var d=root.document, byId=function(id){return d.getElementById(id);};
@@ -701,26 +718,48 @@
     nutzZeile.id = "sub-nutz-zeile"; nutzZeile.setAttribute("aria-live", "polite");
     if (host && host.insertBefore) host.insertBefore(nutzZeile, spur.nextSibling);
     schildZiehbar(regler, schild, function () { return state.nach; });
-    function grenzen(von) { return von >= 32 ? null : { min:von + 1, max:Math.min(32, von + 4) }; }
-    function klemme(von, nach) { var g = grenzen(von); return g ? Math.max(g.min, Math.min(g.max, nach)) : nach; }
+    function grenzen(von) { var g = zielGrenze(von); return g.teilbar ? { min:g.min, max:g.max } : null; }
+    function klemme(von, nach) { return klemmeZiel(von, nach); }
     function refreshErrors() {
       var msgs = [];
       [[adresseIn, parseIPv4Detailed(adresseIn.value, "Ausgangsadresse")], [vonIn, labor.parsePrefix(vonIn.value)], [probeIn, parseIPv4Detailed(probeIn.value, "Prüfadresse")]].forEach(function (pair) {
         if (pair[1].ok) pair[0].removeAttribute("aria-invalid"); else { pair[0].setAttribute("aria-invalid", "true"); msgs.push(pair[1].error); }
       });
-      if (msgs.length) { fehler.textContent = msgs.join(" ") + " Gerechnet wird mit dem zuletzt gültigen Stand " + state.address + "/" + state.von + " nach /" + state.nach + ", Prüfadresse " + state.probe + ", nicht mit dem ungültigen Text im Feld."; fehler.hidden = false; }
+      var zieltext = grenzen(state.von) ? (" nach /" + state.nach) : ", keine Teilung";
+      if (msgs.length) { fehler.textContent = msgs.join(" ") + " Gerechnet wird mit dem zuletzt gültigen Stand " + state.address + "/" + state.von + zieltext + ", Prüfadresse " + state.probe + ", nicht mit dem ungültigen Text im Feld."; fehler.hidden = false; }
       else { fehler.textContent = ""; fehler.hidden = true; }
     }
+    function leereErgebnis() {
+      [bitsBox, bitsInfo, karten, vergleich, schritteBox, erklaerung, probeText, summary].forEach(function (e) { if (e) e.textContent = ""; });
+      if (ergebnisBox) ergebnisBox.hidden = true;
+      if (summary) summary.hidden = true;
+      if (nutzZeile) nutzZeile.textContent = "";
+    }
     function render() {
-      var g = grenzen(state.von), nach = klemme(state.von, state.nach);
-      state.nach = nach;
+      var g = grenzen(state.von), nach = g ? klemme(state.von, state.nach) : null;
+      if (g) state.nach = nach;
       regler.disabled = !g;
-      if (g) { regler.min = String(g.min); regler.max = String(g.max); regler.value = String(nach); regler.setAttribute("aria-valuetext", "Neues Präfix /" + nach); }
-      nachGross.textContent = "/" + nach;
-      schild.textContent = "/" + nach;
-      if (spur.style) spur.style.setProperty("--f", g && g.max > g.min ? String((nach - g.min) / (g.max - g.min)) : "0");
+      if (g) {
+        regler.min = String(g.min); regler.max = String(g.max); regler.value = String(nach);
+        regler.setAttribute("aria-valuetext", "Neues Präfix /" + nach);
+        nachGross.textContent = "/" + nach;
+        schild.textContent = "/" + nach;
+        if (spur.style) spur.style.setProperty("--f", g.max > g.min ? String((nach - g.min) / (g.max - g.min)) : "0");
+      } else {
+        regler.setAttribute("aria-valuetext", "Keine Teilung möglich");
+        nachGross.textContent = "keine";
+        schild.textContent = "—";
+        if (spur.style) spur.style.setProperty("--f", "0");
+      }
       minus.setAttribute("aria-disabled", !g || nach <= g.min ? "true" : "false");
       plus.setAttribute("aria-disabled", !g || nach >= g.max ? "true" : "false");
+      if (!g) {
+        stand.textContent = "Ausgangspräfix /" + state.von + ": eine einzelne Adresse. Eine weitere Teilung ist nicht möglich.";
+        leereErgebnis();
+        meldung.hidden = false;
+        meldung.textContent = zielGrenze(state.von).hinweis;
+        return;
+      }
       stand.textContent = "Zuletzt gültig: " + state.address + "/" + state.von + " nach /" + nach + ", Prüfadresse " + state.probe;
       var t = teile(state.address, state.von, nach), z = t.ok ? zuordnung(state.address, state.von, nach, state.probe) : null;
       [bitsBox, bitsInfo, karten, vergleich, schritteBox, erklaerung, probeText, summary].forEach(function (e) { e.textContent = ""; });
@@ -728,6 +767,7 @@
       meldung.hidden = t.ok; meldung.textContent = t.ok ? "" : t.error;
       nutzZeile.textContent = t.ok ? "Nutzbare Adressen je Teilnetz (rechnerisch): " + groupNumber(t.teilnetze[0].nutzZahl) + " bei " + t.anzahl + " Teilnetzen /" + nach + "." : "";
       if (!t.ok) return;
+      if (summary) summary.hidden = false;
       summary.textContent = t.ausgang.cidr + " → " + t.anzahl + " Teilnetze /" + nach + " · " + (z.drin ? "Prüfadresse " + z.probe + " liegt in Teilnetz " + z.nummer : "Prüfadresse " + z.probe + " liegt außerhalb");
       probeText.textContent = z.text;
       /* Präfix, Netzmaske und Hostbits: 32 Bits, Rolle jedes Bits steht als Buchstabe unter der Ziffer (nicht nur als Farbe). */

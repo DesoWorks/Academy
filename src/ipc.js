@@ -148,6 +148,31 @@ function registerIpc(options) {
     }
   });
 
+  ipcMain.handle("academy:save-report", async (event, text) => {
+    if (!fromApp(event)) return reject(event, false);
+    if (typeof text !== "string" || !text.startsWith("Academy-Fehlerbericht\n") || text.length > 6000) {
+      return { ok: false, code: "rejected", message: "Der Bericht hat nicht das erwartete Format. Es wurde nichts geschrieben." };
+    }
+    if (!dialog) return { ok: false, code: "unavailable", message: "Der Speicherdialog ist nicht verfügbar. Es wurde nichts geschrieben." };
+    const picked = await dialog.showSaveDialog({
+      title: "Fehlerbericht speichern",
+      defaultPath: "academy-fehlerbericht.txt",
+      filters: [{ name: "Text", extensions: ["txt"] }]
+    });
+    if (picked.canceled || !picked.filePath) {
+      return { ok: false, code: "cancelled", message: "Speichern abgebrochen. Es wurde nichts geschrieben." };
+    }
+    try {
+      fs.writeFileSync(picked.filePath, text, "utf8");
+      if (fs.readFileSync(picked.filePath, "utf8") !== text) {
+        return { ok: false, code: "export-failed", message: "Die Datei ist unvollständig. Sie gilt nicht als gespeichert." };
+      }
+      return ok({});
+    } catch (error) {
+      return fail(error);
+    }
+  });
+
   ipcMain.handle("academy:pick-import", async (event) => {
     if (!fromApp(event)) return reject(event, false);
     if (!dialog) return { ok: false, code: "unavailable", message: "Der Import-Dialog ist nicht verfügbar. Es wurde nichts geändert." };

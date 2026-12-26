@@ -155,7 +155,10 @@
     if (!host) return;
     host.setAttribute("aria-label", "Academy-Navigation");
     var groups = NAV_GROUPS.map(function (group) {
-      return navGroup(group.id, group.title, NAV.filter(function (entry) { return entry.group === group.id; }));
+      return navGroup(group.id, group.title, NAV.filter(function (entry) {
+        // Ohne echten Anbieter kein KI-Button und kein Fokusziel. Die Simulation zählt nicht.
+        return entry.group === group.id && entry.id !== "ki";
+      }));
     });
     host.replaceChildren.apply(host, groups);
     markCurrent(host);

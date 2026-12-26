@@ -24,19 +24,16 @@
       var question = lesson.QUESTIONS.find(function (q) { return q.id === input.name; });
       if (!question) return;
       var correct = Array.isArray(question.correct) ? question.correct : [question.correct];
+      if (!input.checked) return;
       var right = correct.includes(input.value);
-      if (!right && !input.checked) return;
       var mark = document.createElement("strong");
       mark.className = "antwort-status";
       if (!right) {
         label.dataset.feedbackState = "falsch";
         mark.textContent = "✗ Falsch ausgewählt";
-      } else if (input.checked) {
+      } else {
         label.dataset.feedbackState = "richtig";
         mark.textContent = "✓ Richtig ausgewählt";
-      } else {
-        label.dataset.feedbackState = "fehlt";
-        mark.textContent = "✓ Richtige Antwort · nicht ausgewählt";
       }
       var text = label.querySelector("span");
       if (text) text.appendChild(mark);

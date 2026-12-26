@@ -90,8 +90,8 @@
     },
     {
       "path": "web/css/nav-b.css",
-      "sha256": "a50d267e39a10663b4edb88eba5d4913a0290f39798228570e81e1f73930d681",
-      "size": 15600
+      "sha256": "8035e2d860a313fb12c8f8e587190109c0b8f8ce5a10980f98d47d45a597ed0d",
+      "size": 16585
     },
     {
       "path": "web/css/netzwerk.css",
@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/bereich-seite.js",
-      "sha256": "2777d2e4cefae6919a3ae296b12d4dea1654274abcfb447bd6c7ca6941b3d276",
-      "size": 15996
+      "sha256": "e783b993b22ad7457686edcab977473965783fb4ec6a2812f748db830e67af92",
+      "size": 19130
     },
     {
       "path": "web/js/bwl-werkstatt.js",
@@ -190,18 +190,23 @@
     },
     {
       "path": "web/js/harmony-feedback.js",
-      "sha256": "cd8d0d3f5e5e5babcea7ea42e61e76cc21ba772b56fa16b10bf9328290136660",
-      "size": 2194
+      "sha256": "e3a10f63ca727914fbd5f953fddf5133a7d84850bbea71cdc486f207918888b0",
+      "size": 2031
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "8b3f535629c4d8eb83b5c112ed7a85e0f0a03ee395eb11d0590a1d7f1017690c",
-      "size": 64780
+      "sha256": "d59bd3fc399747ea05deef8a4a64cb0192329c14e10378cf2653a04f280f371c",
+      "size": 66697
     },
     {
       "path": "web/js/katalog-hilfe.js",
       "sha256": "de39ee18086f3615780c80f1b18869a6275167a4aab54ee375d7f5eac0667cf2",
       "size": 5763
+    },
+    {
+      "path": "web/js/ki-seite.js",
+      "sha256": "238b3494ab0ba6f349861cbfed30630a4acdd7d7c454417a18134db54f5773b0",
+      "size": 2729
     },
     {
       "path": "web/js/lernziel-reset.js",
@@ -720,13 +725,13 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "cdcf229c9158dfb09311286986945f6d22bbb5a79fe6d8f6450a87bc50882e13",
-      "size": 38165
+      "sha256": "a3eeb586eaa5ae0e2b65bdf20b072319ec3b407d8488cc80c28635d736b75379",
+      "size": 43079
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "87cc73090476f1f84dd985ea1867f9c491bff59fb1e51f7b6d7bcc8d9586988a",
-      "size": 29605
+      "sha256": "f84a349b29fe18a0c39539557f9033ed40f17563d1137b1c1181a6c9a96db42a",
+      "size": 30929
     },
     {
       "path": "web/js/netzmaske.js",
@@ -765,8 +770,8 @@
     },
     {
       "path": "web/js/startseite.js",
-      "sha256": "79a595c3773517c0f36b6d272da034f8a3054981fd2ecc79727093d82df251ce",
-      "size": 11147
+      "sha256": "082d07b59748ad5e56927e4e1f64a873f95799cbc59af210044894f4952383b3",
+      "size": 11303
     },
     {
       "path": "web/js/subnetting.js",
@@ -775,7 +780,7 @@
     },
     {
       "path": "web/js/version.js",
-      "sha256": "a2f52660ff3ff4a32310c3ff3d9f8396b36b8ef9916f0dc9b3df84c0a520d81b",
+      "sha256": "930ba65a559d7be88a5f21e46979cc7fa25e4236a48609cb2db6c49250071686",
       "size": 1200
     },
     {
@@ -800,8 +805,8 @@
     },
     {
       "path": "web/js/zahlensysteme.js",
-      "sha256": "4d630d82de7b4b6b5e8d898e46bb2ebc975f1ad49e12e91a70720fe8bb4f1743",
-      "size": 17418
+      "sha256": "ab01ec66ffb503379f8d20b3b251c09efa4e94402776bda0aaf7ca83e44515a3",
+      "size": 18130
     },
     {
       "path": "web/lernfelder.html",
@@ -825,8 +830,8 @@
     },
     {
       "path": "web/module/ipv4-rechner.html",
-      "sha256": "9ddbe77fc31c20a428c47dad79ed5c2b0c01009938bb1c6341b8c651b49673ac",
-      "size": 14821
+      "sha256": "9f902ab26a5854037f22e0b563032002c4c1399f3669c15b9322420496f5d664",
+      "size": 14862
     },
     {
       "path": "web/module/lf1-ausbildungsbetrieb.html",
@@ -1370,8 +1375,8 @@
     },
     {
       "path": "web/module/subnetting.html",
-      "sha256": "f85c734362f41626bc88fd6fbcebe34abf4e2db89f91fd32ae32c95e3d651637",
-      "size": 9106
+      "sha256": "200b5b563e42f054950b62cebc46156d0641ab11097c7eca4303723b3283cea9",
+      "size": 9147
     },
     {
       "path": "web/module/windows-werkzeugkiste.html",

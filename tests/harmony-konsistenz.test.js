@@ -12,7 +12,7 @@ const read = (...p) => fs.readFileSync(path.join(web, ...p), "utf8");
 test("H-09: angezeigte Modulversion ist die Paketversion, nicht die alte Browser-Alpha", () => {
   const modul = JSON.parse(fs.readFileSync(path.join(root, "modules", "it-systemintegration", "academy-module.json"), "utf8"));
   const version = read("js", "version.js");
-  assert.equal(modul.version, "1.0.12");
+  assert.equal(modul.version, "1.0.13");
   assert.match(version, new RegExp('APP_VERSION = "' + modul.version + '"'));
   assert.doesNotMatch(version, /0\.16\.3-alpha/);
   assert.match(version, /academy:/);
@@ -32,7 +32,7 @@ test("H-03: die aktuelle Lektion wird gemerkt und die Startseite zeigt jedes fre
   const start = read("js", "bereich-seite.js");
   assert.match(nav, /hilfe\.merkeLektion\(aktuelleLektion\.lesson\.id\)/);
   assert.match(hilfe, /art: fertig \? "zuletzt" : "weiter"/);
-  assert.match(start, /offenFelder/);
+  assert.match(start, /Alle Lernfelder/);
   assert.match(start, /nicht freigegeben/);
   assert.match(read("js", "fortschritt.js"), /begonnen: begonnen/);
 });

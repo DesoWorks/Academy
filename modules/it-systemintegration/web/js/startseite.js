@@ -47,6 +47,10 @@
       if (window.LERNFORTSCHRITT && window.LERNFORTSCHRITT.abgeschlossen(lesson.id)) line.appendChild(window.LERNFORTSCHRITT.abschlusszeichen());
       a.appendChild(line);
       if (lesson.beschreibung) a.appendChild(erzeuge("span", "modul-beschreibung", lesson.beschreibung));
+      if (window.LEKTION_ART) {
+        var art = window.LEKTION_ART(lesson);
+        if (art) a.appendChild(erzeuge("span", "modul-status", art));
+      }
       a.appendChild(erzeuge("span", "modul-status", "▸ Jetzt lernen"));
       li.appendChild(a);
     } else {
