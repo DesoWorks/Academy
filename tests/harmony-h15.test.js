@@ -57,7 +57,7 @@ test("H15-03: Modulframe blockiert confirm, Rücksetzen bleibt lektionsscharf", 
   assert.equal(rahmen.includes('sandbox", "allow-scripts allow-forms allow-same-origin"'), true);
   assert.equal(rahmen.includes("allow-modals"), false);
   const nav = read(path.join(web, "js", "navigation.js"));
-  assert.match(nav, /#reset-all, #reset-alles/);
+  assert.match(nav, /#reset-all, #reset-alles, #subnet-reset-progress, #raid-reset, #raid-reset-all/);
   assert.match(nav, /Andere Lektionen bleiben erhalten/);
   assert.equal(nav.includes("sandbox"), false);
 });
@@ -68,6 +68,7 @@ test("H15-04: Beschreibung ist Pflichtfeld, Checkbox bleibt unabhängig", () => 
   assert.match(host, /aria-required="true"/);
   assert.equal(host.includes("geprueft.disabled = !bereit || !eingabe.value.trim()"), false);
   assert.match(host, /feld\("mail"\)\.disabled = !bereit \|\| !beschreibung \|\| !geprueft\.checked/);
+  assert.match(host, /if \(kopf && !beschaeftigt && fehlt\) status\.textContent = fehlt/);
   assert.match(read(path.join(root, "src", "renderer", "fehlerbericht.js")), /bug@desoworks\.dev/);
   const nodes = {};
   function element() {

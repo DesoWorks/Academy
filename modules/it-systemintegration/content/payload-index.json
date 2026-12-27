@@ -345,8 +345,8 @@
     },
     {
       "path": "web/js/lf3-abnahme.js",
-      "sha256": "8ef94fd68b8870d2b3d7a71afea9ee7f68370bd81d6a2bc4db7b34371e090e4b",
-      "size": 15875
+      "sha256": "5e3a3871a9c6a0447a9cf45138b316d86feaad569815253bad00c83edf6735a3",
+      "size": 16520
     },
     {
       "path": "web/js/lf3-client-anbindung.js",
@@ -730,8 +730,8 @@
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "46cc3891ef5e94487140713dc68e603bdc033a4fb3ecf370a2ce29da7ccd9589",
-      "size": 34302
+      "sha256": "cdca7ecaeda2218d1485a98fb4c7f90b0acdb58c2777b8171ee946c241825b5c",
+      "size": 34542
     },
     {
       "path": "web/js/netzmaske.js",
@@ -1370,8 +1370,8 @@
     },
     {
       "path": "web/module/raid-labor.html",
-      "sha256": "5a6c3417f3c2a1cf51e9a823a8d700a1e676787187a6a965b92c9adbbd493606",
-      "size": 8683
+      "sha256": "f43de352460f821f1fea8a92159fb6541e964fd5c916af1d43788706d8354ef1",
+      "size": 9212
     },
     {
       "path": "web/module/subnetting.html",

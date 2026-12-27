@@ -53,3 +53,9 @@ H14-12 bleibt geschlossen. Scroll, Fading, Ring, Werkstattkacheln, Antwortfarben
 Keine Produktfreigabe. Kein Push, kein Merge, keine Installation ohne neue Freigabe.
 Rückkehrpunkt: `a83bd05`, DEV.14 bleibt der installierte Vorgänger von DEV.15, DEV.15 bleibt der Vorgänger dieses Kandidaten.
 NIGHTFALL `75fbb5f` unangetastet.
+
+## Nachzug nach GLaDOS
+
+Dieselbe stumme `confirm()`-Grenze gilt auch für Subnetting `#subnet-reset-progress`, RAID-Rücksetzen, Beispiel laden und Laufwerk entfernen. Diese Knöpfe nutzen jetzt dieselbe nicht-modale Bestätigung. Die LF3-Abnahme lädt die Navigation nicht; ihr Löschen bestätigt lokal und merkt sich die Lektion schon beim Öffnen.
+
+Die Mailrückmeldung bleibt nach Kopieren, Speichern und Mailöffnen stehen. Ein fehlendes Pflichtfeld überschreibt sie nur, solange die Voraussetzung fehlt.

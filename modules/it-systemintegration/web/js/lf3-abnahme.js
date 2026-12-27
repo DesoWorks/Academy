@@ -335,18 +335,34 @@
         window.print();
       });
       document.getElementById("loeschen").addEventListener("click", function () {
-        var eintrag = lektionNachId(aktuelleId());
-        var frage = "Gespeicherten Stand für „" + eintrag.titel + "“ löschen? Andere Lektionen bleiben erhalten.";
         var knopf = document.getElementById("loeschen");
-        function loesche() {
+        var id = aktuelleId();
+        var eintrag = lektionNachId(id);
+        var alt = document.getElementById("loeschen-bestaetigung");
+        if (alt) alt.remove();
+        var box = document.createElement("div");
+        box.id = "loeschen-bestaetigung";
+        box.setAttribute("role", "group");
+        var text = document.createElement("p");
+        text.textContent = "Gespeicherten Stand für „" + eintrag.titel + "“ löschen? Andere Lektionen bleiben erhalten.";
+        var ja = document.createElement("button");
+        ja.type = "button";
+        ja.textContent = "Zurücksetzen";
+        var nein = document.createElement("button");
+        nein.type = "button";
+        nein.textContent = "Abbrechen";
+        box.append(text, ja, nein);
+        knopf.insertAdjacentElement("afterend", box);
+        ja.focus();
+        nein.addEventListener("click", function () { box.remove(); knopf.focus(); });
+        ja.addEventListener("click", function () {
+          box.remove();
           var daten = speicherLesen();
-          delete daten[aktuelleId()];
+          delete daten[id];
           speicherSchreiben(daten);
           laden();
           meldung.textContent = "Stand dieser Lektion gelöscht.";
-        }
-        if (window.ACADEMY_BESTAETIGEN) window.ACADEMY_BESTAETIGEN(knopf, frage, loesche);
-        else if (window.confirm(frage)) loesche();
+        });
       });
       laden();
     }());

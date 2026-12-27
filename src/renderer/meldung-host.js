@@ -85,7 +85,7 @@
       feld("mail").setAttribute("aria-describedby", "academy-meldung-status");
       feld("kopie").disabled = feld("datei").disabled = !bereit;
       eingabe.readOnly = beschaeftigt;
-      if (kopf && !beschaeftigt) status.textContent = fehlt;
+      if (kopf && !beschaeftigt && fehlt) status.textContent = fehlt;
     }
 
     knopf.addEventListener("click", async function () {

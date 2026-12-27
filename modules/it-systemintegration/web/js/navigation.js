@@ -702,12 +702,14 @@
   };
 
   document.addEventListener("click", function (event) {
-    var knopf = event.target && event.target.closest ? event.target.closest("#reset-all, #reset-alles") : null;
+    var knopf = event.target && event.target.closest ? event.target.closest("#reset-all, #reset-alles, #subnet-reset-progress, #raid-reset, #raid-reset-all, #raid-preset, [id^='remove-']") : null;
     if (!knopf || knopf.dataset.resetBestaetigt === "1") return;
     event.preventDefault();
     event.stopImmediatePropagation();
     var frage = knopf.getAttribute("data-reset-frage") ||
-      "Gespeicherten Lernfortschritt dieser Lektion zurücksetzen? Andere Lektionen bleiben erhalten.";
+      (knopf.id.indexOf("remove-") === 0
+        ? "Laufwerk aus dem Schacht entfernen? Dies ersetzt keinen Austausch und rekonstruiert keine Daten."
+        : "Gespeicherten Lernfortschritt dieser Lektion zurücksetzen? Andere Lektionen bleiben erhalten.");
     zeige(knopf, frage, function () {
       var alt = window.confirm;
       window.confirm = function () { return true; };
