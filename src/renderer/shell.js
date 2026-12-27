@@ -582,4 +582,27 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", starteTutorVorschau);
   else starteTutorVorschau();
+
+  function starteLiveDev() {
+    var desktop = window.academyDesktop;
+    if (!desktop || typeof desktop.kiStatus !== "function" || typeof desktop.kiLiveHinweis !== "function") return;
+    desktop.kiStatus().then(function (status) {
+      if (!status || status.liveDev !== true || status.echt === true) return;
+      function oeffnen() {
+        if (!window.AcademyLive) return;
+        window.AcademyLive.zeichne(document, desktop);
+      }
+      if (window.AcademyLive) {
+        oeffnen();
+        return;
+      }
+      var script = document.createElement("script");
+      script.src = "/athena-live.js";
+      script.onload = oeffnen;
+      document.head.appendChild(script);
+    }).catch(function () {});
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", starteLiveDev);
+  else starteLiveDev();
 })();

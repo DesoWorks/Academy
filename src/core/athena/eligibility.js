@@ -22,10 +22,8 @@ const PRODUKT = Object.freeze({
 });
 
 const OFFEN = Object.freeze([
-  "veroeffentlichung",
-  "eligibility-nachweis",
-  "eigene-client-registrierung",
-  "commander-freigabe"
+  "commander-freigabe",
+  "live-versuch"
 ]);
 
 const LIVE = Object.freeze({
@@ -45,6 +43,7 @@ function status() {
     verfahren: LIVE.verfahren,
     angeschlossen: false,
     produkt: PRODUKT,
+    registrierung: "gebaut-nicht-angeschlossen",
     offen: OFFEN
   };
 }
@@ -64,7 +63,7 @@ function verbindungStarten() {
   return {
     ok: false,
     code: "nicht-zulaessig",
-    message: "Die Live-Anmeldung bleibt geschlossen, bis Eligibility und Freigabe vorliegen."
+    message: "Die Live-Anmeldung bleibt geschlossen. Die eigene Registrierung ist vorbereitet und nicht angeschlossen."
   };
 }
 

@@ -133,6 +133,7 @@ if (!gotLock) {
     registerIpc({
       ipcMain: require("electron").ipcMain,
       shell: require("electron").shell,
+      packaged: app.isPackaged === true,
       dialog,
       storeRef,
       updates,

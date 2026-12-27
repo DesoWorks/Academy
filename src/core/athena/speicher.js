@@ -1,0 +1,212 @@
+"use strict";
+
+/* Lokale Zugangsdaten. Token verlassen dieses Modul nur entschlüsselt für den direkten Aufruf.
+   Abmeldung behält die Zuordnung. Entfernen löscht den Datensatz. */
+
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+const { fassung, angenommen } = require("./datenschutz");
+
+const GEHEIM = ["access_token", "refresh_token", "id_token"];
+
+function dateiName(clientId, subject) {
+  return crypto.createHash("sha256").update(String(clientId) + "\n" + String(subject)).digest("hex") + ".json";
+}
+
+function powershell(script, eingabe) {
+  return new Promise((resolve, reject) => {
+    const kind = spawn("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], {
+      windowsHide: true,
+      stdio: ["pipe", "pipe", "pipe"]
+    });
+    let aus = "";
+    let fehler = "";
+    kind.stdout.on("data", (stueck) => { aus += stueck; });
+    kind.stderr.on("data", (stueck) => { fehler += stueck; });
+    kind.on("error", reject);
+    kind.on("close", (code) => {
+      if (code !== 0) reject(new Error("schutz-fehlgeschlagen"));
+      else resolve(aus.trim());
+    });
+    kind.stdin.end(eingabe || "");
+    if (fehler) fehler = "";
+  });
+}
+
+const SCHUETZEN = [
+  "$ErrorActionPreference = 'Stop'",
+  "Add-Type -AssemblyName System.Security",
+  "$raw = [Console]::In.ReadToEnd()",
+  "$bytes = [Text.Encoding]::UTF8.GetBytes($raw)",
+  "$prot = [Security.Cryptography.ProtectedData]::Protect($bytes, $null, 'CurrentUser')",
+  "[Convert]::ToBase64String($prot)"
+].join("; ");
+
+const ENTSPERREN = [
+  "$ErrorActionPreference = 'Stop'",
+  "Add-Type -AssemblyName System.Security",
+  "$raw = [Console]::In.ReadToEnd()",
+  "$bytes = [Convert]::FromBase64String($raw)",
+  "$klar = [Security.Cryptography.ProtectedData]::Unprotect($bytes, $null, 'CurrentUser')",
+  "[Text.Encoding]::UTF8.GetString($klar)"
+].join("; ");
+
+function dpapi() {
+  return {
+    schuetzen: (text) => powershell(SCHUETZEN, text),
+    entsperren: (text) => powershell(ENTSPERREN, text)
+  };
+}
+
+function rechteSetzen(datei) {
+  return new Promise((resolve) => {
+    const konto = (process.env.USERDOMAIN ? process.env.USERDOMAIN + "\\" : "") + process.env.USERNAME;
+    const kind = spawn("icacls", [datei, "/inheritance:r", "/grant:r", konto + ":(R,W)"], { windowsHide: true });
+    kind.on("error", () => resolve(false));
+    kind.on("close", (code) => resolve(code === 0));
+  });
+}
+
+function atomar(datei, inhalt, rechte) {
+  const temp = datei + ".tmp";
+  fs.mkdirSync(path.dirname(datei), { recursive: true });
+  fs.writeFileSync(temp, inhalt, { encoding: "utf8", flag: "w" });
+  if (rechte) {
+    return rechteSetzen(temp).then((ok) => {
+      if (!ok) {
+        fs.rmSync(temp, { force: true });
+        return false;
+      }
+      fs.renameSync(temp, datei);
+      return true;
+    });
+  }
+  fs.renameSync(temp, datei);
+  return Promise.resolve(true);
+}
+
+function ohneGeheimnis(satz) {
+  if (!satz) return null;
+  return {
+    email: satz.email || "",
+    issuer: satz.issuer,
+    subject: satz.subject,
+    client_id: satz.client_id,
+    ext_agent_host_id: satz.ext_agent_host_id,
+    scopes: satz.scopes || [],
+    plan: satz.plan === true,
+    expires_at: satz.expires_at || "",
+    saved_at: satz.saved_at || ""
+  };
+}
+
+function erstelleSpeicher(opts) {
+  const optionen = opts || {};
+  const wurzel = optionen.wurzel;
+  const schirm = optionen.schirm || dpapi();
+  const rechte = optionen.rechte === true;
+  const konten = path.join(wurzel, "konten");
+  const hinweisDatei = path.join(wurzel, "datenschutz.json");
+  const hostDatei = path.join(wurzel, "host-id.txt");
+
+  function hinweisLesen() {
+    try {
+      return JSON.parse(fs.readFileSync(hinweisDatei, "utf8"));
+    } catch {
+      return null;
+    }
+  }
+
+  function satzPfad(clientId, subject) {
+    return path.join(konten, dateiName(clientId, subject));
+  }
+
+  async function satzLesen(datei) {
+    const roh = fs.readFileSync(datei, "utf8");
+    const klar = await schirm.entsperren(roh);
+    const satz = JSON.parse(klar);
+    if (!satz || !satz.client_id || !satz.subject) return null;
+    return satz;
+  }
+
+  async function liste() {
+    if (!fs.existsSync(konten)) return [];
+    const dateien = fs.readdirSync(konten).filter((name) => name.endsWith(".json"));
+    const ergebnis = [];
+    for (const name of dateien) {
+      const satz = await satzLesen(path.join(konten, name));
+      if (satz) ergebnis.push(satz);
+    }
+    return ergebnis;
+  }
+
+  return {
+    wurzel,
+    hinweisGueltig() {
+      return angenommen(hinweisLesen(), fassung());
+    },
+    hinweisAnnehmen(version, am) {
+      if (version !== fassung()) return { ok: false, code: "hinweis-veraltet" };
+      fs.mkdirSync(wurzel, { recursive: true });
+      fs.writeFileSync(hinweisDatei, JSON.stringify({ version, am: am || new Date().toISOString() }));
+      return { ok: true, version };
+    },
+    hostId() {
+      try {
+        const wert = fs.readFileSync(hostDatei, "utf8").trim();
+        if (wert.startsWith("urn:uuid:")) return wert;
+      } catch { /* noch keine Kennung */ }
+      return "";
+    },
+    hostIdSetzen(wert) {
+      if (!String(wert || "").startsWith("urn:uuid:")) return { ok: false, code: "host-ungueltig" };
+      fs.mkdirSync(wurzel, { recursive: true });
+      fs.writeFileSync(hostDatei, wert + "\n", { encoding: "utf8" });
+      return { ok: true };
+    },
+    async sichern(satz) {
+      if (!satz || satz.client_id === "dynamic_agent_client" || !satz.subject) {
+        return { ok: false, code: "satz-ungueltig" };
+      }
+      for (const feld of GEHEIM) {
+        if (satz[feld] != null && typeof satz[feld] !== "string") return { ok: false, code: "satz-ungueltig" };
+      }
+      const paket = await schirm.schuetzen(JSON.stringify(satz));
+      if (typeof paket !== "string" || paket.length < 8) return { ok: false, code: "schutz-fehlgeschlagen" };
+      const ok = await atomar(satzPfad(satz.client_id, satz.subject), paket, rechte);
+      if (!ok) return { ok: false, code: "rechte-fehlgeschlagen" };
+      return { ok: true, sichtbar: ohneGeheimnis(satz) };
+    },
+    async lesen(clientId, subject) {
+      const datei = satzPfad(clientId, subject);
+      if (!fs.existsSync(datei)) return null;
+      return satzLesen(datei);
+    },
+    async konten() {
+      return (await liste()).map(ohneGeheimnis);
+    },
+    async tokenFuer(clientId, subject) {
+      return this.lesen(clientId, subject);
+    },
+    async abmelden(clientId, subject) {
+      const satz = await this.lesen(clientId, subject);
+      if (!satz) return { ok: false, code: "kein-konto" };
+      const geleert = Object.assign({}, satz, {
+        access_token: "",
+        refresh_token: "",
+        id_token: ""
+      });
+      const gesichert = await this.sichern(geleert);
+      return gesichert.ok ? { ok: true, zugeordnet: true, token: false } : gesichert;
+    },
+    async entfernen(clientId, subject) {
+      const datei = satzPfad(clientId, subject);
+      if (fs.existsSync(datei)) fs.rmSync(datei, { force: true });
+      return { ok: true, entfernt: !fs.existsSync(datei) };
+    }
+  };
+}
+
+module.exports = { erstelleSpeicher, ohneGeheimnis, dpapi };

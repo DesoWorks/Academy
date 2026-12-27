@@ -1,20 +1,65 @@
 "use strict";
 
+const path = require("node:path");
+const os = require("node:os");
 const { erstelleKern } = require("./kern");
 const { erstelleTestadapter } = require("./anbieter");
+const { liveTor } = require("./tor");
+const { hinweis } = require("./datenschutz");
+const { erstelleSpeicher } = require("./speicher");
+const { erstelleTransport } = require("./transport");
+const live = require("./live");
 
-function registerAthenaIpc(ipcMain, fromApp, kern) {
+function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
   const vorschauGewuenscht = process.env.ACADEMY_ATHENA_VORSCHAU === "1";
   const dienst = kern || erstelleKern(vorschauGewuenscht
     ? { anbieter: erstelleTestadapter(), vorschau: true }
     : undefined);
+  const eingabe = optionen || {};
+  const packaged = eingabe.packaged === false ? false : true;
+  let speicher = eingabe.speicher || null;
+  let laeuft = false;
 
   function guard(event) {
     if (fromApp(event)) return null;
     return { ok: false, code: "forbidden", message: "Diese Anfrage kommt nicht aus der Anwendung." };
   }
 
-  ipcMain.handle("academy:ki-status", (event) => guard(event) || dienst.status());
+  function tor() {
+    return liveTor(process.env, packaged);
+  }
+
+  function kontenSpeicher() {
+    if (speicher) return speicher;
+    const basis = process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming");
+    speicher = erstelleSpeicher({
+      wurzel: path.join(basis, "DesoWorks Academy", "athena-dev-live"),
+      rechte: true
+    });
+    return speicher;
+  }
+
+  function transport() {
+    return eingabe.transport || erstelleTransport();
+  }
+
+  async function browser(url) {
+    if (!String(url || "").startsWith("https://auth.openai.com/api/accounts/authorize?")) {
+      return { ok: false, code: "ziel-abgewiesen" };
+    }
+    if (typeof eingabe.oeffnen === "function") return eingabe.oeffnen(url);
+    if (!eingabe.shell || typeof eingabe.shell.openExternal !== "function") {
+      return { ok: false, code: "kein-oeffner" };
+    }
+    await eingabe.shell.openExternal(url);
+    return { ok: true };
+  }
+
+  ipcMain.handle("academy:ki-status", (event) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    return Object.assign({}, dienst.status(), { liveDev: tor().erlaubt === true });
+  });
   ipcMain.handle("academy:ki-verbinden", (event) => guard(event) || dienst.verbinden());
   ipcMain.handle("academy:ki-tutor", (event, anfrage) => {
     const abgewiesen = guard(event);
@@ -41,6 +86,81 @@ function registerAthenaIpc(ipcMain, fromApp, kern) {
       rechte: { tutorContext: true },
       frage: { text: frage }
     });
+  });
+  ipcMain.handle("academy:ki-live-konten", async (event) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code, konten: [], netz: false };
+    const liste = await kontenSpeicher().konten();
+    return { ok: true, konten: liste };
+  });
+  ipcMain.handle("academy:ki-live-hinweis", (event) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false };
+    return Object.assign({ ok: true }, hinweis());
+  });
+  ipcMain.handle("academy:ki-live-annehmen", (event, version) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false };
+    return kontenSpeicher().hinweisAnnehmen(String(version || ""));
+  });
+  ipcMain.handle("academy:ki-live-start", async (event) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false, geoeffnet: false };
+    if (laeuft) return { ok: false, code: "versuch-laeuft", netz: false };
+    laeuft = true;
+    try {
+      return await live.anmeldungStarten({
+        env: process.env,
+        packaged: false,
+        speicher: kontenSpeicher(),
+        transport: transport(),
+        oeffnen: browser,
+        lauscher: eingabe.lauscher
+      });
+    } finally {
+      laeuft = false;
+    }
+  });
+  ipcMain.handle("academy:ki-live-abmelden", async (event, ziel) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false };
+    const konto = ziel || {};
+    return live.abmelden(kontenSpeicher(), konto.clientId, konto.subject, transport(), process.env, false);
+  });
+  ipcMain.handle("academy:ki-live-entfernen", async (event, ziel) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false };
+    const konto = ziel || {};
+    return kontenSpeicher().entfernen(konto.clientId, konto.subject);
+  });
+  ipcMain.handle("academy:ki-live-tutor", async (event, ziel) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false, gesendet: false };
+    const konto = ziel || {};
+    const antwort = await live.tutorNachAnmeldung(
+      kontenSpeicher(),
+      konto.clientId,
+      konto.subject,
+      transport(),
+      process.env,
+      false
+    );
+    if (antwort && antwort.text) return { ok: true, text: antwort.text, test: false, store: false };
+    return { ok: false, code: antwort && antwort.code || "anbieter", gesendet: antwort && antwort.gesendet === true };
   });
   return dienst;
 }

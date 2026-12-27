@@ -62,6 +62,7 @@ function erstelleKern(options) {
       einordnung: live.einordnung,
       identitaet: live.identitaet,
       produkt: live.produkt,
+      registrierung: live.registrierung,
       offen: live.offen,
       sperre: snap.zustand,
       generation: snap.generation

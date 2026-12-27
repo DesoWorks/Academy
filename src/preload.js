@@ -150,5 +150,33 @@ contextBridge.exposeInMainWorld("academyDesktop", {
   kiAngebotVergessen() {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-angebot-vergessen");
+  },
+  kiLiveHinweis() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-hinweis");
+  },
+  kiLiveAnnehmen(version) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-annehmen", String(version || ""));
+  },
+  kiLiveStart() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-start");
+  },
+  kiLiveKonten() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-konten");
+  },
+  kiLiveAbmelden(ziel) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-abmelden", ziel || {});
+  },
+  kiLiveEntfernen(ziel) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-entfernen", ziel || {});
+  },
+  kiLiveTutor(ziel) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-tutor", ziel || {});
   }
 });
