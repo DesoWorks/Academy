@@ -1,6 +1,6 @@
 # Modulspezifikation, Entwurf
 
-27.12.2026. Eigenständiges Dokument. Kein SDK. Keine Distributionsplattform. Kein SPDX-Stempel. `src/modules/spec.js` bleibt im Core und wird nicht auf Apache-2.0 gestellt.
+27.12.2026. Abgelöst durch `MODULSPEZIFIKATION.md`, Apache-2.0. Dieser Entwurf bleibt als Nachweis der Grenze. `src/modules/spec.js` bleibt im Core und steht nicht unter Apache-2.0.
 
 Die Spezifikation beschreibt nur die Nachrichtenform. Prüfung, Herkunft und Vertrauen bleiben im Core.
 
@@ -24,4 +24,4 @@ Jeder Eintrag nennt `path`, `sha256` und `size`. Der Core prüft Größe und Pr�
 
 ## Was dieser Entwurf nicht ist
 
-Er installiert nichts, signiert nichts und ersetzt keine Lizenzdatei. Die beiden lokalen Manifeste bleiben `UNLICENSED`.
+Er installiert nichts und signiert nichts. Die angewendete Zuordnung steht in `ZUORDNUNG.md`. Die Manifeste nennen die Teilung und bleiben unsigniert.

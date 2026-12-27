@@ -1,6 +1,6 @@
 # Markenregel, Entwurf
 
-27.12.2026. Nicht veröffentlicht. Keine Lizenzdatei. Keine Datei wurde verschoben oder umbenannt.
+27.12.2026. Angewendet in `MARKEN.md`. Keine Datei wurde verschoben oder umbenannt.
 
 Eine spätere Freigabe von Programmcode gibt die Marken und Logos nicht mit. Die Ausnahme darf die Rechte am Code nicht beschränken. Sie steht deshalb nicht in einer Root-Lizenz, sondern in diesem Entwurf, bis der Commander die Veröffentlichung freigibt.
 

@@ -106,7 +106,7 @@ function main() {
     description: "Die bestehende IT-Ausbildung als installierbares Lernmodul. Themenübersicht, Lernfelder, Labore und Werkzeuge bleiben erhalten.",
     publisher: { id: "publisher.desoworks", name: "DesoWorks" },
     version: "1.0.0",
-    license: "UNLICENSED",
+    license: "GPL-3.0-only; Lerntexte zusaetzlich CC-BY-SA-4.0",
     language: "de",
     core: ">=0.3.0 <0.4.0",
     dependencies: [],
