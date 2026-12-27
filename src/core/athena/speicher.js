@@ -8,6 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 const { fassung, angenommen } = require("./datenschutz");
+const { waehlen, liste: katalogListe } = require("./modelle");
 
 const GEHEIM = ["access_token", "refresh_token", "id_token"];
 
@@ -110,6 +111,8 @@ function erstelleSpeicher(opts) {
   const konten = path.join(wurzel, "konten");
   const hinweisDatei = path.join(wurzel, "datenschutz.json");
   const hostDatei = path.join(wurzel, "host-id.txt");
+  const modellDatei = path.join(wurzel, "modell.json");
+  const nutzungDatei = path.join(wurzel, "nutzung.json");
 
   function hinweisLesen() {
     try {
@@ -205,6 +208,50 @@ function erstelleSpeicher(opts) {
       const datei = satzPfad(clientId, subject);
       if (fs.existsSync(datei)) fs.rmSync(datei, { force: true });
       return { ok: true, entfernt: !fs.existsSync(datei) };
+    },
+    einstellungLesen() {
+      try {
+        const roh = JSON.parse(fs.readFileSync(modellDatei, "utf8"));
+        return { model: typeof roh.model === "string" ? roh.model : "", effort: typeof roh.effort === "string" ? roh.effort : "" };
+      } catch {
+        return { model: "", effort: "" };
+      }
+    },
+    einstellungSetzen(wahl) {
+      const pruefung = waehlen(wahl || {}, katalogListe().map((eintrag) => eintrag.id));
+      if (!pruefung.ok) return pruefung;
+      fs.mkdirSync(wurzel, { recursive: true });
+      fs.writeFileSync(modellDatei, JSON.stringify({ model: pruefung.model, effort: pruefung.effort }));
+      return { ok: true, model: pruefung.model, effort: pruefung.effort };
+    },
+    nutzungMerken(eintrag) {
+      const sauber = {
+        am: new Date().toISOString(),
+        angefordert: eintrag && eintrag.angefordert || "",
+        tatsaechlich: eintrag && eintrag.tatsaechlich || "",
+        abweichung: eintrag && eintrag.abweichung === true,
+        effort: eintrag && eintrag.effort || ""
+      };
+      if (eintrag && eintrag.nutzung && eintrag.nutzung.plan === false) {
+        for (const feld of ["input_tokens", "output_tokens", "total_tokens", "reasoning_tokens"]) {
+          if (typeof eintrag.nutzung[feld] === "number") sauber[feld] = eintrag.nutzung[feld];
+        }
+      }
+      let bisher = [];
+      try { bisher = JSON.parse(fs.readFileSync(nutzungDatei, "utf8")); } catch { bisher = []; }
+      if (!Array.isArray(bisher)) bisher = [];
+      bisher.push(sauber);
+      fs.mkdirSync(wurzel, { recursive: true });
+      fs.writeFileSync(nutzungDatei, JSON.stringify(bisher.slice(-50)));
+      return { ok: true, lokal: true, plan: false };
+    },
+    nutzungLesen() {
+      try {
+        const roh = JSON.parse(fs.readFileSync(nutzungDatei, "utf8"));
+        return Array.isArray(roh) ? roh : [];
+      } catch {
+        return [];
+      }
     }
   };
 }

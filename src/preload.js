@@ -178,5 +178,13 @@ contextBridge.exposeInMainWorld("academyDesktop", {
   kiLiveTutor(ziel) {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-live-tutor", ziel || {});
+  },
+  kiLiveModelle() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-modelle");
+  },
+  kiLiveEinstellung(wahl) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-einstellung", wahl || {});
   }
 });

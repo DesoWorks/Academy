@@ -221,9 +221,11 @@ test("Die minimale Tutor-Anfrage erzwingt store false und sendet erst auf Aufruf
   const transport = async (anfrage) => {
     aufrufe.push(anfrage.url);
     if (anfrage.url.endsWith("/models")) {
-      return { status: 200, body: { models: [{ slug: "gpt-test", visibility: "list" }] } };
+      return { status: 200, body: { models: [{ slug: "gpt-test", visibility: "list" }, { slug: "gpt-6.2-sol" }] } };
     }
     const body = JSON.parse(anfrage.body);
+    assert.equal(body.model, "gpt-6.2-sol");
+    assert.equal(body.reasoning.effort, "medium");
     assert.equal(body.store, false);
     assert.equal(body.stream, true);
     assert.equal(anfrage.headers.authorization, "Bearer zugriff-geheim");
@@ -236,6 +238,8 @@ test("Die minimale Tutor-Anfrage erzwingt store false und sendet erst auf Aufruf
   assert.equal(antwort.ok, true);
   assert.equal(antwort.text, "Ein Subnetz teilt ein Netz.");
   assert.equal(antwort.store, false);
+  assert.equal(antwort.angefordert, "gpt-6.2-sol");
+  assert.equal(antwort.abweichung, false);
   assert.deepEqual(aufrufe, [
     "https://api.openai.com/v1/models",
     "https://api.openai.com/v1/responses"
@@ -337,4 +341,90 @@ test("Der Hinweis nennt die tatsächlich verarbeiteten Felder", () => {
   assert.equal(text.felder.includes("access_token"), true);
   assert.equal(text.felder.includes("refresh_token"), true);
   assert.equal(text.version, fassung());
+});
+
+test("Ein unbekanntes Konto-Modell wird nicht still gewählt", async () => {
+  const konto = { plan: true, access_token: "zugriff-geheim" };
+  const transport = async (anfrage) => {
+    if (anfrage.url.endsWith("/models")) return { status: 200, body: { models: [{ slug: "gpt-test" }] } };
+    throw new Error("Anfrage hätte nicht gesendet werden dürfen");
+  };
+  const antwort = await senden(konto, transport);
+  assert.equal(antwort.ok, false);
+  assert.equal(antwort.code, "katalog-unbelegt");
+  assert.equal(antwort.gesendet, false);
+});
+
+test("Astra wird nicht zum Ersatz, wenn Sol im Konto fehlt", async () => {
+  const konto = { plan: true, access_token: "zugriff-geheim" };
+  const transport = async (anfrage) => {
+    if (anfrage.url.endsWith("/models")) return { status: 200, body: { data: [{ id: "gpt-6.3-astra" }] } };
+    throw new Error("Anfrage hätte nicht gesendet werden dürfen");
+  };
+  const antwort = await senden(konto, transport);
+  assert.equal(antwort.code, "standard-nicht-im-konto");
+  assert.equal(antwort.verfuegbar.includes("gpt-6.3-astra"), true);
+});
+
+test("Instant sendet keine Reasoning-Stufe, Sol lehnt none ab", async () => {
+  const konto = { plan: true, access_token: "zugriff-geheim" };
+  let body = null;
+  const transport = async (anfrage) => {
+    if (anfrage.url.endsWith("/models")) {
+      return { status: 200, body: { models: [{ id: "chat-latest" }, { id: "gpt-6.2-sol" }] } };
+    }
+    body = JSON.parse(anfrage.body);
+    return { status: 200, body: "data: {\"type\":\"response.output_text.delta\",\"delta\":\"Kurz.\"}\n\ndata: {\"type\":\"response.completed\",\"response\":{\"model\":\"chat-latest\"}}\n\n" };
+  };
+  const instant = await senden(konto, transport, { model: "chat-latest" });
+  assert.equal(instant.ok, true);
+  assert.equal(Object.hasOwn(body, "reasoning"), false);
+  const abgelehnt = await senden(konto, transport, { model: "gpt-6.2-sol", effort: "none" });
+  assert.equal(abgelehnt.code, "effort-ungueltig");
+  assert.equal(abgelehnt.gesendet, false);
+});
+
+test("Tokenzahlen kommen nur aus der Antwort und die Frage bleibt aus der Datei", async () => {
+  const laden = speicher();
+  const konto = { plan: true, access_token: "zugriff-geheim" };
+  const transport = async (anfrage) => {
+    if (anfrage.url.endsWith("/models")) return { status: 200, body: { models: [{ id: "gpt-6.2-sol" }] } };
+    return {
+      status: 200,
+      body: "data: {\"type\":\"response.output_text.delta\",\"delta\":\"Ein Subnetz teilt ein Netz.\"}\n\ndata: {\"type\":\"response.completed\",\"response\":{\"model\":\"gpt-6.2-sol\",\"usage\":{\"input_tokens\":11,\"output_tokens\":7,\"total_tokens\":18,\"output_tokens_details\":{\"reasoning_tokens\":3}}}}\n\n"
+    };
+  };
+  const antwort = await senden(konto, transport, { model: "gpt-6.2-sol", effort: "medium" });
+  assert.equal(antwort.nutzung.input_tokens, 11);
+  assert.equal(antwort.nutzung.plan, false);
+  assert.equal(antwort.abweichung, false);
+  laden.nutzungMerken(Object.assign({}, antwort, { text: "geheim", input: "Lernfrage" }));
+  const datei = fs.readFileSync(path.join(laden.wurzel, "nutzung.json"), "utf8");
+  assert.equal(datei.includes("Lernfrage"), false);
+  assert.equal(datei.includes("geheim"), false);
+  assert.equal(datei.includes("11"), true);
+  fs.rmSync(laden.wurzel, { recursive: true, force: true });
+});
+
+test("Der Hinweis trennt lokale Zählung vom Plankontingent", () => {
+  const text = hinweis();
+  assert.match(text.text, /kein[e]? Anzeige des ChatGPT-Plankontingents|keine Anzeige des ChatGPT-Plankontingents/);
+  assert.match(text.text, /Business-Workspace/);
+  assert.match(text.text, /nicht für andere/);
+});
+
+test("Sol nimmt die belegten Stufen und lehnt max ab", async () => {
+  const konto = { plan: true, access_token: "zugriff-geheim" };
+  let body = null;
+  const transport = async (anfrage) => {
+    if (anfrage.url.endsWith("/models")) return { status: 200, body: { models: [{ id: "gpt-6.2-sol" }] } };
+    body = JSON.parse(anfrage.body);
+    return { status: 200, body: "data: {\"type\":\"response.output_text.delta\",\"delta\":\"Kurz.\"}\n\ndata: {\"type\":\"response.completed\",\"response\":{\"model\":\"gpt-6.2-sol\"}}\n\n" };
+  };
+  const niedrig = await senden(konto, transport, { model: "gpt-6.2-sol", effort: "low" });
+  assert.equal(niedrig.ok, true);
+  assert.equal(body.reasoning.effort, "low");
+  const zuhoch = await senden(konto, transport, { model: "gpt-6.2-sol", effort: "max" });
+  assert.equal(zuhoch.code, "effort-ungueltig");
+  assert.equal(zuhoch.gesendet, false);
 });

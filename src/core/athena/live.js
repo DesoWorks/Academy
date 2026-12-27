@@ -241,7 +241,8 @@ async function tutorNachAnmeldung(speicher, clientId, subject, transport, env, p
   const bereit = vorbereiten(satz);
   if (!bereit.ok) return bereit;
   if (typeof transport !== "function") return Object.assign(bereit, { gesendet: false });
-  return senden(satz, transport);
+  const wahl = typeof speicher.einstellungLesen === "function" ? speicher.einstellungLesen() : {};
+  return senden(satz, transport, wahl);
 }
 
 module.exports = {

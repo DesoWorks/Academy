@@ -9,6 +9,7 @@ const { hinweis } = require("./datenschutz");
 const { erstelleSpeicher } = require("./speicher");
 const { erstelleTransport } = require("./transport");
 const live = require("./live");
+const { liste } = require("./modelle");
 
 function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
   const vorschauGewuenscht = process.env.ACADEMY_ATHENA_VORSCHAU === "1";
@@ -159,8 +160,35 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
       process.env,
       false
     );
-    if (antwort && antwort.text) return { ok: true, text: antwort.text, test: false, store: false };
+    if (antwort && antwort.ok === true) {
+      kontenSpeicher().nutzungMerken(antwort);
+      return {
+        ok: true,
+        text: antwort.text,
+        angefordert: antwort.angefordert,
+        tatsaechlich: antwort.tatsaechlich,
+        abweichung: antwort.abweichung === true,
+        effort: antwort.effort || "",
+        nutzung: antwort.nutzung,
+        test: false,
+        store: false
+      };
+    }
     return { ok: false, code: antwort && antwort.code || "anbieter", gesendet: antwort && antwort.gesendet === true };
+  });
+  ipcMain.handle("academy:ki-live-modelle", (event) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code, modelle: [] };
+    return { ok: true, modelle: liste(), gewaehlt: kontenSpeicher().einstellungLesen() };
+  });
+  ipcMain.handle("academy:ki-live-einstellung", (event, wahl) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    const grenze = tor();
+    if (!grenze.erlaubt) return { ok: false, code: grenze.code };
+    return kontenSpeicher().einstellungSetzen(wahl || {});
   });
   return dienst;
 }

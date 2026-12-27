@@ -10,6 +10,8 @@ const TEXT = [
   "Das sind die E-Mail-Adresse und der Betreff aus dem geprüften ID-Token, der Aussteller https://auth.openai.com, die von OpenAI ausgegebene Client-ID und eine zufällige Host-Kennung ohne Personenbezug.",
   "Zugriffstoken, Erneuerungstoken und ID-Token bleiben lokal, verschlüsselt und nur für den aktuellen Windows-Benutzer lesbar. Sie werden nicht protokolliert und nicht an StarNet oder einen Codex-Zugang gegeben.",
   "Eine anschließende Lernfrage geht an https://api.openai.com/v1/responses, mit dem Zugriffstoken des eigenen ChatGPT-Plans, store false und ohne Zugriff auf vorhandene ChatGPT-Gespräche.",
+  "Gespeichert wird nur die gewählte Modellkennung, die Reasoning-Stufe und die in der Antwort mitgelieferten Tokenzahlen. Die Lernfrage selbst steht nicht in dieser lokalen Nutzungsdatei. Diese Zahlen sind keine Anzeige des ChatGPT-Plankontingents.",
+  "Ein Business-Workspace kann zusätzlich eine organisatorische Freigabe der ChatGPT-Plan-Nutzung für Open-Source-Software verlangen. Eine erfolgreiche Anmeldung gilt nur für dieses Konto und diesen Workspace, nicht für andere.",
   "DesoWorks berechnet für diese Plan-Nutzung nichts. Eine Ablehnung wird nicht umgangen. Abmeldung löscht die Token lokal und versucht den Widerruf beim Aussteller."
 ].join(" ");
 
