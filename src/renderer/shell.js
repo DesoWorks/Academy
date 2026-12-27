@@ -6,8 +6,8 @@
   var NAV_KEY = "academy.navCollapsed";
   var SVG_NS = "http://www.w3.org/2000/svg";
 
-  // Lernen und System tragen die Arbeitsnavigation. Entwicklung bleibt nachgeordnet:
-  // Die Programmierwerkstatt ist geplant. Die Komponentenwerkstatt erscheint nur bei workshop === true.
+  // Lernen und System tragen die Arbeitsnavigation. Entwicklung bleibt nachgeordnet.
+  // Ausbildungswerkzeuge gehören ins Modul, nicht in diese Shell.
   var NAV_GROUPS = [
     { id: "lernen", title: "Lernen" },
     { id: "system", title: "System" },
@@ -18,7 +18,6 @@
     { id: "areas", label: "Meine Lernbereiche", href: "/module.html", group: "lernen", icon: "areas" },
     { id: "catalog", label: "Modul-Katalog", href: "/catalog.html", group: "lernen", icon: "catalog" },
     { id: "ki", label: "KI-Lernassistent", href: "/ki.html", planned: true, group: "entwicklung", icon: "ki" },
-    { id: "ide", label: "Programmierwerkstatt", href: "/ide.html", planned: true, group: "entwicklung", icon: "ide" },
     { id: "settings", label: "Einstellungen", href: "/settings.html", group: "system", icon: "settings" },
     { id: "verwaltung", label: "Daten und Updates", href: "/verwaltung.html", group: "system", icon: "verwaltung" },
     { id: "backup", label: "Datensicherung", href: "/verwaltung.html#sicherung", group: "system", icon: "backup" },

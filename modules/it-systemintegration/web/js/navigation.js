@@ -649,3 +649,74 @@
     }, true);
   }
 })();
+
+/* H15-03: window.confirm und showModal bleiben im Modulframe ohne allow-modals stumm.
+   Die vorhandene Rücksetzfunktion läuft erst nach dieser sichtbaren Bestätigung.
+   Es wird kein Lernstand gelöscht, den die jeweilige Funktion nicht schon gelöscht hat. */
+(function () {
+  var offen = null;
+
+  function schliessen() {
+    if (!offen) return;
+    var knopf = offen._knopf;
+    offen.remove();
+    offen = null;
+    if (knopf && knopf.focus) knopf.focus();
+  }
+
+  function zeige(knopf, frage, dann) {
+    schliessen();
+    var box = document.createElement("div");
+    box.className = "reset-bestaetigung";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Rücksetzen bestätigen");
+    var text = document.createElement("p");
+    text.textContent = frage;
+    var ja = document.createElement("button");
+    ja.type = "button";
+    ja.className = "knopf knopf-warn";
+    ja.textContent = "Zurücksetzen";
+    var nein = document.createElement("button");
+    nein.type = "button";
+    nein.className = "knopf";
+    nein.textContent = "Abbrechen";
+    box.append(text, ja, nein);
+    box._knopf = knopf;
+    knopf.insertAdjacentElement("afterend", box);
+    offen = box;
+    ja.focus();
+    nein.addEventListener("click", schliessen);
+    ja.addEventListener("click", function () {
+      var folge = dann;
+      schliessen();
+      folge();
+    });
+    box.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") schliessen();
+    });
+  }
+
+  window.ACADEMY_BESTAETIGEN = function (knopf, frage, dann) {
+    if (!knopf || typeof dann !== "function") return;
+    zeige(knopf, frage, dann);
+  };
+
+  document.addEventListener("click", function (event) {
+    var knopf = event.target && event.target.closest ? event.target.closest("#reset-all, #reset-alles") : null;
+    if (!knopf || knopf.dataset.resetBestaetigt === "1") return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var frage = knopf.getAttribute("data-reset-frage") ||
+      "Gespeicherten Lernfortschritt dieser Lektion zurücksetzen? Andere Lektionen bleiben erhalten.";
+    zeige(knopf, frage, function () {
+      var alt = window.confirm;
+      window.confirm = function () { return true; };
+      knopf.dataset.resetBestaetigt = "1";
+      try { knopf.click(); }
+      finally {
+        window.confirm = alt;
+        delete knopf.dataset.resetBestaetigt;
+      }
+    });
+  }, true);
+})();

@@ -27,6 +27,50 @@
       "price": null
     },
     {
+      "id": "desoworks.fi-anwendungsentwicklung",
+      "name": "Fachinformatiker – Anwendungsentwicklung",
+      "description": "Geplantes eigenständiges Lernmodul für die Fachrichtung Anwendungsentwicklung. Noch nicht verfügbar.",
+      "publisher": "DesoWorks",
+      "trust": "private",
+      "distribution": "planned",
+      "reviewState": "planned",
+      "availability": "planned",
+      "price": null
+    },
+    {
+      "id": "desoworks.fi-daten-prozessanalyse",
+      "name": "Fachinformatiker – Daten- und Prozessanalyse",
+      "description": "Geplantes eigenständiges Lernmodul für die Fachrichtung Daten- und Prozessanalyse. Noch nicht verfügbar.",
+      "publisher": "DesoWorks",
+      "trust": "private",
+      "distribution": "planned",
+      "reviewState": "planned",
+      "availability": "planned",
+      "price": null
+    },
+    {
+      "id": "desoworks.fi-digitale-vernetzung",
+      "name": "Fachinformatiker – Digitale Vernetzung",
+      "description": "Geplantes eigenständiges Lernmodul für die Fachrichtung Digitale Vernetzung. Noch nicht verfügbar.",
+      "publisher": "DesoWorks",
+      "trust": "private",
+      "distribution": "planned",
+      "reviewState": "planned",
+      "availability": "planned",
+      "price": null
+    },
+    {
+      "id": "desoworks.verwaltungsausbildung",
+      "name": "Verwaltungsausbildung",
+      "description": "Geplantes eigenständiges Lernmodul. Noch nicht verfügbar.",
+      "publisher": "DesoWorks",
+      "trust": "private",
+      "distribution": "planned",
+      "reviewState": "planned",
+      "availability": "planned",
+      "price": null
+    },
+    {
       "id": "example.local.wissen-weitergeben",
       "name": "Wissen weitergeben",
       "publisher": "DesoWorks",

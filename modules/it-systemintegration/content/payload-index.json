@@ -120,8 +120,8 @@
     },
     {
       "path": "web/css/styles.css",
-      "sha256": "3861e477c3603ad3e7146e09eae617e61788b5e00262226d4425a6eeae8694cd",
-      "size": 27607
+      "sha256": "cb9d6ddd5e49ff72fbf382fb0b0020dc791088e761cb2d14069b1199166a9d6f",
+      "size": 27848
     },
     {
       "path": "web/css/windows-werkzeugkiste.css",
@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/bereich-seite.js",
-      "sha256": "7b143e40df6434fbb6c1f5db2ccc45df83eea2ccc3c7bec806f77dca7b526ed0",
-      "size": 20022
+      "sha256": "56dc1f69263bde028e601e0ca5d4b45e1b505b326dfe1adeac76b02c497c0027",
+      "size": 19371
     },
     {
       "path": "web/js/bwl-werkstatt.js",
@@ -190,8 +190,8 @@
     },
     {
       "path": "web/js/harmony-feedback.js",
-      "sha256": "e3a10f63ca727914fbd5f953fddf5133a7d84850bbea71cdc486f207918888b0",
-      "size": 2031
+      "sha256": "143a5c378b4ee4905917555ea7dd9e65d54c02e335c4f8247d58f51915f725ee",
+      "size": 1796
     },
     {
       "path": "web/js/ipv4-rechner.js",
@@ -230,8 +230,8 @@
     },
     {
       "path": "web/js/lf1-lernziel-rest.js",
-      "sha256": "8be83a78504bfc2dbfadc56ce1246672273b51c6741fef581e20080f0889ad5e",
-      "size": 10506
+      "sha256": "3e02284b3ba73276cb07b41fece052141781751b0320943616cbfae89c4c32a0",
+      "size": 10649
     },
     {
       "path": "web/js/lf1-lernziel.js",
@@ -315,8 +315,8 @@
     },
     {
       "path": "web/js/lf2-lernziel-rest.js",
-      "sha256": "2b4ccc1024ff9869e993bb3e8d56878d9b2a28bc1814a299dac546dcd15c89bd",
-      "size": 7160
+      "sha256": "8e822a13a9f7ab40cef96ec1d602b0bd0062f2680d756cf39c4a4873199c5969",
+      "size": 7303
     },
     {
       "path": "web/js/lf2-lernziel.js",
@@ -345,8 +345,8 @@
     },
     {
       "path": "web/js/lf3-abnahme.js",
-      "sha256": "22883cc78622a036b6960e64a747329fff76cc61f6c6b283af71897cf60a90f4",
-      "size": 15609
+      "sha256": "8ef94fd68b8870d2b3d7a71afea9ee7f68370bd81d6a2bc4db7b34371e090e4b",
+      "size": 15875
     },
     {
       "path": "web/js/lf3-client-anbindung.js",
@@ -385,8 +385,8 @@
     },
     {
       "path": "web/js/lf3-lernziel-rest.js",
-      "sha256": "04a8284fa103156b8f402d785f5cb5e8b4dea51940ec56ef115d68739a491d89",
-      "size": 7160
+      "sha256": "289d9f3dd9e165ecaa84ab4ae0892b2272d08533e084b1bbdf6bb087ef751668",
+      "size": 7303
     },
     {
       "path": "web/js/lf3-lernziel.js",
@@ -405,8 +405,8 @@
     },
     {
       "path": "web/js/lf4-lernziel-rest.js",
-      "sha256": "589ccdc39985bf1fe600f411d3609b0c09359a230d02dc10ebacf68f70ae966c",
-      "size": 7160
+      "sha256": "8d9321129b7490f37195529e26ade6c7279e12483127364e9432bb9658dd8f97",
+      "size": 7303
     },
     {
       "path": "web/js/lf4-lernziel.js",
@@ -470,8 +470,8 @@
     },
     {
       "path": "web/js/lf5-lernziel-rest.js",
-      "sha256": "288ae99115346bc228f5249edba2caa44d93fb8ab2ffa774ac918050aaffb50e",
-      "size": 7917
+      "sha256": "d2bbfb92495de3a2d18a3afedba9cbf104484a0cde567f54fd06a90cb57a1062",
+      "size": 8060
     },
     {
       "path": "web/js/lf5-lernziel.js",
@@ -520,8 +520,8 @@
     },
     {
       "path": "web/js/lf6-kontrolle-rest.js",
-      "sha256": "31b88be6bf9759543b73b1557bea2f6e6a18997969ec7346ff70ff526012b693",
-      "size": 7919
+      "sha256": "a275c7c510a8c9fc81c3162c7b6773c3a886b1af06478c4bb11f2725e35bca21",
+      "size": 8062
     },
     {
       "path": "web/js/lf6-kontrolle.js",
@@ -575,8 +575,8 @@
     },
     {
       "path": "web/js/lf7-kontrolle.js",
-      "sha256": "96d1bf5acdcde2541f4636453011a2e2aadc3bec4d049d6c5a62fc290432c995",
-      "size": 18116
+      "sha256": "2c1bea105027578fb854aa47772185f44820a077effa7094e5aadcd85a4d98ea",
+      "size": 18259
     },
     {
       "path": "web/js/lf7-lektion.js",
@@ -625,8 +625,8 @@
     },
     {
       "path": "web/js/lf8-kontrolle.js",
-      "sha256": "1f42a84cbb95bd165ffd5e1c782b9f655350559d5ac1d100b5f7b143918bb26a",
-      "size": 16494
+      "sha256": "a24e18e596d660c85557536998fbd521200d8fcf55ad459bc3f2daf560fd43d6",
+      "size": 16637
     },
     {
       "path": "web/js/lf8-konzept.js",
@@ -695,8 +695,8 @@
     },
     {
       "path": "web/js/lf9-kontrolle.js",
-      "sha256": "0a6bf0f3b43d5f6aa902ebf557be7cdb6d52b6ab3c3a0866701f3c568e609b70",
-      "size": 17189
+      "sha256": "509e74b6b0c6cef69175e1621b422ddc80d7f2e58383f27454a00d8909d61c3d",
+      "size": 17332
     },
     {
       "path": "web/js/lf9-lektion.js",
@@ -730,8 +730,8 @@
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "156acc4093203faf7cb62f759ca509e7b41bd1b4c43cafdf138c2da7ca0befe5",
-      "size": 31869
+      "sha256": "46cc3891ef5e94487140713dc68e603bdc033a4fb3ecf370a2ce29da7ccd9589",
+      "size": 34302
     },
     {
       "path": "web/js/netzmaske.js",
@@ -780,7 +780,7 @@
     },
     {
       "path": "web/js/version.js",
-      "sha256": "fa55df4fcf732edd3f229d6a37e8ab3225e41abae868b4ff4877e0789a552e81",
+      "sha256": "df8d49248639005a98dca72459fbf777dad93c6993386d90a78517e3b9528798",
       "size": 1200
     },
     {

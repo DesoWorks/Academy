@@ -109,7 +109,9 @@
   $("lernziel-reset").addEventListener("click", function () {
     if (resetHinweis) resetHinweis.textContent = "";
     if (passwort) passwort.value = "";
-    if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+    try { if (dialog && typeof dialog.showModal === "function") dialog.showModal(); }
+    catch (e) { /* Sandbox ohne allow-modals. */ }
+    if (dialog && !dialog.open && typeof dialog.show === "function") dialog.show();
     if (passwort) passwort.focus();
   });
   $("reset-abbrechen").addEventListener("click", function () { dialog.close(); });

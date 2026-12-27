@@ -336,12 +336,17 @@
       });
       document.getElementById("loeschen").addEventListener("click", function () {
         var eintrag = lektionNachId(aktuelleId());
-        if (!window.confirm("Gespeicherten Stand für „" + eintrag.titel + "“ löschen?")) return;
-        var daten = speicherLesen();
-        delete daten[aktuelleId()];
-        speicherSchreiben(daten);
-        laden();
-        meldung.textContent = "Stand dieser Lektion gelöscht.";
+        var frage = "Gespeicherten Stand für „" + eintrag.titel + "“ löschen? Andere Lektionen bleiben erhalten.";
+        var knopf = document.getElementById("loeschen");
+        function loesche() {
+          var daten = speicherLesen();
+          delete daten[aktuelleId()];
+          speicherSchreiben(daten);
+          laden();
+          meldung.textContent = "Stand dieser Lektion gelöscht.";
+        }
+        if (window.ACADEMY_BESTAETIGEN) window.ACADEMY_BESTAETIGEN(knopf, frage, loesche);
+        else if (window.confirm(frage)) loesche();
       });
       laden();
     }());

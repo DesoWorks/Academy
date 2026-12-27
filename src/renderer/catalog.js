@@ -22,6 +22,11 @@
   function card(entry) {
     var box = shell.el("article", "karte");
     box.appendChild(shell.el("h3", "", entry.name || entry.id));
+    if (entry.availability === "planned") {
+      box.appendChild(shell.el("p", "", entry.description || "Geplantes Lernmodul. Noch nicht verfügbar."));
+      box.appendChild(shell.el("p", "meta", "Geplant · noch kein Installationspaket"));
+      return box;
+    }
     box.appendChild(shell.el("p", "meta", "Herausgeber: " + (entry.publisher || "unbekannt") + " · Vertrauen: " + trustLabel(entry.trust)));
     if (entry.reviewState === "sample") {
       box.appendChild(shell.el("p", "meta", "Beispielmodul zum Ausprobieren der Modulverwaltung."));

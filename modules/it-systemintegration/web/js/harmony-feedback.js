@@ -9,7 +9,8 @@
   function clear() {
     questions.querySelectorAll("[data-feedback-state]").forEach(function (label) {
       label.removeAttribute("data-feedback-state");
-      label.querySelector(".antwort-status").remove();
+      var alt = label.querySelector(".antwort-status");
+      if (alt) alt.remove();
     });
     // Ältere Lektionen blenden bei einer Änderung nur das Gesamtergebnis aus.
     questions.querySelectorAll('[id^="fb-"]').forEach(function (text) { text.hidden = true; });
@@ -26,17 +27,8 @@
       var correct = Array.isArray(question.correct) ? question.correct : [question.correct];
       if (!input.checked) return;
       var right = correct.includes(input.value);
-      var mark = document.createElement("strong");
-      mark.className = "antwort-status";
-      if (!right) {
-        label.dataset.feedbackState = "falsch";
-        mark.textContent = "✗ Falsch ausgewählt";
-      } else {
-        label.dataset.feedbackState = "richtig";
-        mark.textContent = "✓ Richtig ausgewählt";
-      }
-      var text = label.querySelector("span");
-      if (text) text.appendChild(mark);
+      // Eine Kennzeichnung. Der Text kommt aus styles.css, dieselbe Zeile wie in Lernfeld 3.
+      label.dataset.feedbackState = right ? "richtig" : "falsch";
     });
   }
 

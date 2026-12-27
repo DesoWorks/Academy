@@ -123,7 +123,9 @@
   if (resetKnopf) resetKnopf.addEventListener("click", function () {
     if (resetHinweis) resetHinweis.textContent = "";
     if (passwort) passwort.value = "";
-    if (typeof dialog.showModal === "function") dialog.showModal();
+    try { if (typeof dialog.showModal === "function") dialog.showModal(); }
+    catch (e) { /* Sandbox ohne allow-modals. */ }
+    if (dialog && !dialog.open && typeof dialog.show === "function") dialog.show();
     if (passwort) passwort.focus();
   });
   var abbrechen = $("reset-abbrechen");

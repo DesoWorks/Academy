@@ -42,9 +42,9 @@
     dialog.setAttribute("aria-labelledby", "academy-meldung-titel");
     dialog.innerHTML = `
       <h2 id="academy-meldung-titel">Fehler melden</h2>
-      <label for="academy-meldung-text">Was ist passiert? Was hast du erwartet?</label>
+      <label for="academy-meldung-text">Was ist passiert? Was hast du erwartet? Pflichtfeld.</label>
       <p class="meta" id="academy-meldung-schutz">Bitte keine Lernantworten, Zugangsdaten oder persönlichen Daten eingeben.</p>
-      <textarea id="academy-meldung-text" aria-describedby="academy-meldung-schutz" rows="3" maxlength="2000" autocomplete="off" spellcheck="false" autofocus></textarea>
+      <textarea id="academy-meldung-text" aria-describedby="academy-meldung-schutz" aria-required="true" required rows="3" maxlength="2000" autocomplete="off" spellcheck="false" autofocus></textarea>
       <h3 id="academy-meldung-pruefen">Vorschau</h3>
       <p id="academy-meldung-adresse"></p>
       <pre id="academy-meldung-vorschau" tabindex="0" aria-labelledby="academy-meldung-pruefen"></pre>
@@ -76,10 +76,16 @@
       var bereit = !!kopf && !beschaeftigt;
       var text = kopf ? bericht.baueBericht(daten()) : "";
       if (text !== vorschau.textContent) vorschau.textContent = text;
-      geprueft.disabled = !bereit || !eingabe.value.trim();
-      feld("mail").disabled = geprueft.disabled || !geprueft.checked;
+      var beschreibung = eingabe.value.trim();
+      geprueft.disabled = !bereit;
+      var fehlt = "";
+      if (!beschreibung) fehlt = "Die Beschreibung ist ein Pflichtfeld.";
+      else if (!geprueft.checked) fehlt = "Bitte prüfe die Vorschau und bestätige sie.";
+      feld("mail").disabled = !bereit || !beschreibung || !geprueft.checked;
+      feld("mail").setAttribute("aria-describedby", "academy-meldung-status");
       feld("kopie").disabled = feld("datei").disabled = !bereit;
       eingabe.readOnly = beschaeftigt;
+      if (kopf && !beschaeftigt) status.textContent = fehlt;
     }
 
     knopf.addEventListener("click", async function () {

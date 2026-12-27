@@ -232,21 +232,6 @@
     schnell.appendChild(liste);
     ziel.appendChild(schnell);
 
-    var pfade = el("details", "start-pfade");
-    var pfadeTitel = el("summary", null, "Geplante Ausbildungspfade");
-    pfade.appendChild(pfadeTitel);
-    var pfadListe = el("ul", "start-pfadliste");
-    (window.AUSBILDUNGSPFADE || []).forEach(function (pfad) {
-      if (pfad.stand === "aktiv") return;
-      var li = el("li");
-      li.appendChild(el("span", "start-feld-name", pfad.fachrichtung || pfad.beruf));
-      li.appendChild(el("span", "start-feld-status", "Geplant"));
-      li.appendChild(el("p", "bereich-hinweis", pfad.hinweis));
-      pfadListe.appendChild(li);
-    });
-    pfade.appendChild(pfadListe);
-    ziel.appendChild(pfade);
-
     if (!localStorage.getItem(hilfe.LETZTE)) {
       var erst = el("section", "bereich-erstbesuch");
       erst.appendChild(el("h2", null, "Zum Einstieg"));

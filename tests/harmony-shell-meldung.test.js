@@ -90,11 +90,14 @@ test("H14-06: kein Aufruf aus Frames, mit Fremd-URL, Zusatzfeldern, leerem oder 
   assert.deepEqual(opened, []);
 });
 
-test("H14-07: eine geplante Programmierwerkstatt, keine weitere IDE-Ankündigung", () => {
-  for (const file of ["home.html", "about.html", "ide.html", "shell.js", "../window.js"]) {
-    assert.match(read(file), /Programmierwerkstatt/);
+test("H15-01: Programmierwerkstatt bleibt außerhalb der Academy-Shell", () => {
+  for (const file of ["home.html", "about.html", "shell.js", "../window.js"]) {
+    assert.doesNotMatch(read(file), /Programmierwerkstatt/);
     assert.doesNotMatch(read(file), /\bIDE\b/);
   }
+  assert.doesNotMatch(read("shell.js"), /\/ide\.html/);
+  assert.match(read("ide.html"), /Programmierwerkstatt/);
+  assert.doesNotMatch(read("ide.html"), /\bIDE\b/);
 });
 
 test("H14-05/06: Vorschau, Freigabe nach Bearbeitung, identische Ausgaben und Fokus beim Schließen", async () => {

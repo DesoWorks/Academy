@@ -73,8 +73,9 @@ test("Katalog unterscheidet Lerninhalt und Übung anhand der Seitendatei", () =>
 test("Ausgewertete Antworten verraten die nicht gewählte Lösung nicht", () => {
   const quelle = fs.readFileSync(path.join(web, "js", "harmony-feedback.js"), "utf8");
   assert.equal(quelle.includes("nicht ausgewählt"), false);
-  assert.equal(quelle.includes("Falsch ausgewählt"), true);
-  assert.equal(quelle.includes("Richtig ausgewählt"), true);
+  assert.equal(quelle.includes("Falsch ausgewählt"), false);
+  assert.equal(quelle.includes("Richtig ausgewählt"), false);
+  assert.equal(quelle.includes("input.checked"), true);
 });
 
 test("Themenkacheln werden nicht jede zweite abgedunkelt", () => {

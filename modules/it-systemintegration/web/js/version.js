@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
   /* Dieselbe Zahl wie academy-module.json. Keine alte Browser-Alpha. */
-  global.APP_VERSION = "1.0.15";
+  global.APP_VERSION = "1.0.16";
 
   function anzeigen() {
     document.querySelectorAll("[data-version]").forEach(function (element) {
