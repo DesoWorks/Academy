@@ -1,12 +1,12 @@
 # ATHENA – Eligibility der Live-Anmeldung
 
-Stand: 27.12.2026. Keine Produktfreigabe. Keine Lizenzdatei, keine Veröffentlichung, keine Waitlist, keine Umgehung.
+Stand: 27.12.2026. Keine Produktfreigabe. Die Lizenzkennzeichnung ist lokal und nicht veröffentlicht. Keine Waitlist, keine Umgehung.
 
 ## Entscheidung
 
 Der offizielle SIWC-Loopback bleibt unangeschlossen. Das ist fehlende belegte Eligibility, kein grundsätzlicher Ausschluss einer späteren kostenlosen lokalen Open-Source-Academy.
 
-Die Produktausrichtung ist festgelegt: dauerhaft kostenlos, lokal installiert, Open Source, einschließlich aller DesoWorks-Module. Keine Monetarisierung der ChatGPT-Plan-Nutzung. Kein zentraler Hostingbetrieb. Externe Module nutzen denselben Vertrag, ohne SDK und ohne Distributionsplattform. Die Lizenz wählt der Commander separat. Diese Festlegung öffnet den Live-Weg nicht.
+Die Produktausrichtung ist festgelegt: dauerhaft kostenlos, lokal installiert, Open Source, einschließlich aller DesoWorks-Module. Keine Monetarisierung der ChatGPT-Plan-Nutzung. Kein zentraler Hostingbetrieb. Externe Module nutzen denselben Vertrag, ohne SDK und ohne Distributionsplattform. Die Lizenz ist festgelegt und in docs/lizenz/ZUORDNUNG.md zugeordnet. Diese Festlegung öffnet den Live-Weg nicht.
 
 Die Foundation läuft nur gegen den Testadapter. Der Testadapter ist kein ChatGPT-Dienst. In der normalen Anwendung bleibt die Tutorfläche unsichtbar.
 
@@ -30,7 +30,7 @@ https://openai.com/policies/sign-in-with-chatgpt-terms/
 
 ## Noch offen
 
-Lizenz, Veröffentlichung, belastbarer Eligibility-Nachweis, eigene Client-Registrierung und ausdrückliche Freigabe. Die Liste steht in `ATHENA-LIVE-VORAUSSETZUNGEN.md`.
+Veröffentlichung, belastbarer Eligibility-Nachweis, eigene Client-Registrierung und ausdrückliche Freigabe. Die Liste steht in `docs/athena/LIVE-VORAUSSETZUNGEN.md`.
 
 ## Geschlossene Grenze
 

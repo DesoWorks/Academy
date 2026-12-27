@@ -282,7 +282,8 @@ test("Kostenlose lokale Ausrichtung öffnet die Live-Anmeldung nicht", () => {
   assert.equal(stand.liveErlaubt, false);
   assert.equal(stand.produkt.zugang, "kostenlos");
   assert.equal(stand.produkt.betrieb, "lokal");
-  assert.equal(stand.produkt.lizenz, "offen");
+  assert.equal(stand.produkt.lizenz, "zugeordnet");
+  assert.equal(stand.offen.includes("lizenz"), false);
   assert.equal(stand.offen.includes("eligibility-nachweis"), true);
   assert.equal(stand.offen.includes("commander-freigabe"), true);
   assert.equal(kern.verbinden().ok, false);

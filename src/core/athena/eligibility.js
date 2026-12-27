@@ -2,7 +2,7 @@
 
 /* Geschlossene Live-Grenze.
    Dauerhaft kostenlos, lokal und Open Source, einschließlich der DesoWorks-Module.
-   Die Lizenz ist nicht gewählt. Die Festlegung ist keine heutige Eligibility.
+   Die Lizenz ist zugeordnet. Die Zuordnung ist keine heutige Eligibility.
    Externe Module nutzen denselben Vertrag. Kein SDK und keine Distributionsplattform.
    Kein Codex-Client, kein Gerätecode, kein Netz, keine Waitlist aus diesem Modul. */
 
@@ -15,14 +15,13 @@ const PRODUKT = Object.freeze({
   zugang: "kostenlos",
   betrieb: "lokal",
   vertrieb: "open-source",
-  lizenz: "offen",
+  lizenz: "zugeordnet",
   monetarisierung: "keine",
   module: "eigener-vertrag",
   plattform: "keine"
 });
 
 const OFFEN = Object.freeze([
-  "lizenz",
   "veroeffentlichung",
   "eligibility-nachweis",
   "eigene-client-registrierung",

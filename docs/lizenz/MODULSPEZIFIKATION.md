@@ -30,3 +30,13 @@ Die Prüfung von Größe und Prüfsumme gehört zur Core-Implementierung, nicht 
 Wer nur diese Beschreibung nutzt, erhält keine Rechte an der Core-Implementierung.
 Wer den Core nutzt, bleibt an GPL-3.0-only gebunden.
 Die Apache-2.0-Lizenz dieses Textes ändert daran nichts.
+
+## Nachricht Vertrag v2
+
+Dieses Dokument beschreibt nur die Felder. Prüfung, Herkunft, Sperre und Ausführung bleiben im Academy-Core unter GPL-3.0-only.
+
+Pflicht: `version` ist `v2`. `modul` und `seitenId` nennen die beobachtete Installation. `modus` ist `lernen`, `ueben` oder `pruefung`.
+
+Optional: Lernfeld, Lektion, Lernziel, Inhalt, Ausschnitt, Begriffe, Aufgabe, Fortschritt von 0 bis 100, Ort `theorie`, `werkstatt` oder `kontrolle`, Kontrollzustand `keine`, `vorbereitung`, `laufend` oder `abgeschlossen`, Ergebnis nach Abschluss als `{ richtig, von: 10 }`, Fachrahmen mit Zielen, Quellen und Hinweis, deklarative Werkstattfelder, lesende Fähigkeiten mit Kennung, Version `1` und Verfügbarkeit.
+
+`aktionen` ist leer. Diese Beschreibung führt keine Aktion aus und vergibt kein Recht.

@@ -39,7 +39,7 @@ Der Testadapter ist kein ChatGPT-Dienst.
 
 ## Externe Module
 
-Stand der Produktentscheidung: 27.12.2026. Dauerhaft kostenlos, lokal, Open Source. Die Lizenz ist nicht gewählt. Kein SDK und keine Distributionsplattform.
+Stand der Produktentscheidung: 27.12.2026. Dauerhaft kostenlos, lokal, Open Source. Die Implementierung, Prüfung und Sperre bleiben GPL-3.0-only. Die Nachrichtenfelder stehen nur in docs/lizenz/MODULSPEZIFIKATION.md unter Apache-2.0. Kein SDK und keine Distributionsplattform.
 
 Ein Modul braucht keine DesoWorks-Kennung. Die Shell akzeptiert Vertrag v2 nur aus dem iframe, das sie selbst für die installierte Modulkennung geladen hat. Herkunft und Fenster müssen zusammenpassen. Eine andere Kennung im Vertrag wird abgewiesen, nicht umgeschrieben.
 

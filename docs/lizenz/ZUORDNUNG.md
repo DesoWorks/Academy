@@ -82,3 +82,18 @@ Die beiden Produktmanifeste nennen `GPL-3.0-only; Lerntexte zusaetzlich CC-BY-SA
 Das ist die Kurzform dieser Zuordnung, kein einzelner Stempel für Marken, Fotos oder Fremdcode.
 `status`, `trust` und `review.signed` bleiben privat und unsigniert.
 Versionen bleiben `0.3.1-dev.16`, `1.0.16` und `0.1.1`.
+
+
+## ATHENA seit 2de6d11
+
+Angewendet mit der Integration in `feature/athena`. Keine neue Gewährung.
+
+Die bestehenden REUSE-Muster `src/**`, `tests/**` und `docs/**` erfassen diese Dateien bereits als GPL-3.0-only:
+
+- `src/core/athena/`, `src/renderer/athena-tutor.js`, `src/renderer/modulvertrag.js` und die geänderten Dateien `src/ipc.js`, `src/preload.js`, `src/renderer/module.js`, `src/renderer/module.html`, `src/renderer/shell.js`, `src/renderer/shell.css`: Core-Implementierung, GPL-3.0-only.
+- `tests/athena-foundation.test.js` und `tests/athena-modulvertrag.test.js`: Prüfung, GPL-3.0-only.
+- `docs/athena/ELIGIBILITY.md` und `docs/athena/MODULVERTRAG.md`: Betriebsnotizen der Implementierung, GPL-3.0-only. Das ist nicht die eigenständige Spezifikation.
+
+Nicht Apache-2.0: `src/core/athena/vertrag.js` und `docs/athena/MODULVERTRAG.md`. Die Apache-2.0-Grenze bleibt ausschließlich `docs/lizenz/MODULSPEZIFIKATION.md`.
+
+Live-Anbindung, Codex-Client und Distributionsprüfung bleiben draußen.

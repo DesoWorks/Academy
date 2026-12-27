@@ -47,7 +47,7 @@ test("Ein fremdes Modul braucht keine DesoWorks-Kennung", async () => {
   assert.equal(kern.status().liveErlaubt, false);
   assert.equal(kern.status().produkt.vertrieb, "open-source");
   assert.equal(kern.status().produkt.plattform, "keine");
-  assert.equal(kern.status().produkt.lizenz, "offen");
+  assert.equal(kern.status().produkt.lizenz, "zugeordnet");
 });
 
 test("Ein zweites Modul ersetzt den Kontext und hebt die Sperre nicht auf", async () => {
