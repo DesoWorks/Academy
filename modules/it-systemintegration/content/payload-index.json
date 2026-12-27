@@ -60,13 +60,13 @@
     },
     {
       "path": "web/css/harmony-feedback.css",
-      "sha256": "a83950a3b4234433f6d8f2182139f5208b49368c4c7dd37bcd09e49483481879",
-      "size": 639
+      "sha256": "d9200315e973d492a110093421108c540b33e2aef2fffd58153d8d05acb1f777",
+      "size": 1011
     },
     {
       "path": "web/css/ipv4-rechner.css",
-      "sha256": "0e13fdb8b932c03a2e1262393be4790f2af7dc22cba9697b6c80f8dd5050c4e6",
-      "size": 18869
+      "sha256": "65d17b9627e95fad695ffefac11a55918c15bb145d1601afe3787586c4c8ed3a",
+      "size": 19109
     },
     {
       "path": "web/css/lf2-technik.css",
@@ -90,8 +90,8 @@
     },
     {
       "path": "web/css/nav-b.css",
-      "sha256": "8035e2d860a313fb12c8f8e587190109c0b8f8ce5a10980f98d47d45a597ed0d",
-      "size": 16585
+      "sha256": "a35a0693e9c95456f33657acb4db35538f26e29f700be209cac4c74b9b50b756",
+      "size": 18457
     },
     {
       "path": "web/css/netzwerk.css",
@@ -120,8 +120,8 @@
     },
     {
       "path": "web/css/styles.css",
-      "sha256": "d89b82ea3f4a1a1fdd68b1ee109aa9bef6e4a8afb10aaf940d13206894dd3983",
-      "size": 26389
+      "sha256": "3861e477c3603ad3e7146e09eae617e61788b5e00262226d4425a6eeae8694cd",
+      "size": 27607
     },
     {
       "path": "web/css/windows-werkzeugkiste.css",
@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/bereich-seite.js",
-      "sha256": "e783b993b22ad7457686edcab977473965783fb4ec6a2812f748db830e67af92",
-      "size": 19130
+      "sha256": "7b143e40df6434fbb6c1f5db2ccc45df83eea2ccc3c7bec806f77dca7b526ed0",
+      "size": 20022
     },
     {
       "path": "web/js/bwl-werkstatt.js",
@@ -195,8 +195,8 @@
     },
     {
       "path": "web/js/ipv4-rechner.js",
-      "sha256": "d59bd3fc399747ea05deef8a4a64cb0192329c14e10378cf2653a04f280f371c",
-      "size": 66697
+      "sha256": "32c73ccf40792af6aadde101c81063e932ab78eb55183e0605bf3f542189c4a0",
+      "size": 66925
     },
     {
       "path": "web/js/katalog-hilfe.js",
@@ -350,13 +350,13 @@
     },
     {
       "path": "web/js/lf3-client-anbindung.js",
-      "sha256": "8acaa5671f2506059c0149de25acb6f7578f03d802c1c70a67370647bfc2815e",
-      "size": 10217
+      "sha256": "28e67f9be3e2f57ec6b81867e2fedfd5d7c2cf6c80905f047ba51ed333c1dcf1",
+      "size": 10795
     },
     {
       "path": "web/js/lf3-dhcp.js",
-      "sha256": "365939016e76977b61a9cca7e731cbf8704ff803122fbea4f180e8aa4e5e1c3f",
-      "size": 9946
+      "sha256": "a7cdaa6394bcc286ba2fafa752ba551b7afe887c263d7822ac8699c96282c24f",
+      "size": 10524
     },
     {
       "path": "web/js/lf3-diagnose-kern.js",
@@ -370,18 +370,18 @@
     },
     {
       "path": "web/js/lf3-dns.js",
-      "sha256": "27f9f0c6c870ebee45543217eaba7a68dcc6a6d1a6096fc5e39fd29881dec797",
-      "size": 9960
+      "sha256": "7706f4a16d856ea0b761697256a058a3327b3fec3e4f5b17f0fd4ea0c3ec3226",
+      "size": 10538
     },
     {
       "path": "web/js/lf3-fehlerbild-protokoll.js",
-      "sha256": "a6f64fb221e71f6b0a553ccde7ad807ee241f7d2528d643d74fa3a5f1dc7cdd5",
-      "size": 9700
+      "sha256": "dc058a671c8608a903adadeca27ff775db8632881bc28b3214ea39d9fa15f937",
+      "size": 10278
     },
     {
       "path": "web/js/lf3-ipv4-konfiguration.js",
-      "sha256": "433babf899a0937f1bac47b163333618550c02fd52077b4c411d984005e3b11a",
-      "size": 10139
+      "sha256": "8c35af5087be5c29c98fc2d6300be278268115a77de956124a386e67dff697fd",
+      "size": 10717
     },
     {
       "path": "web/js/lf3-lernziel-rest.js",
@@ -395,8 +395,8 @@
     },
     {
       "path": "web/js/lf3-verbindung-eingrenzen.js",
-      "sha256": "28d47a3be6e7609f0024edb149f14cd775f628fd402e32738352607c529b7c6b",
-      "size": 10841
+      "sha256": "5d946f712e041a312bf78a664cee5ac1067568332bfdb6064ae7b7bfe8318b19",
+      "size": 11419
     },
     {
       "path": "web/js/lf4-handlungen.js",
@@ -730,8 +730,8 @@
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "f84a349b29fe18a0c39539557f9033ed40f17563d1137b1c1181a6c9a96db42a",
-      "size": 30929
+      "sha256": "156acc4093203faf7cb62f759ca509e7b41bd1b4c43cafdf138c2da7ca0befe5",
+      "size": 31869
     },
     {
       "path": "web/js/netzmaske.js",
@@ -780,7 +780,7 @@
     },
     {
       "path": "web/js/version.js",
-      "sha256": "2522cf7e0c62c778791dcb4088e605c80227e70bf390fcdeef6367627d2e2ab6",
+      "sha256": "fa55df4fcf732edd3f229d6a37e8ab3225e41abae868b4ff4877e0789a552e81",
       "size": 1200
     },
     {

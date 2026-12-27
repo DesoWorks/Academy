@@ -358,12 +358,14 @@
         !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     }
     function scrollPos() {
-      return window.pageYOffset || document.documentElement.scrollTop || 0;
+      var s = scroller();
+      return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, s ? s.scrollTop || 0 : 0);
     }
     /* Ring: Anteil der noch verbleibenden Strecke. Beim Rückscrollen leert er sich vom Startpunkt bis zum Seitenanfang. */
     function ringSetzen(y) {
       if (!ring) return;
-      var gesamt = rueckweg && rueckStart > 0 ? rueckStart : Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var s = scroller();
+      var gesamt = rueckweg && rueckStart > 0 ? rueckStart : Math.max(1, s.scrollHeight - s.clientHeight);
       var rest = Math.min(1, Math.max(0, y / gesamt));
       ring.style.strokeDashoffset = String(Math.round((1 - rest) * 1000) / 10);
     }
@@ -376,21 +378,31 @@
     function ausblenden() {
       knopf.classList.remove("sichtbar");
       window.clearTimeout(ausblendTimer);
-      if (ruhigAktiv()) { knopf.hidden = true; return; }
       ausblendTimer = window.setTimeout(function () { if (!an) knopf.hidden = true; }, 260);
     }
     function ruecksetzen() {
       rueckweg = false;
       rueckStart = 0;
       if (lauf) { window.cancelAnimationFrame(lauf); lauf = 0; }
+      fahrBehaelter = null;
       knopf.classList.remove("faehrt");
       knopf.removeAttribute("aria-busy");
     }
     var lauf = 0;
-    function scroller() { return document.scrollingElement || document.documentElement; }
+    var fahrBehaelter = null;
+    /* Tatsächlich scrollender Behälter: das Dokument, sonst das erste Element mit Scrollstand (body, main). */
+    function scroller() {
+      var wurzel = document.scrollingElement || document.documentElement;
+      if (wurzel.scrollTop > 0 || window.pageYOffset > 0) return wurzel;
+      var kandidaten = [document.body, document.getElementById("main"), document.getElementById("hauptinhalt")];
+      for (var i = 0; i < kandidaten.length; i++) {
+        if (kandidaten[i] && kandidaten[i].scrollTop > 0) return kandidaten[i];
+      }
+      return wurzel;
+    }
     function setY(y) {
-      var elScroll = scroller();
-      if (elScroll === document.documentElement || elScroll === document.body) window.scrollTo(0, y);
+      var elScroll = fahrBehaelter || scroller();
+      if (elScroll === (document.scrollingElement || document.documentElement)) window.scrollTo(0, y);
       else elScroll.scrollTop = y;
     }
     function fokusNachOben() {
@@ -402,6 +414,7 @@
     function fahreNachOben() {
       if (lauf) window.cancelAnimationFrame(lauf);
       var start = scrollPos();
+      fahrBehaelter = scroller();
       var t0 = 0;
       function schritt(now) {
         if (!t0) t0 = now;
@@ -426,6 +439,8 @@
       }
     }
     window.addEventListener("scroll", pruefen, { passive: true });
+    /* Scrollt ein Elternelement statt des Fensters, kommt das Ereignis nur in der Erfassungsphase an. */
+    document.addEventListener("scroll", pruefen, { passive: true, capture: true });
     window.addEventListener("resize", pruefen);
     /* Greift die Person selbst ein, endet der Rückweg und die Anzeige folgt wieder der Position. */
     ["wheel", "touchstart", "keydown"].forEach(function (name) {
@@ -433,6 +448,8 @@
     });
     knopf.addEventListener("click", function () {
       var ruhigScroll = ruhigAktiv();
+      /* Laufzeitprüfung: zeigt im Inspektor, welcher Pfad gewählt wurde. */
+      knopf.setAttribute("data-bewegung", ruhigScroll ? "ruhig" : "normal");
       rueckStart = scrollPos();
       rueckweg = !ruhigScroll && rueckStart > 1;
       if (rueckweg) { knopf.classList.add("faehrt"); knopf.setAttribute("aria-busy", "true"); }

@@ -1,6 +1,7 @@
 "use strict";
 
 const { listPorts } = require("./extensions/ports");
+const report = require("./renderer/fehlerbericht");
 const { CHANNELS, switchConsequences } = require("./updates/channels");
 const { PREFERENCE_KEY, isChannelName, readPreference } = require("./updates/channel-preference");
 
@@ -29,6 +30,40 @@ function fail(error) {
     code: error.code || "error",
     message: error.message || "Die Aktion ist fehlgeschlagen."
   };
+}
+
+// Die Startadresse im iframe bleibt nach interner Navigation unverändert.
+// Nur den aktiven direkten Modulrahmen auswerten, nie seine Query oder Freitextanker.
+function reportPage(host) {
+  try {
+    if (new URL(host.url).pathname !== "/module.html") return null;
+    const frames = host.frames;
+    if (!frames || frames.length !== 1) return null;
+    const url = new URL(frames[0].url);
+    if (url.protocol !== "academy:" || url.hostname === "app" || url.username || url.password || url.port ||
+        !/^[a-z0-9][a-z0-9.-]{0,179}$/.test(url.hostname) || !isReportPath(url.pathname)) return null;
+    const anchor = /^#[a-z0-9-]{1,40}$/.test(url.hash) ? url.hash : "";
+    const seite = url.pathname + anchor;
+    return { modul: url.hostname, seite: seite.length <= 180 ? seite : url.pathname };
+  } catch {
+    return null; // Frame beim Seitenwechsel bereits entfernt.
+  }
+}
+
+function isReportPath(value) {
+  return value.length <= 180 && /^\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.html$/i.test(value);
+}
+
+function validReport(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data) || Object.keys(data).length !== 5) return false;
+  const keys = ["academy", "modul", "modulVersion", "seite", "beschreibung"];
+  if (!keys.every(key => Object.hasOwn(data, key) && typeof data[key] === "string")) return false;
+  const meta = [data.academy, data.modul, data.modulVersion];
+  const [page, anchor = "", extra] = data.seite.split("#");
+  return meta.every(value => value === "entfällt" || /^[a-zA-Z0-9 ._+-]{1,180}$/.test(value)) &&
+    data.seite.length <= 180 && isReportPath(page) && extra === undefined && /^[a-z0-9-]*$/.test(anchor) &&
+    data.beschreibung.length <= 2000 && data.beschreibung.trim().length > 0 &&
+    !/[\x00-\x08\x0b-\x1f\x7f]/.test(data.beschreibung);
 }
 
 function registerIpc(options) {
@@ -86,6 +121,7 @@ function registerIpc(options) {
     return ok({
       channel,
       versions,
+      reportPage: reportPage(event.senderFrame),
       schemaVersion: store.schemaVersion,
       dataPath: store.path,
       backupDir: store.backupDir,
@@ -145,6 +181,22 @@ function registerIpc(options) {
       return ok({ file: picked.filePath });
     } catch (error) {
       return fail(error);
+    }
+  });
+
+  ipcMain.handle("academy:open-report-mail", async (event, data) => {
+    if (!fromApp(event) || !event.sender || event.sender.mainFrame !== event.senderFrame) return reject(event, false);
+    if (!validReport(data)) return { ok: false, code: "rejected" };
+    try {
+      // Kein URL-Argument aus dem Renderer. Nur zwei kodierte Felder, kein Anhang.
+      const body = report.baueBericht(data).replace(/\n/g, "\r\n");
+      const url = `mailto:${report.empfaenger}?subject=${encodeURIComponent(report.betreff)}&body=${encodeURIComponent(body)}`;
+      // Lange mailto-Links nicht still abschneiden: lokale Ausgabe bleibt möglich.
+      if (url.length > 2000) return { ok: false, code: "too-long" };
+      await options.shell.openExternal(url);
+      return ok();
+    } catch {
+      return { ok: false, code: "unavailable" };
     }
   });
 

@@ -132,6 +132,7 @@ if (!gotLock) {
     });
     registerIpc({
       ipcMain: require("electron").ipcMain,
+      shell: require("electron").shell,
       dialog,
       storeRef,
       updates,

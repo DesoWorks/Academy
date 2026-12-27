@@ -80,7 +80,7 @@
       displayOptions(q).forEach(function (o) {
         var label = d.createElement("label"), input = d.createElement("input"), span = d.createElement("span");
         input.type = "radio"; input.name = q.id; input.value = o.id; span.textContent = o.label; label.className = "opt"; label.append(input, span);
-        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; feedback.hidden = true; hide(); save(); update(); }); group.appendChild(label);
+        input.addEventListener("change", function () { s.answers[q.id] = o.id; s.checked = false; feedback.hidden = true; group.querySelectorAll("[data-feedback-state]").forEach(function (node) { node.removeAttribute("data-feedback-state"); }); hide(); save(); update(); }); group.appendChild(label);
       });
       field.appendChild(group); feedback.id = "fb-" + q.id; feedback.hidden = true; feedback.setAttribute("aria-live", "polite"); field.appendChild(feedback); $("questions").appendChild(field);
     });
@@ -92,6 +92,9 @@
       var q = Q[index], option = q.options.find(function (x) { return x.id === r.optionId; }), p = d.createElement("p");
       p.textContent = (r.status === "correct" ? "✓ Richtig: " : r.status === "wrong" ? "✗ Noch nicht richtig: " : "○ Nicht beantwortet: ") + "Aufgabe " + (index + 1) + " – " + q.prompt + " " + (option ? "Deine Antwort: " + option.label + " " : "") + (option ? option.feedback : "Noch nicht beantwortet. Wähle eine Antwort und prüfe erneut."); box.appendChild(p);
       var fb = $("fb-" + q.id); fb.textContent = option ? option.feedback : "Noch nicht beantwortet. Wähle eine Antwort und prüfe erneut."; fb.hidden = false;
+      d.querySelectorAll('input[name="' + q.id + '"]').forEach(function (input) { var node = input.closest("label"); if (node) node.removeAttribute("data-feedback-state"); });
+      var chosen = d.querySelector('input[name="' + q.id + '"]:checked');
+      if (chosen && chosen.closest("label") && (r.status === "correct" || r.status === "wrong")) chosen.closest("label").setAttribute("data-feedback-state", r.status === "correct" ? "richtig" : "falsch");
     });
     var summary = d.createElement("p"); summary.textContent = ev.empty ? ev.empty + " Aufgabe(n) sind unbeantwortet." : ev.allCorrect ? "Du hast die Namensauflösung in der Übungstabelle passend gelesen." : "Lies die Erklärungen und versuche es erneut. Kein Zeitdruck."; box.appendChild(summary); box.hidden = false;
   }

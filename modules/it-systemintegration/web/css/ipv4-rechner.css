@@ -148,6 +148,8 @@ dd.lab-wichtig { padding:.1rem .4rem; border:3px solid var(--farbe-akzent); bord
 .lab-nutz-zeile { margin:0; font-weight:700; }
 .lab-nutz-zeile:empty { display:none; }
 .sub-regler:disabled { opacity:.6; cursor:not-allowed; }
+/* Bei nicht teilbarem Ausgangspräfix blendet render() Schild, Regler, Plus und Minus aus; .knopf setzt display und würde hidden sonst überstimmen. */
+.lab-regler-spur-sub[hidden], #sub-minus[hidden], #sub-plus[hidden] { display:none; }
 .sub-bits { display:flex; flex-wrap:wrap; gap:.6rem .9rem; margin:.6rem 0; min-width:0; }
 .sub-okt { display:inline-flex; flex-wrap:wrap; max-width:100%; font-family:ui-monospace,Consolas,monospace; }
 .sub-bit { display:inline-block; min-width:1.3ch; padding:.15rem .1rem 0; text-align:center; font-size:1.5rem; line-height:1.2; color:var(--farbe-text); }

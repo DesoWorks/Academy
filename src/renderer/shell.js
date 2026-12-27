@@ -7,7 +7,7 @@
   var SVG_NS = "http://www.w3.org/2000/svg";
 
   // Lernen und System tragen die Arbeitsnavigation. Entwicklung bleibt nachgeordnet:
-  // KI und IDE sind nur vorgesehen. Die Werkstatt kommt nur bei workshop === true dazu.
+  // Die Programmierwerkstatt ist geplant. Die Komponentenwerkstatt erscheint nur bei workshop === true.
   var NAV_GROUPS = [
     { id: "lernen", title: "Lernen" },
     { id: "system", title: "System" },
@@ -18,7 +18,7 @@
     { id: "areas", label: "Meine Lernbereiche", href: "/module.html", group: "lernen", icon: "areas" },
     { id: "catalog", label: "Modul-Katalog", href: "/catalog.html", group: "lernen", icon: "catalog" },
     { id: "ki", label: "KI-Lernassistent", href: "/ki.html", planned: true, group: "entwicklung", icon: "ki" },
-    { id: "ide", label: "IDE", href: "/ide.html", planned: true, group: "entwicklung", icon: "ide" },
+    { id: "ide", label: "Programmierwerkstatt", href: "/ide.html", planned: true, group: "entwicklung", icon: "ide" },
     { id: "settings", label: "Einstellungen", href: "/settings.html", group: "system", icon: "settings" },
     { id: "verwaltung", label: "Daten und Updates", href: "/verwaltung.html", group: "system", icon: "verwaltung" },
     { id: "backup", label: "Datensicherung", href: "/verwaltung.html#sicherung", group: "system", icon: "backup" },
@@ -37,6 +37,7 @@
     ide: "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14",
     about: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01",
     werkstatt: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5",
+    report: "M5 21V4M5 5h14l-3 4 3 4H5",
     chevron: "M15 6l-6 6 6 6"
   };
 
@@ -131,7 +132,7 @@
     link.setAttribute("data-nav", entry.id);
     link.appendChild(icon(entry.icon));
     link.appendChild(el("span", "nav-label", entry.label));
-    if (entry.planned) link.appendChild(el("span", "nav-badge", "vorgesehen"));
+    if (entry.planned) link.appendChild(el("span", "nav-badge", "geplant"));
     item.appendChild(link);
     return item;
   }
@@ -166,6 +167,17 @@
 
     var toggle = document.getElementById("nav-umschalter");
     if (toggle) {
+      if (!document.getElementById("academy-meldung")) {
+        var report = el("button", "nav-meldung");
+        report.type = "button";
+        report.id = "academy-meldung";
+        report.title = "Fehler melden";
+        report.setAttribute("aria-haspopup", "dialog");
+        report.setAttribute("aria-controls", "academy-meldung-dialog");
+        report.appendChild(icon("report"));
+        report.appendChild(el("span", "nav-text", report.title));
+        toggle.parentNode.insertBefore(report, toggle);
+      }
       if (!toggle.querySelector("svg")) toggle.insertBefore(icon("chevron"), toggle.firstChild);
       toggle.addEventListener("click", function () {
         var next = !navCollapsed();

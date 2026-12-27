@@ -197,7 +197,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   stroke-linejoin: round;
 }
 .nav-label { min-width: 0; }
-.nav-link.vorgesehen .nav-label { white-space: nowrap; }
+.nav-link.vorgesehen .nav-label { hyphens: auto; }
 .nav-badge {
   flex: none;
   margin-left: auto;
@@ -210,6 +210,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   line-height: 1.5;
 }
 
+button.nav-meldung,
 button.nav-umschalter {
   display: flex;
   align-items: center;
@@ -221,6 +222,9 @@ button.nav-umschalter {
   border-color: var(--rahmen);
   color: var(--text-gedaempft);
 }
+button.nav-meldung { color: var(--text); }
+button.nav-meldung + button.nav-umschalter { margin-top: 0; }
+button.nav-meldung:hover { background: var(--hover-flaeche); border-color: var(--hover-rahmen); }
 button.nav-umschalter:hover { color: var(--text); }
 .nav-umschalter .nav-icon { transform: none; }
 :root[data-academy-nav="eingeklappt"] .nav-umschalter .nav-icon { transform: scaleX(-1); }
@@ -239,6 +243,7 @@ button.nav-umschalter:hover { color: var(--text); }
   white-space: nowrap;
 }
 :root[data-academy-nav="eingeklappt"] .nav-link,
+:root[data-academy-nav="eingeklappt"] .nav-meldung,
 :root[data-academy-nav="eingeklappt"] .nav-umschalter { justify-content: center; padding-left: 8px; padding-right: 8px; }
 :root[data-academy-nav="eingeklappt"] .kopf-marke { justify-content: center; padding-left: 0; padding-right: 0; }
 :root[data-academy-nav="eingeklappt"] .nav-gruppe + .nav-gruppe { padding-top: 12px; border-top: 1px solid var(--rahmen); }
@@ -269,7 +274,7 @@ button.nav-umschalter:hover { color: var(--text); }
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .nav-link, .nav-umschalter { justify-content: center; padding-left: 8px; padding-right: 8px; }
+  .nav-link, button.nav-meldung, button.nav-umschalter { justify-content: center; padding-left: 8px; padding-right: 8px; }
   .kopf-marke { justify-content: center; padding-left: 0; padding-right: 0; }
   .nav-gruppe + .nav-gruppe { padding-top: 12px; border-top: 1px solid var(--rahmen); }
 }
@@ -594,3 +599,49 @@ body.modul-offen #ergebnis:empty { display: none; }
 
 .fehler { color: var(--fehler); }
 .ok { color: var(--ok); }
+
+/* Meldung: dieselben Rollen, Leseeinstellungen und Knöpfe wie die restliche Shell. */
+#academy-meldung-dialog {
+  width: min(46rem, 94vw);
+  max-height: 92vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: clamp(14px, 2vw, 24px);
+  color: var(--text);
+  background: var(--flaeche);
+  border: 1px solid var(--rahmen);
+  border-top: 3px solid var(--akzent);
+  border-radius: var(--dw-radius);
+  box-shadow: 0 12px 36px var(--tiefe);
+  font: inherit;
+}
+#academy-meldung-dialog::backdrop { background: color-mix(in srgb, var(--hintergrund) 75%, transparent); }
+#academy-meldung-dialog h2 { margin: 0; font-size: 1.35rem; }
+#academy-meldung-dialog h3 { margin: 12px 0 0; font-size: 1.1rem; }
+#academy-meldung-dialog p { margin: 4px 0 8px; }
+#academy-meldung-dialog label[for], #academy-meldung-status { font-weight: 600; }
+#academy-meldung-dialog textarea,
+#academy-meldung-vorschau {
+  display: block;
+  margin: 0 0 10px;
+  width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--hintergrund);
+  border: 1px solid var(--rahmen);
+  border-radius: var(--dw-radius);
+}
+#academy-meldung-dialog textarea { resize: vertical; min-height: 5rem; border-color: var(--text-gedaempft); }
+#academy-meldung-vorschau {
+  white-space: pre-wrap;
+  max-height: 25vh;
+  overflow: auto;
+  border-left: 3px solid var(--akzent);
+  font-size: 0.94rem;
+}
+#academy-meldung-dialog textarea:focus-visible,
+#academy-meldung-vorschau:focus-visible { outline: 3px solid var(--farbe-fokus); outline-offset: 2px; }
+.meldung-freigabe { display: flex; align-items: baseline; gap: 8px; margin: 8px 0; }
+.meldung-freigabe input { flex: none; margin: 0; width: 1em; height: 1em; font: inherit; accent-color: var(--akzent); }

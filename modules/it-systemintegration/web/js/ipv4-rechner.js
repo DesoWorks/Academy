@@ -739,6 +739,8 @@
       var g = grenzen(state.von), nach = g ? klemme(state.von, state.nach) : null;
       if (g) state.nach = nach;
       regler.disabled = !g;
+      /* Nicht teilbares Ausgangspräfix (zum Beispiel /32): Schild, Regler, Plus und Minus entfallen. Beim Wechsel zu einem teilbaren Präfix kehren sie zurück. */
+      spur.hidden = !g; minus.hidden = !g; plus.hidden = !g;
       if (g) {
         regler.min = String(g.min); regler.max = String(g.max); regler.value = String(nach);
         regler.setAttribute("aria-valuetext", "Neues Präfix /" + nach);
@@ -747,7 +749,7 @@
         if (spur.style) spur.style.setProperty("--f", g.max > g.min ? String((nach - g.min) / (g.max - g.min)) : "0");
       } else {
         regler.setAttribute("aria-valuetext", "Keine Teilung möglich");
-        nachGross.textContent = "keine";
+        nachGross.textContent = "\u2014";
         schild.textContent = "—";
         if (spur.style) spur.style.setProperty("--f", "0");
       }

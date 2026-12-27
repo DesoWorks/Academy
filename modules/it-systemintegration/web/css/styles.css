@@ -634,3 +634,20 @@ input:focus-visible,
   outline: 3px solid var(--farbe-akzent);
   outline-offset: 2px;
 }
+
+/* H14-03: ausgewertete Quiz-Optionen. Der Zusatz :hover/:focus-visible hebt die Spezifität über die Auswahl- und Hoverregeln. */
+.quiz-option.richtig,
+.quiz-option.richtig:hover,
+.quiz-option.richtig:focus-visible,
+.option-knopf.gewaehlt-richtig,
+.option-knopf.gewaehlt-richtig:hover { border-color: var(--farbe-ok); background: var(--farbe-ok-flaeche); }
+.quiz-option.falsch,
+.quiz-option.falsch:hover,
+.quiz-option.falsch:focus-visible,
+.option-knopf.gewaehlt-falsch,
+.option-knopf.gewaehlt-falsch:hover { border-color: var(--farbe-fehler); background: var(--farbe-fehler-flaeche); }
+/* Schlägt das lokale .opt:has(:checked) der LF3-Übungen. Nur die gewählte Antwort, nie die nicht gewählte Lösung. */
+#questions .opt[data-feedback-state="richtig"] { border-color: var(--farbe-ok); background: var(--farbe-ok-flaeche); }
+#questions .opt[data-feedback-state="falsch"] { border-color: var(--farbe-fehler); background: var(--farbe-fehler-flaeche); }
+#questions .opt[data-feedback-state="richtig"]::after { content: " Richtig gewählt"; font-weight: 700; color: var(--farbe-ok); }
+#questions .opt[data-feedback-state="falsch"]::after { content: " Nicht richtig"; font-weight: 700; color: var(--farbe-fehler); }

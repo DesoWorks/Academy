@@ -23,7 +23,13 @@
     "lf3-einheiten": '<rect x="8" y="22" width="8" height="14"/><rect x="20" y="14" width="8" height="22"/><rect x="32" y="8" width="8" height="28"/>',
     "lf3-ipv4-rechner": '<circle cx="12" cy="34" r="4"/><circle cx="36" cy="34" r="4"/><circle cx="24" cy="12" r="4"/><path d="M15 31 21 16M33 31 27 16M16 34h16"/>',
     "bwl-werkstatt": '<rect x="10" y="8" width="28" height="32" rx="2"/><path d="M16 16h16M16 24h16M16 32h10"/>',
-    "pc-explorer": '<rect x="10" y="8" width="28" height="20" rx="2"/><path d="M18 36h12M24 28v8"/>'
+    "pc-explorer": '<rect x="10" y="8" width="28" height="20" rx="2"/><path d="M18 36h12M24 28v8"/>',
+    "ipv6-erweiterung": '<rect x="5" y="16" width="10" height="16" rx="2"/><rect x="19" y="16" width="10" height="16" rx="2"/><rect x="33" y="16" width="10" height="16" rx="2"/><path d="M15 24h4M29 24h4"/>',
+    "mac-labor": '<rect x="9" y="12" width="30" height="20" rx="2"/><rect x="17" y="18" width="14" height="8"/><path d="M14 32v6M22 32v6M30 32v6"/>',
+    "switch-labor": '<rect x="5" y="14" width="38" height="16" rx="2"/><path d="M11 22h4M19 22h4M27 22h4M35 22h2M11 30v8M24 30v8M37 30v8"/>',
+    "router-labor": '<rect x="7" y="28" width="34" height="11" rx="2"/><path d="M14 33.5h2M20 33.5h2M24 28V18M17 13a10 10 0 0 1 14 0M20.5 18a5 5 0 0 1 7 0"/>',
+    "osi-labor": '<path d="M24 7 41 15 24 23 7 15z"/><path d="M7 23l17 8 17-8M7 31l17 8 17-8"/>',
+    "programmierwerkstatt": '<rect x="6" y="9" width="36" height="30" rx="2"/><path d="M18 18l-6 6 6 6M30 18l6 6-6 6M26 16l-4 16"/>'
   };
 
   function el(tag, klasse, text) {

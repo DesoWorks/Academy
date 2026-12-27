@@ -1,7 +1,7 @@
 /* Academy-Laufzeit für eingebettete Module.
    Wird nur vom academy://-Protokoll vor </head> eingehängt.
    :where() hat keine Spezifität und verliert gegen jedes Modul-Stylesheet.
-   Die Shell ist der Rahmen. Dieses Blatt räumt nur die doppelte Marke weg.
+   Die Shell ist der Rahmen. Dieses Blatt räumt doppelte Bedienelemente weg.
    Scrollen gehört dem Modulrahmen, nicht einer zweiten Shell-Leiste. */
 
 :where(body) {
@@ -18,6 +18,12 @@
 
 /* Doppeltes Markenlogo: der Academy-Kopf trägt das Signet bereits. */
 body > header.kopf > a.kopf-logo {
+  display: none;
+}
+
+/* Nur in der Academy: Der globale Knopf ersetzt den bisherigen Classroom-Zugang.
+   Kein Eingriff in Lernabschnitte mit id="fehler" oder in den Standalone-Betrieb. */
+button#fehler[aria-controls="meldung"] {
   display: none;
 }
 

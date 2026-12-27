@@ -198,6 +198,8 @@
       }
       // Nur das bewusste Öffnen durch den Nutzer merkt sich den letzten Lernbereich.
       shell.writeLastArea(id);
+      // Auch bei Kursen ohne iframe kann der Wechsel vom ursprünglichen URL-Anker abweichen.
+      inhalt.dataset.modulId = response.module.id;
       view.hidden = false;
       text(document.getElementById("modul-titel"), response.module.name);
       if (wechsel) {

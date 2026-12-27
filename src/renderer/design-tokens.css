@@ -67,7 +67,7 @@
   --farbe-rueckzeile: var(--dw-canvas);
   --farbe-ok: var(--dw-ok);
   --farbe-warn: var(--dw-focus);
-  --farbe-fehler: var(--dw-accent-hover);
+  --farbe-fehler: var(--dw-grade-bad-border);
 }
 
 /* Quelle: modules/it-systemintegration/web/css/styles.css, :root, Zeilen 5-11 (Stand 2026-11-22). */

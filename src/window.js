@@ -42,7 +42,7 @@ function buildMenu(win, fullscreen) {
       label: "Lernen",
       submenu: [
         { label: "KI-Lernassistent (vorgesehen)", enabled: false },
-        { label: "IDE (vorgesehen)", enabled: false }
+        { label: "Programmierwerkstatt (geplant)", enabled: false }
       ]
     },
     {

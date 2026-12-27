@@ -643,7 +643,29 @@ body[data-page="start"] #bereich-inhalt {
 .start-feld-name { font-weight: 700; }
 .start-feld-status, .start-feld-fortschritt, .thema-status { font-size: 0.85rem; }
 .start-feld-link { margin-left: auto; }
-.werkzeug-geplant { cursor: not-allowed; border-style: dashed; }
+/* H14-01: geplante Werkstätten neutral und lesbar. Verfügbare Kacheln behalten den Modulakzent. */
+.thema-kachel.werkzeug-geplant {
+  cursor: not-allowed;
+  border-style: dashed;
+  background: var(--farbe-geplant-flaeche, #eceff3);
+  color: var(--farbe-geplant-tekst, #4d5866);
+  border-color: var(--farbe-rahmen, #c9d4e4);
+}
+.thema-kachel.werkzeug-geplant:hover { filter: none; }
+/* Dunkle und Kontrast-Regeln oben sind spezifischer. Geplante Kacheln bleiben lesbar und ohne Akzent. */
+html[data-theme="dunkel"] .thema-kachel.werkzeug-geplant,
+:root[data-academy-theme="dunkel"] .thema-kachel.werkzeug-geplant {
+  background: var(--farbe-geplant-flaeche, var(--dw-surface, #141114));
+  color: var(--farbe-geplant-tekst, var(--dw-text-muted, #c4b8bd));
+  border: 2px dashed var(--farbe-rahmen, var(--dw-border, #55434a));
+}
+html[data-theme="kontrast"] .thema-kachel.werkzeug-geplant,
+:root[data-academy-theme="kontrast"] .thema-kachel.werkzeug-geplant {
+  background: #fff;
+  color: #000;
+  border: 3px dashed #000;
+  filter: none;
+}
 .start-pfade { margin: 0.6rem 0 1rem; }
 .start-pfadliste { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
 
@@ -731,11 +753,24 @@ body[data-page="start"] #bereich-inhalt {
 .nach-oben:focus-visible { outline: 3px solid var(--farbe-fokus, var(--farbe-akzent, #1d5fb4)); outline-offset: 3px; }
 /* Platzreserve unten, damit die Schaltfläche den letzten Inhalt nie verdeckt. */
 body.hat-nach-oben { padding-bottom: 4.2rem; }
+/* Reduzierte Bewegung: keine Verschiebung, kein Ringübergang. Das reine Ein- und Ausblenden (Deckkraft) bleibt,
+   weil die Hostregeln (* { transition: none !important }) sonst jedes Fading abschneiden. Spezifität schlägt dort. */
 html.ruhige-ansicht .nach-oben,
 html.bewegung-reduziert .nach-oben,
+html.ruhige-ansicht .nach-oben.sichtbar,
+html.bewegung-reduziert .nach-oben.sichtbar { transform: none; }
 html.ruhige-ansicht .nach-oben-fortschritt,
-html.bewegung-reduziert .nach-oben-fortschritt { transition: none; transform: none; }
-@media (prefers-reduced-motion: reduce) { .nach-oben, .nach-oben.sichtbar, .nach-oben-fortschritt { transition: none; transform: none; } }
+html.bewegung-reduziert .nach-oben-fortschritt { transition: none; }
+html.ruhige-ansicht body.hat-nach-oben .nach-oben,
+html.bewegung-reduziert body.hat-nach-oben .nach-oben { transition: opacity 0.2s ease, visibility 0s linear 0.2s !important; }
+html.ruhige-ansicht body.hat-nach-oben .nach-oben.sichtbar,
+html.bewegung-reduziert body.hat-nach-oben .nach-oben.sichtbar { transition: opacity 0.2s ease, visibility 0s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nach-oben, .nach-oben.sichtbar { transform: none; }
+  .nach-oben-fortschritt { transition: none; }
+  body.hat-nach-oben .nach-oben { transition: opacity 0.2s ease, visibility 0s linear 0.2s !important; }
+  body.hat-nach-oben .nach-oben.sichtbar { transition: opacity 0.2s ease, visibility 0s !important; }
+}
 @media (forced-colors: active) { .nach-oben { border-color: ButtonText; color: ButtonText; background: ButtonFace; } }
 @media print { .nach-oben { display: none; } }
 

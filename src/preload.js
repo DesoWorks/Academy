@@ -66,6 +66,10 @@ contextBridge.exposeInMainWorld("academyDesktop", {
   saveReport(text) {
     return ipcRenderer.invoke("academy:save-report", String(text || ""));
   },
+  openReportMail(data) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:open-report-mail", data);
+  },
   pickImport() {
     return ipcRenderer.invoke("academy:pick-import");
   },

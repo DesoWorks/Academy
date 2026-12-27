@@ -1,4 +1,6 @@
-/* Semantische Rückmeldung bleibt vom gewählten Akzent unabhängig. */
+/* Semantische Rückmeldung bleibt vom gewählten Akzent unabhängig.
+   Die ID im Selektor schlägt .opt:has(:checked), .opt:focus-within und Hostregeln. Farbe ist nie das einzige Merkmal:
+   der Text (✓ Richtig ausgewählt / ✗ Falsch ausgewählt) bleibt. */
 #questions .opt[data-feedback-state] {
   --status-farbe: var(--farbe-ok);
   border-color: var(--status-farbe);
@@ -7,6 +9,11 @@
 #questions .opt[data-feedback-state="falsch"] {
   --status-farbe: var(--farbe-fehler);
   background: var(--farbe-fehler-flaeche);
+}
+#questions .opt[data-feedback-state]:focus-within,
+#questions .opt[data-feedback-state]:has(:checked) {
+  border-color: var(--status-farbe);
+  outline-color: var(--status-farbe);
 }
 #questions .opt[data-feedback-state="fehlt"] { border-style: dashed; }
 #questions .opt[data-feedback-state] input { accent-color: var(--status-farbe); }
