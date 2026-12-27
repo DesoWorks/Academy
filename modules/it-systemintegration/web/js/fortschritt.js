@@ -44,6 +44,7 @@
     "lf4-lernziel": "it-ausbildung.lf4-lernziel.v1",
     "lf4-schutzbedarf": "it-ausbildung.lf4-schutzbedarf.v1",
     "lf4-schutzziele": "it-ausbildung.lf4-schutzziele.v1",
+    "lf4-massnahmen": "it-ausbildung.lf4-massnahmen.v1",
     "lf4-risiken": "it-ausbildung.lf4-risiken.v1",
     "lf4-handlungen": "it-ausbildung.lf4-handlungen.v1",
     "lf4-zugang": "it-ausbildung.lf4-zugang.v1",
@@ -296,6 +297,10 @@
       if (id === "lf4-schutzziele") {
         var schutzziele = state.answers || {};
         return !!state.finish && !!state.checked && schutzziele.q1 === "vertraulichkeit" && schutzziele.q2 === "integritaet" && schutzziele.q3 === "verfuegbarkeit" && schutzziele.q4 === "abstimmen";
+      }
+      if (id === "lf4-massnahmen") {
+        var massnahmen = state.answers || {};
+        return !!state.finish && !!state.checked && massnahmen.q1 === "kombiniert" && massnahmen.q2 === "intern" && massnahmen.q3 === "aktuell" && massnahmen.q4 === "regel" && massnahmen.q5 === "vorschlagen";
       }
       if (id === "lf4-risiken") {
         var risiken = state.answers || {};

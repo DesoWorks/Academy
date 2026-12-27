@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "b91f686b25ae925b8cdedaccb01eb35d746dd3f53a8351bdbd29bf540ad98ba0",
-      "size": 33119
+      "sha256": "c555cb561c8c2086609d389f5591071a1a04d8b653de722651cfcf9fef438ada",
+      "size": 33476
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -417,6 +417,11 @@
       "path": "web/js/lf4-lernziel.js",
       "sha256": "713212186b3bb6fe36c8eccc5e8cb96ef3eb0a65ccbdd4522f61ab63e74e3265",
       "size": 11033
+    },
+    {
+      "path": "web/js/lf4-massnahmen.js",
+      "sha256": "87a1085d81890653c55277c63b3658b4fc6da1b6620f08abd05e4ca0a22efa07",
+      "size": 11261
     },
     {
       "path": "web/js/lf4-risiken.js",
@@ -730,8 +735,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "a3eeb586eaa5ae0e2b65bdf20b072319ec3b407d8488cc80c28635d736b75379",
-      "size": 43079
+      "sha256": "83375d8d42810b298b50368ddf100144f7ba31153a85e4abffe41726b4cbc5ae",
+      "size": 43434
     },
     {
       "path": "web/js/navigation.js",
@@ -1087,6 +1092,11 @@
       "path": "web/module/lf4-lernziel.html",
       "sha256": "4b556b9842a29cd0222e03c76ca9e5c8314fbc2191f1c25c98ef4b04cdaadf16",
       "size": 3973
+    },
+    {
+      "path": "web/module/lf4-massnahmen.html",
+      "sha256": "8d1d0a3c5a5af1a75ff9701c0d3f343754f6c3e0eb774a2c4cd9f5026fea128b",
+      "size": 7945
     },
     {
       "path": "web/module/lf4-risiken.html",
