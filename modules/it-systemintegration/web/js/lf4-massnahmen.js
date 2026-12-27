@@ -16,7 +16,7 @@
       { id: "website", label: "Veröffentlichung auf der Website von Nordlicht IT-Service, damit alle Bescheid wissen.", feedback: "Der Terminplan ist nur für das Team gedacht. Eine Veröffentlichung ist zu schwach für einen mittleren Schutzbedarf." }
     ] },
     { id: "q3", prompt: "Der Raumplan im Eingangsbereich hat einen niedrigen Schutzbedarf. Welcher Vorschlag passt dazu?", correct: "aktuell", options: [
-      { id: "verschluesseln", label: "Der Raumplan wird nur noch verschlüsselt gespeichert und auf Anfrage herausgegeben.", feedback: "Das ist übertrieben. Der Raumplan soll Besuch den Weg zeigen und enthält keine personenbezogenen Daten. Verschlüsselung verhindert genau das." },
+      { id: "verschluesseln", label: "Der Raumplan wird nur noch verschlüsselt gespeichert und auf Anfrage herausgegeben.", feedback: "Das ist übertrieben. Die ausschließliche Herausgabe auf Anfrage erschwert die Orientierung. Der Raumplan soll Besuchern unmittelbar zur Verfügung stehen. Diese Einordnung gilt nur für diesen Übungsfall." },
       { id: "entfernen", label: "Der Raumplan wird abgehängt, weil jede Information ein Risiko sein kann.", feedback: "Ohne Raumplan findet Besuch den Weg nicht. Bei niedrigem Schutzbedarf ist Abhängen keine sinnvolle Maßnahme." },
       { id: "aktuell", label: "Der Raumplan darf aushängen. Jemand ist dafür zuständig, ihn aktuell zu halten.", feedback: "Richtig. Bei niedrigem Schutzbedarf reicht eine einfache organisatorische Maßnahme: eine feste Zuständigkeit, damit der Plan stimmt." }
     ] },
@@ -56,7 +56,17 @@
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst den Auftrag erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
-  function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  function hide() {
+    var b = $("result");
+    b.hidden = true;
+    b.textContent = "";
+    Q.forEach(function (q) {
+      var fb = $("fb-" + q.id);
+      if (!fb) return;
+      fb.hidden = true;
+      fb.textContent = "";
+    });
+  }
   function build() {
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");
