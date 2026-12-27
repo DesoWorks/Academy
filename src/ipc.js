@@ -68,6 +68,7 @@ function validReport(data) {
 
 function registerIpc(options) {
   const { ipcMain, dialog, storeRef, updates, versions, channel } = options;
+  require("./core/athena/ipc").registerAthenaIpc(ipcMain, fromApp);
   const fs = require("node:fs");
   let store = storeRef.current;
   let pendingImport = null;

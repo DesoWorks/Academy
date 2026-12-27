@@ -130,5 +130,25 @@ contextBridge.exposeInMainWorld("academyDesktop", {
   duelStand() {
     const value = process.env.ACADEMY_DEV_STAND || "";
     return /^[A-Za-z0-9 .:\-]{0,160}$/.test(value) ? value : "";
+  },
+  kiStatus() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-status");
+  },
+  kiFrage(text) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-frage", String(text || "").slice(0, 400));
+  },
+  kiNeuerChat() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-neuer-chat");
+  },
+  kiAngebot(anfrage) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-angebot", anfrage);
+  },
+  kiAngebotVergessen() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-angebot-vergessen");
   }
 });

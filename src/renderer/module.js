@@ -22,6 +22,23 @@
     meldung.className = fehler ? "fehler" : "ok";
   }
 
+  function rahmenJetzt() {
+    var inhalt = document.getElementById("inhalt");
+    var frame = inhalt ? inhalt.querySelector("iframe.modul-frame") : null;
+    if (!frame || !inhalt.dataset.modulId) return null;
+    return { modulId: inhalt.dataset.modulId, contentWindow: frame.contentWindow };
+  }
+
+  function vertragVergessen() {
+    if (api && typeof api.kiAngebotVergessen === "function") api.kiAngebotVergessen().catch(function () {});
+  }
+
+  if (window.AcademyModulvertrag) {
+    window.AcademyModulvertrag.beobachte(window, rahmenJetzt, function (anfrage) {
+      if (api && typeof api.kiAngebot === "function") api.kiAngebot(anfrage).catch(function () {});
+    });
+  }
+
   function renderList(result) {
     liste.replaceChildren();
     var installed = shell.visibleModules(result);
@@ -185,12 +202,14 @@
       var inhalt = document.getElementById("inhalt");
       inhalt.replaceChildren();
       if (!response || !response.ok) {
+        vertragVergessen();
         document.body.classList.remove("modul-offen");
         view.hidden = true;
         say((response && response.message) || "Das Modul lässt sich nicht öffnen.", true);
         return;
       }
       if (response.kind !== "module") {
+        vertragVergessen();
         document.body.classList.remove("modul-offen");
         view.hidden = true;
         say("Dieser Lernbereich lässt sich nicht öffnen.", true);
@@ -200,6 +219,7 @@
       shell.writeLastArea(id);
       // Auch bei Kursen ohne iframe kann der Wechsel vom ursprünglichen URL-Anker abweichen.
       inhalt.dataset.modulId = response.module.id;
+      vertragVergessen();
       view.hidden = false;
       text(document.getElementById("modul-titel"), response.module.name);
       if (wechsel) {

@@ -6,8 +6,8 @@
   var NAV_KEY = "academy.navCollapsed";
   var SVG_NS = "http://www.w3.org/2000/svg";
 
-  // Lernen und System tragen die Arbeitsnavigation. Entwicklung bleibt nachgeordnet.
-  // Ausbildungswerkzeuge gehören ins Modul, nicht in diese Shell.
+  // Lernen und System tragen die Arbeitsnavigation.
+  // Eine leere Kategorie wird nicht angezeigt. Ausbildungswerkzeuge gehören ins Modul.
   var NAV_GROUPS = [
     { id: "lernen", title: "Lernen" },
     { id: "system", title: "System" },
@@ -154,11 +154,14 @@
     var host = document.getElementById("navigation");
     if (!host) return;
     host.setAttribute("aria-label", "Academy-Navigation");
-    var groups = NAV_GROUPS.map(function (group) {
-      return navGroup(group.id, group.title, NAV.filter(function (entry) {
+    var groups = [];
+    NAV_GROUPS.forEach(function (group) {
+      var entries = NAV.filter(function (entry) {
         // Ohne echten Anbieter kein KI-Button und kein Fokusziel. Die Simulation zählt nicht.
         return entry.group === group.id && entry.id !== "ki";
-      }));
+      });
+      if (!entries.length) return;
+      groups.push(navGroup(group.id, group.title, entries));
     });
     host.replaceChildren.apply(host, groups);
     markCurrent(host);
@@ -551,4 +554,32 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildNavigation);
   else buildNavigation();
+
+  function starteTutorVorschau() {
+    var desktop = window.academyDesktop;
+    if (!desktop || typeof desktop.kiStatus !== "function") return;
+    desktop.kiStatus().then(function (status) {
+      if (!status || status.vorschau !== true || status.echt === true) return;
+      function oeffnen() {
+        if (!window.AcademyTutor) return;
+        window.AcademyTutor.oeffneTutor(document, {
+          modus: "test",
+          texte: window.__academyTutorTexte || (window.__academyTutorTexte = []),
+          fragen: function (text) { return desktop.kiFrage(text); },
+          neuerChat: function () { return desktop.kiNeuerChat(); }
+        });
+      }
+      if (window.AcademyTutor) {
+        oeffnen();
+        return;
+      }
+      var script = document.createElement("script");
+      script.src = "/athena-tutor.js";
+      script.onload = oeffnen;
+      document.head.appendChild(script);
+    }).catch(function () {});
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", starteTutorVorschau);
+  else starteTutorVorschau();
 })();
