@@ -354,9 +354,14 @@
       "size": 10795
     },
     {
+      "path": "web/js/lf3-dhcp-fragen.js",
+      "sha256": "ade79aff36da99f2c8bd8397e40f88fb81f309710308ac879a4e13e153ab3f61",
+      "size": 2969
+    },
+    {
       "path": "web/js/lf3-dhcp.js",
-      "sha256": "a7cdaa6394bcc286ba2fafa752ba551b7afe887c263d7822ac8699c96282c24f",
-      "size": 10524
+      "sha256": "ad004d0e15df163ed3ee8621ef58106ee766fc77f393a28858a4a62d8ddc2234",
+      "size": 8019
     },
     {
       "path": "web/js/lf3-diagnose-kern.js",
@@ -744,9 +749,14 @@
       "size": 16223
     },
     {
+      "path": "web/js/pc-explorer-daten.js",
+      "sha256": "0ac5ae4054ef1fe71da82c134e39db1d6398450b7210afe6316eb745df3a995b",
+      "size": 73762
+    },
+    {
       "path": "web/js/pc-explorer.js",
-      "sha256": "12e5770638d8aa9176b78e20a42bc8e8e5c8d9a3b6c8ce9bdc178a5783619d4b",
-      "size": 117254
+      "sha256": "1963ed95e468743f71113a2fcdfada6808c18b02e9b601c8bde71506e6ba81d0",
+      "size": 45376
     },
     {
       "path": "web/js/raid-kern.js",
@@ -1005,8 +1015,8 @@
     },
     {
       "path": "web/module/lf3-dhcp.html",
-      "sha256": "7eb15070993b755c996ccec47c39853f655fd55738ffb6d02f6e8bd9141366ac",
-      "size": 9245
+      "sha256": "8a40c5aa574d68f8b5f0b14b741a195a46302a37b68b3196832dadd163946e3c",
+      "size": 9296
     },
     {
       "path": "web/module/lf3-diagnose-labor.html",
@@ -1365,8 +1375,8 @@
     },
     {
       "path": "web/module/pc-explorer.html",
-      "sha256": "d60911f2025657f4e8036559ca5cee6e36b85ad2150a31a339d2cde1a179ae9b",
-      "size": 6411
+      "sha256": "63f32464365d3bee16c4c7e543baa242d8689712b32339ec536cfcbe86ed571a",
+      "size": 6461
     },
     {
       "path": "web/module/raid-labor.html",

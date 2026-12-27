@@ -9,7 +9,7 @@
     "name": "DesoWorks"
   },
   "version": "1.0.16",
-  "license": "UNLICENSED",
+  "license": "GPL-3.0-only; Lerntexte zusaetzlich CC-BY-SA-4.0",
   "language": "de",
   "core": ">=0.3.0 <0.4.0",
   "dependencies": [],
@@ -17,7 +17,7 @@
     "content.read",
     "progress.write"
   ],
-  "sizeBytes": 67233,
+  "sizeBytes": 67552,
   "subject": "IT-Systemintegration",
   "audience": "Ausbildung",
   "status": "private",

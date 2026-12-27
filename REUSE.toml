@@ -1,0 +1,101 @@
+version = 1
+SPDX-PackageName = "desoworks-academy"
+SPDX-PackageDownloadLocation = "NONE"
+
+[[annotations]]
+path = [
+  "src/**",
+  "scripts/**",
+  "tests/**",
+  "internal/**",
+  ".github/**",
+  "package.json",
+  "package-lock.json",
+  "channel.json",
+  "README.md",
+  "NOTICE",
+  "LICENSE",
+  "build/ICON-HINWEIS.txt",
+  "build/build-info.json",
+  "docs/**",
+  "HARMONY-DEV14-ABNAHMEBEFUNDE.md",
+  "HARMONY-H15-ABNAHMEBEFUNDE.md",
+  "modules/it-systemintegration/web/css/**",
+  "modules/it-systemintegration/web/js/**",
+  "modules/it-systemintegration/content/payload-index.json",
+  "modules/it-systemintegration/academy-module.json",
+  "modules/fachinformatiker-systemintegration/web/css/**",
+  "modules/fachinformatiker-systemintegration/web/js/**",
+  "modules/fachinformatiker-systemintegration/content/payload-index.json",
+  "modules/fachinformatiker-systemintegration/academy-module.json",
+  "prototypes/**/*.js",
+  "prototypes/**/*.html",
+  "prototypes/**/*.css"
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Dennis Sobotta"
+SPDX-License-Identifier = "GPL-3.0-only"
+
+[[annotations]]
+path = [
+  "modules/it-systemintegration/web/js/lf3-dhcp-fragen.js",
+  "modules/it-systemintegration/web/js/pc-explorer-daten.js",
+  "modules/it-systemintegration/web/js/windows-labor-daten.js",
+  "modules/it-systemintegration/web/js/windows-werkzeugkiste-daten.js",
+  "modules/it-systemintegration/web/js/glossar-daten.js",
+  "modules/fachinformatiker-systemintegration/web/js/daten.js",
+  "modules/it-systemintegration/content/course.json",
+  "modules/fachinformatiker-systemintegration/content/course.json",
+  "modules/it-systemintegration/web/**/*.html",
+  "modules/fachinformatiker-systemintegration/web/**/*.html"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dennis Sobotta"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = ["docs/lizenz/MODULSPEZIFIKATION.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dennis Sobotta"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["module-template/**", "modules/wissen-weitergeben/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dennis Sobotta"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = [
+  "modules/it-systemintegration/web/assets/pc-explorer/commons/Pentium_4_Underside_Demonstrating_PGA_Socket.JPG",
+  "modules/it-systemintegration/web/assets/pc-explorer/commons/Solder_ball_grid.jpg"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "the photographers named in pc-explorer-daten.js"
+SPDX-License-Identifier = "CC-BY-SA-3.0"
+
+[[annotations]]
+path = ["modules/it-systemintegration/web/assets/pc-explorer/commons/LGA_1155_socket-6510.jpg"]
+precedence = "override"
+SPDX-FileCopyrightText = "Raimond Spekking"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [
+  "assets/brand/signet.svg",
+  "src/renderer/brand/signet.svg",
+  "build/icon.ico",
+  "build/icon.png",
+  "modules/it-systemintegration/web/assets/desoworks/**",
+  "modules/it-systemintegration/web/assets/desoworks-02-terminal.svg",
+  "docs/lizenz/MARKEN.md"
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dennis Sobotta"
+SPDX-License-Identifier = "LicenseRef-DesoWorks-Markenausnahme"
+
+[[annotations]]
+path = ["prototypes/network-lab-next/assets/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dennis Sobotta"
+SPDX-License-Identifier = "LicenseRef-DesoWorks-Prototyp-Grafik"

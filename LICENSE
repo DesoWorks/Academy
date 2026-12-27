@@ -1,0 +1,32 @@
+DesoWorks Academy
+Copyright (C) 2026 Dennis Sobotta
+
+Dieses Repository ist kein einzelnes Werk unter einer Lizenz.
+Die verbindliche Zuordnung steht in docs/lizenz/ZUORDNUNG.md.
+Die vollständigen Lizenztexte stehen in LICENSES/.
+
+Rechtegeklärter eigener Programmcode, soweit in der Zuordnung genannt:
+SPDX-License-Identifier: GPL-3.0-only
+
+Gewährt wird ausschließlich Version 3 der GNU General Public License.
+Eine automatische Freigabe unter späteren GPL-Versionen ist nicht enthalten.
+Der Text steht in LICENSES/GPL-3.0-only.txt und darf nur unverändert weitergegeben werden.
+
+Rechtegeklärte eigene Lernmaterialien, soweit in der Zuordnung genannt:
+SPDX-License-Identifier: CC-BY-SA-4.0
+
+Die eigenständige Beschreibung des Modulvertrags, nicht die Core-Implementierung:
+SPDX-License-Identifier: Apache-2.0
+
+Bestehende Angaben bleiben:
+- modules/wissen-weitergeben und module-template: CC-BY-4.0
+- drei Commons-Fotos: die dort genannten Originallizenzen
+- Electron und übrige Fremdkomponenten: deren eigene Lizenzen, siehe docs/lizenz/LAUFZEIT.md
+
+Nicht mitlizenziert sind DesoWorks-Marken und Logos.
+Diese Ausnahme beschränkt keine GPL-Rechte am Programmcode.
+Siehe docs/lizenz/MARKEN.md.
+
+Die Lizenzierung reicht nur so weit, wie die Rechte bei Dennis Sobotta liegen
+und unter der Projektbezeichnung DesoWorks geführt werden.
+Fremdwerke werden nicht umlizenziert.

@@ -1,0 +1,8 @@
+DesoWorks prototype graphics reservation
+
+Copyright (C) 2026 Dennis Sobotta
+
+The PNG files in prototypes/network-lab-next/assets/ are own prototype graphics.
+Their existing note, prototypes/network-lab-next/assets/LIZENZ.txt, remains in force.
+
+No GPL-3.0-only, Apache-2.0, CC-BY-4.0, or CC-BY-SA-4.0 grant is added to those files by this repository's license assignment.

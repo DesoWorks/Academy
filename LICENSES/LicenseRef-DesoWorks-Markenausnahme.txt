@@ -1,0 +1,9 @@
+DesoWorks trademark exception
+
+Copyright (C) 2026 Dennis Sobotta
+
+The DesoWorks names and logo files identified in docs/lizenz/MARKEN.md are not
+licensed under GPL-3.0-only, Apache-2.0, CC-BY-4.0, or CC-BY-SA-4.0.
+
+No trademark license is granted. This exception does not limit any right
+granted in the program code.

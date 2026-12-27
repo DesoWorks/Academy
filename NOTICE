@@ -1,0 +1,15 @@
+DesoWorks Academy
+Copyright (C) 2026 Dennis Sobotta
+
+Projektbezeichnung: DesoWorks. Rechteinhaber der eigenen Werke: Dennis Sobotta.
+Herkunft der Git-Autorennamen: docs/lizenz/HERKUNFT.md.
+
+Das Feld license in package.json, GPL-3.0-only, gilt für den Academy-Anwendungsquellcode.
+Es lizenziert nicht die über extraResources mitgegebenen Module, nicht die Marken,
+nicht die Commons-Fotos und nicht die Electron-Laufzeit.
+
+Die Modulmanifeste nennen die Teilung ausdrücklich.
+Sie sind keine pauschale Lizenz des gesamten Modulordners.
+
+Distributionshinweise für ein gebautes Paket sind vorbereitet und noch nicht
+an einem Installer geprüft. Siehe docs/lizenz/LAUFZEIT.md.
