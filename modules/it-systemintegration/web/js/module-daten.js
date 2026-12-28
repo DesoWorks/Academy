@@ -13,7 +13,8 @@
     { id: "lf3-einheiten", typ: "werkzeug", titel: "Bit-/Byte- und Einheitenrechner", beschreibung: "Bit, Byte, GB und GiB umrechnen, mit nachvollziehbarem Rechenweg.", page: "einheiten", status: "verfuegbar", datei: "module/einheiten.html" },
     { id: "lf3-ipv4-rechner", typ: "werkzeug", titel: "IPv4-Subnetzrechner", beschreibung: "Präfix oder Netzmaske, Adressgrenzen und Rechenweg nachvollziehen.", page: "ipv4-rechner", status: "verfuegbar", datei: "module/ipv4-rechner.html" },
     { id: "bwl-werkstatt", typ: "werkzeug", titel: "BWL-Werkstatt", beschreibung: "Angebot, Gewinn, Rabatt sowie Netto und Brutto centgenau rechnen, mit sichtbarem Rechenweg.", page: "bwl-werkstatt", status: "verfuegbar", datei: "module/bwl-werkstatt.html" },
-    { id: "pc-explorer", typ: "werkzeug", titel: "PC-Explorer", beschreibung: "Desktop und Notebook von innen: Bauteile wählen und Funktion, Einbauort und Zusammenspiel nachlesen. Entwurf, nicht fachlich freigegeben.", page: "pc-explorer", status: "verfuegbar", datei: "module/pc-explorer.html" }
+    { id: "pc-explorer", typ: "werkzeug", titel: "PC-Explorer", beschreibung: "Desktop und Notebook von innen: Bauteile wählen und Funktion, Einbauort und Zusammenspiel nachlesen. Entwurf, nicht fachlich freigegeben.", page: "pc-explorer", status: "verfuegbar", datei: "module/pc-explorer.html" },
+    { id: "lf12b-projektwerkstatt", typ: "werkzeug", titel: "Projektwerkstatt", beschreibung: "Angebote kalkulieren, Varianten mit einer Nutzwertanalyse vergleichen und einen Netzplan mit kritischem Pfad rechnen. Läuft lokal ohne Server.", page: "lf12b-projektwerkstatt", status: "verfuegbar", datei: "module/lf12b-projektwerkstatt.html" }
 
   ];
 
@@ -188,7 +189,15 @@
           ] },
         { id: "lf12b", lernfeld: "Lernfeld 12b", titel: "Planung und Umsetzung eines Systemintegrationsprojekts", status: "verfuegbar", abdeckung: "im-aufbau",
           unterthemen: [
-            { id: "lf12b-reihenfolge", typ: "lektion", titel: "Ein Projekt begründet ordnen, ohne etwas auszuführen", beschreibung: "Die Schritte eines fiktiven Systemintegrationsprojekts nach ihren Voraussetzungen ordnen und die Reihenfolge begründen.", page: "lf12b-reihenfolge", status: "verfuegbar", datei: "module/lf12b-reihenfolge.html" }
+            { id: "lf12b-reihenfolge", typ: "lektion", titel: "Ein Projekt begründet ordnen, ohne etwas auszuführen", beschreibung: "Die Schritte eines fiktiven Systemintegrationsprojekts nach ihren Voraussetzungen ordnen und die Reihenfolge begründen.", page: "lf12b-reihenfolge", status: "verfuegbar", datei: "module/lf12b-reihenfolge.html" },
+            { id: "lf12b-anforderungen", typ: "lektion", titel: "Anforderungen aufnehmen und prüfbar formulieren", beschreibung: "Lastenheft und Pflichtenheft unterscheiden, Anforderungen als Muss, Soll oder Kann einstufen und mit Grenzwert prüfbar machen.", page: "lf12b-anforderungen", status: "verfuegbar", datei: "module/lf12b-anforderungen.html" },
+            { id: "lf12b-varianten", typ: "lektion", titel: "Lösungsvarianten mit einer Nutzwertanalyse vergleichen", beschreibung: "Varianten gegen Muss-Anforderungen prüfen, Kriterien gewichten, den Nutzwert berechnen und eine Empfehlung begründen.", page: "lf12b-varianten", status: "verfuegbar", datei: "module/lf12b-varianten.html" },
+            { id: "lf12b-kalkulation", typ: "lektion", titel: "Ein Angebot kalkulieren und aufbauen", beschreibung: "Material und Arbeit kalkulieren, Zuschlag und Umsatzsteuer nach einer Lernregel rechnen und ein vollständiges Angebot aufbauen.", page: "lf12b-kalkulation", status: "verfuegbar", datei: "module/lf12b-kalkulation.html" },
+            { id: "lf12b-zeitplan", typ: "lektion", titel: "Einen Zeitplan aufstellen und den kritischen Pfad finden", beschreibung: "Vorgänge mit Dauer und Vorgängern planen, Puffer bestimmen und die Wirkung einer Verzögerung abschätzen.", page: "lf12b-zeitplan", status: "verfuegbar", datei: "module/lf12b-zeitplan.html" },
+            { id: "lf12b-aenderung", typ: "lektion", titel: "Änderungswünsche steuern und den Projektstand berichten", beschreibung: "Änderungswünsche aufnehmen und nach Leistung, Zeit, Kosten und Risiko bewerten, erst nach Freigabe umsetzen und den Stand mit einer Ampel berichten.", page: "lf12b-aenderung", status: "verfuegbar", datei: "module/lf12b-aenderung.html" },
+            { id: "lf12b-test", typ: "lektion", titel: "Testfälle aus Anforderungen ableiten und auswerten", beschreibung: "Wiederholbare Testfälle aus dem Pflichtenheft ableiten, Ergebnisse ehrlich bewerten und Abweichungen festhalten.", page: "lf12b-test", status: "verfuegbar", datei: "module/lf12b-test.html" },
+            { id: "lf12b-uebergabe", typ: "lektion", titel: "Übergeben, einweisen und die Abnahme protokollieren", beschreibung: "Betriebsdokumentation übergeben, Zugangsdaten getrennt aushändigen und wesentliche von unwesentlichen Mängeln im Abnahmeprotokoll trennen.", page: "lf12b-uebergabe", status: "verfuegbar", datei: "module/lf12b-uebergabe.html" },
+            { id: "lf12b-kontrolle", typ: "lernzielkontrolle", titel: "LF12b Lernzielkontrolle", beschreibung: "24 Fragen zu den acht LF12b-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf12b-kontrolle", status: "verfuegbar", datei: "module/lf12b-kontrolle.html" }
           ] }
       ]
     }
@@ -262,6 +271,7 @@
     { id: "lf3-ipv4-rechner", quelle: "werkzeug" },
     { id: "bwl-werkstatt", quelle: "werkzeug" },
     { id: "pc-explorer", quelle: "werkzeug" },
+    { id: "lf12b-projektwerkstatt", quelle: "werkzeug" },
     { id: "ipv6-erweiterung", status: "geplant", titel: "IPv6-Erweiterung", beschreibung: "Geplante Ergänzung der vorhandenen Netzwerkwerkzeuge. Noch kein eigenes Labor.", fachrichtungen: ["systemintegration", "digitale-vernetzung"] },
     { id: "mac-labor", status: "geplant", titel: "MAC-Labor", beschreibung: "Geplantes Labor zu MAC-Adressen. Die Lektion bleibt die Quelle, bis ein Labor gebaut ist.", fachrichtungen: ["systemintegration"] },
     { id: "switch-labor", status: "geplant", titel: "Switch-Labor", beschreibung: "Geplantes Labor zu Switching. Noch nicht gebaut.", fachrichtungen: ["systemintegration"] },

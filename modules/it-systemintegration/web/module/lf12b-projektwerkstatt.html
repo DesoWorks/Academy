@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Werkzeug: Angebot kalkulieren, Varianten mit einer Nutzwertanalyse vergleichen und einen Netzplan mit kritischem Pfad rechnen. Läuft lokal ohne Server.">
+  <title>Projektwerkstatt</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .werkstatt-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+    .werkstatt-karte{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .werkstatt-karte label{display:block;margin:.5rem 0 .2rem;font-weight:600}
+    .werkstatt-karte input,.werkstatt-karte select,.werkstatt-karte textarea{width:100%;padding:.45rem .6rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.5rem;font:inherit}
+    .werkstatt-karte textarea{min-height:7rem;font-family:ui-monospace,Consolas,monospace}
+    .werkstatt-karte input:focus,.werkstatt-karte select:focus,.werkstatt-karte textarea:focus{outline:3px solid var(--fokus,#0754a6)}
+    .werkstatt-ausgabe{margin-top:.8rem;min-height:1.5rem}
+    .werkstatt-ergebnis{font-weight:700}
+    .werkstatt-format{font-size:.92rem}
+  </style>
+</head>
+<body data-page="lf12b-projektwerkstatt" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 12b · Werkzeug</p>
+      <h1>Projektwerkstatt</h1>
+      <p class="kopf-dauer">Rechnet nur in deinem Browser · kein Server · nichts wird gespeichert oder gesendet</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Rechnen wie in den Lektionen</h2>
+      <p>Die Werkstatt rechnet mit den vereinfachten Lernregeln aus Lernfeld 12b und zeigt jeden Rechenweg. Sie verbindet sich mit keinem System und verändert nichts. Kommazahlen darfst du mit Komma oder Punkt eingeben.</p>
+      <div class="knopf-reihe"><button type="button" class="knopf knopf-haupt" id="ws-beispiel">Beispielwerte aus den Lektionen laden</button><button type="button" class="knopf" id="ws-leeren">Alles leeren</button></div>
+    </section>
+    <section class="abschnitt werkstatt-raster" aria-label="Rechner">
+      <form id="ka-form" class="werkstatt-karte" novalidate>
+        <h2>Angebot kalkulieren</h2>
+        <label for="ka-material">Material, eine Zeile je Position: Menge;Einzelpreis</label>
+        <textarea id="ka-material" autocomplete="off" spellcheck="false"></textarea>
+        <label for="ka-stunden">Arbeitsstunden</label><input id="ka-stunden" inputmode="decimal" autocomplete="off">
+        <label for="ka-satz">Stundensatz in €</label><input id="ka-satz" inputmode="decimal" autocomplete="off">
+        <label for="ka-zuschlag">Gewinnzuschlag in %</label><input id="ka-zuschlag" inputmode="decimal" autocomplete="off">
+        <label for="ka-ust">Umsatzsteuer in %</label><input id="ka-ust" inputmode="decimal" autocomplete="off">
+        <button type="submit" class="knopf">Kalkulieren</button>
+        <div id="ka-ergebnis" class="werkstatt-ausgabe" aria-live="polite"></div>
+      </form>
+      <form id="nw-form" class="werkstatt-karte" novalidate>
+        <h2>Nutzwertanalyse</h2>
+        <label for="nw-gewichte">Gewichte in %, getrennt mit Semikolon, zusammen 100</label>
+        <input id="nw-gewichte" autocomplete="off">
+        <label for="nw-varianten">Varianten, eine Zeile je Variante: Name;Muss erfüllt (ja/nein);Punkte 1 bis 10 je Kriterium</label>
+        <textarea id="nw-varianten" autocomplete="off" spellcheck="false"></textarea>
+        <button type="submit" class="knopf">Vergleichen</button>
+        <div id="nw-ergebnis" class="werkstatt-ausgabe" aria-live="polite"></div>
+      </form>
+      <form id="np-form" class="werkstatt-karte" novalidate>
+        <h2>Netzplan und kritische Pfade</h2>
+        <label for="np-vorgaenge">Vorgänge, eine Zeile je Vorgang: ID;Dauer;Vorgänger mit Komma. Genau diese Felder, kein viertes.</label>
+        <textarea id="np-vorgaenge" autocomplete="off" spellcheck="false"></textarea>
+        <p class="werkstatt-format">Beispiel: <code>I;1;H,F</code> heißt, Vorgang I dauert 1 Tag und beginnt nach H und F. Parallele kritische Vorgänge sind mehrere Pfade, keine Kette in der Eingabereihenfolge.</p>
+        <button type="submit" class="knopf">Berechnen</button>
+        <div id="np-ergebnis" class="werkstatt-ausgabe" aria-live="polite"></div>
+      </form>
+    </section>
+    <aside class="abschnitt hinweis-box"><strong>Hinweis:</strong> Die Ergebnisse folgen den vereinfachten Lernregeln aus Lernfeld 12b. Betriebe kalkulieren und planen oft feiner. Eine Empfehlung ersetzt nicht die Entscheidung der Kundschaft.</aside>
+  </main>
+  <footer class="fuss"><p>Lernfeld 12b · Projektwerkstatt · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf12b-projektwerkstatt.js"></script>
+</body>
+</html>

@@ -24,6 +24,7 @@
     "lf3-ipv4-rechner": '<circle cx="12" cy="34" r="4"/><circle cx="36" cy="34" r="4"/><circle cx="24" cy="12" r="4"/><path d="M15 31 21 16M33 31 27 16M16 34h16"/>',
     "bwl-werkstatt": '<rect x="10" y="8" width="28" height="32" rx="2"/><path d="M16 16h16M16 24h16M16 32h10"/>',
     "pc-explorer": '<rect x="10" y="8" width="28" height="20" rx="2"/><path d="M18 36h12M24 28v8"/>',
+    "lf12b-projektwerkstatt": '<rect x="8" y="8" width="32" height="32" rx="2"/><path d="M14 16h8M14 24h14M14 32h20M26 12v8"/>',
     "ipv6-erweiterung": '<rect x="5" y="16" width="10" height="16" rx="2"/><rect x="19" y="16" width="10" height="16" rx="2"/><rect x="33" y="16" width="10" height="16" rx="2"/><path d="M15 24h4M29 24h4"/>',
     "mac-labor": '<rect x="9" y="12" width="30" height="20" rx="2"/><rect x="17" y="18" width="14" height="8"/><path d="M14 32v6M22 32v6M30 32v6"/>',
     "switch-labor": '<rect x="5" y="14" width="38" height="16" rx="2"/><path d="M11 22h4M19 22h4M27 22h4M35 22h2M11 30v8M24 30v8M37 30v8"/>',

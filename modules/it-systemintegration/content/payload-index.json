@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/bereich-seite.js",
-      "sha256": "56dc1f69263bde028e601e0ca5d4b45e1b505b326dfe1adeac76b02c497c0027",
-      "size": 19371
+      "sha256": "8e54ac60148db91d64ea43815ab56f5f374d93b91209281cfd99505a60491e94",
+      "size": 19500
     },
     {
       "path": "web/js/bwl-werkstatt.js",
@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "3801c812680ab5d023bff807d7812c68cfee0f3ed23081284f309564f2b4d96d",
-      "size": 34941
+      "sha256": "087fc941a65e4e196dfc2fed65510beb7e43e18de9a17eeb3c42ad280defb92f",
+      "size": 37141
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -282,6 +282,21 @@
       "path": "web/js/lf11b-stoerung.js",
       "sha256": "114b54209ae69526ec25f30a0ca9d034ca6e62433b1a70701ff970ae6c830dc7",
       "size": 13117
+    },
+    {
+      "path": "web/js/lf12b-kontrolle.js",
+      "sha256": "5acd4d35865f821c4a8d3d3df664d2c1e4ca139f5718ab3777c5e889d2b7be0f",
+      "size": 17213
+    },
+    {
+      "path": "web/js/lf12b-lektionen.js",
+      "sha256": "984a5e1f4713e574500e83f4324fbd0c4129b4b3c5c5830b500c3fa39375b0f2",
+      "size": 44481
+    },
+    {
+      "path": "web/js/lf12b-projektwerkstatt.js",
+      "sha256": "f9e0d40978816449217fbdd5d793b025dbda46c0fcb864e6fb539df57c5fadd6",
+      "size": 15926
     },
     {
       "path": "web/js/lf12b-reihenfolge.js",
@@ -755,8 +770,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "f1601579d7c442e666d4e67b2c09499b8fd3f7301ddbe5a960ad573ca2d6b2a5",
-      "size": 45209
+      "sha256": "47a3af3569f1b45a6ef362d3aeb159d573fd8c1599446300ba6474c475e28e43",
+      "size": 48357
     },
     {
       "path": "web/js/navigation.js",
@@ -934,9 +949,54 @@
       "size": 7683
     },
     {
+      "path": "web/module/lf12b-aenderung.html",
+      "sha256": "edaeac09460f84a6f90db274228a2e443dc74bae82b7456cf72ed7cbb3c78203",
+      "size": 6866
+    },
+    {
+      "path": "web/module/lf12b-anforderungen.html",
+      "sha256": "7b98ad6a410d92576164d5516985d8fad7d46555a07c8b09c0cfda319de43968",
+      "size": 6812
+    },
+    {
+      "path": "web/module/lf12b-kalkulation.html",
+      "sha256": "4f54818550c37cadfcd60297f22e5a717191562cefddcbbab82275d62bdab2c6",
+      "size": 6722
+    },
+    {
+      "path": "web/module/lf12b-kontrolle.html",
+      "sha256": "9923e1e3de79d936813d275bcde3bd29824d8cef184b555fe831df7ded01b670",
+      "size": 4671
+    },
+    {
+      "path": "web/module/lf12b-projektwerkstatt.html",
+      "sha256": "9724ab96f33b32ecb5808a0e987cce14331b460c7baf693d8a120bb4f9865164",
+      "size": 5897
+    },
+    {
       "path": "web/module/lf12b-reihenfolge.html",
       "sha256": "b2d909d1ba95f44d7df29795e8dc4052c4780d421e6fd4544d016714981910b1",
       "size": 8533
+    },
+    {
+      "path": "web/module/lf12b-test.html",
+      "sha256": "9da08133881fa21161a3f57ada09e9fb91239e7e341bb879451d30da70b3e530",
+      "size": 6826
+    },
+    {
+      "path": "web/module/lf12b-uebergabe.html",
+      "sha256": "6903526705127cfb37e752beb0c28a8f005a02b63f5ff0bb7d315bbd75b6da13",
+      "size": 6842
+    },
+    {
+      "path": "web/module/lf12b-varianten.html",
+      "sha256": "a8b35bdc999c52b5810dc27c9264b481b37e8e9fcdbdffe08331a207e66ccece",
+      "size": 6781
+    },
+    {
+      "path": "web/module/lf12b-zeitplan.html",
+      "sha256": "ca485dacac702461b59c4fbf235d704dbd9b1975869694099c71c9bde1e94499",
+      "size": 6834
     },
     {
       "path": "web/module/lf2-angebot.html",

@@ -104,7 +104,15 @@
     "lf9-kontrolle": "it-ausbildung.lf9-kontrolle.v1",
     "lf10b-dienst": "it-ausbildung.lf10b-dienst.v1",
     "lf11b-stoerung": "it-ausbildung.lf11b-stoerung.v1",
-    "lf12b-reihenfolge": "it-ausbildung.lf12b-reihenfolge.v1"
+    "lf12b-reihenfolge": "it-ausbildung.lf12b-reihenfolge.v1",
+    "lf12b-anforderungen": "it-ausbildung.lf12b-anforderungen.v1",
+    "lf12b-varianten": "it-ausbildung.lf12b-varianten.v1",
+    "lf12b-kalkulation": "it-ausbildung.lf12b-kalkulation.v1",
+    "lf12b-zeitplan": "it-ausbildung.lf12b-zeitplan.v1",
+    "lf12b-aenderung": "it-ausbildung.lf12b-aenderung.v1",
+    "lf12b-test": "it-ausbildung.lf12b-test.v1",
+    "lf12b-uebergabe": "it-ausbildung.lf12b-uebergabe.v1",
+    "lf12b-kontrolle": "it-ausbildung.lf12b-kontrolle.v1"
   };
 
   function abgeschlossen(id) {
@@ -526,6 +534,25 @@
         var lf12b_reihenfolge = state.answers || {};
         var lf12b_folge = Array.isArray(state.order) ? state.order.join(",") : "";
         return !!state.finish && !!state.checked && !!state.orderChecked && lf12b_folge === "anforderung,ist,konzept,freigabe,umsetzung,test,abnahme" && lf12b_reihenfolge.q1 === "anforderung" && lf12b_reihenfolge.q2 === "grundlage" && lf12b_reihenfolge.q3 === "warten" && lf12b_reihenfolge.q4 === "nachtest";
+      }
+      var lf12bSoll = {
+        "lf12b-anforderungen": { q1: "messbar", q2: "kundschaft", q3: "zeit", q4: "kann" },
+        "lf12b-varianten": { q1: "muss", q2: "t32", q3: "nas", q4: "kundschaft" },
+        "lf12b-kalkulation": { q1: "a1050", q2: "zwischensumme", q3: "b3966", q4: "frist" },
+        "lf12b-zeitplan": { q1: "t14", q2: "unterlagen", q3: "spaeter", q4: "freigabe" },
+        "lf12b-aenderung": { q1: "aufnehmen", q2: "freigabe", q3: "gelb", q4: "tatsachen" },
+        "lf12b-test": { q1: "anforderungen", q2: "nicht", q3: "vollstaendig", q4: "gemeinsam" },
+        "lf12b-uebergabe": { q1: "liste", q2: "nein", q3: "getrennt", q4: "betrieb" }
+      };
+      if (Object.prototype.hasOwnProperty.call(lf12bSoll, id)) {
+        var lf12bAntworten = state.answers || {}, lf12bErwartet = lf12bSoll[id];
+        return !!state.finish && !!state.checked && Object.keys(lf12bErwartet).every(function (q) { return lf12bAntworten[q] === lf12bErwartet[q]; });
+      }
+      if (id === "lf12b-kontrolle") {
+        /* Lernzielkontrolle: Frage-ID auf Options-ID, nicht Position oder Beschriftung. */
+        var lf12bKontrolle = state.answers || {};
+        var lf12bKontrolleSoll = { k01: "grundlage", k02: "test", k03: "stoerung", k04: "grenzwert", k05: "pflichtenheft", k06: "muss", k07: "korrigieren", k08: "n7", k09: "manipulation", k10: "n2200", k11: "betrieb", k12: "frist", k13: "t6", k14: "p3", k15: "ueberwachen", k16: "pflichtenheft", k17: "rot", k18: "vier", k19: "ungeprueft", k20: "ergebnis", k21: "nachtest", k22: "uebernahme", k23: "frist", k24: "erbracht" };
+        return !!state.finish && Object.keys(lf12bKontrolleSoll).every(function (q) { return lf12bKontrolle[q] === lf12bKontrolleSoll[q]; });
       }
     } catch (e) { return false; }
     return false;

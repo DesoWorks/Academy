@@ -1003,9 +1003,9 @@
         },
         {
           "id": "lf12b",
-          "title": "LF12b: Planung und Umsetzung eines Systemintegrationsprojekts · Im Aufbau · Lernzielkontrolle offen",
+          "title": "LF12b: Planung und Umsetzung eines Systemintegrationsprojekts · Im Aufbau",
           "coverage": "im-aufbau",
-          "assessmentStatus": "offen",
+          "assessmentStatus": "vorhanden",
           "blocks": [
             {
               "type": "lerninhalt",
@@ -1014,6 +1014,69 @@
               "text": "Ein Projekt begründet ordnen, ohne etwas auszuführen",
               "available": true,
               "objective": "Die Schritte eines fiktiven Systemintegrationsprojekts nach ihren Voraussetzungen ordnen und die Reihenfolge begründen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf12b-anforderungen",
+              "page": "module/lf12b-anforderungen.html",
+              "text": "Anforderungen aufnehmen und prüfbar formulieren",
+              "available": true,
+              "objective": "Lastenheft und Pflichtenheft unterscheiden, Anforderungen als Muss, Soll oder Kann einstufen und mit Grenzwert prüfbar machen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf12b-varianten",
+              "page": "module/lf12b-varianten.html",
+              "text": "Lösungsvarianten mit einer Nutzwertanalyse vergleichen",
+              "available": true,
+              "objective": "Varianten gegen Muss-Anforderungen prüfen, Kriterien gewichten, den Nutzwert berechnen und eine Empfehlung begründen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf12b-kalkulation",
+              "page": "module/lf12b-kalkulation.html",
+              "text": "Ein Angebot kalkulieren und aufbauen",
+              "available": true,
+              "objective": "Material und Arbeit kalkulieren, Zuschlag und Umsatzsteuer nach einer Lernregel rechnen und ein vollständiges Angebot aufbauen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf12b-zeitplan",
+              "page": "module/lf12b-zeitplan.html",
+              "text": "Einen Zeitplan aufstellen und den kritischen Pfad finden",
+              "available": true,
+              "objective": "Vorgänge mit Dauer und Vorgängern planen, Puffer bestimmen und die Wirkung einer Verzögerung abschätzen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf12b-aenderung",
+              "page": "module/lf12b-aenderung.html",
+              "text": "Änderungswünsche steuern und den Projektstand berichten",
+              "available": true,
+              "objective": "Änderungswünsche aufnehmen und nach Leistung, Zeit, Kosten und Risiko bewerten, erst nach Freigabe umsetzen und den Stand mit einer Ampel berichten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf12b-test",
+              "page": "module/lf12b-test.html",
+              "text": "Testfälle aus Anforderungen ableiten und auswerten",
+              "available": true,
+              "objective": "Wiederholbare Testfälle aus dem Pflichtenheft ableiten, Ergebnisse ehrlich bewerten und Abweichungen festhalten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf12b-uebergabe",
+              "page": "module/lf12b-uebergabe.html",
+              "text": "Übergeben, einweisen und die Abnahme protokollieren",
+              "available": true,
+              "objective": "Betriebsdokumentation übergeben, Zugangsdaten getrennt aushändigen und wesentliche von unwesentlichen Mängeln im Abnahmeprotokoll trennen."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf12b-kontrolle",
+              "page": "module/lf12b-kontrolle.html",
+              "text": "LF12b Lernzielkontrolle",
+              "available": true
             }
           ]
         }
@@ -1142,6 +1205,13 @@
               "id": "pc-explorer",
               "page": "module/pc-explorer.html",
               "text": "PC-Explorer",
+              "available": true
+            },
+            {
+              "type": "werkzeug",
+              "id": "lf12b-projektwerkstatt",
+              "page": "module/lf12b-projektwerkstatt.html",
+              "text": "Projektwerkstatt",
               "available": true
             }
           ]
