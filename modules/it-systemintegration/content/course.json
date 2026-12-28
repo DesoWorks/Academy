@@ -971,9 +971,9 @@
       "lessons": [
         {
           "id": "lf10b",
-          "title": "LF10b: Serveradministration und Automatisierung · Im Aufbau · Lernzielkontrolle offen",
+          "title": "LF10b: Serveradministration und Automatisierung · Im Aufbau",
           "coverage": "im-aufbau",
-          "assessmentStatus": "offen",
+          "assessmentStatus": "vorhanden",
           "blocks": [
             {
               "type": "lerninhalt",
@@ -982,6 +982,101 @@
               "text": "Einen Dienst prüfen und den Prüfschritt automatisieren",
               "available": true,
               "objective": "Auf einem fiktiven Übungsserver einen auffälligen Dienst erkennen und eine lesende Prüfschleife einordnen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-anforderung",
+              "page": "module/lf10b-anforderung.html",
+              "text": "Anforderungen an Serverdienste analysieren",
+              "available": true,
+              "objective": "Aussagen eines fiktiven Kundenauftrags einordnen und den passenden Diensten zuordnen. Abhängige Dienste begründet ergänzen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-rechte",
+              "page": "module/lf10b-rechte.html",
+              "text": "Benutzer, Gruppen und Rechte auf dem Server",
+              "available": true,
+              "objective": "Rechte über Gruppen vergeben, minimale Rechte anwenden und Freigabe- und Dateisystemrechte zusammen lesen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-skript",
+              "page": "module/lf10b-skript.html",
+              "text": "Kontenanlage mit einem Skript automatisieren",
+              "available": true,
+              "objective": "Ein Verwaltungsskript lesen: Schleife, Bedingung, Probelauf, Wiederholbarkeit, Protokoll und keine Kennwörter in der Datei."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-ueberwachung",
+              "page": "module/lf10b-ueberwachung.html",
+              "text": "Einen Server überwachen",
+              "available": true,
+              "objective": "Messwerte mit Warn- und kritischer Schwelle bewerten, einen Trend abschätzen und Protokolleinträge als Befund festhalten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-sicherung",
+              "page": "module/lf10b-sicherung.html",
+              "text": "Daten sichern und wiederherstellen",
+              "available": true,
+              "objective": "Sicherungsverfahren unterscheiden, eine Wiederherstellungskette bestimmen, die 3-2-1-Regel anwenden und eine Probewiederherstellung fordern."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-verzeichnis",
+              "page": "module/lf10b-verzeichnis.html",
+              "text": "Konten zentral verwalten: der Verzeichnisdienst",
+              "available": true,
+              "objective": "Zentrale Anmeldung, Organisationseinheiten, Gruppen und Richtlinien unterscheiden und den Lebenszyklus eines Kontos planen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-fernwartung",
+              "page": "module/lf10b-fernwartung.html",
+              "text": "Server aus der Ferne verwalten",
+              "available": true,
+              "objective": "Verschlüsselte Protokolle wählen, Schlüsselpaar und Fingerabdruck einordnen und den Verwaltungszugang nicht offen ins Internet stellen. Ohne echte Verbindung."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-haertung",
+              "page": "module/lf10b-haertung.html",
+              "text": "Einen Server aktualisieren und härten",
+              "available": true,
+              "objective": "Updates geordnet einspielen, die Angriffsfläche verkleinern und Abweichungen von der Grundkonfiguration begründen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-virtualisierung",
+              "page": "module/lf10b-virtualisierung.html",
+              "text": "Server virtualisieren",
+              "available": true,
+              "objective": "Hypervisor-Arten unterscheiden, Arbeitsspeicher eines Hosts planen und Snapshot von Sicherung trennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-shell",
+              "page": "module/lf10b-shell.html",
+              "text": "Ein Linux-Shellskript lesen",
+              "available": true,
+              "objective": "Interpreterzeile, Variablen, Bedingung, Schleife, Umleitung und Rückgabewert lesen. Nur Leseschreibweise, nichts wird ausgeführt."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-werkstatt",
+              "page": "module/lf10b-werkstatt.html",
+              "text": "Serverwerkstatt",
+              "available": true,
+              "objective": "Wirksame Rechte, Wiederherstellungsketten und Schwellwerte lokal ausprobieren. Zählt nicht zum Fortschritt und nicht zur Lernzielkontrolle."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf10b-kontrolle",
+              "page": "module/lf10b-kontrolle.html",
+              "text": "LF10b Lernzielkontrolle",
+              "available": true
             }
           ]
         },
