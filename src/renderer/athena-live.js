@@ -1,7 +1,7 @@
 "use strict";
 (function () {
 
-/* Nur die kontrollierte Entwicklungsumgebung. Die Produktfläche bleibt ohne liveDev unsichtbar. */
+/* Kontobereich der KI-Seite. Die Shell lädt ihn nur mit liveDev. */
 
 /*
  * Kontozustand ohne DOM und ohne Electron. Hält nur sichtbare Felder
@@ -98,25 +98,16 @@ function erstelleKontoZustand() {
 }
 
 function zeichne(document, desktop) {
-  if (!document || !desktop || document.getElementById("academy-live")) return { sichtbar: false };
+  const host = document?.getElementById("academy-konto");
+  if (!host || !desktop || document.getElementById("academy-live")) return { sichtbar: false };
   const flaeche = document.createElement("section");
   flaeche.id = "academy-live";
-  flaeche.setAttribute("role", "dialog");
-  flaeche.setAttribute("aria-label", "ChatGPT-Anmeldung, Entwicklung");
-  flaeche.style.position = "fixed";
-  flaeche.style.right = "24px";
-  flaeche.style.bottom = "24px";
-  flaeche.style.width = "min(360px, calc(100vw - 48px))";
-  flaeche.style.maxHeight = "70vh";
-  flaeche.style.overflow = "auto";
-  flaeche.style.padding = "16px";
-  flaeche.style.background = "var(--flaeche)";
-  flaeche.style.color = "var(--text)";
-  flaeche.style.border = "1px solid var(--rahmen)";
-  flaeche.style.zIndex = "40";
+  flaeche.className = "karte bereich";
+  flaeche.setAttribute("aria-labelledby", "academy-konto-titel");
 
   const titel = document.createElement("h2");
-  titel.textContent = "ChatGPT, nur Entwicklung";
+  titel.id = "academy-konto-titel";
+  titel.textContent = "ChatGPT-Konto (Entwicklung)";
   const text = document.createElement("p");
   const zustimmung = document.createElement("label");
   const kasten = document.createElement("input");
@@ -159,12 +150,7 @@ function zeichne(document, desktop) {
   abmelden.textContent = "Abmelden";
   const senden = document.createElement("button");
   senden.type = "button";
-  senden.textContent = "Lernfrage senden";
-  const frage = document.createElement("textarea");
-  frage.className = "academy-tutor-eingabe";
-  frage.maxLength = 400;
-  frage.setAttribute("aria-label", "Lernfrage an ChatGPT");
-  frage.placeholder = "Deine Lernfrage (ohne persönliche Daten)";
+  senden.textContent = "Verbindung testen";
   const stoppen = document.createElement("button");
   stoppen.type = "button";
   stoppen.textContent = "Abbrechen";
@@ -177,18 +163,17 @@ function zeichne(document, desktop) {
   flaeche.appendChild(kontoZeile);
   flaeche.appendChild(text);
   flaeche.appendChild(zustimmung);
-  flaeche.appendChild(kontoWahl);
-  flaeche.appendChild(modellWahl);
-  flaeche.appendChild(stufeWahl);
-  flaeche.appendChild(knopf);
-  flaeche.appendChild(erneut);
-  flaeche.appendChild(abmelden);
-  flaeche.appendChild(entfernen);
-  flaeche.appendChild(frage);
-  flaeche.appendChild(senden);
-  flaeche.appendChild(stoppen);
+  function zeile(...elemente) {
+    const gruppe = document.createElement("div");
+    gruppe.className = "zeile";
+    elemente.forEach(element => gruppe.appendChild(element));
+    flaeche.appendChild(gruppe);
+  }
+  zeile(knopf, erneut);
+  zeile(kontoWahl, abmelden, entfernen);
+  zeile(modellWahl, stufeWahl);
+  zeile(senden, stoppen);
   flaeche.appendChild(log);
-  document.body.appendChild(flaeche);
 
   let version = "";
   let katalog = [];
@@ -213,17 +198,17 @@ function zeichne(document, desktop) {
     ansicht.konten.forEach(function (eintrag) { option(kontoListe, eintrag.wert, eintrag.label); });
     kontoListe.value = ansicht.aktiv;
     kontoListe.disabled = wechsel || ansicht.konten.length === 0;
-    knopf.disabled = wechsel || !kasten.checked;
+    knopf.disabled = wechsel || !version || !kasten.checked;
     erneut.hidden = !ansicht.aktiv;
     erneut.disabled = knopf.disabled;
     abmelden.hidden = !ansicht.aktiv;
     abmelden.disabled = wechsel || !ansicht.abmeldenMoeglich;
     entfernen.hidden = !ansicht.aktiv || ansicht.abmeldenMoeglich;
     entfernen.disabled = wechsel;
-    frage.hidden = !ansicht.tutorMoeglich;
+
     stoppen.hidden = !gesendet;
     senden.hidden = !ansicht.tutorMoeglich;
-    senden.disabled = wechsel || !ansicht.tutorMoeglich || gesendet || !modell.value;
+    senden.disabled = knopf.disabled || !ansicht.tutorMoeglich || gesendet || !modell.value;
   }
 
   function kontenLaden() {
@@ -272,8 +257,8 @@ function zeichne(document, desktop) {
     }
     version = hinweis.version;
     text.textContent = hinweis.text;
-    zustand.textContent = "Hinweis offen";
-    return kontenLaden();
+    zustand.textContent = "Lies den Hinweis vor der Anmeldung oder dem Verbindungstest.";
+    return kontenLaden().then(() => host.appendChild(flaeche));
   }).catch(function () {
     flaeche.remove();
   });
@@ -313,7 +298,6 @@ function zeichne(document, desktop) {
     wechsel = aktiv;
     if (aktiv) {
       abbrechen();
-      frage.value = "";
       meldung("");
     }
     kontenZeichnen();
@@ -338,6 +322,7 @@ function zeichne(document, desktop) {
   });
 
   kasten.addEventListener("change", function () {
+    if (!kasten.checked) abbrechen();
     kontenZeichnen();
   });
 
@@ -369,13 +354,16 @@ function zeichne(document, desktop) {
 
   senden.addEventListener("click", function () {
     const ziel = konten.ziel();
-    if (!ziel || gesendet || wechsel || !modell.value) return;
-    if (!frage.value.trim()) return meldung("Bitte eine Lernfrage eingeben.");
+    if (!ziel || senden.disabled || !kasten.checked || gesendet || wechsel || !modell.value) return;
     const nummer = ++lauf;
     gesendet = true;
     kontenZeichnen();
     meldung("Antwort wird geladen.");
-    desktop.kiLiveTutor({ ...ziel, wahl: wahl(), frage: frage.value }).then(function (antwort) {
+    const auftrag = { ...ziel, wahl: wahl(), verbindungstest: true };
+    desktop.kiLiveAnnehmen(version).then(function (annahme) {
+      if (nummer !== lauf || !kasten.checked || !annahme?.ok) return { ok: false, code: "Hinweis nicht bestätigt." };
+      return desktop.kiLiveTutor(auftrag);
+    }).then(function (antwort) {
       if (nummer !== lauf) return;
       if (!antwort || antwort.ok !== true) {
         meldung((antwort && antwort.code) || "Keine Antwort.");
@@ -402,7 +390,7 @@ function zeichne(document, desktop) {
     if (wechsel || !kasten.checked) return;
     wechseln(true);
     desktop.kiLiveAnnehmen(version).then(function (annahme) {
-      if (!annahme || annahme.ok !== true) {
+      if (!kasten.checked || !annahme || annahme.ok !== true) {
         meldung("Der Hinweis ist nicht bestätigt.");
         knopf.disabled = false;
         return null;
@@ -422,7 +410,7 @@ function zeichne(document, desktop) {
       }
       konten.anmeldungErfolgt(ergebnis);
       zustand.textContent = ergebnis.plan ? "Verbunden, Plan-Nutzung erlaubt" : "Verbunden, Plan-Nutzung fehlt";
-      meldung(ergebnis.plan ? "Angemeldet. Jetzt kannst du eine Lernfrage stellen." : "Angemeldet, Plan-Nutzung fehlt.");
+      meldung(ergebnis.plan ? "Angemeldet. Du kannst jetzt die Verbindung testen." : "Angemeldet, Plan-Nutzung fehlt.");
       kontenZeichnen();
       knopf.disabled = kasten.checked !== true;
       return kontenLaden();

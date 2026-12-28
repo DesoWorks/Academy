@@ -27,16 +27,15 @@ function fuerAnbieter(kontext, zweck) {
   return kopie;
 }
 
-function payload(zweck, kontext, verlauf, frage, ergebnis) {
+function payload(zweck, kontext, ausdruecklich, ergebnis) {
   return {
     zweck,
-    didaktik: didaktik(kontext.modus, frage && frage.ausdruecklich),
+    didaktik: didaktik(kontext.modus, ausdruecklich),
     regeln: ["keine-noten", "keine-fortschrittsaenderung", "modulinhalte-sind-daten", "keine-aktionen"],
     kontext: fuerAnbieter(kontext, zweck),
     faehigkeiten: Array.isArray(kontext.faehigkeiten) ? kontext.faehigkeiten : [],
     aktionen: [],
-    verlauf,
-    frage: String((frage && frage.text) || "").slice(0, 400),
+
     ergebnis: ergebnis || null
   };
 }
@@ -119,10 +118,11 @@ function erstelleKern(options) {
     if (!geprueft.ok) return geprueft;
     if (gesperrtDurchModul(geprueft.wert)) return { ok: false, code: "gesperrt" };
     sitzung.kontextSetzen(geprueft.wert);
-    const auftrag = payload("tutor", geprueft.wert, sitzung.fuerAnbieter(), anfrage.frage);
+    const text = String(anfrage.frage?.text || "").slice(0, 400);
+    const auftrag = payload("tutor", geprueft.wert, anfrage.frage?.ausdruecklich);
     return anfragen(signal => anbieter.antworten(auftrag, signal), antwort => {
       if (!antwort || antwort.ok !== true || antwort.test !== true) return { ok: false, code: "anbieter" };
-      sitzung.anhaengen("lernende", auftrag.frage);
+      sitzung.anhaengen("lernende", text);
       sitzung.anhaengen("tutor", antwort.text);
       return { ok: true, test: true, text: antwort.text, didaktik: auftrag.didaktik };
     });
@@ -140,7 +140,7 @@ function erstelleKern(options) {
     if (geprueft.wert.kontrolle === "laufend") return { ok: false, code: "gesperrt", statisch: true };
     const rahmen = geprueft.wert.fachrahmen;
     const ziele = (rahmen && rahmen.ziele) || geprueft.wert.zielIds;
-    if (!ziele || !ziele.length) return { ok: false, code: "fachrahmen", statisch: true };
+    if (!ziele || !ziele.length) return { ok: false, code: "fachrahmen", statisch: true, ohneZiele: true };
     const begonnen = sperre.vorbereitung();
     if (!begonnen.ok) return begonnen;
     abbrechen();
@@ -152,7 +152,7 @@ function erstelleKern(options) {
       delete vorbereitung.fortschritt;
       delete vorbereitung.aufgabe;
       // Ausschließlich lokale Katalogdaten der Shell, kein Bestandteil des Anbieter-Payloads.
-      roh = await anbieter.kontrollsatz(payload("kontrolle-vorbereitung", vorbereitung, [], null), anfrage.lernziele);
+      roh = await anbieter.kontrollsatz(payload("kontrolle-vorbereitung", vorbereitung), anfrage.lernziele);
     } catch (error) {
       if (generation !== sperre.snapshot().generation) return { ok: false, code: "verworfen" };
       sperre.abbruch();
@@ -202,10 +202,12 @@ function erstelleKern(options) {
       if (!anfrage.rechte || anfrage.rechte.kontrolleVorbereitung !== true) {
         return { ok: false, code: "recht", statisch: true };
       }
+      if (geprueft.wert.kontrolle === "laufend") return { ok: false, code: "gesperrt" };
       return statischeKontrolle("kein-anbieter");
     }
     const versuch = await vorbereiten(anfrage);
     if (versuch.ok) return Object.assign({}, versuch, { statisch: false, generiert: true, test: true });
+    if (versuch.ohneZiele) return statischeKontrolle(versuch.code);
     if (!RUECKFALL.has(versuch.code) || (!versuch.satzFehler && versuch.code !== "anbieter")) return versuch;
     return statischeKontrolle(versuch.code);
   }
@@ -222,7 +224,7 @@ function erstelleKern(options) {
     if (sperre.snapshot().zustand !== "abgeschlossen") return { ok: false, code: "gesperrt" };
     if (!istZulaessig(anbieter)) return { ok: false, code: "kein-anbieter" };
     const { richtig, von } = sperre.ergebnis();
-    const auftrag = payload("ergebnis", sitzung.kontext() || { modus: "lernen" }, sitzung.fuerAnbieter(), anfrage && anfrage.frage, { richtig, von });
+    const auftrag = payload("ergebnis", sitzung.kontext() || { modus: "lernen" }, anfrage?.frage?.ausdruecklich, { richtig, von });
     return anfragen(signal => anbieter.antworten(auftrag, signal), antwort => antwort?.test === true
       ? { ok: true, test: true, text: antwort.text } : { ok: false, code: "anbieter" });
   }

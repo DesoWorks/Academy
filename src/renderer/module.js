@@ -29,14 +29,19 @@
     return { modulId: inhalt.dataset.modulId, contentWindow: frame.contentWindow };
   }
 
-  function vertragVergessen() {
+  function ansichtVerlassen() {
+    document.getElementById("academy-tutor")?.athenaAbbrechen?.();
     document.getElementById("academy-kontrolle")?.athenaSchliessen?.();
+  }
+
+  function vertragVergessen() {
+    ansichtVerlassen();
     if (api && typeof api.kiAngebotVergessen === "function") api.kiAngebotVergessen().catch(function () {});
   }
 
   if (window.AcademyModulvertrag) {
     window.AcademyModulvertrag.beobachte(window, rahmenJetzt, function (anfrage) {
-      if (anfrage.kontext.modus === "pruefung" || ["vorbereitung", "laufend"].includes(anfrage.kontext.kontrolle)) {
+      if (anfrage.kontext.modus === "pruefung" || anfrage.kontext.ort === "kontrolle" || ["vorbereitung", "laufend"].includes(anfrage.kontext.kontrolle)) {
         document.getElementById("academy-tutor")?.athenaAbbrechen?.();
         document.getElementById("academy-live")?.athenaAbbrechen?.();
       }
@@ -241,6 +246,8 @@
         frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin");
         frame.referrerPolicy = "no-referrer";
         lockModuleFrame(frame);
+        // Interne Navigation wechselt das Dokument, nicht das src-Attribut.
+        frame.addEventListener("load", ansichtVerlassen);
         // Einziger Transport des Darstellungsmodus: Query-Parameter, vorhandene Query und Fragment bleiben.
         var frameUrl = new URL("academy://" + response.module.id + "/" + String(response.runtime.entry).replace(/^\/+/, ""));
         frameUrl.searchParams.set("academy-theme", shell.activeTheme());

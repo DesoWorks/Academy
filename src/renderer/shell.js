@@ -17,7 +17,7 @@
     { id: "home", label: "Startseite", href: "/home.html", group: "lernen", icon: "home" },
     { id: "areas", label: "Meine Lernbereiche", href: "/module.html", group: "lernen", icon: "areas" },
     { id: "catalog", label: "Modul-Katalog", href: "/catalog.html", group: "lernen", icon: "catalog" },
-    { id: "ki", label: "KI-Lernassistent", href: "/ki.html", planned: true, group: "entwicklung", icon: "ki" },
+    { id: "ki", label: "KI-Lernassistent", href: "/ki.html", group: "entwicklung", icon: "ki" },
     { id: "settings", label: "Einstellungen", href: "/settings.html", group: "system", icon: "settings" },
     { id: "verwaltung", label: "Daten und Updates", href: "/verwaltung.html", group: "system", icon: "verwaltung" },
     { id: "backup", label: "Datensicherung", href: "/verwaltung.html#sicherung", group: "system", icon: "backup" },
@@ -569,7 +569,10 @@
             texte: texte,
             fragen: function (text) { return desktop.kiFrage(text); },
             abbrechen: function () { return desktop.kiAbbrechen(); },
-            neuerChat: function () { return desktop.kiNeuerChat(); }
+            neuerChat: function () {
+              document.getElementById("academy-live")?.athenaAbbrechen?.();
+              return desktop.kiNeuerChat();
+            }
           });
         }
         // Ein Ansichtswechsel lädt das Dokument neu. Der Verlauf kommt aus dem Speicher des Hauptprozesses.
@@ -640,6 +643,7 @@
   else starteKontrolleVorschau();
 
   function starteLiveDev() {
+    if (!document.getElementById("academy-konto")) return;
     var desktop = window.academyDesktop;
     if (!desktop || typeof desktop.kiStatus !== "function" || typeof desktop.kiLiveHinweis !== "function") return;
     desktop.kiStatus().then(function (status) {

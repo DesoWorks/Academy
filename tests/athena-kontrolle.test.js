@@ -217,6 +217,19 @@ test("Kern ohne Anbieter: Rückfall nur nach geprüftem Vertrag und Recht", asyn
   assert.equal(kern.neuerChat().code, "gesperrt");
 });
 
+test("Fehlende Ziele nutzen nur nach gültigem Vertrag den statischen Satz, laufende Kontrolle bleibt gesperrt", async () => {
+  const kern = erstelleKern({ anbieter: erstelleTestadapter() });
+  const kontext = { version: "v2", modul: "schule", seitenId: "kurs", modus: "lernen" };
+  const anfrage = { kontext, rechte: { kontrolleVorbereitung: true }, beobachtet: { modulId: "schule", seitenId: "kurs", modus: "lernen" } };
+  assert.equal((await kern.kontrolleStarten({ ...anfrage, kontext: { ...kontext, fachrahmen: {} } })).ok, false);
+  const start = await kern.kontrolleStarten(anfrage);
+  assert.equal(start.ok, true);
+  assert.equal(start.statisch, true);
+  assert.equal(kern.letzterAuftrag(), null);
+  const ohne = erstelleKern();
+  assert.equal((await ohne.kontrolleStarten({ ...anfrage, kontext: { ...kontext, kontrolle: "laufend" } })).code, "gesperrt");
+});
+
 test("Verwerfen statt Rückfall: Zustandsfehler erzeugen keine Ersatzkontrolle", async () => {
   const ipc = ipcMit(erstelleTestadapter());
   assert.equal((await ipc["academy:ki-kontrolle"]({})).ok, true);

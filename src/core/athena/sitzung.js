@@ -27,9 +27,7 @@ function neueSitzung() {
       if (verlauf.length > MAX) verlauf = verlauf.slice(verlauf.length - MAX);
       return { ok: true };
     },
-    fuerAnbieter() {
-      return kopie();
-    },
+
     lesen(gesperrt) {
       if (!offen) return { ok: false, code: "sitzung-ende" };
       if (gesperrt) return { ok: false, code: "gesperrt", erhalten: true };

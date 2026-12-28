@@ -108,11 +108,14 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
   function beobachten(sender) {
     if (!sender?.on || beobachtet.has(sender)) return;
     beobachtet.add(sender);
-    function verlassen() {
+    function seitenwechsel() {
       dienst.angebotVergessen();
-      dienst.pruefungsseite(false);
       dienst.kontrolleAbbrechen(versuch);
       versuch = "";
+    }
+    function verlassen() {
+      seitenwechsel();
+      dienst.pruefungsseite(false);
     }
     sender.on("destroyed", verlassen);
     sender.on("render-process-gone", verlassen);
@@ -120,7 +123,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
       if (event?.isSameDocument ?? inPlace) return;
       if (event?.isMainFrame ?? main) verlassen();
       else {
-        dienst.angebotVergessen();
+        seitenwechsel();
         if (pruefungAusRahmen(event?.url || url)) dienst.pruefungsseite(true);
       }
     });
@@ -131,7 +134,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
   }
 
   function guard(event) {
-    if (fromApp(event)) {
+    if (fromApp(event) && (!event?.sender || event.sender.mainFrame === event.senderFrame)) {
       beobachten(event?.sender);
       return null;
     }
@@ -197,8 +200,8 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     const rahmen = pruefungsrahmen(event.sender);
     let kontext = dienst.modulKontext() || rahmen || KONTROLLE_KONTEXT;
     if (kontext.kontrolle === "laufend") return { ok: false, code: "gesperrt" };
-    const lernziele = rahmen && eingabe.webZiele?.(event);
-    if (lernziele === null) return { ok: false, code: "bindung" };
+    const lernziele = eingabe.webZiele?.(event);
+    if (lernziele === null || (lernziele && !rahmen)) return { ok: false, code: "bindung" };
     if (lernziele) kontext = rahmen;
     if (kurs != null) {
       // Nur der in der Shell geöffnete Kurs, niemals Fragen oder Antworten des Frames.
@@ -337,7 +340,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     const grenze = tor();
     if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false, gesendet: false };
     if (laeuft || !istAktiv(ziel)) return { ok: false, code: "konto-inaktiv", gesendet: false };
-    if (typeof ziel.frage !== "string" || !ziel.frage.trim()) return { ok: false, code: "leer", gesendet: false };
+    if (ziel.verbindungstest !== true || Object.hasOwn(ziel, "frage")) return { ok: false, code: "nur-verbindungstest", gesendet: false };
     const lager = kontenSpeicher();
     if (!lager.hinweisGueltig()) return { ok: false, code: "datenschutz-offen", gesendet: false };
     return dienst.anfragen(async signal => {
@@ -346,7 +349,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
       const wahl = waehlen(ziel.wahl ?? lager.einstellungLesen(), liste().map(m => m.id));
       if (!wahl.ok) return wahl;
       const antwort = await live.tutorNachAnmeldung(lager, ziel.clientId, ziel.subject, transport(),
-        process.env, packaged, { signal, wahl, frage: ziel.frage });
+        process.env, packaged, { signal, wahl });
       signal.throwIfAborted();
       if (!antwort?.ok) return { ok: false, code: antwort?.code || "anbieter", gesendet: antwort?.gesendet === true };
       const gemerkt = await Promise.resolve().then(() => lager.nutzungMerken(antwort)).catch(() => null);

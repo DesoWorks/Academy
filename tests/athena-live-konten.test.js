@@ -33,11 +33,13 @@ function element(tag) {
 
 function dokument() {
   const body = element("body");
+  const host = body.appendChild(element("div"));
+  host.id = "academy-konto";
   return {
     body,
     createElement: element,
     createTextNode(text) { const k = element("#text"); k.textContent = text; return k; },
-    getElementById() { return null; }
+    getElementById(id) { return alle(body).find(k => k.id === id); }
   };
 }
 
@@ -59,6 +61,15 @@ const LISTE = [
   { email: "erste@example.com", client_id: "oaiapp_academy", subject: "konto-1", plan: true, access_token: "zugriff-geheim-1" },
   { email: "zweite@example.com", client_id: "oaiapp_academy", subject: "konto-2", plan: true, refresh_token: "erneuern-geheim-2" }
 ];
+
+test("Kein Anmeldeoverlay außerhalb der KI-Seite oder bei abgewiesenem Hinweis", async () => {
+  const doc = dokument();
+  zeichne(doc, { kiLiveHinweis: async () => ({ ok: false }) });
+  await warten();
+  assert.equal(doc.getElementById("academy-live"), undefined);
+  doc.getElementById("academy-konto").remove();
+  assert.equal(zeichne(doc, {}).sichtbar, false);
+});
 
 test("Der Kontozustand trennt Anmeldung, aktives Konto und Abmeldung", () => {
   const z = erstelleKontoZustand();
@@ -97,6 +108,8 @@ test("Die Oberfläche wechselt das Konto und meldet über den vorhandenen Weg ab
   const { element: flaeche, sichtbar } = zeichne(doc, desktop);
   assert.equal(sichtbar, true);
   await warten();
+  assert.equal(flaeche.parent, doc.getElementById("academy-konto"));
+  assert.equal(alle(flaeche).some(k => k.tagName === "textarea"), false);
   const zeile = (name) => alle(flaeche).find((k) => k.attributes["data-live"] === name);
   const knopfMit = (t) => alle(flaeche).find((k) => k.tagName === "button" && k.textContent === t);
   const kontoListe = alle(flaeche).find((k) => k.attributes["aria-label"] === "Aktives Konto");
@@ -147,7 +160,8 @@ test("Reasoning-Wechsel bleibt erhalten; Abbruch unterdrückt die verspätete De
   const auftraege = [];
   let abbrueche = 0;
   const desktop = {
-    kiLiveHinweis: async () => ({ ok: true, text: "Test" }),
+    kiLiveHinweis: async () => ({ ok: true, version: "v1", text: "Test" }),
+    kiLiveAnnehmen: async v => ({ ok: v === "v1" }),
     kiLiveKonten: async () => ({ ok: true, konten: LISTE, aktiv: { clientId: LISTE[0].client_id, subject: LISTE[0].subject } }),
     kiLiveModelle: async () => ({ ok: true, modelle: liste() }),
     kiLiveEinstellung: async wahl => ({ ok: true, ...wahl }),
@@ -163,8 +177,16 @@ test("Reasoning-Wechsel bleibt erhalten; Abbruch unterdrückt die verspätete De
   assert.equal(stufe.value, "medium");
   stufe.value = "high";
   stufe.ausloesen("change");
-  feld("Lernfrage an ChatGPT").value = "Was ist ein Router?";
-  klick("Lernfrage senden");
+  klick("Verbindung testen");
+  await warten();
+  assert.equal(auftraege.length, 0);
+  const kasten = alle(element).find(k => k.type === "checkbox");
+  kasten.checked = true;
+  kasten.ausloesen("change");
+  klick("Verbindung testen");
+  await warten();
+  assert.equal(auftraege[0].verbindungstest, true);
+  assert.equal(Object.hasOwn(auftraege[0], "frage"), false);
   assert.deepEqual(auftraege[0].wahl, { model: "gpt-6.2-sol", effort: "high" });
   klick("Abbrechen");
   assert.equal(abbrueche, 1);

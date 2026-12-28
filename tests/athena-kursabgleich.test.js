@@ -30,6 +30,32 @@ test("Kurs, Webkatalog, Paket und tatsächlich gelesene Seiten bleiben deckungsg
   }
 });
 
+test("Jede Kursseite hat einen eigenen Fortschrittsschlüssel oder ist explizit isoliert", () => {
+  let key;
+  let raw = "{}";
+  const window = { localStorage: { getItem(k) { key = k; return raw; } } };
+  require("node:vm").runInNewContext(fs.readFileSync(path.join(root, "web/js/fortschritt.js"), "utf8"), { window });
+  const stand = window.LERNFORTSCHRITT;
+  const gesehen = new Set();
+  const themen = catalog().MODULE_DATEN.flatMap(j => j.module.flatMap(f => f.unterthemen));
+  for (const block of fields.flatMap(f => f.blocks)) {
+    const thema = themen.find(t => t.id === block.id);
+    assert.equal(thema.datei, block.page);
+    key = null;
+    raw = "{}";
+    const isoliert = thema.fortschritt === "isoliert";
+    assert.equal(stand.begonnen(block.id), !isoliert, block.id);
+    assert.equal(stand.abgeschlossen(block.id), false, block.id);
+    if (isoliert) { assert.equal(key, null); continue; }
+    assert.equal(stand.bekannteSchluessel[key], true, block.id);
+    assert.equal(gesehen.has(key), false, key);
+    gesehen.add(key);
+    raw = "{";
+    assert.equal(stand.begonnen(block.id), false, block.id);
+    assert.equal(stand.abgeschlossen(block.id), false, block.id);
+  }
+});
+
 test("Fehlende Felder bleiben offen; fehlende, doppelte und nicht zugeordnete Seiten brechen ab", () => {
   const data = catalog();
   const missing = data.MODULE_DATEN[2].module.pop();
@@ -59,6 +85,8 @@ test("Hosted-Kontrolle: nur der aktive Rahmen, lokale Ziele statt Platzhalter, A
   assert.equal(call("modules-open", "schule").ok, true);
   assert.equal(call("ki-status").liveDev, false);
   assert.equal((await call("ki-kontrolle", "fremd")).ok, false);
+  frame.url = "academy://schule/module/lf7-pruefung.html";
+  assert.equal((await call("ki-kontrolle")).code, "bindung", "Keine beliebige Übung neben der Lektion");
   for (const field of fields) {
     const control = field.blocks.find(b => b.type === "lernzielkontrolle");
     if (!control) continue;

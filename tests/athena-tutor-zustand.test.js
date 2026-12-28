@@ -144,6 +144,17 @@ test("Neuer Chat bricht ab, leert Fehler und Verlauf im Speicher", async () => {
   assert.equal(texte.length, 0);
 });
 
+test("Während des Chatwechsels lässt sich keine neue Frage in den alten Verlauf schreiben", async () => {
+  const wechsel = offen();
+  const f = oeffneTutor(dokument(), { modus: "test", neuerChat: () => wechsel.versprechen,
+    fragen: async () => ({ ok: true, test: true, text: "neu" }) });
+  const start = f.neuerChat();
+  assert.equal((await f.fragen("zu früh")).code, "laeuft");
+  wechsel.freigeben({ ok: true });
+  assert.equal((await start).ok, true);
+  assert.equal((await f.fragen("danach")).ok, true);
+});
+
 test("Bewegen, Skalieren und Minimieren bleiben im Fenster begrenzt", () => {
   const f = oeffneTutor(dokument(), { modus: "test", texte: [] });
   assert.deepEqual(f.bewegen(5000, -10), { left: "920px", top: "0px" });

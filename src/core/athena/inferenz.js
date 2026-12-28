@@ -9,7 +9,8 @@ const { fehlerEinordnen } = require("./fehler");
 
 const ENDPUNKT = "https://api.openai.com/v1/responses";
 const MODELLE = "https://api.openai.com/v1/models";
-const FRAGE = "Erkläre in zwei Sätzen, was ein Subnetz ist. Das ist eine Übungsfrage im Lernmodus, keine Prüfung und keine Musterlösung.";
+// Fester Verbindungstest. Weder Renderer noch Modul bestimmen den Eingabetext.
+const FRAGE = "Antworte nur mit OK.";
 
 function vorbereiten(konto) {
   if (!konto || !konto.plan || !konto.access_token) {
@@ -61,15 +62,11 @@ function nutzungAus(usage) {
   return messwerte({ usage }).nutzung;
 }
 
-async function senden(konto, transport, wahl, { signal, frage } = {}) {
+async function senden(konto, transport, wahl, { signal } = {}) {
   signal?.throwIfAborted();
   const bereit = vorbereiten(konto);
   if (!bereit.ok) return bereit;
-  if (frage !== undefined) {
-    const text = typeof frage === "string" && frage.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 400);
-    if (!text) return { ok: false, code: "leer", gesendet: false };
-    bereit.anfrage.input[0].content = text;
-  }
+
   if (typeof transport !== "function") return { ok: false, code: "live-gesperrt", gesendet: false };
   const katalog = await transport({
     signal,

@@ -178,6 +178,7 @@ function oeffneTutor(document, optionen) {
   eingabe.className = "academy-tutor-eingabe";
   eingabe.setAttribute("aria-label", "Frage an den Lernassistenten");
   const zustand = erstelleTutorZustand();
+  let chatwechsel = false;
   const ladeAnzeige = document.createElement("p");
   ladeAnzeige.className = "academy-tutor-laden";
   ladeAnzeige.setAttribute("role", "status");
@@ -205,7 +206,7 @@ function oeffneTutor(document, optionen) {
     ladeAnzeige.textContent = stand.laedt ? "Antwort wird geladen." : "";
     fehlerAnzeige.hidden = !stand.fehler;
     fehlerAnzeige.textContent = stand.fehler ? fehlerText(stand.fehler) : "";
-    senden.disabled = stand.laedt;
+    senden.disabled = stand.laedt || chatwechsel;
     abbrechen.disabled = !stand.laedt;
     flaeche.setAttribute("aria-busy", stand.laedt ? "true" : "false");
   }
@@ -268,17 +269,28 @@ function oeffneTutor(document, optionen) {
       return ergebnis;
     },
     async neuerChat() {
+      if (chatwechsel) return { ok: false, code: "laeuft" };
+      chatwechsel = true;
       zustand.zuruecksetzen();
       zeichneZustand();
-      if (typeof optionen.neuerChat === "function") {
-        const ergebnis = await optionen.neuerChat();
-        if (ergebnis?.ok === false) return ergebnis;
+      try {
+        if (typeof optionen.neuerChat === "function") {
+          const ergebnis = await optionen.neuerChat();
+          if (!ergebnis?.ok) return ergebnis || { ok: false, code: "anbieter" };
+        }
+        texte.splice(0, texte.length);
+        eingabe.value = "";
+        zeichneLog();
+        return { ok: true, texte: texte.slice() };
+      } catch {
+        return { ok: false, code: "anbieter" };
+      } finally {
+        chatwechsel = false;
+        zeichneZustand();
       }
-      texte.splice(0, texte.length);
-      zeichneLog();
-      return { ok: true, texte: texte.slice() };
     },
     async fragen(text) {
+      if (chatwechsel) return { ok: false, code: "laeuft" };
       const sauber = String(text || "").trim();
       if (!sauber) return { ok: false, code: "leer" };
       const start = zustand.starten();

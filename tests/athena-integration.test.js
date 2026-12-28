@@ -135,7 +135,7 @@ for (const phase of ["models", "responses"]) {
       return { status: 200, body: { data: [{ id: "gpt-6.2-sol" }] } };
     });
     await ruf("live-wechseln", a);
-    const antwort = ruf("live-tutor", { ...a, frage: "Was ist DNS?" });
+    const antwort = ruf("live-tutor", { ...a, verbindungstest: true });
     const signal = await start.promise;
     if (phase === "models") await ruf("abbrechen"); else await ruf("live-wechseln", b);
     assert.equal(signal.aborted, true);
@@ -173,18 +173,21 @@ test("IPC bis Testtransport: Standard, explizite Stufe, Instant und nur erlaubte
   });
   await ruf("live-wechseln", a);
   const frage = "Meine Lernfrage";
-  assert.equal((await ruf("live-tutor", { ...a, frage })).ok, true);
+  const probe = { ...a, verbindungstest: true };
+  assert.equal((await ruf("live-tutor", { ...probe, frage })).gesendet, false);
+  assert.equal((await ruf("live-tutor", a)).gesendet, false);
+  assert.equal((await ruf("live-tutor", probe)).ok, true);
   assert.deepEqual(gesendet[0].reasoning, { effort: "medium" });
   assert.equal(gesendet[0].model, "gpt-6.2-sol");
-  assert.equal(gesendet[0].input[0].content, frage);
+  assert.deepEqual(gesendet[0].input, [{ role: "user", content: "Antworte nur mit OK." }]);
   assert.equal(gesendet[0].store, false);
   const wahl = { model: "gpt-6.2-sol", effort: "xhigh" };
   await ruf("live-einstellung", { ...wahl, frage });
-  await ruf("live-tutor", { ...a, frage });
+  await ruf("live-tutor", probe);
   assert.equal(gesendet[1].reasoning.effort, "xhigh");
-  assert.equal((await ruf("live-tutor", { ...a, frage, wahl: { ...wahl, effort: "max" } })).ok, false);
-  assert.equal((await ruf("live-tutor", { ...a, frage, wahl: { model: "fremd" } })).ok, false);
-  await ruf("live-tutor", { ...a, frage, wahl: { model: "chat-latest" } });
+  assert.equal((await ruf("live-tutor", { ...probe, wahl: { ...wahl, effort: "max" } })).ok, false);
+  assert.equal((await ruf("live-tutor", { ...probe, wahl: { model: "fremd" } })).ok, false);
+  await ruf("live-tutor", { ...probe, wahl: { model: "chat-latest" } });
   assert.equal(gesendet.length, 3);
   assert.equal(Object.hasOwn(gesendet[2], "reasoning"), false);
   const messung = speicher.nutzungLesen()[0];
@@ -195,6 +198,30 @@ test("IPC bis Testtransport: Standard, explizite Stufe, Instant und nur erlaubte
   for (const datei of ["modell.json", "nutzung.json"]) {
     assert.doesNotMatch(fs.readFileSync(path.join(speicher.wurzel, datei), "utf8"), /Lernfrage|nur-test|Erklärung/);
   }
+});
+
+test("Lernfragen und alter Verlauf bleiben nur in der lokalen Sitzung", async () => {
+  const { ruf, kern } = aufbau(erstelleTestadapter());
+  for (const text of ["Lernfrage alt", "Lernfrage neu"]) {
+    assert.equal((await ruf("frage", text)).ok, true);
+    assert.doesNotMatch(JSON.stringify(kern.letzterAuftrag()), /Lernfrage/);
+  }
+  assert.equal(ruf("verlauf").verlauf[0].text, "Lernfrage alt");
+});
+
+test("Abgelöster Hauptframe liest auch bei gültiger Shell-URL keine Konten", async t => {
+  const { event, ruf } = await dev(t, () => assert.fail("kein Transport"));
+  event.senderFrame = { ...event.senderFrame };
+  assert.equal((await ruf("live-konten")).code, "forbidden");
+});
+
+test("Wechsel des Modulrahmens beendet die gebundene Übung und entwertet den Versuch", async () => {
+  const { event, ruf } = aufbau(erstelleTestadapter());
+  const start = await ruf("kontrolle");
+  assert.equal(start.ok, true);
+  event.sender.emit("did-start-navigation", { isMainFrame: false, url: "academy://schule/module/lektion.html" });
+  assert.equal(ruf("kontrolle-abschliessen", start.versuchId, {}).ok, false);
+  assert.equal((await ruf("frage", "Weiter")).ok, true);
 });
 
 test("Gemeinsame Skriptumgebung lädt alle drei Academy-Flächen", () => {
