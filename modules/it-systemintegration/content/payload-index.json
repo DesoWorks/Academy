@@ -420,18 +420,18 @@
     },
     {
       "path": "web/js/lf4-handlungen.js",
-      "sha256": "99ea3ea08178ea796a74d7e08f9ae79bbb0c072667890b8b11ae0d0e82445114",
-      "size": 10146
+      "sha256": "8e7b6b518938cd0b3c9fbcf440d12664549fa9550b8d7876ee564495ecbca3f5",
+      "size": 10395
     },
     {
       "path": "web/js/lf4-lernziel-rest.js",
-      "sha256": "8d9321129b7490f37195529e26ade6c7279e12483127364e9432bb9658dd8f97",
-      "size": 7303
+      "sha256": "48a55591d83d2f2e6a345d7ee79c267cc0f6f1e5adc7eae6528cdb0defefd6f6",
+      "size": 7498
     },
     {
       "path": "web/js/lf4-lernziel.js",
-      "sha256": "713212186b3bb6fe36c8eccc5e8cb96ef3eb0a65ccbdd4522f61ab63e74e3265",
-      "size": 11033
+      "sha256": "2b3e7cd135c0a83221d6dce4aeb3f201ca1582a0f738589b9409a9faab2c135b",
+      "size": 11654
     },
     {
       "path": "web/js/lf4-massnahmen.js",
@@ -440,28 +440,28 @@
     },
     {
       "path": "web/js/lf4-risiken.js",
-      "sha256": "8eeaeba6788d6e3b9218a86f2417131fbb29e9ca264ea61227e980a9647d2fd6",
-      "size": 9756
+      "sha256": "50ebed298da54b66221d9bc3d197cd7b585da65bb1cac1b6fc21c05a2ef3b47c",
+      "size": 10220
     },
     {
       "path": "web/js/lf4-schutzbedarf.js",
-      "sha256": "e920a19ed3819860aa27b8d10e694cb57f86c705e5056d2ee91bad384691dd7b",
-      "size": 9921
+      "sha256": "4cc580f93ca4878f48015743d14b32ec0c9dcad0c2dd278d4ed0cabd66219b04",
+      "size": 10078
     },
     {
       "path": "web/js/lf4-schutzziele.js",
-      "sha256": "1ee18bb921d452878cd1921214b347578a5e45aaed00e9aeba57cba76ff89724",
-      "size": 9740
+      "sha256": "18913693c7d86d8086dd0e2db667019c99af47e8dfd5ac5160a1d5a543e3e4d4",
+      "size": 9897
     },
     {
       "path": "web/js/lf4-vorfall.js",
-      "sha256": "d1e308772ade36c05c1ea5a760927a29f2cd0af1a61762d0faccad1b850f43db",
-      "size": 10154
+      "sha256": "c76f7b2d89cb4ae4dfd41e24b8e6e92d6bffb5621c825c7b5c410118552777af",
+      "size": 10383
     },
     {
       "path": "web/js/lf4-zugang.js",
-      "sha256": "21be3f0be5c5f68d2e8c76f5a12d25c64c2fb9bdf605e05816a9c92c2bc702f7",
-      "size": 9981
+      "sha256": "46c638dbcb4c1371c63dfea79facde35031d496267e20adf64c9ea1638821039",
+      "size": 10153
     },
     {
       "path": "web/js/lf5-abfrage.js",
@@ -1135,8 +1135,8 @@
     },
     {
       "path": "web/module/lf4-risiken.html",
-      "sha256": "e66c7f1915e581df0cf2077d5cc74ad7bb2bcc5a752b7e1faabb058d6af97024",
-      "size": 6652
+      "sha256": "a4765133a3fe47e6be515cf1ec2ba2050ceb78b2147715bde072878a1357359c",
+      "size": 7250
     },
     {
       "path": "web/module/lf4-schutzbedarf.html",
@@ -1150,8 +1150,8 @@
     },
     {
       "path": "web/module/lf4-vorfall.html",
-      "sha256": "1d713fc24d4c91064ca69de1d677f019769440ac3ef721802e567c551b3c9978",
-      "size": 6691
+      "sha256": "759ceb5b66f05e8f338c00b03b4dbd9770a48953adf388488632c45297b9230f",
+      "size": 6939
     },
     {
       "path": "web/module/lf4-zugang.html",
