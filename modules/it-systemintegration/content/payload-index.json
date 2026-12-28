@@ -420,8 +420,8 @@
     },
     {
       "path": "web/js/lf4-massnahmen.js",
-      "sha256": "87a1085d81890653c55277c63b3658b4fc6da1b6620f08abd05e4ca0a22efa07",
-      "size": 11261
+      "sha256": "366bb6a3f47167868c5f9cfaf94a0f66d3b867fdacf795e98eac7cf0c071a86f",
+      "size": 11481
     },
     {
       "path": "web/js/lf4-risiken.js",
