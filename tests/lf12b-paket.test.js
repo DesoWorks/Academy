@@ -268,13 +268,16 @@ test("LF12b-Katalog: acht Lektionen und Kontrolle, Feld bleibt im Aufbau, Werkst
   lf12b.unterthemen.filter((u) => u.typ === "lektion").forEach((u) => assert.equal(s.LEKTION_ART(u), "Mit Übung", u.id));
   assert.equal(lf12b.unterthemen.at(-1).typ, "lernzielkontrolle");
   const lf11b = s.MODULE_DATEN.flatMap((j) => j.module).find((m) => m.id === "lf11b");
-  assert.equal(lf11b.unterthemen.length, 1, "LF11b bleibt auf der ersten Lektion");
+  assert.equal(lf11b.unterthemen.length, 13, "LF11b bleibt vollständig im Katalog");
   assert.equal(lf11b.unterthemen[0].id, "lf11b-stoerung");
+  assert.equal(lf11b.unterthemen.at(-1).id, "lf11b-kontrolle");
   const werkzeug = s.WERKSTATT_LISTE().find((w) => w.id === "lf12b-projektwerkstatt");
   assert.ok(werkzeug);
   assert.equal(werkzeug.oeffenbar, true);
   assert.equal(werkzeug.datei, "module/lf12b-projektwerkstatt.html");
-  assert.equal(s.WERKSTATT_LISTE().find((w) => w.id === "lf11b-betriebswerkstatt"), undefined, "LF11b-Werkstatt bleibt außerhalb");
+  const betrieb = s.WERKSTATT_LISTE().find((w) => w.id === "lf11b-betriebswerkstatt");
+  assert.ok(betrieb, "LF11b-Werkstatt bleibt im Werkzeugkatalog");
+  assert.equal(betrieb.datei, "module/lf11b-betriebswerkstatt.html");
   assert.match(lesen("js", "bereich-seite.js"), /"lf12b-projektwerkstatt":/);
   const course = JSON.parse(fs.readFileSync(path.join(modul, "content", "course.json"), "utf8"));
   const kursText = JSON.stringify(course);

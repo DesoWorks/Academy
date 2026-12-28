@@ -115,6 +115,18 @@
     "lf10b-shell": "it-ausbildung.lf10b-shell.v1",
     "lf10b-kontrolle": "it-ausbildung.lf10b-kontrolle.v1",
     "lf11b-stoerung": "it-ausbildung.lf11b-stoerung.v1",
+    "lf11b-ueberwachung": "it-ausbildung.lf11b-ueberwachung.v1",
+    "lf11b-protokolle": "it-ausbildung.lf11b-protokolle.v1",
+    "lf11b-schutzziele": "it-ausbildung.lf11b-schutzziele.v1",
+    "lf11b-risiko": "it-ausbildung.lf11b-risiko.v1",
+    "lf11b-zugriff": "it-ausbildung.lf11b-zugriff.v1",
+    "lf11b-sicherung": "it-ausbildung.lf11b-sicherung.v1",
+    "lf11b-verfuegbarkeit": "it-ausbildung.lf11b-verfuegbarkeit.v1",
+    "lf11b-netzsicherheit": "it-ausbildung.lf11b-netzsicherheit.v1",
+    "lf11b-patch": "it-ausbildung.lf11b-patch.v1",
+    "lf11b-notfall": "it-ausbildung.lf11b-notfall.v1",
+    "lf11b-dokumentation": "it-ausbildung.lf11b-dokumentation.v1",
+    "lf11b-kontrolle": "it-ausbildung.lf11b-kontrolle.v1",
     "lf12b-reihenfolge": "it-ausbildung.lf12b-reihenfolge.v1",
     "lf12b-anforderungen": "it-ausbildung.lf12b-anforderungen.v1",
     "lf12b-varianten": "it-ausbildung.lf12b-varianten.v1",
@@ -567,6 +579,35 @@
       if (id === "lf11b-stoerung") {
         var lf11b_stoerung = state.answers || {};
         return !!state.finish && !!state.checked && lf11b_stoerung.q1 === "beeintraechtigung" && lf11b_stoerung.q2 === "messwert" && lf11b_stoerung.q3 === "p1" && lf11b_stoerung.q4 === "melden";
+      }
+      /* Weitere LF11b-Lektionen: Antworten werden je Frage über die feste Options-ID gespeichert. */
+      var lf11bSoll = {
+        "lf11b-ueberwachung": { q1: "warnung", q2: "grenze", q3: "dauer", q4: "melden" },
+        "lf11b-protokolle": { q1: "w0809", q2: "zusammenhang", q3: "zeit", q4: "noetig" },
+        "lf11b-schutzziele": { q1: "vertraulichkeit", q2: "integritaet", q3: "schwachstelle", q4: "verfuegbarkeit" },
+        "lf11b-risiko": { q1: "hoch", q2: "schulung", q3: "leitung", q4: "mittel" },
+        "lf11b-zugriff": { q1: "trennung", q2: "entziehen", q3: "nachvollzug", q4: "getrennt" },
+        "lf11b-sicherung": { q1: "kette", q2: "zwoelf", q3: "test", q4: "nein" },
+        "lf11b-verfuegbarkeit": { q1: "m43", q2: "kleiner", q3: "einzeln", q4: "nein" },
+        "lf11b-netzsicherheit": { q1: "schaden", q2: "aufheben", q3: "rest", q4: "tunnel" },
+        "lf11b-patch": { q1: "betroffen", q2: "test", q3: "rueckfall", q4: "kontrolle" },
+        "lf11b-notfall": { q1: "abhaengig", q2: "leitungit", q3: "papier", q4: "nutzen" },
+        "lf11b-dokumentation": { q1: "betrieb", q2: "aendern", q3: "offen", q4: "beide" }
+      };
+      if (Object.prototype.hasOwnProperty.call(lf11bSoll, id)) {
+        var lf11bAntworten = state.answers || {}, lf11bErwartet = lf11bSoll[id];
+        return !!state.finish && !!state.checked && Object.keys(lf11bErwartet).every(function (q) { return lf11bAntworten[q] === lf11bErwartet[q]; });
+      }
+      if (id === "lf11b-kontrolle") {
+        /* Lernzielkontrolle: Frage-ID auf Options-ID, nicht Position oder Beschriftung. */
+        var lf11bKontrolle = state.answers || {};
+        var lf11bKontrolleSoll = { k01: "beeintraechtigung", k02: "messwert", k03: "p2", k04: "kritisch", k05: "speicher", k06: "untergehen", k07: "reihenfolge", k08: "zeitstempel", k09: "hinweis", k10: "integritaet", k11: "wasser", k12: "intern", k13: "mittel", k14: "uebertragen", k15: "verschluesselung", k16: "zusatz", k17: "rollen", k18: "anpassen", k19: "seitvoll", k20: "regel", k21: "sodo", k22: "m216", k23: "parallel", k24: "ausfall" };
+        /* Fassung 2 (state.fassung === 2) ergänzt k25 bis k36. Stände ohne Fassung bleiben beim 24er-Schlüssel. */
+        if (state.fassung === 2) {
+          var lf11bKontrolleFassung2 = { k25: "begrenzen", k26: "erste", k27: "geraet", k28: "vorlaeufig", k29: "bewertung", k30: "nichtfertig", k31: "stelle", k32: "hinnehmbar", k33: "angaben", k34: "speicher", k35: "bereitschaft", k36: "festhalten" };
+          Object.keys(lf11bKontrolleFassung2).forEach(function (q) { lf11bKontrolleSoll[q] = lf11bKontrolleFassung2[q]; });
+        }
+        return !!state.finish && Object.keys(lf11bKontrolleSoll).every(function (q) { return lf11bKontrolle[q] === lf11bKontrolleSoll[q]; });
       }
       if (id === "lf12b-reihenfolge") {
         var lf12b_reihenfolge = state.answers || {};
