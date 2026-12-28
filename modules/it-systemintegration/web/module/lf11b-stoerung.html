@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eine Störung an einem fiktiven Dienst nach Art, Auswirkung, Dringlichkeit und Priorität einordnen, ohne etwas zu verändern.">
+  <title>Eine Störung einordnen, ohne etwas zu verändern</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+  </style>
+</head>
+<body data-page="lf11b-stoerung" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 11b</p>
+      <h1>Eine Störung einordnen, ohne etwas zu verändern</h1>
+      <p class="kopf-dauer">Fiktiver Dienst · läuft nur in deinem Browser · kein echter Server</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="case">2 · Störung</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">3 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">4 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Ein Ausfall und eine Beeinträchtigung sind verschiedene Arten von Störungen.</li>
+        <li>In eine Meldung gehören Beobachtungen und Messwerte, keine Vermutungen über die Ursache.</li>
+        <li>Auswirkung und Dringlichkeit zusammen ergeben die Priorität.</li>
+        <li>Einordnen heißt lesen und melden. Am Dienst wird dabei nichts verändert.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Nordlicht IT-Service, Jonas, das Buchungsportal und der Server SRV-HAFEN-02 sind erfunden. Die Seite zeigt einen festen Übungsstand. Es gibt keine Verbindung zu einem Server, keine Anmeldung und keine Befehle, die ausgeführt werden. Die Regeln sind vereinfachte Lernregeln dieser Lektion; im Betrieb gelten die Vereinbarungen des jeweiligen Betriebs.</aside>
+      <button class="knopf knopf-haupt" data-next="case">Weiter zur Störung</button>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Jonas nimmt eine Störungsmeldung auf</h2>
+      <p>Jonas arbeitet bei <strong>Nordlicht IT-Service</strong> im Betrieb. Um 08:40 Uhr meldet das Buchungsteam einer Fährgesellschaft, dass das Buchungsportal „spinnt“. Jonas soll die Störung einordnen und weitergeben. Er darf am Dienst nichts verändern.</p>
+      <div class="steps">
+        <article class="step"><h3>Art</h3><p><code>Ausfall</code>: nicht erreichbar. <code>Beeinträchtigung</code>: erreichbar, aber zu langsam oder fehlerhaft.</p></article>
+        <article class="step"><h3>Auswirkung</h3><p><code>viele</code>, wenn mindestens die Hälfte des Teams betroffen ist, sonst <code>wenige</code>.</p></article>
+        <article class="step"><h3>Dringlichkeit</h3><p><code>hoch</code>, wenn Kundschaft gerade auf die Leistung wartet, sonst <code>niedrig</code>.</p></article>
+        <article class="step"><h3>Priorität</h3><p>Beide Merkmale hoch: <code>1</code>. Eines hoch: <code>2</code>. Keines hoch: <code>3</code>.</p></article>
+      </div>
+      <h3>Messstand um 08:40 Uhr</h3>
+      <div id="messung" class="tabelle-rahmen"></div>
+      <h3>Aussagen, die bereits im Ticket stehen</h3>
+      <div id="aussagen" class="tabelle-rahmen"></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Die Störung einordnen</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Danach siehst du die vollständige Einordnung nach den Regeln der Lektion.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3>Ergebnis</h3>
+        <ol id="feedback"></ol>
+        <h4>Einordnung der Störung</h4>
+        <div id="einordnung" class="tabelle-rahmen"></div>
+        <h4>Beobachtung oder Vermutung?</h4>
+        <div id="aussagen-ergebnis" class="tabelle-rahmen"></div>
+      </section>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zur Störung</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Erreichbar heißt nicht störungsfrei.</li><li>Messwerte und Beobachtungen in die Meldung, Vermutungen als Vermutung kennzeichnen oder weglassen.</li><li>Auswirkung und Dringlichkeit ergeben gemeinsam die Priorität.</li><li>Wer einordnet, verändert nichts, sondern meldet mit Uhrzeit weiter.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 11b · Sicherer Betrieb vernetzter IT-Systeme · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf11b-stoerung.js"></script>
+</body>
+</html>

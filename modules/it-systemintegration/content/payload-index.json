@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "b652db235796d4a5a6c42b72f0633f69aec4b07b71d7472955848aaaabc8a0db",
-      "size": 34038
+      "sha256": "e4814af22acd63a6379389d48cdd5f8432543e42d3eb5a0bdb5a50b6ba595afe",
+      "size": 34385
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -277,6 +277,11 @@
       "path": "web/js/lf10b-dienst.js",
       "sha256": "f4e7767ce679728b5e4fc91d6f803832a35689fd443c2edd1b226d66c0a53f16",
       "size": 11334
+    },
+    {
+      "path": "web/js/lf11b-stoerung.js",
+      "sha256": "114b54209ae69526ec25f30a0ca9d034ca6e62433b1a70701ff970ae6c830dc7",
+      "size": 13117
     },
     {
       "path": "web/js/lf2-angebot.js",
@@ -745,8 +750,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "42738983ebad9a289ff267bf4dac609c8ef07e4dfe706e4f04de813987131540",
-      "size": 44425
+      "sha256": "3b871c63c4a9c0cd1fe0027d0981ff27c973f98e2dbf942670261855c3f9851c",
+      "size": 44821
     },
     {
       "path": "web/js/navigation.js",
@@ -917,6 +922,11 @@
       "path": "web/module/lf10b-dienst.html",
       "sha256": "d93511a8453c5f5732f8aca840125f61b39a3e8124b329918c77d5ab8d822c89",
       "size": 7486
+    },
+    {
+      "path": "web/module/lf11b-stoerung.html",
+      "sha256": "7432c454df816553e9a60a3560cba0407cf1f8c5b62284137ae65ff9f04855c0",
+      "size": 7683
     },
     {
       "path": "web/module/lf2-angebot.html",

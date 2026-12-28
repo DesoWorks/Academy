@@ -102,7 +102,8 @@
     "lf9-schutz": "it-ausbildung.lf9-schutz.v1",
     "lf9-zukunft": "it-ausbildung.lf9-zukunft.v1",
     "lf9-kontrolle": "it-ausbildung.lf9-kontrolle.v1",
-    "lf10b-dienst": "it-ausbildung.lf10b-dienst.v1"
+    "lf10b-dienst": "it-ausbildung.lf10b-dienst.v1",
+    "lf11b-stoerung": "it-ausbildung.lf11b-stoerung.v1"
   };
 
   function abgeschlossen(id) {
@@ -515,6 +516,10 @@
       if (id === "lf10b-dienst") {
         var lf10b_dienst = state.answers || {};
         return !!state.finish && !!state.checked && lf10b_dienst.q1 === "inventar" && lf10b_dienst.q2 === "protokoll" && lf10b_dienst.q3 === "gleich" && lf10b_dienst.q4 === "lesen";
+      }
+      if (id === "lf11b-stoerung") {
+        var lf11b_stoerung = state.answers || {};
+        return !!state.finish && !!state.checked && lf11b_stoerung.q1 === "beeintraechtigung" && lf11b_stoerung.q2 === "messwert" && lf11b_stoerung.q3 === "p1" && lf11b_stoerung.q4 === "melden";
       }
     } catch (e) { return false; }
     return false;
