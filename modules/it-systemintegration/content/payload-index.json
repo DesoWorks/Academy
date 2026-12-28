@@ -735,8 +735,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "83375d8d42810b298b50368ddf100144f7ba31153a85e4abffe41726b4cbc5ae",
-      "size": 43434
+      "sha256": "df8903cfc458d837646fc037df437157f8784f1843941466cda937c59e5ba39a",
+      "size": 43774
     },
     {
       "path": "web/js/navigation.js",

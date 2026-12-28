@@ -86,6 +86,7 @@
               status: "verfuegbar", datei: "module/netzmaske.html", page: "netzmaske" },
             { id: "lf3-subnetting", typ: "lektion", titel: "Subnetting: /24 in zwei /25-Netze teilen", beschreibung: "Lektion 3: zwei gleich große Teilnetze Schritt für Schritt.", page: "subnetting", status: "verfuegbar", datei: "module/subnetting.html" },
             { id: "lf3-diagnose-pilot", typ: "lektion", titel: "Diagnoselabor: Dienst nicht erreichbar", beschreibung: "Fiktive Aufträge untersuchen. Der Pilotstand bleibt von den Lernzielkontrollen getrennt.", page: "lf3-diagnose-labor", status: "verfuegbar", datei: "module/lf3-diagnose-labor.html", fortschritt: "isoliert" },
+            { id: "lf3-abnahme", typ: "lektion", titel: "Lernfeld 3: Lektionsabnahme", beschreibung: "Ausfüllbare Abnahme für vorhandene Lernfeld-3-Lektionen. Gleiche Kriterien wie die LF2-Abnahme, Ergebnis bleibt lokal im Browser.", page: "lf3-abnahme", status: "verfuegbar", datei: "module/lf3-abnahme.html", fortschritt: "isoliert" },
             { id: "lf3-lernziel", typ: "lernzielkontrolle", titel: "LF3 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf3-lernziel", status: "verfuegbar", datei: "module/lf3-lernziel.html" },
           ] },
         { id: "lf4", lernfeld: "Lernfeld 4", titel: "Schutzbedarf und Grundlagen der IT-Sicherheit", status: "verfuegbar", abdeckung: "im-aufbau",
