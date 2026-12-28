@@ -112,6 +112,7 @@
             { id: "lf5-doku", typ: "lektion", titel: "Eine kurze Dokumentation lesen", beschreibung: "Zweck, Eingabe, Prüfung und offenen Punkt in einer fiktiven Notiz unterscheiden.", page: "lf5-doku", status: "verfuegbar", datei: "module/lf5-doku.html" },
             { id: "lf5-format", typ: "lektion", titel: "Ein Datenformat wählen", beschreibung: "Text, ganze Zahl und eine kleine Tabelle an einer fiktiven Übungskarte unterscheiden.", page: "lf5-format", status: "verfuegbar", datei: "module/lf5-format.html" },
             { id: "lf5-prozess", typ: "lektion", titel: "Den Arbeitsprozess bewerten", beschreibung: "Geplant, geprüft und offen an einem fiktiven Zettel unterscheiden.", page: "lf5-prozess", status: "verfuegbar", datei: "module/lf5-prozess.html" },
+            { id: "lf5-abfrage", typ: "lektion", titel: "Eine Abfrage auswerten", beschreibung: "Mit Feld, Vergleich und Wert die passenden Zeilen aus einer fiktiven Gerätetabelle abfragen.", page: "lf5-abfrage", status: "verfuegbar", datei: "module/lf5-abfrage.html" },
             { id: "lf5-lernziel", typ: "lernzielkontrolle", titel: "LF5 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf5-lernziel", status: "verfuegbar", datei: "module/lf5-lernziel.html" }
           ] }
       ]
@@ -277,7 +278,7 @@
     "lf1-ausbildungsbetrieb", "lf1-leitbild", "lf1-wertschoepfung", "lf1-weiterbildung", "lf1-praesentation", "lf1-qualitaet", "lf1-reflexion",
     "lf2-cpu-ram", "lf2-mainboard", "lf2-massenspeicher", "lf2-strom-kuehlung", "lf2-monitore", "lf2-betriebssystem", "lf2-wirtschaftlichkeit", "lf2-praxisfall",
     "lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste", "lf3-ipv6",
-    "netzwerkgrundlagen", "netzmaske", "subnetting", "lf3-diagnose-labor"
+    "netzwerkgrundlagen", "netzmaske", "subnetting", "lf3-diagnose-labor", "lf3-abnahme"
   ];
   function lektionArt(lesson) {
     if (!lesson || lesson.typ !== "lektion") return "";

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eine lokale Abfrage gegen feste, fiktive Übungszeilen stellen und die Treffermenge auswerten.">
+  <title>Eine Abfrage auswerten</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+    .bedingung{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+    .abfrage-zeile{font-family:Consolas,monospace;overflow-wrap:anywhere}
+  </style>
+</head>
+<body data-page="lf5-abfrage" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 5</p>
+      <h1>Eine Abfrage auswerten</h1>
+      <p class="kopf-dauer">Fiktive Gerätetabelle · läuft nur in deinem Browser · keine echte Datenbank</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="case">2 · Tabelle</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">3 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">4 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 4 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Eine Abfrage beschreibt, welche Zeilen einer Tabelle du sehen möchtest.</li>
+        <li>Eine Bedingung besteht aus Feld, Vergleich und Wert.</li>
+        <li>Zwei Bedingungen gelten zusammen: Eine Zeile muss beide erfüllen.</li>
+        <li>Die Treffermenge prüfen, statt sich auf das erste Ergebnis zu verlassen.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Nordlicht IT-Service, Samira und alle Geräte sind erfunden. Die Abfrage wertet nur die acht Übungszeilen dieser Seite aus. Es gibt keine Verbindung zu einer Datenbank und keine Anmeldung.</aside>
+      <button class="knopf knopf-haupt" data-next="case">Weiter zur Tabelle</button>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Samiras Gerätetabelle</h2>
+      <p>Samira macht ihre Ausbildung bei <strong>Nordlicht IT-Service</strong>. Sie soll aus einer kleinen Geräteliste nur die Zeilen heraussuchen, die zu einer Frage passen. Statt die Liste von Hand durchzugehen, stellt sie eine Abfrage.</p>
+      <div class="steps">
+        <article class="step"><h3>Feld</h3><p>Welche Spalte geprüft wird, zum Beispiel <code>status</code>.</p></article>
+        <article class="step"><h3>Vergleich</h3><p>Wie geprüft wird, zum Beispiel <code>=</code> oder <code>&gt;=</code>.</p></article>
+        <article class="step"><h3>Wert</h3><p>Womit verglichen wird, zum Beispiel <code>aktiv</code> oder <code>16</code>.</p></article>
+      </div>
+      <p>Bei Text sind nur gleich und ungleich sinnvoll. Größer und kleiner gelten hier nur für Zahlen wie Arbeitsspeicher oder Baujahr.</p>
+      <h3>Alle Übungszeilen</h3>
+      <div id="basis" class="tabelle-rahmen"></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Die passenden Zeilen abfragen</h2>
+      <p>Wähle eine Frage, stelle bis zu zwei Bedingungen ein und werte die Abfrage aus. Die Seite filtert die Übungszeilen wirklich und vergleicht deine Treffermenge mit der gesuchten.</p>
+      <div id="questions"></div>
+      <form id="abfrage-formular" novalidate>
+        <fieldset>
+          <legend>Bedingungen (beide müssen erfüllt sein)</legend>
+          <div class="bedingung">
+            <label for="bed1-feld">Feld 1</label>
+            <select id="bed1-feld"><option value="">(keine)</option><option value="geraet">geraet</option><option value="abteilung">abteilung</option><option value="ram">ram</option><option value="baujahr">baujahr</option><option value="status">status</option></select>
+            <label for="bed1-op">Vergleich 1</label>
+            <select id="bed1-op"><option value="=">=</option><option value="!=">!=</option><option value=">">&gt;</option><option value=">=">&gt;=</option><option value="<">&lt;</option><option value="<=">&lt;=</option></select>
+            <label for="bed1-wert">Wert 1</label>
+            <input id="bed1-wert" type="text" autocomplete="off">
+          </div>
+          <div class="bedingung">
+            <label for="bed2-feld">Feld 2</label>
+            <select id="bed2-feld"><option value="">(keine)</option><option value="geraet">geraet</option><option value="abteilung">abteilung</option><option value="ram">ram</option><option value="baujahr">baujahr</option><option value="status">status</option></select>
+            <label for="bed2-op">Vergleich 2</label>
+            <select id="bed2-op"><option value="=">=</option><option value="!=">!=</option><option value=">">&gt;</option><option value=">=">&gt;=</option><option value="<">&lt;</option><option value="<=">&lt;=</option></select>
+            <label for="bed2-wert">Wert 2</label>
+            <input id="bed2-wert" type="text" autocomplete="off">
+          </div>
+          <div class="bedingung">
+            <label for="sort-feld">Sortieren nach</label>
+            <select id="sort-feld"><option value="">(nicht sortieren)</option><option value="geraet">geraet</option><option value="ram">ram</option><option value="baujahr">baujahr</option></select>
+            <label><input id="sort-ab" type="checkbox"> absteigend</label>
+          </div>
+        </fieldset>
+        <button type="submit" id="check" class="knopf knopf-haupt">Abfrage auswerten</button>
+      </form>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3>Ergebnis</h3>
+        <p class="abfrage-zeile">Leseschreibweise: <span id="abfrage-text"></span></p>
+        <p id="meldung"></p>
+        <div id="abfrage-ergebnis" class="tabelle-rahmen"></div>
+        <p id="pruefung"></p>
+      </section>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zur Tabelle</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Eine Abfrage liefert nur die Zeilen, die alle Bedingungen erfüllen.</li><li>Feld, Vergleich und Wert müssen zusammenpassen.</li><li>Größer und kleiner sind für Zahlen gedacht, nicht für Text.</li><li>Du prüfst die Treffermenge, bevor du ein Ergebnis weitergibst.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 5 · Programmiergrundlagen und Datenverwaltung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf5-abfrage.js"></script>
+</body>
+</html>

@@ -60,6 +60,7 @@
     "lf5-doku": "it-ausbildung.lf5-doku.v1",
     "lf5-format": "it-ausbildung.lf5-format.v1",
     "lf5-prozess": "it-ausbildung.lf5-prozess.v1",
+    "lf5-abfrage": "it-ausbildung.lf5-abfrage.v1",
     "lf5-abschluss": "it-ausbildung.lf5-abschluss.v1",
     "lf5-lernziel": "it-ausbildung.lf5-lernziel.v1",
     "lf6-anfrage": "it-ausbildung.lf6-anfrage.v1",
@@ -361,6 +362,10 @@
       if (id === "lf5-prozess") {
         var prozess = state.answers || {};
         return !!state.finish && !!state.checked && prozess.q1 === "geplant" && prozess.q2 === "geprueft" && prozess.q3 === "offen" && prozess.q4 === "ehrlich";
+      }
+      if (id === "lf5-abfrage") {
+        var abfrage = state.geloest || {};
+        return !!state.finish && abfrage.a1 === true && abfrage.a2 === true && abfrage.a3 === true;
       }
       if (id === "lf5-abschluss") {
         var lf5abschluss = state.answers || {};
