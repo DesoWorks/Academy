@@ -88,6 +88,7 @@
           <tr><td>(leer)</td><td>Lager</td><td>Name fehlt in der Liste</td></tr>
         </tbody>
       </table></div>
+      <h3>Vorschau</h3>
       <pre class="skript">$liste = Lies-Liste "neue-konten.csv"
 foreach ($zeile in $liste) {
   $name = $zeile.Anmeldename
@@ -100,7 +101,15 @@ foreach ($zeile in $liste) {
     Protokoll "$name: würde angelegt"
   }
 }</pre>
-      <p>Der Probelauf meldet: eine Zeile ohne Namen übersprungen, j.krause übersprungen, m.oezdemir würde angelegt. „Würde angelegt“ ist nur eine Vorschau, noch ist nichts geschehen. Samira klärt die leere Zeile mit der Personalabteilung. Die Liste ändert sich dadurch, also prüft sie die neue Liste zuerst wieder im Probelauf. Erst wenn dieser zweite Probelauf stimmt, entfernt sie <code>-Probelauf</code> und startet den echten Lauf. Danach trennt das Protokoll drei Fälle: „angelegt“ nur, wenn das Anlegen bestätigt zurückgemeldet wurde; „übersprungen“ mit Grund; „Fehler“, wenn das Anlegen scheiterte. Ein Fehler wird nie als angelegt gezählt. Ein späterer zweiter Lauf würde nichts doppelt anlegen.</p>
+      <p>Dieser Ausschnitt ist nur die Vorschau. Der Probelauf meldet: eine Zeile ohne Namen übersprungen, j.krause übersprungen, m.oezdemir würde angelegt. „Würde angelegt“ ist noch nichts geschehen.</p>
+      <h3>Echtlauf</h3>
+      <pre class="skript">$ergebnis = Lege-Konto-An $name -Gruppe $zeile.Gruppe -StartkennwortZufaellig -AenderungErzwingen
+if ($ergebnis.Bestaetigt) {
+  Protokoll "$name: angelegt"
+} else {
+  Protokoll "$name: Fehler, nicht angelegt"
+}</pre>
+      <p>Samira klärt die leere Zeile mit der Personalabteilung. Die Liste ändert sich dadurch, also prüft sie die neue Liste zuerst wieder im Probelauf. Erst wenn dieser zweite Probelauf stimmt, startet sie den Echtlauf als eigenen Ausschnitt, nicht indem sie nur <code>-Probelauf</code> aus der Vorschau streicht. „angelegt“ steht nur, wenn das Anlegen bestätigt zurückgemeldet wurde. Sonst steht „Fehler“. Ein Fehler wird nie als angelegt gezählt. Ein späterer zweiter Lauf würde nichts doppelt anlegen.</p>
       <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>

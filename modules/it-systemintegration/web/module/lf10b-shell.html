@@ -57,7 +57,7 @@
         <li>Variablen werden ohne Leerzeichen zugewiesen und mit <code>$</code> gelesen.</li>
         <li>Bedingungen und Schleifen haben eigene Schlusswörter: <code>fi</code> und <code>done</code>.</li>
         <li><code>&gt;</code> überschreibt eine Datei, <code>&gt;&gt;</code> hängt an.</li>
-        <li>Der Rückgabewert 0 bedeutet Erfolg, jeder andere Wert einen Fehler.</li>
+        <li>Für dieses Skript bedeutet 0: Liste gelesen und Bericht geschrieben. Ein anderer Wert kann ein Fehler oder, je nach Befehl, ein negativer Test sein.</li>
       </ul>
       <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Das Skript in dieser Lektion ist nur zum Lesen da. Es gibt keine Shell, keinen Server und keine Datei, auf die es wirken könnte. Kopiere es nicht auf ein echtes System.</aside>
       <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
@@ -72,11 +72,11 @@
           <tr><td>Kommentar</td><td><code># Text</code></td><td>Wird nicht ausgeführt, erklärt für Menschen.</td></tr>
           <tr><td>Variable setzen</td><td><code>LISTE="lager.txt"</code></td><td>Ohne Leerzeichen um das Gleichheitszeichen.</td></tr>
           <tr><td>Variable lesen</td><td><code>"$LISTE"</code></td><td>Setzt den Wert ein. Anführungszeichen schützen Leerzeichen im Wert.</td></tr>
-          <tr><td>Bedingung</td><td><code>if [ -f "$LISTE" ]; then … fi</code></td><td><code>-f</code> prüft, ob die Datei existiert.</td></tr>
+          <tr><td>Bedingung</td><td><code>if [ -f "$LISTE" ]; then … fi</code></td><td><code>-f</code> prüft nur, ob die Datei existiert, nicht ob sie beschreibbar ist.</td></tr>
           <tr><td>Schleife über Zeilen</td><td><code>while read -r name; do … done &lt; "$LISTE"</code></td><td>Liest die Datei Zeile für Zeile.</td></tr>
           <tr><td>Ausgabe umleiten</td><td><code>&gt; datei</code> / <code>&gt;&gt; datei</code></td><td>Überschreiben / anhängen.</td></tr>
           <tr><td>Weiterreichen</td><td><code>befehl1 | befehl2</code></td><td>Die Ausgabe des ersten wird Eingabe des zweiten.</td></tr>
-          <tr><td>Rückgabewert</td><td><code>exit 0</code> / <code>exit 1</code></td><td>0 heißt Erfolg, alles andere Fehler.</td></tr>
+          <tr><td>Rückgabewert</td><td><code>exit 0</code> / <code>exit 1</code></td><td>0 ist der vereinbarte Erfolg dieses Skripts. Ein anderer Wert kann ein Fehler oder ein negativer Test sein.</td></tr>
         </tbody>
       </table></div>
       <p><strong>Leerzeichen zählen:</strong> <code>LISTE = "lager.txt"</code> ist keine Zuweisung. Die Shell sucht dann einen Befehl namens <code>LISTE</code> und meldet einen Fehler. In eckigen Klammern dagegen sind Leerzeichen Pflicht: <code>[ -f "$LISTE" ]</code>.</p>
@@ -95,21 +95,24 @@ if [ ! -f "$LISTE" ]; then
   exit 1
 fi
 
-echo "Probelauf gestartet" &gt; "$BERICHT"
+if ! echo "Probelauf gestartet" &gt; "$BERICHT"; then
+  echo "Bericht nicht beschreibbar: $BERICHT"
+  exit 1
+fi
 while read -r name; do
-  echo "würde prüfen: $name" &gt;&gt; "$BERICHT"
+  echo "würde prüfen: $name" &gt;&gt; "$BERICHT" || exit 1
 done &lt; "$LISTE"
 
-echo "Probelauf beendet"
+echo "Probelauf beendet, Bericht geschrieben"
 exit 0</code></pre>
       <p>Samiras Erklärung:</p>
       <ol>
         <li>Die erste Zeile legt die Bash als ausführendes Programm fest.</li>
         <li>Zwei Variablen nennen die Eingabedatei und den Bericht.</li>
-        <li>Fehlt die Liste (<code>!</code> kehrt die Prüfung um), endet das Skript mit dem Rückgabewert 1. Ein aufrufendes Programm erkennt daran den Fehler.</li>
-        <li>Die erste Berichtszeile wird mit <code>&gt;</code> geschrieben. Ein alter Bericht wird dadurch überschrieben.</li>
-        <li>In der Schleife wird jede Zeile mit <code>&gt;&gt;</code> angehängt. So bleiben alle Zeilen erhalten.</li>
-        <li>Am Ende meldet <code>exit 0</code> Erfolg.</li>
+        <li>Fehlt die Liste, endet das Skript mit 1. <code>-f</code> sagt nichts über den Schreibzugriff auf den Bericht.</li>
+        <li>Scheitert das Öffnen des Berichts, endet das Skript mit 1, bevor eine Erfolgsmeldung kommt.</li>
+        <li>In der Schleife wird jede Zeile angehängt. Scheitert das Anhängen, endet das Skript ebenfalls mit 1.</li>
+        <li><code>exit 0</code> gilt nur für dieses Skript: Liste gelesen und Bericht geschrieben. Ein Status ungleich null kann je nach Befehl auch ein negativer Test sein, hier ist er kein Erfolg.</li>
       </ol>
       <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
@@ -127,7 +130,7 @@ exit 0</code></pre>
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
-      <ul><li><code>#!/bin/bash</code> wählt das ausführende Programm.</li><li>Zuweisen ohne Leerzeichen, lesen mit <code>"$NAME"</code>.</li><li><code>if … fi</code>, <code>while … done</code>.</li><li><code>&gt;</code> überschreibt, <code>&gt;&gt;</code> hängt an.</li><li><code>exit 0</code> Erfolg, alles andere Fehler.</li></ul>
+      <ul><li><code>#!/bin/bash</code> wählt das ausführende Programm.</li><li>Zuweisen ohne Leerzeichen, lesen mit <code>"$NAME"</code>.</li><li><code>if … fi</code>, <code>while … done</code>.</li><li><code>&gt;</code> überschreibt, <code>&gt;&gt;</code> hängt an.</li><li><code>exit 0</code> heißt hier: Bericht geschrieben. Ein anderer Wert ist für dieses Skript kein Erfolg.</li></ul>
       <p id="done" aria-live="polite"></p>
       <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-werkstatt.html">Zur Serverwerkstatt</a><a class="knopf" href="lf10b-kontrolle.html">Zur Lernzielkontrolle</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
     </section>

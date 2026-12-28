@@ -130,8 +130,8 @@
     "lf10b-haertung": {
       id: "lf10b-haertung", key: "it-ausbildung.lf10b-haertung.v1",
       fragen: [
-        frage("q1", "Auf dem Lagerserver läuft die Druckwarteschlange, aber kein Drucker ist angeschlossen. Was tut Samira?", "abschalten",
-          "Ein Dienst, den die Aufgabe nicht verlangt, vergrößert nur die Angriffsfläche.",
+        frage("q1", "Druckrollen, Netzwerkdruck und abhängige Anwendungen sind geprüft und ausgeschlossen. Die Druckwarteschlange läuft trotzdem, am Server hängt kein Drucker. Was tut Samira?", "abschalten",
+          "Ein Dienst, den die Aufgabe nicht verlangt und von dem keine Abhängigkeit mehr ausgeht, vergrößert nur die Angriffsfläche.",
           [["abschalten", "Den Dienst deaktivieren und die Begründung notieren."], ["lassen", "Den Dienst laufen lassen, falls später ein Drucker kommt."], ["neustart", "Den Dienst neu starten, damit er fehlerfrei läuft."]]),
         frage("q2", "Fünf Sicherheitsupdates stehen aus. Welche Reihenfolge ist richtig?", "testen",
           "Ein Update kann selbst Fehler bringen. Darum wird es vor dem Produktivsystem geprüft.",

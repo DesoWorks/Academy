@@ -53,7 +53,7 @@
       <h2>Was du lernst</h2>
       <ul>
         <li>Updates schließen bekannte Lücken. Sie werden geordnet und nicht nebenbei eingespielt.</li>
-        <li>Ein Update gilt erst als erledigt, wenn der Neustart erfolgt und der Dienst geprüft ist.</li>
+        <li>Ein Update gilt erst als erledigt, wenn ein verlangter Neustart erfolgt ist und Wirksamkeit sowie Dienst geprüft sind.</li>
         <li>Härten heißt: die Angriffsfläche eines Servers so klein wie möglich machen.</li>
         <li>Was nicht gebraucht wird, wird abgeschaltet oder entfernt. Die Begründung wird festgehalten.</li>
       </ul>
@@ -62,7 +62,7 @@
     </section>
     <section id="theorie" class="abschnitt" hidden>
       <h2>Aktuell halten</h2>
-      <p>Hersteller veröffentlichen Sicherheitsupdates, sobald eine Lücke bekannt ist. Ab diesem Zeitpunkt kennen auch Angreifer die Lücke. Ein ungepatchter Server wird damit jeden Tag leichter angreifbar. Trotzdem kann ein Update selbst Fehler bringen. Darum gilt eine feste Reihenfolge:</p>
+      <p>Hersteller veröffentlichen Sicherheitsupdates, sobald sie eine bekannte Lücke schließen können. Nicht jede Lücke hat am selben Tag ein Update. Ab der Veröffentlichung kennen auch Angreifer die Lücke oft. Ein ungepatchter Server wird damit leichter angreifbar. Trotzdem kann ein Update selbst Fehler bringen. Darum gilt eine feste Reihenfolge:</p>
       <ol>
         <li>Hinweis des Herstellers lesen: Was wird behoben, ist ein Neustart nötig, gibt es bekannte Probleme?</li>
         <li>Auf einem Testsystem mit gleicher Rolle einspielen und den Dienst prüfen.</li>
@@ -87,7 +87,7 @@
       <div class="tabelle-rahmen"><table>
         <thead><tr><th scope="col">Befund</th><th scope="col">Bewertung</th><th scope="col">Maßnahme</th></tr></thead>
         <tbody>
-          <tr><td>Druckwarteschlange läuft, am Server hängt kein Drucker</td><td>nicht benötigt</td><td>Dienst deaktivieren, Begründung notieren</td></tr>
+          <tr><td>Druckwarteschlange läuft. Druckrollen, Netzwerkdruck und abhängige Anwendungen sind geprüft und ausgeschlossen. Am Server hängt kein Drucker</td><td>nicht benötigt</td><td>Dienst deaktivieren, Begründung notieren</td></tr>
           <tr><td>Beispiel-Webseite des Webdienstes ist erreichbar</td><td>nicht benötigt</td><td>Beispielseite entfernen</td></tr>
           <tr><td>Wartungskonto des Herstellers mit Standardkennwort</td><td>hohes Risiko</td><td>Konto deaktivieren</td></tr>
           <tr><td>Fünf Sicherheitsupdates ausstehend</td><td>Lücken offen</td><td>auf Testsystem prüfen, dann im Wartungsfenster einspielen</td></tr>
@@ -110,7 +110,7 @@
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
-      <ul><li>Erst lesen, dann testen, dann Sicherung prüfen, dann im Wartungsfenster einspielen.</li><li>Erledigt ist ein Update erst nach Neustart und Prüfung.</li><li>Was nicht gebraucht wird, läuft nicht.</li><li>Standardkonten und Standardkennwörter verschwinden.</li><li>Abweichungen von der Grundkonfiguration werden begründet.</li></ul>
+      <ul><li>Erst lesen, dann testen, dann Sicherung prüfen, dann im Wartungsfenster einspielen.</li><li>Erledigt ist ein Update erst nach einem verlangten Neustart und der Prüfung von Wirksamkeit und Dienst.</li><li>Was nicht gebraucht wird und wovon nichts mehr abhängt, läuft nicht.</li><li>Standardkonten und Standardkennwörter verschwinden.</li><li>Abweichungen von der Grundkonfiguration werden begründet.</li></ul>
       <p id="done" aria-live="polite"></p>
       <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-virtualisierung.html">Weiter: Server virtualisieren</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
     </section>

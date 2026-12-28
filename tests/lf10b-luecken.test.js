@@ -91,4 +91,26 @@ test("QA: Skriptfall trennt Probelauf, bestätigte Ausführung und Fehler und pr
   assert.match(s, /neue Liste zuerst wieder im Probelauf/);
   assert.match(s, /bestätigt zurückgemeldet/);
   assert.match(s, /Ein Fehler wird nie als angelegt gezählt/);
+  assert.match(s, /<h3>Vorschau<\/h3>/);
+  assert.match(s, /<h3>Echtlauf<\/h3>/);
+  assert.match(s, /nicht indem sie nur <code>-Probelauf<\/code> aus der Vorschau streicht/);
+});
+
+test("QA: Härtung schaltet die Druckwarteschlange nur nach Abhängigkeitsprüfung ab", () => {
+  const s = seite("lf10b-haertung");
+  assert.match(s, /Druckrollen, Netzwerkdruck und abhängige Anwendungen sind geprüft und ausgeschlossen/);
+  assert.match(s, /verlangten Neustart/);
+  assert.doesNotMatch(s, /sobald eine Lücke bekannt ist/);
+  assert.match(LEKTIONEN["lf10b-haertung"].fragen[0].text, /abhängige Anwendungen sind geprüft und ausgeschlossen/);
+});
+
+test("QA: Shell meldet Erfolg nur nach geschriebenem Bericht", () => {
+  const s = seite("lf10b-shell");
+  const kontrolle = require("../modules/it-systemintegration/web/js/lf10b-kontrolle.js");
+  assert.match(s, /Bericht nicht beschreibbar/);
+  assert.match(s, /exit 1/);
+  assert.doesNotMatch(s, /Am Ende meldet <code>exit 0<\/code> Erfolg\./);
+  const k31 = kontrolle.FRAGEN.find((f) => f.id === "k31");
+  assert.match(k31.text, /für dieses Skript vereinbart/);
+  assert.equal(k31.richtig, "erfolg");
 });
