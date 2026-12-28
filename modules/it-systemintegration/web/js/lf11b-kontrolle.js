@@ -271,6 +271,8 @@
       host.appendChild(field);
     });
     $("lernziel-abgeben").hidden = state.finish; statusText();
+    var kopf = $("kopf-dauer");
+    if (kopf) kopf.textContent = (state.fassung === 1 ? "24 Fragen, frühere Fassung" : "36 Fragen") + " · ohne Zeitdruck";
   }
   function statusText() {
     var ev = evaluate(state.answers, state.fassung), n = ev.anzahl;

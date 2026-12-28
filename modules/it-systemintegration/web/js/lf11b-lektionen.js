@@ -686,7 +686,7 @@
         ] }
       ],
       merke: [
-        "Notfall: länger ausgefallen, als hinnehmbar ist. Die Leitung erklärt ihn.",
+        "Notfall: länger ausgefallen, als hinnehmbar ist. Eine festgelegte Stelle erklärt ihn.",
         "Wiederanlauf: erst die Grundlagen, dann das Dringendste.",
         "Eskalation nach Zeit ohne Fortschritt.",
         "Ein Plan gilt erst als belastbar, wenn er geübt wurde."
