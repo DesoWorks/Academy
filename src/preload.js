@@ -139,6 +139,10 @@ contextBridge.exposeInMainWorld("academyDesktop", {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-frage", String(text || "").slice(0, 400));
   },
+  kiAbbrechen() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-abbrechen");
+  },
   kiNeuerChat() {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-neuer-chat");
@@ -155,9 +159,14 @@ contextBridge.exposeInMainWorld("academyDesktop", {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-angebot-vergessen");
   },
-  kiKontrolle() {
+  kiKontrolle(kurs) {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    if (kurs != null) return ipcRenderer.invoke("academy:ki-kontrolle", kurs);
     return ipcRenderer.invoke("academy:ki-kontrolle");
+  },
+  kiKontrolleAbbrechen(id) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-kontrolle-abbrechen", String(id || "").slice(0, 40));
   },
   kiKontrolleAbschliessen(versuchId, antworten) {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
@@ -171,13 +180,17 @@ contextBridge.exposeInMainWorld("academyDesktop", {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-live-annehmen", String(version || ""));
   },
-  kiLiveStart() {
+  kiLiveStart(ziel) {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
-    return ipcRenderer.invoke("academy:ki-live-start");
+    return ipcRenderer.invoke("academy:ki-live-start", ziel);
   },
   kiLiveKonten() {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-live-konten");
+  },
+  kiLiveWechseln(ziel) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-live-wechseln", ziel);
   },
   kiLiveAbmelden(ziel) {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });

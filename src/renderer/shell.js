@@ -568,6 +568,7 @@
             modus: "test",
             texte: texte,
             fragen: function (text) { return desktop.kiFrage(text); },
+            abbrechen: function () { return desktop.kiAbbrechen(); },
             neuerChat: function () { return desktop.kiNeuerChat(); }
           });
         }
@@ -607,24 +608,29 @@
       ruf.type = "button";
       ruf.className = "academy-kontrolle-ruf";
       ruf.textContent = "Lernzielkontrolle, Testadapter";
-      function oeffnen() {
-        if (!window.AcademyKontrolle) return;
+      function oeffnen(kurs) {
+        if (!window.AcademyKontrolle || document.getElementById("academy-kontrolle")) return;
+        document.getElementById("academy-tutor")?.athenaAbbrechen?.();
+        document.getElementById("academy-live")?.athenaAbbrechen?.();
         var flaeche = window.AcademyKontrolle.oeffneKontrolle(document, {
-          starten: function () { return desktop.kiKontrolle(); },
+          starten: function () { return kurs ? desktop.kiKontrolle(kurs) : desktop.kiKontrolle(); },
+          abbrechen: function (id) { return desktop.kiKontrolleAbbrechen(id); },
           abschliessen: function (versuchId, antworten) { return desktop.kiKontrolleAbschliessen(versuchId, antworten); }
         });
         flaeche.starten();
       }
-      ruf.onclick = function () {
+      function starten(kurs) {
         if (window.AcademyKontrolle) {
-          oeffnen();
+          oeffnen(kurs);
           return;
         }
         var script = document.createElement("script");
         script.src = "/athena-kontrolle.js";
-        script.onload = oeffnen;
+        script.onload = function () { oeffnen(kurs); };
         document.head.appendChild(script);
-      };
+      }
+      window.addEventListener("academy-kurskontrolle", function (event) { starten(event.detail); });
+      ruf.onclick = function () { starten(); };
       document.body.appendChild(ruf);
     }).catch(function () {});
   }

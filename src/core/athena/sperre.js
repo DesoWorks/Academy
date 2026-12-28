@@ -17,7 +17,7 @@ function neueSperre() {
       return zustand === "vorbereitung" || zustand === "kontrolle";
     },
     vorbereitung() {
-      if (zustand === "kontrolle") return { ok: false, code: "gesperrt" };
+      if (zustand === "kontrolle" || zustand === "vorbereitung") return { ok: false, code: "gesperrt" };
       generation += 1;
       versuchId = "";
       satz = null;

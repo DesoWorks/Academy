@@ -83,6 +83,7 @@ async function abschluss(anfrage, transport, speicher, erwartung) {
   if (!tausch.ok) return Object.assign(fehlerEinordnen(letzte), { netz: true });
   const token = tausch.token;
   const clientId = token.client_id || anfrage.clientId;
+  if (clientId !== anfrage.clientId) return { ok: false, code: "client-abweichend" };
   if (!clientId || clientId === reg.EINSTIEG) return { ok: false, code: "registrierung-unvollstaendig" };
   const geprueft = await idTokenGegenJwks(token.id_token, {
     clientId,
@@ -90,6 +91,9 @@ async function abschluss(anfrage, transport, speicher, erwartung) {
     jetzt: erwartung.jetzt
   }, async (erneut) => jwksHolen(transport) || (erneut ? null : null));
   if (!geprueft.ok) return geprueft;
+  if (erwartung.ziel && (clientId !== erwartung.ziel.clientId || geprueft.claims.sub !== erwartung.ziel.subject)) {
+    return { ok: false, code: "identitaet-abweichend" };
+  }
   const vorhanden = await speicher.lesen(clientId, geprueft.claims.sub);
   if (vorhanden && vorhanden.subject && vorhanden.subject !== geprueft.claims.sub) {
     return { ok: false, code: "identitaet-abweichend" };
@@ -151,9 +155,11 @@ async function anmeldungStarten(deps) {
     verifier: pkce.verifier,
     hostId,
     redirectUri: redirect.uri,
-    neu: true
+    neu: !deps.ziel,
+    issuedClientId: deps.ziel?.clientId
   };
   const auth = reg.authorizeUrl({
+    issuedClientId: versuch.issuedClientId,
     redirectUri: versuch.redirectUri,
     hostId,
     state: versuch.state,
@@ -168,7 +174,8 @@ async function anmeldungStarten(deps) {
     lauscher.schliessen();
     return { ok: false, code: "reconsent-gesperrt", geoeffnet: false };
   }
-  const geoeffnet = await deps.oeffnen(auth.url);
+  let geoeffnet;
+  try { geoeffnet = await deps.oeffnen(auth.url); } catch { geoeffnet = null; }
   if (!geoeffnet || geoeffnet.ok !== true) {
     lauscher.schliessen();
     return { ok: false, code: "browser-nicht-geoeffnet", geoeffnet: false, netz: false };
@@ -224,7 +231,10 @@ async function abmelden(speicher, clientId, subject, transport, env, packaged) {
   const satz = await speicher.lesen(clientId, subject);
   if (!satz) return { ok: false, code: "kein-konto" };
   let widerruf = { bestaetigt: false, code: "nicht-versucht" };
-  if (typeof transport === "function" && satz.refresh_token) widerruf = await widerrufen(satz, transport);
+  if (satz.client_id !== clientId || satz.subject !== subject) return { ok: false, code: "identitaet-abweichend" };
+  if (typeof transport === "function" && satz.refresh_token) {
+    try { widerruf = await widerrufen(satz, transport); } catch { /* lokal trotzdem abmelden */ }
+  }
   const lokal = await speicher.abmelden(clientId, subject);
   return {
     ok: lokal.ok,
@@ -234,15 +244,17 @@ async function abmelden(speicher, clientId, subject, transport, env, packaged) {
   };
 }
 
-async function tutorNachAnmeldung(speicher, clientId, subject, transport, env, packaged) {
+async function tutorNachAnmeldung(speicher, clientId, subject, transport, env, packaged, auftrag = {}) {
   const tor = liveTor(env, packaged);
   if (!tor.erlaubt) return { ok: false, code: tor.code, gesendet: false, netz: false };
   const satz = await speicher.lesen(clientId, subject);
+  auftrag.signal?.throwIfAborted();
+  if (satz && (satz.client_id !== clientId || satz.subject !== subject)) return { ok: false, code: "identitaet-abweichend", gesendet: false };
   const bereit = vorbereiten(satz);
   if (!bereit.ok) return bereit;
   if (typeof transport !== "function") return Object.assign(bereit, { gesendet: false });
-  const wahl = typeof speicher.einstellungLesen === "function" ? speicher.einstellungLesen() : {};
-  return senden(satz, transport, wahl);
+  const wahl = auftrag.wahl || (typeof speicher.einstellungLesen === "function" ? speicher.einstellungLesen() : {});
+  return senden(satz, transport, wahl, auftrag);
 }
 
 module.exports = {

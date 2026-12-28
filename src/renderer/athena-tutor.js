@@ -1,4 +1,5 @@
 "use strict";
+(function () {
 
 /* Schwebende Tutorfläche des Academy Core.
    Die Produktfläche bleibt ohne echte Verknüpfung unsichtbar.
@@ -164,7 +165,6 @@ function oeffneTutor(document, optionen) {
     button.type = "button";
     button.className = "academy-tutor-knopf";
     button.textContent = label;
-    if (button.addEventListener) button.addEventListener("click", aktion);
     button.onclick = aktion;
     return button;
   }
@@ -244,6 +244,7 @@ function oeffneTutor(document, optionen) {
       return { minimiert: false };
     },
     schliessen() {
+      api.abbrechen();
       if (flaeche.remove) flaeche.remove();
       api.offen = false;
       const wieder = document.createElement("button");
@@ -262,13 +263,17 @@ function oeffneTutor(document, optionen) {
     },
     abbrechen() {
       const ergebnis = zustand.abbrechen();
+      if (ergebnis.ok && optionen.abbrechen) Promise.resolve(optionen.abbrechen()).catch(() => {});
       zeichneZustand();
       return ergebnis;
     },
     async neuerChat() {
       zustand.zuruecksetzen();
       zeichneZustand();
-      if (typeof optionen.neuerChat === "function") await optionen.neuerChat();
+      if (typeof optionen.neuerChat === "function") {
+        const ergebnis = await optionen.neuerChat();
+        if (ergebnis?.ok === false) return ergebnis;
+      }
       texte.splice(0, texte.length);
       zeichneLog();
       return { ok: true, texte: texte.slice() };
@@ -327,6 +332,7 @@ function oeffneTutor(document, optionen) {
   griff.textContent = "Größe";
   flaeche.appendChild(griff);
   document.body.appendChild(flaeche);
+  flaeche.athenaAbbrechen = () => api.abbrechen();
   zeichneLog();
   zeichneZustand();
 
@@ -378,3 +384,4 @@ function oeffneTutor(document, optionen) {
 const api = { zeichneTutor, oeffneTutor, erstelleTutorZustand, uebernimmVerlauf };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof window !== "undefined") window.AcademyTutor = api;
+})();

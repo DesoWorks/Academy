@@ -4,6 +4,8 @@
    store bleibt false. Kein backend-api, kein zweiter Abrechnungsweg. */
 
 const { idsAusAntwort, waehlen } = require("./modelle");
+const { messwerte } = require("./nutzung");
+const { fehlerEinordnen } = require("./fehler");
 
 const ENDPUNKT = "https://api.openai.com/v1/responses";
 const MODELLE = "https://api.openai.com/v1/models";
@@ -46,36 +48,36 @@ function textAusStrom(body) {
     if (ereignis.type === "response.output_text.delta" && typeof ereignis.delta === "string") ausgabe += ereignis.delta;
     if (ereignis.type === "response.completed") abgeschlossen = true;
     if (ereignis.type === "response.completed" && ereignis.response) {
-      if (typeof ereignis.response.model === "string") modell = ereignis.response.model;
-      nutzung = nutzungAus(ereignis.response.usage);
+      ({ modell, nutzung } = messwerte(ereignis.response));
     }
     if (ereignis.type === "response.failed") {
-      fehler = ereignis.response && ereignis.response.error && ereignis.response.error.code || "anbieter";
+      fehler = fehlerEinordnen({ status: 400, body: ereignis.response }).code;
     }
   }
   return { ausgabe, abgeschlossen, fehler, modell, nutzung };
 }
 
 function nutzungAus(usage) {
-  if (!usage || typeof usage !== "object") return null;
-  const erg = { quelle: "antwort", plan: false };
-  for (const feld of ["input_tokens", "output_tokens", "total_tokens"]) {
-    if (typeof usage[feld] === "number") erg[feld] = usage[feld];
-  }
-  const details = usage.output_tokens_details;
-  if (details && typeof details.reasoning_tokens === "number") erg.reasoning_tokens = details.reasoning_tokens;
-  return Object.keys(erg).length > 2 ? erg : null;
+  return messwerte({ usage }).nutzung;
 }
 
-async function senden(konto, transport, wahl) {
+async function senden(konto, transport, wahl, { signal, frage } = {}) {
+  signal?.throwIfAborted();
   const bereit = vorbereiten(konto);
   if (!bereit.ok) return bereit;
+  if (frage !== undefined) {
+    const text = typeof frage === "string" && frage.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 400);
+    if (!text) return { ok: false, code: "leer", gesendet: false };
+    bereit.anfrage.input[0].content = text;
+  }
   if (typeof transport !== "function") return { ok: false, code: "live-gesperrt", gesendet: false };
   const katalog = await transport({
+    signal,
     url: MODELLE,
     method: "GET",
     headers: { authorization: "Bearer " + konto.access_token, accept: "application/json" }
   });
+  signal?.throwIfAborted();
   if (!katalog || katalog.status !== 200) {
     return { ok: false, code: "katalog-fehlt", status: katalog && katalog.status, gesendet: false };
   }
@@ -92,6 +94,7 @@ async function senden(konto, transport, wahl) {
   if (entscheidung.effort) body.reasoning = { effort: entscheidung.effort };
   if (body.store !== false || body.stream !== true) return { ok: false, code: "anfrage-ungueltig", gesendet: false };
   const antwort = await transport({
+    signal,
     url: ENDPUNKT,
     method: "POST",
     headers: {
@@ -102,8 +105,9 @@ async function senden(konto, transport, wahl) {
     body: JSON.stringify(body),
     grenze: 2000000
   });
+  signal?.throwIfAborted();
   if (!antwort || antwort.status !== 200) {
-    return { ok: false, code: "anbieter", status: antwort && antwort.status, body: antwort && antwort.body, gesendet: true };
+    return { ok: false, code: fehlerEinordnen(antwort).code, status: antwort && antwort.status, gesendet: true };
   }
   const strom = textAusStrom(antwort.body);
   if (strom.fehler) return { ok: false, code: strom.fehler, gesendet: true };

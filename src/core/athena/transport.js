@@ -62,6 +62,7 @@ function verbinden(anfrage, grenze) {
       path: adresse.pathname + adresse.search,
       method: anfrage.method || "GET",
       headers: anfrage.headers || {},
+      signal: anfrage.signal,
       timeout: anfrage.timeoutMs || 20000
     }, async (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400) {
@@ -94,6 +95,7 @@ function verbinden(anfrage, grenze) {
 function erstelleTransport(deps) {
   const senden = deps && deps.verbinden || verbinden;
   return async function transport(anfrage) {
+    if (anfrage?.signal?.aborted) return { status: 0, code: "verworfen", netz: false };
     const extra = deps && deps.extraPfade;
     const freigaben = (anfrage && anfrage.extraPfade || []).concat(extra || []);
     if (!anfrage || !zielErlaubt(anfrage.url, freigaben)) {

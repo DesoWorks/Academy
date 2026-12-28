@@ -209,6 +209,12 @@ test("Der Abschluss tauscht nur über den Transport und bereitet die Tutor-Anfra
   assert.equal(ergebnis.tutor.bereit, true);
   assert.equal(ergebnis.tutor.gesendet, false);
   assert.equal(JSON.stringify(ergebnis).includes("zugriff-geheim"), false);
+  const fremd = await live.abschluss({
+    clientId: "oaiapp_academy", code: "code-2", verifier: "verifier-2", nonce: "nonce-1",
+    redirectUri: "http://127.0.0.1:1455/auth/callback", erwarteterRedirect: "http://127.0.0.1:1455/auth/callback"
+  }, transport, laden, { env: { ACADEMY_ATHENA_LIVE: "1" }, packaged: false,
+    ziel: { clientId: "oaiapp_academy", subject: "abweichend" } });
+  assert.equal(fremd.code, "identitaet-abweichend");
   const bereit = vorbereiten(await laden.lesen("oaiapp_academy", "konto-1"));
   assert.equal(bereit.anfrage.store, false);
   assert.equal(bereit.anfrage.input[0].content, FRAGE);

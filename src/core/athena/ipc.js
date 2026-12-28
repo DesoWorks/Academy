@@ -9,7 +9,7 @@ const { hinweis } = require("./datenschutz");
 const { erstelleSpeicher } = require("./speicher");
 const { erstelleTransport } = require("./transport");
 const live = require("./live");
-const { liste } = require("./modelle");
+const { liste, waehlen } = require("./modelle");
 
 // Fester Vorschaukontext. Der Renderer bestimmt weder Modul noch Rechte der Kontrolle.
 const KONTROLLE_KONTEXT = {
@@ -20,7 +20,25 @@ const KONTROLLE_KONTEXT = {
   lernziel: "Testadapter",
   fachrahmen: { ziele: ["testadapter"] }
 };
-const KONTROLLE_BEOBACHTET = { modulId: "academy.shell", seitenId: "kontrolle-vorschau", modus: "lernen" };
+function bindung(kontext) {
+  return { modulId: kontext.modul, seitenId: kontext.seitenId, modus: kontext.modus };
+}
+
+function pruefungAusRahmen(url) {
+  try {
+    const ort = new URL(url);
+    if (ort.protocol !== "academy:" || ort.hostname === "app") return null;
+    const name = decodeURIComponent(ort.pathname).split("/").at(-1).replace(/\.html?$/i, "").toLowerCase();
+    // „lf7-pruefung“ ist eine Lektion über Funktionstests, keine Lernzielkontrolle.
+    if (!/(?:^|-)(?:kontrolle|lernzielkontrolle|lernziel)$/.test(name) && name !== "pruefung") return null;
+    return { version: "v2", modul: ort.hostname, seitenId: name, modus: "pruefung", ort: "kontrolle",
+      lernziel: "Lernzielkontrolle", fachrahmen: { ziele: [name.slice(0, 40)] } };
+  } catch { return null; }
+}
+
+function pruefungsrahmen(sender) {
+  return sender?.mainFrame?.frames?.map(frame => pruefungAusRahmen(frame.url)).find(Boolean);
+}
 
 // Zweite Linie hinter fragen.ohneSchluessel: nur Anzeigefelder verlassen den Hauptprozess.
 function anzeigeSatz(liste) {
@@ -48,15 +66,75 @@ function antwortenSauber(roh) {
 function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
   const vorschauGewuenscht = process.env.ACADEMY_ATHENA_VORSCHAU === "1";
   const dienst = kern || erstelleKern(vorschauGewuenscht
-    ? { anbieter: erstelleTestadapter(), vorschau: true }
+    ? { anbieter: erstelleTestadapter({ dynamisch: true }), vorschau: true }
     : undefined);
   const eingabe = optionen || {};
   const packaged = eingabe.packaged === false ? false : true;
   let speicher = eingabe.speicher || null;
   let laeuft = false;
+  let aktiv = null;
+  let speichern = Promise.resolve();
+  function istAktiv(ziel) {
+    return aktiv && ziel?.clientId === aktiv.clientId && ziel?.subject === aktiv.subject;
+  }
+
+  function kontoAktion(name, aktion) {
+    ipcMain.handle("academy:ki-live-" + name, async (event, ziel) => {
+      const abgewiesen = guard(event);
+      if (abgewiesen) return abgewiesen;
+      const grenze = tor();
+      if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false };
+      if (laeuft) return { ok: false, code: "versuch-laeuft" };
+      if (name !== "wechseln" && !istAktiv(ziel)) return { ok: false, code: "konto-inaktiv" };
+      laeuft = true;
+      dienst.abbrechen();
+      try {
+        const { clientId, subject } = ziel || {};
+        if (![clientId, subject].every(w => typeof w === "string" && /^[^\s\x00-\x1f]{1,255}$/.test(w))) {
+          return { ok: false, code: "konto-unbekannt" };
+        }
+        const satz = await kontenSpeicher().lesen(clientId, subject);
+        if (!satz || satz.client_id !== clientId || satz.subject !== subject) return { ok: false, code: "konto-unbekannt" };
+        const ergebnis = await aktion({ clientId, subject }, satz);
+        if (ergebnis.ok) aktiv = name === "entfernen" ? null : { clientId, subject };
+        return ergebnis;
+      } catch { return { ok: false, code: "konto-fehler" }; }
+      finally { laeuft = false; }
+    });
+  }
+  const beobachtet = new WeakSet();
+  let versuch = "";
+
+  function beobachten(sender) {
+    if (!sender?.on || beobachtet.has(sender)) return;
+    beobachtet.add(sender);
+    function verlassen() {
+      dienst.angebotVergessen();
+      dienst.pruefungsseite(false);
+      dienst.kontrolleAbbrechen(versuch);
+      versuch = "";
+    }
+    sender.on("destroyed", verlassen);
+    sender.on("render-process-gone", verlassen);
+    sender.on("did-start-navigation", (event, url, inPlace, main) => {
+      if (event?.isSameDocument ?? inPlace) return;
+      if (event?.isMainFrame ?? main) verlassen();
+      else {
+        dienst.angebotVergessen();
+        if (pruefungAusRahmen(event?.url || url)) dienst.pruefungsseite(true);
+      }
+    });
+    sender.on("did-frame-navigate", () => {
+      dienst.pruefungsseite(Boolean(pruefungsrahmen(sender)));
+    });
+    dienst.pruefungsseite(Boolean(pruefungsrahmen(sender)));
+  }
 
   function guard(event) {
-    if (fromApp(event)) return null;
+    if (fromApp(event)) {
+      beobachten(event?.sender);
+      return null;
+    }
     return { ok: false, code: "forbidden", message: "Diese Anfrage kommt nicht aus der Anwendung." };
   }
 
@@ -101,6 +179,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     return abgewiesen || dienst.tutor(anfrage);
   });
   ipcMain.handle("academy:ki-neuer-chat", (event) => guard(event) || dienst.neuerChat());
+  ipcMain.handle("academy:ki-abbrechen", (event) => guard(event) || dienst.abbrechen());
   // Nur lesend und nur im Speicher: die neue Ansicht holt den laufenden Verlauf zurück.
   ipcMain.handle("academy:ki-verlauf", (event) => {
     const abgewiesen = guard(event);
@@ -111,21 +190,30 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
   ipcMain.handle("academy:ki-angebot", (event, anfrage) => guard(event) || dienst.angebot(anfrage));
   ipcMain.handle("academy:ki-angebot-vergessen", (event) => guard(event) || dienst.angebotVergessen());
   // Lernzielkontrolle der Vorschau: geprüfter Satz ohne Schlüssel, sonst statischer Mustersatz.
-  ipcMain.handle("academy:ki-kontrolle", async (event) => {
+  ipcMain.handle("academy:ki-kontrolle", async (event, kurs) => {
     const abgewiesen = guard(event);
     if (abgewiesen) return abgewiesen;
     if (dienst.status().vorschau !== true) return { ok: false, code: "nicht-zulaessig" };
+    let kontext = dienst.modulKontext() || pruefungsrahmen(event.sender) || KONTROLLE_KONTEXT;
+    if (kurs != null) {
+      // Nur der in der Shell geöffnete Kurs, niemals Fragen oder Antworten des Frames.
+      const angebot = eingabe.kurs?.(event, kurs);
+      if (!angebot) return { ok: false, code: "bindung" };
+      kontext = angebot;
+    }
+    if (kontext.kontrolle === "laufend") return { ok: false, code: "gesperrt" };
     const start = await dienst.kontrolleStarten({
-      kontext: Object.assign({}, KONTROLLE_KONTEXT, { fachrahmen: { ziele: KONTROLLE_KONTEXT.fachrahmen.ziele.slice() } }),
-      beobachtet: Object.assign({}, KONTROLLE_BEOBACHTET),
+      kontext,
+      beobachtet: bindung(kontext),
       rechte: { tutorContext: true, kontrolleVorbereitung: true }
     });
     if (!start || start.ok !== true) {
       return { ok: false, code: (start && start.code) || "anbieter", statisch: true };
     }
+    versuch = String(start.versuchId);
     return {
       ok: true,
-      versuchId: String(start.versuchId),
+      versuchId: versuch,
       statisch: start.statisch === true,
       generiert: start.statisch === true ? false : start.generiert === true,
       test: start.statisch === true ? false : start.test === true,
@@ -133,12 +221,21 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
       fragen: anzeigeSatz(start.fragen)
     };
   });
+  ipcMain.handle("academy:ki-kontrolle-abbrechen", (event, id) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    if (!dienst.status().vorschau) return { ok: false, code: "nicht-zulaessig" };
+    const ende = dienst.kontrolleAbbrechen(id);
+    if (ende.ok) versuch = "";
+    return ende;
+  });
   ipcMain.handle("academy:ki-kontrolle-abschliessen", (event, versuchId, antworten) => {
     const abgewiesen = guard(event);
     if (abgewiesen) return abgewiesen;
     if (dienst.status().vorschau !== true) return { ok: false, code: "nicht-zulaessig" };
     const ende = dienst.abschliessen(String(versuchId || ""), antwortenSauber(antworten));
     if (!ende || ende.ok !== true) return { ok: false, code: (ende && ende.code) || "zustand" };
+    versuch = "";
     // Nur Punktzahl und je Frage richtig oder falsch. Die richtige Option verlässt den Kern nicht.
     return {
       ok: true,
@@ -153,15 +250,10 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     if (dienst.status().vorschau !== true) return { ok: false, code: "nicht-zulaessig" };
     const frage = String(text || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 400);
     if (!frage) return { ok: false, code: "leer" };
+    const kontext = dienst.modulKontext() || { ...KONTROLLE_KONTEXT, seitenId: "tutor-vorschau" };
     return dienst.tutor({
-      kontext: {
-        version: "v2",
-        modul: "academy.shell",
-        seitenId: "tutor-vorschau",
-        modus: "lernen",
-        lernziel: "Testadapter"
-      },
-      beobachtet: { modulId: "academy.shell", seitenId: "tutor-vorschau", modus: "lernen" },
+      kontext,
+      beobachtet: bindung(kontext),
       rechte: { tutorContext: true },
       frage: { text: frage }
     });
@@ -171,8 +263,13 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     if (abgewiesen) return abgewiesen;
     const grenze = tor();
     if (!grenze.erlaubt) return { ok: false, code: grenze.code, konten: [], netz: false };
-    const liste = await kontenSpeicher().konten();
-    return { ok: true, konten: liste };
+    try {
+      const konten = (await kontenSpeicher().konten()).map(k => ({
+        client_id: k.client_id, subject: k.subject, email: k.email || "",
+        plan: k.plan === true, angemeldet: k.angemeldet === true
+      }));
+      return { ok: true, konten, aktiv };
+    } catch { return { ok: false, code: "konto-fehler", konten: [] }; }
   });
   ipcMain.handle("academy:ki-live-hinweis", (event) => {
     const abgewiesen = guard(event);
@@ -188,77 +285,73 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false };
     return kontenSpeicher().hinweisAnnehmen(String(version || ""));
   });
-  ipcMain.handle("academy:ki-live-start", async (event) => {
+  ipcMain.handle("academy:ki-live-start", async (event, ziel) => {
     const abgewiesen = guard(event);
     if (abgewiesen) return abgewiesen;
     const grenze = tor();
     if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false, geoeffnet: false };
     if (laeuft) return { ok: false, code: "versuch-laeuft", netz: false };
+    if (ziel != null && !istAktiv(ziel)) return { ok: false, code: "konto-inaktiv", netz: false };
     laeuft = true;
+    dienst.abbrechen();
     try {
-      return await live.anmeldungStarten({
+      const ergebnis = await live.anmeldungStarten({
+        ziel: ziel == null ? null : aktiv,
         env: process.env,
-        packaged: false,
+        packaged,
         speicher: kontenSpeicher(),
         transport: transport(),
         oeffnen: browser,
         lauscher: eingabe.lauscher
       });
+      if (!ergebnis.ok) return { ok: false, code: ergebnis.code || "anmeldung-fehler" };
+      const { clientId, subject, email, plan } = ergebnis;
+      // Bei einem anderen Browserkonto bleibt das bisherige aktiv, bis der Nutzer wechselt.
+      if (!aktiv) aktiv = { clientId, subject };
+      return { ok: true, clientId, subject, email, plan, aktiv: istAktiv(ergebnis) };
+    } catch {
+      return { ok: false, code: "anmeldung-fehler" };
     } finally {
       laeuft = false;
     }
   });
-  ipcMain.handle("academy:ki-live-abmelden", async (event, ziel) => {
-    const abgewiesen = guard(event);
-    if (abgewiesen) return abgewiesen;
-    const grenze = tor();
-    if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false };
-    const konto = ziel || {};
-    return live.abmelden(kontenSpeicher(), konto.clientId, konto.subject, transport(), process.env, false);
-  });
-  ipcMain.handle("academy:ki-live-entfernen", async (event, ziel) => {
-    const abgewiesen = guard(event);
-    if (abgewiesen) return abgewiesen;
-    const grenze = tor();
-    if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false };
-    const konto = ziel || {};
-    return kontenSpeicher().entfernen(konto.clientId, konto.subject);
+  kontoAktion("wechseln", (ziel, satz) => ({
+    ok: true, ...ziel, angemeldet: Boolean(satz.access_token), plan: satz.plan === true
+  }));
+  kontoAktion("abmelden", ({ clientId, subject }) =>
+    live.abmelden(kontenSpeicher(), clientId, subject, transport(), process.env, packaged));
+  kontoAktion("entfernen", ({ clientId, subject }, satz) => {
+    if (satz.access_token || satz.refresh_token) return { ok: false, code: "erst-abmelden" };
+    return kontenSpeicher().entfernen(clientId, subject);
   });
   ipcMain.handle("academy:ki-live-tutor", async (event, ziel) => {
     const abgewiesen = guard(event);
     if (abgewiesen) return abgewiesen;
     const grenze = tor();
     if (!grenze.erlaubt) return { ok: false, code: grenze.code, netz: false, gesendet: false };
-    const konto = ziel || {};
-    const antwort = await live.tutorNachAnmeldung(
-      kontenSpeicher(),
-      konto.clientId,
-      konto.subject,
-      transport(),
-      process.env,
-      false
-    );
-    if (antwort && antwort.ok === true) {
-      kontenSpeicher().nutzungMerken(antwort);
-      return {
-        ok: true,
-        text: antwort.text,
-        angefordert: antwort.angefordert,
-        tatsaechlich: antwort.tatsaechlich,
-        abweichung: antwort.abweichung === true,
-        effort: antwort.effort || "",
-        nutzung: antwort.nutzung,
-        test: false,
-        store: false
-      };
-    }
-    return { ok: false, code: antwort && antwort.code || "anbieter", gesendet: antwort && antwort.gesendet === true };
+    if (laeuft || !istAktiv(ziel)) return { ok: false, code: "konto-inaktiv", gesendet: false };
+    if (typeof ziel.frage !== "string" || !ziel.frage.trim()) return { ok: false, code: "leer", gesendet: false };
+    const lager = kontenSpeicher();
+    if (!lager.hinweisGueltig()) return { ok: false, code: "datenschutz-offen", gesendet: false };
+    return dienst.anfragen(async signal => {
+      if (await lager.bereit === false) return { ok: false, code: "rechte-fehlgeschlagen" };
+      signal.throwIfAborted();
+      const wahl = waehlen(ziel.wahl ?? lager.einstellungLesen(), liste().map(m => m.id));
+      if (!wahl.ok) return wahl;
+      const antwort = await live.tutorNachAnmeldung(lager, ziel.clientId, ziel.subject, transport(),
+        process.env, packaged, { signal, wahl, frage: ziel.frage });
+      signal.throwIfAborted();
+      if (!antwort?.ok) return { ok: false, code: antwort?.code || "anbieter", gesendet: antwort?.gesendet === true };
+      const gemerkt = await Promise.resolve().then(() => lager.nutzungMerken(antwort)).catch(() => null);
+      return { ...antwort, lokal: gemerkt?.ok === true };
+    });
   });
-  ipcMain.handle("academy:ki-live-modelle", (event) => {
+  ipcMain.handle("academy:ki-live-modelle", async (event) => {
     const abgewiesen = guard(event);
     if (abgewiesen) return abgewiesen;
     const grenze = tor();
     if (!grenze.erlaubt) return { ok: false, code: grenze.code, modelle: [] };
+    if (await kontenSpeicher().bereit === false) return { ok: false, code: "rechte-fehlgeschlagen" };
     return { ok: true, modelle: liste(), gewaehlt: kontenSpeicher().einstellungLesen() };
   });
   ipcMain.handle("academy:ki-live-einstellung", (event, wahl) => {
@@ -266,7 +359,11 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     if (abgewiesen) return abgewiesen;
     const grenze = tor();
     if (!grenze.erlaubt) return { ok: false, code: grenze.code };
-    return kontenSpeicher().einstellungSetzen(wahl || {});
+    speichern = speichern.then(async () => {
+      if (await kontenSpeicher().bereit === false) return { ok: false, code: "rechte-fehlgeschlagen" };
+      return kontenSpeicher().einstellungSetzen(wahl || {});
+    }).catch(() => ({ ok: false, code: "speichern-fehlgeschlagen" }));
+    return speichern;
   });
   return dienst;
 }

@@ -46,7 +46,41 @@ function erstelleKern(options) {
   const sitzung = neueSitzung();
   let anbieter = options && options.anbieter || null;
   const vorschau = Boolean(options && options.vorschau === true && istZulaessig(anbieter));
-  let laufend = 0;
+  let laufend = null;
+  let modulKontext = null;
+  let pruefungsseite = false;
+
+  function gesperrt() {
+    return sperre.aktiv() || pruefungsseite || Boolean(modulKontext && gesperrtDurchModul(modulKontext));
+  }
+
+  function abbrechen() {
+    const alt = laufend;
+    laufend = null;
+    if (alt) alt.abort();
+    return { ok: true, abgebrochen: Boolean(alt) };
+  }
+
+  // Ein Lauf für Vorschau und Dev-Transport. Auch ein nicht kooperierender
+  // Adapter darf nach Abbruch weder IPC noch den Verlauf nachträglich füllen.
+  async function anfragen(senden, uebernehmen) {
+    if (!sitzung.offen()) return { ok: false, code: "sitzung-ende" };
+    if (gesperrt()) return { ok: false, code: "gesperrt" };
+    abbrechen();
+    const lauf = new AbortController();
+    laufend = lauf;
+    const verworfen = { ok: false, code: "verworfen" };
+    const stopp = new Promise(resolve => lauf.signal.addEventListener("abort", () => resolve(verworfen), { once: true }));
+    try {
+      const antwort = await Promise.race([senden(lauf.signal), stopp]);
+      if (lauf !== laufend || gesperrt()) return verworfen;
+      return uebernehmen ? uebernehmen(antwort) : antwort;
+    } catch {
+      return lauf.signal.aborted ? verworfen : { ok: false, code: "anbieter" };
+    } finally {
+      if (lauf === laufend) laufend = null;
+    }
+  }
 
   // Codes, bei denen der Anbieter fehlte, scheiterte oder einen ungeprüften Satz lieferte.
   // Nur dann greift der statische Rückfall. Vertrags-, Rechte- und Zustandsfehler bleiben Fehler.
@@ -72,29 +106,26 @@ function erstelleKern(options) {
       registrierung: live.registrierung,
       offen: live.offen,
       sperre: snap.zustand,
+      gesperrt: gesperrt(),
       generation: snap.generation
     };
   }
 
   async function tutor(anfrage) {
     if (!sitzung.offen()) return { ok: false, code: "sitzung-ende" };
-    if (sperre.aktiv()) return { ok: false, code: "gesperrt" };
+    if (gesperrt()) return { ok: false, code: "gesperrt" };
     if (!istZulaessig(anbieter)) return { ok: false, code: "kein-anbieter" };
     const geprueft = vertrag.pruefe(anfrage && anfrage.kontext, anfrage && anfrage.beobachtet, anfrage && anfrage.rechte);
     if (!geprueft.ok) return geprueft;
     if (gesperrtDurchModul(geprueft.wert)) return { ok: false, code: "gesperrt" };
-    const generation = sperre.snapshot().generation;
-    const lauf = ++laufend;
     sitzung.kontextSetzen(geprueft.wert);
     const auftrag = payload("tutor", geprueft.wert, sitzung.fuerAnbieter(), anfrage.frage);
-    const antwort = await anbieter.antworten(auftrag);
-    if (lauf !== laufend || generation !== sperre.snapshot().generation || sperre.aktiv() || !sitzung.offen()) {
-      return { ok: false, code: "verworfen" };
-    }
-    if (!antwort || antwort.ok !== true || antwort.test !== true) return { ok: false, code: "anbieter" };
-    sitzung.anhaengen("lernende", auftrag.frage);
-    sitzung.anhaengen("tutor", antwort.text);
-    return { ok: true, test: true, text: antwort.text, didaktik: auftrag.didaktik };
+    return anfragen(signal => anbieter.antworten(auftrag, signal), antwort => {
+      if (!antwort || antwort.ok !== true || antwort.test !== true) return { ok: false, code: "anbieter" };
+      sitzung.anhaengen("lernende", auftrag.frage);
+      sitzung.anhaengen("tutor", antwort.text);
+      return { ok: true, test: true, text: antwort.text, didaktik: auftrag.didaktik };
+    });
   }
 
   async function vorbereiten(anfrage) {
@@ -103,7 +134,7 @@ function erstelleKern(options) {
     const rechte = Object.assign({}, anfrage && anfrage.rechte, { tutorContext: true });
     const geprueft = vertrag.pruefe(anfrage && anfrage.kontext, anfrage && anfrage.beobachtet, rechte);
     if (!geprueft.ok) return Object.assign(geprueft, { statisch: true });
-    if (anfrage.rechte && anfrage.rechte.kontrolleVorbereitung !== true) {
+    if (anfrage.rechte?.kontrolleVorbereitung !== true) {
       return { ok: false, code: "recht", statisch: true };
     }
     if (geprueft.wert.kontrolle === "laufend") return { ok: false, code: "gesperrt", statisch: true };
@@ -112,6 +143,7 @@ function erstelleKern(options) {
     if (!ziele || !ziele.length) return { ok: false, code: "fachrahmen", statisch: true };
     const begonnen = sperre.vorbereitung();
     if (!begonnen.ok) return begonnen;
+    abbrechen();
     const generation = begonnen.generation;
     let roh;
     try {
@@ -121,6 +153,7 @@ function erstelleKern(options) {
       delete vorbereitung.aufgabe;
       roh = await anbieter.kontrollsatz(payload("kontrolle-vorbereitung", vorbereitung, [], null));
     } catch (error) {
+      if (generation !== sperre.snapshot().generation) return { ok: false, code: "verworfen" };
       sperre.abbruch();
       return { ok: false, code: "anbieter", statisch: true };
     }
@@ -128,7 +161,7 @@ function erstelleKern(options) {
     const gepruefterSatz = fragen.pruefeSatz(roh);
     if (!gepruefterSatz.ok) {
       sperre.abbruch();
-      return { ok: false, code: gepruefterSatz.code, statisch: true };
+      return { ok: false, code: gepruefterSatz.code, statisch: true, satzFehler: true };
     }
     const versuchId = "v" + generation;
     sperre.kontrolle(gepruefterSatz.satz, versuchId);
@@ -141,6 +174,7 @@ function erstelleKern(options) {
     if (!sitzung.offen()) return { ok: false, code: "sitzung-ende", statisch: true };
     const begonnen = sperre.vorbereitung();
     if (!begonnen.ok) return Object.assign(begonnen, { statisch: true });
+    abbrechen();
     const geprueft = fragen.pruefeSatz(fragen.mustersatz());
     if (!geprueft.ok) {
       sperre.abbruch();
@@ -171,7 +205,7 @@ function erstelleKern(options) {
     }
     const versuch = await vorbereiten(anfrage);
     if (versuch.ok) return Object.assign({}, versuch, { statisch: false, generiert: true, test: true });
-    if (!RUECKFALL.has(versuch.code)) return versuch;
+    if (!RUECKFALL.has(versuch.code) || (!versuch.satzFehler && versuch.code !== "anbieter")) return versuch;
     return statischeKontrolle(versuch.code);
   }
 
@@ -186,12 +220,10 @@ function erstelleKern(options) {
   async function besprechen(anfrage) {
     if (sperre.snapshot().zustand !== "abgeschlossen") return { ok: false, code: "gesperrt" };
     if (!istZulaessig(anbieter)) return { ok: false, code: "kein-anbieter" };
-    const generation = sperre.snapshot().generation;
-    const auftrag = payload("ergebnis", sitzung.kontext() || { modus: "lernen" }, sitzung.fuerAnbieter(), anfrage && anfrage.frage, sperre.ergebnis());
-    const antwort = await anbieter.antworten(auftrag);
-    if (generation !== sperre.snapshot().generation) return { ok: false, code: "verworfen" };
-    if (!antwort || antwort.test !== true) return { ok: false, code: "anbieter" };
-    return { ok: true, test: true, text: antwort.text };
+    const { richtig, von } = sperre.ergebnis();
+    const auftrag = payload("ergebnis", sitzung.kontext() || { modus: "lernen" }, sitzung.fuerAnbieter(), anfrage && anfrage.frage, { richtig, von });
+    return anfragen(signal => anbieter.antworten(auftrag, signal), antwort => antwort?.test === true
+      ? { ok: true, test: true, text: antwort.text } : { ok: false, code: "anbieter" });
   }
 
   function angebot(anfrage) {
@@ -202,22 +234,38 @@ function erstelleKern(options) {
       { tutorContext: true }
     );
     if (!geprueft.ok) return geprueft;
+    modulKontext = geprueft.wert;
+    if (gesperrtDurchModul(modulKontext)) abbrechen();
     sitzung.kontextSetzen(geprueft.wert);
     return {
       ok: true,
       version: geprueft.wert.version,
       modul: geprueft.wert.modul,
-      gesperrt: gesperrtDurchModul(geprueft.wert) || sperre.aktiv()
+      gesperrt: gesperrt()
     };
   }
 
   function angebotVergessen() {
+    abbrechen();
+    modulKontext = null;
     sitzung.kontextSetzen(null);
     return { ok: true, gehalten: false };
   }
 
   return {
     status,
+    abbrechen,
+    anfragen,
+    modulKontext: () => modulKontext,
+    pruefungsseite(aktiv) {
+      pruefungsseite = aktiv === true;
+      if (pruefungsseite) abbrechen();
+    },
+    kontrolleAbbrechen(id) {
+      const snap = sperre.snapshot();
+      if (!sperre.aktiv() || snap.versuchId !== id) return { ok: false, code: "zustand" };
+      return sperre.abbruch();
+    },
     verbinden() {
       return eligibility.verbindungStarten();
     },
@@ -232,14 +280,15 @@ function erstelleKern(options) {
       return sitzung.kontext();
     },
     verlauf() {
-      return sitzung.lesen(sperre.aktiv());
+      return sitzung.lesen(gesperrt());
     },
     neuerChat() {
-      if (sperre.aktiv()) return { ok: false, code: "gesperrt" };
+      abbrechen();
+      if (gesperrt()) return { ok: false, code: "gesperrt" };
       return sitzung.neuerChat();
     },
     ende() {
-      laufend += 1;
+      abbrechen();
       sperre.abbruch();
       return sitzung.ende();
     },

@@ -1,4 +1,5 @@
 "use strict";
+(function () {
 
 /* Lernzielkontrolle der Academy-Shell (Vorschau).
    Zeigt den vom Kern geprüften Satz: zehn Fragen, je drei Antworten, ohne Lösungsschlüssel.
@@ -101,6 +102,8 @@ function oeffneKontrolle(document, optionen) {
   const wahl = {};
   let satz = null;
   let fertig = false;
+  let geschlossen = false;
+  let vorbereitet = false;
 
   function zeichneFragen() {
     if (liste.replaceChildren) liste.replaceChildren();
@@ -145,12 +148,19 @@ function oeffneKontrolle(document, optionen) {
       return { ok: true };
     },
     async starten() {
+      if (geschlossen || vorbereitet) return { ok: false, code: "zustand" };
+      vorbereitet = true;
       meldung.textContent = "Kontrolle wird vorbereitet.";
       let antwort = null;
       try {
         antwort = typeof eingabe.starten === "function" ? await eingabe.starten() : null;
       } catch (_fehler) {
         antwort = null;
+      }
+      vorbereitet = false;
+      if (geschlossen) {
+        if (antwort?.ok && eingabe.abbrechen) await eingabe.abbrechen(antwort.versuchId);
+        return { ok: false, code: "verworfen" };
       }
       const stand = ansicht(antwort);
       if (!stand.ok) {
@@ -191,12 +201,18 @@ function oeffneKontrolle(document, optionen) {
       return { ok: true, richtig: ende.richtig, von: ende.von };
     },
     schliessen() {
+      if (geschlossen) return { offen: false };
+      geschlossen = true;
+      if (!fertig && (satz || vorbereitet) && eingabe.abbrechen) {
+        Promise.resolve(eingabe.abbrechen(satz?.versuchId || "")).catch(() => {});
+      }
       if (flaeche.remove) flaeche.remove();
       return { offen: false };
     }
   };
 
   abgeben.onclick = function () { api.abgeben(); };
+  flaeche.athenaSchliessen = () => api.schliessen();
   schliessen.onclick = function () { api.schliessen(); };
   return api;
 }
@@ -204,3 +220,4 @@ function oeffneKontrolle(document, optionen) {
 const api = { ansicht, oeffneKontrolle, KENNUNG };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof window !== "undefined") window.AcademyKontrolle = api;
+})();

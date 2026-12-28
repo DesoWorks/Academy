@@ -1,4 +1,5 @@
 "use strict";
+(function () {
 
 /* Nur die kontrollierte Entwicklungsumgebung. Die Produktfläche bleibt ohne liveDev unsichtbar. */
 
@@ -42,7 +43,8 @@ function erstelleKontoZustand() {
     kontenUebernehmen(liste) {
       (Array.isArray(liste) ? liste : []).forEach(function (satz) {
         if (!satz) return;
-        aufnehmen(satz.client_id, satz.subject, satz.email, satz.plan === true, "");
+        aufnehmen(satz.client_id, satz.subject, satz.email, satz.plan === true,
+          typeof satz.angemeldet === "boolean" ? (satz.angemeldet ? "ja" : "nein") : "");
       });
       return konten.length;
     },
@@ -65,8 +67,13 @@ function erstelleKontoZustand() {
       eintrag.anmeldung = "nein";
       return { ok: true };
     },
-    ziel() {
+    entfernen() {
       const eintrag = finde(aktiv);
+      if (eintrag) konten.splice(konten.indexOf(eintrag), 1);
+      aktiv = "";
+    },
+    ziel(wert = aktiv) {
+      const eintrag = finde(wert);
       return eintrag ? { clientId: eintrag.clientId, subject: eintrag.subject } : null;
     },
     ansicht() {
@@ -99,13 +106,13 @@ function zeichne(document, desktop) {
   flaeche.style.position = "fixed";
   flaeche.style.right = "24px";
   flaeche.style.bottom = "24px";
-  flaeche.style.width = "360px";
+  flaeche.style.width = "min(360px, calc(100vw - 48px))";
   flaeche.style.maxHeight = "70vh";
   flaeche.style.overflow = "auto";
   flaeche.style.padding = "16px";
-  flaeche.style.background = "#111111";
-  flaeche.style.color = "#eeeeee";
-  flaeche.style.border = "1px solid #bbbbbb";
+  flaeche.style.background = "var(--flaeche)";
+  flaeche.style.color = "var(--text)";
+  flaeche.style.border = "1px solid var(--rahmen)";
   flaeche.style.zIndex = "40";
 
   const titel = document.createElement("h2");
@@ -121,6 +128,9 @@ function zeichne(document, desktop) {
   knopf.textContent = "Continue with ChatGPT";
   knopf.setAttribute("data-oai-siwc-button", "");
   knopf.disabled = true;
+  const erneut = document.createElement("button");
+  erneut.type = "button";
+  erneut.textContent = "Aktives Konto erneut anmelden";
   const log = document.createElement("p");
   log.setAttribute("role", "status");
   const zustand = document.createElement("p");
@@ -149,7 +159,18 @@ function zeichne(document, desktop) {
   abmelden.textContent = "Abmelden";
   const senden = document.createElement("button");
   senden.type = "button";
-  senden.textContent = "Minimale Tutor-Anfrage senden";
+  senden.textContent = "Lernfrage senden";
+  const frage = document.createElement("textarea");
+  frage.className = "academy-tutor-eingabe";
+  frage.maxLength = 400;
+  frage.setAttribute("aria-label", "Lernfrage an ChatGPT");
+  frage.placeholder = "Deine Lernfrage (ohne persönliche Daten)";
+  const stoppen = document.createElement("button");
+  stoppen.type = "button";
+  stoppen.textContent = "Abbrechen";
+  const entfernen = document.createElement("button");
+  entfernen.type = "button";
+  entfernen.textContent = "Zuordnung entfernen";
   flaeche.appendChild(titel);
   flaeche.appendChild(zustand);
   flaeche.appendChild(anmeldungZeile);
@@ -160,14 +181,20 @@ function zeichne(document, desktop) {
   flaeche.appendChild(modellWahl);
   flaeche.appendChild(stufeWahl);
   flaeche.appendChild(knopf);
+  flaeche.appendChild(erneut);
   flaeche.appendChild(abmelden);
+  flaeche.appendChild(entfernen);
+  flaeche.appendChild(frage);
   flaeche.appendChild(senden);
+  flaeche.appendChild(stoppen);
   flaeche.appendChild(log);
   document.body.appendChild(flaeche);
 
   let version = "";
   let katalog = [];
   let gesendet = false;
+  let lauf = 0;
+  let wechsel = false;
   const konten = erstelleKontoZustand();
 
   function option(select, wert, label) {
@@ -185,11 +212,18 @@ function zeichne(document, desktop) {
     option(kontoListe, "", ansicht.konten.length ? "Konto wählen" : "Keine Konten gespeichert");
     ansicht.konten.forEach(function (eintrag) { option(kontoListe, eintrag.wert, eintrag.label); });
     kontoListe.value = ansicht.aktiv;
-    kontoListe.disabled = ansicht.konten.length === 0;
+    kontoListe.disabled = wechsel || ansicht.konten.length === 0;
+    knopf.disabled = wechsel || !kasten.checked;
+    erneut.hidden = !ansicht.aktiv;
+    erneut.disabled = knopf.disabled;
     abmelden.hidden = !ansicht.aktiv;
-    abmelden.disabled = !ansicht.abmeldenMoeglich;
+    abmelden.disabled = wechsel || !ansicht.abmeldenMoeglich;
+    entfernen.hidden = !ansicht.aktiv || ansicht.abmeldenMoeglich;
+    entfernen.disabled = wechsel;
+    frage.hidden = !ansicht.tutorMoeglich;
+    stoppen.hidden = !gesendet;
     senden.hidden = !ansicht.tutorMoeglich;
-    senden.disabled = !ansicht.tutorMoeglich || gesendet;
+    senden.disabled = wechsel || !ansicht.tutorMoeglich || gesendet || !modell.value;
   }
 
   function kontenLaden() {
@@ -197,6 +231,7 @@ function zeichne(document, desktop) {
     return desktop.kiLiveKonten().then(function (liste) {
       if (!liste || liste.ok !== true) return;
       konten.kontenUebernehmen(liste.konten);
+      if (liste.aktiv) konten.aktivSetzen(kontoSchluessel(liste.aktiv.clientId, liste.aktiv.subject));
       kontenZeichnen();
     }).catch(function () { /* Liste bleibt, wie sie ist. */ });
   }
@@ -215,11 +250,14 @@ function zeichne(document, desktop) {
   }
 
   function auswahlSichern() {
-    const gewaehlt = katalog.filter(function (eintrag) { return eintrag.id === modell.value; })[0];
-    stufenZeichnen(gewaehlt);
+    kontenZeichnen();
     if (!desktop.kiLiveEinstellung) return;
-    desktop.kiLiveEinstellung({ model: modell.value, effort: stufe.disabled ? "" : stufe.value });
+    desktop.kiLiveEinstellung(wahl()).then(antwort => {
+      if (!antwort?.ok) meldung("Auswahl nicht gespeichert.");
+    }).catch(() => meldung("Auswahl nicht gespeichert."));
   }
+
+  function wahl() { return { model: modell.value, effort: stufe.disabled ? "" : stufe.value }; }
 
   function meldung(wert) {
     log.textContent = wert;
@@ -251,60 +289,118 @@ function zeichne(document, desktop) {
       const gewaehlt = katalog.filter(function (eintrag) { return eintrag.id === modell.value; })[0];
       stufenZeichnen(gewaehlt);
       if (liste.gewaehlt && liste.gewaehlt.effort && !stufe.disabled) stufe.value = liste.gewaehlt.effort;
+      kontenZeichnen();
     }).catch(function () { /* Katalog bleibt leer, Senden lehnt dann ab. */ });
   }
-  modell.addEventListener("change", auswahlSichern);
+  modell.addEventListener("change", function () {
+    stufenZeichnen(katalog.find(e => e.id === modell.value));
+    auswahlSichern();
+  });
   stufe.addEventListener("change", auswahlSichern);
 
-  kontoListe.addEventListener("change", function () {
-    if (!kontoListe.value) {
-      kontenZeichnen();
-      return;
-    }
-    const wechsel = konten.aktivSetzen(kontoListe.value);
-    meldung(wechsel.ok ? "Aktives Konto gewechselt. Es wurde nichts gesendet." : "Konto nicht gefunden.");
+  function abbrechen() {
+    if (!gesendet) return;
+    ++lauf;
+    gesendet = false;
+    if (desktop.kiAbbrechen) desktop.kiAbbrechen().catch(() => {});
+    meldung("Anfrage abgebrochen.");
     kontenZeichnen();
+  }
+  flaeche.athenaAbbrechen = abbrechen;
+  stoppen.addEventListener("click", abbrechen);
+
+  function wechseln(aktiv) {
+    wechsel = aktiv;
+    if (aktiv) {
+      abbrechen();
+      frage.value = "";
+      meldung("");
+    }
+    kontenZeichnen();
+  }
+
+  kontoListe.addEventListener("change", async function () {
+    const wert = kontoListe.value;
+    const ziel = konten.ziel(wert);
+    if (!ziel || wechsel) return kontenZeichnen();
+    wechseln(true);
+    try {
+      const antwort = await desktop.kiLiveWechseln(ziel);
+      if (!antwort?.ok || antwort.clientId !== ziel.clientId || antwort.subject !== ziel.subject) {
+        meldung("Kontowechsel abgelehnt.");
+        return;
+      }
+      konten.kontenUebernehmen([{ ...antwort, client_id: ziel.clientId }]);
+      konten.aktivSetzen(wert);
+      zustand.textContent = "Konto gewechselt. Es wurde nichts gesendet.";
+    } catch { meldung("Kontowechsel fehlgeschlagen."); }
+    finally { wechseln(false); }
   });
 
   kasten.addEventListener("change", function () {
-    knopf.disabled = kasten.checked !== true;
+    kontenZeichnen();
   });
 
   abmelden.addEventListener("click", function () {
     const ziel = konten.ziel();
     if (!ziel) return;
-    abmelden.disabled = true;
+    wechseln(true);
     desktop.kiLiveAbmelden(ziel).then(function (ende) {
       const stand = konten.abgemeldet(ende);
       zustand.textContent = stand.ok ? "Abgemeldet, Zuordnung bleibt" : "Abmeldung nicht abgeschlossen";
-      meldung(stand.ok ? "Abgemeldet. Das Konto bleibt zugeordnet." : "Abmeldung nicht abgeschlossen: " + stand.code);
+      meldung(stand.ok ? (ende.widerruf === "bestaetigt" ? "Widerruf bestätigt." : "Lokale Abmeldung. Widerruf nicht bestätigt.") : "Abmeldung nicht abgeschlossen: " + stand.code);
       kontenZeichnen();
     }).catch(function () {
       zustand.textContent = "Abmeldung nicht abgeschlossen";
-      kontenZeichnen();
-    });
+    }).finally(() => wechseln(false));
+  });
+
+  entfernen.addEventListener("click", async function () {
+    const ziel = konten.ziel();
+    if (!ziel || wechsel || !document.defaultView.confirm("Abgemeldetes Konto aus der Academy entfernen?")) return;
+    wechseln(true);
+    try {
+      const ende = await desktop.kiLiveEntfernen(ziel);
+      if (ende?.ok) konten.entfernen();
+      zustand.textContent = ende?.ok ? "Zuordnung entfernt." : "Entfernen abgelehnt.";
+    } catch { meldung("Entfernen fehlgeschlagen."); }
+    finally { wechseln(false); }
   });
 
   senden.addEventListener("click", function () {
     const ziel = konten.ziel();
-    if (!ziel) return;
+    if (!ziel || gesendet || wechsel || !modell.value) return;
+    if (!frage.value.trim()) return meldung("Bitte eine Lernfrage eingeben.");
+    const nummer = ++lauf;
     gesendet = true;
-    senden.disabled = true;
-    desktop.kiLiveTutor(ziel).then(function (antwort) {
+    kontenZeichnen();
+    meldung("Antwort wird geladen.");
+    desktop.kiLiveTutor({ ...ziel, wahl: wahl(), frage: frage.value }).then(function (antwort) {
+      if (nummer !== lauf) return;
       if (!antwort || antwort.ok !== true) {
         meldung((antwort && antwort.code) || "Keine Antwort.");
         return;
       }
-      const zahlen = antwort.nutzung ? " Lokal gezählt, kein Plankontingent." : "";
+      const zahlen = antwort.nutzung ? " Token (kein Plankontingent): Eingabe " + (antwort.nutzung.input_tokens ?? "–") +
+        ", Ausgabe " + (antwort.nutzung.output_tokens ?? "–") + ", gesamt " + (antwort.nutzung.total_tokens ?? "–") + "." : "";
       const modelltext = antwort.tatsaechlich
         ? " Angefordert " + antwort.angefordert + ", verwendet " + antwort.tatsaechlich + "."
         : " Angefordert " + antwort.angefordert + ". Das verwendete Modell steht nicht in der Antwort.";
-      meldung(antwort.text + modelltext + zahlen);
+      meldung(antwort.text + modelltext + zahlen + (antwort.lokal === false ? " Messwerte nicht gespeichert." : ""));
+    }).catch(() => {
+      if (nummer === lauf) meldung("Anfrage fehlgeschlagen.");
+    }).finally(() => {
+      if (nummer !== lauf) return;
+      gesendet = false;
+      kontenZeichnen();
     });
   });
 
-  knopf.addEventListener("click", function () {
-    knopf.disabled = true;
+  knopf.addEventListener("click", () => anmelden(null));
+  erneut.addEventListener("click", () => { if (konten.ziel()) anmelden(konten.ziel()); });
+  function anmelden(ziel) {
+    if (wechsel || !kasten.checked) return;
+    wechseln(true);
     desktop.kiLiveAnnehmen(version).then(function (annahme) {
       if (!annahme || annahme.ok !== true) {
         meldung("Der Hinweis ist nicht bestätigt.");
@@ -312,7 +408,7 @@ function zeichne(document, desktop) {
         return null;
       }
       meldung("Browser öffnet die offizielle Anmeldung. Die Crew meldet sich nicht an.");
-      return desktop.kiLiveStart();
+      return desktop.kiLiveStart(ziel);
     }).then(function (ergebnis) {
       if (!ergebnis) return;
       if (ergebnis.ok !== true) {
@@ -320,17 +416,20 @@ function zeichne(document, desktop) {
         knopf.disabled = false;
         return;
       }
+      if (ergebnis.aktiv === false) {
+        meldung("Weiteres Konto angemeldet. Zum Wechsel bitte das Konto auswählen.");
+        return kontenLaden();
+      }
       konten.anmeldungErfolgt(ergebnis);
       zustand.textContent = ergebnis.plan ? "Verbunden, Plan-Nutzung erlaubt" : "Verbunden, Plan-Nutzung fehlt";
-      meldung(ergebnis.plan ? "Angemeldet. Tutor-Anfrage ist vorbereitet, noch nicht gesendet." : "Angemeldet, Plan-Nutzung fehlt.");
+      meldung(ergebnis.plan ? "Angemeldet. Jetzt kannst du eine Lernfrage stellen." : "Angemeldet, Plan-Nutzung fehlt.");
       kontenZeichnen();
       knopf.disabled = kasten.checked !== true;
       return kontenLaden();
     }).catch(function () {
       meldung("Anmeldung nicht abgeschlossen.");
-      knopf.disabled = false;
-    });
-  });
+    }).finally(() => wechseln(false));
+  }
 
   return { sichtbar: true, element: flaeche };
 }
@@ -338,3 +437,4 @@ function zeichne(document, desktop) {
 const api = { zeichne, erstelleKontoZustand, kontoSchluessel };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof window !== "undefined") window.AcademyLive = api;
+})();

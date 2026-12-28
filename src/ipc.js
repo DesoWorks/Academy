@@ -68,7 +68,12 @@ function validReport(data) {
 
 function registerIpc(options) {
   const { ipcMain, dialog, storeRef, updates, versions, channel } = options;
+  const kurse = new WeakMap();
   require("./core/athena/ipc").registerAthenaIpc(ipcMain, fromApp, null, {
+    kurs(event, id) {
+      const kurs = kurse.get(event.senderFrame);
+      return kurs && kurs.modul === id ? kurs : null;
+    },
     packaged: options.packaged === false ? false : true,
     shell: options.shell
   });
@@ -428,7 +433,17 @@ function registerIpc(options) {
     try {
       const classroom = require("./classroom/d1-product");
       classroom.revoke(event.sender);
+      if (event.senderFrame) kurse.delete(event.senderFrame);
       const opened = options.modules.open(String(id || ""));
+      const pruefung = opened.course?.assessment;
+      if (event.senderFrame && pruefung?.questions?.length && opened.runtime?.kind !== "hosted-web") {
+        const ziele = pruefung.questions.map(q => q.id).filter(id => /^[a-z0-9][a-z0-9.-]{0,39}$/.test(id)).slice(0, 8);
+        kurse.set(event.senderFrame, {
+          version: "v2", modul: opened.module.id, seitenId: "kurskontrolle", modus: "lernen",
+          lernziel: (pruefung.title || "Lernzielkontrolle").slice(0, 120),
+          fachrahmen: { ziele: ziele.length ? ziele : ["kurskontrolle"] }
+        });
+      }
       if (opened.module?.id === classroom.MODULE_ID && opened.runtime?.kind === "hosted-web") {
         // null = installed version predates D-1 (0.1.1): open as before, arm nothing.
         const target = options.modules.classroomTarget();

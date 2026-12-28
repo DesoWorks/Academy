@@ -1,10 +1,10 @@
 "use strict";
 
 // Nur Messwerte einer einzelnen Responses-Antwort, keine Schätzung des Plankontingents.
-function nutzungAusAntwort(antwort) {
+function nutzungAusAntwort(antwort, mitReasoning = false) {
   const ergebnis = {};
   const model = antwort?.model;
-  if (typeof model === "string" && model.trim()) ergebnis.model = model.trim();
+  if (typeof model === "string" && /^[a-z0-9][a-z0-9.-]{0,79}$/.test(model.trim())) ergebnis.model = model.trim();
 
   const usage = antwort?.usage;
   const zaehler = {};
@@ -12,8 +12,15 @@ function nutzungAusAntwort(antwort) {
     const wert = usage?.[feld];
     if (Number.isSafeInteger(wert) && wert >= 0) zaehler[feld] = wert;
   }
+  const reasoning = usage?.output_tokens_details?.reasoning_tokens;
+  if (mitReasoning && Number.isSafeInteger(reasoning) && reasoning >= 0) zaehler.reasoning_tokens = reasoning;
   if (Object.keys(zaehler).length) ergebnis.usage = zaehler;
   return ergebnis;
 }
 
-module.exports = { nutzungAusAntwort };
+function messwerte(antwort) {
+  const { model, usage } = nutzungAusAntwort(antwort, true);
+  return { modell: model || "", nutzung: usage ? { quelle: "antwort", plan: false, ...usage } : null };
+}
+
+module.exports = { nutzungAusAntwort, messwerte };

@@ -89,6 +89,7 @@ test("Die Oberfläche wechselt das Konto und meldet über den vorhandenen Weg ab
     kiLiveAnnehmen: async (v) => { aufrufe.push(["annehmen", v]); return { ok: true }; },
     kiLiveStart: async () => { aufrufe.push(["start"]); return { ok: true, clientId: "oaiapp_academy", subject: "konto-1", plan: true }; },
     kiLiveKonten: async () => { aufrufe.push(["konten"]); return { ok: true, konten: LISTE }; },
+    kiLiveWechseln: async (ziel) => { aufrufe.push(["wechseln", ziel]); return { ok: true, ...ziel, plan: true }; },
     kiLiveAbmelden: async (ziel) => { aufrufe.push(["abmelden", ziel]); return { ok: true, lokal: true }; },
     kiLiveTutor: async (ziel) => { aufrufe.push(["tutor", ziel]); return { ok: false, code: "test" }; }
   };
@@ -114,6 +115,9 @@ test("Die Oberfläche wechselt das Konto und meldet über den vorhandenen Weg ab
 
   kontoListe.value = kontoSchluessel("oaiapp_academy", "konto-2");
   kontoListe.ausloesen("change");
+  assert.match(zeile("konto").textContent, /erste@example\.com/, "erst die IPC-Bestätigung wechselt das Konto");
+  await warten();
+  assert.deepEqual(aufrufe.at(-1), ["wechseln", { clientId: "oaiapp_academy", subject: "konto-2" }]);
   assert.match(zeile("konto").textContent, /zweite@example\.com/);
   assert.equal(zeile("anmeldung").textContent, "Anmeldung: in dieser Sitzung nicht geprüft");
 
@@ -128,10 +132,49 @@ test("Die Oberfläche wechselt das Konto und meldet über den vorhandenen Weg ab
 
   kontoListe.value = kontoSchluessel("oaiapp_academy", "konto-1");
   kontoListe.ausloesen("change");
+  await warten();
   assert.equal(zeile("anmeldung").textContent, "Anmeldung: liegt vor");
   assert.equal(aufrufe.some((a) => a[0] === "tutor"), false);
 
   const sichtbar2 = text(flaeche);
   assert.equal(sichtbar2.includes("geheim"), false);
   assert.equal(sichtbar2.includes("token"), false);
+});
+
+test("Reasoning-Wechsel bleibt erhalten; Abbruch unterdrückt die verspätete Dev-Antwort", async () => {
+  const { liste } = require("../src/core/athena/modelle");
+  const offen = Promise.withResolvers();
+  const auftraege = [];
+  let abbrueche = 0;
+  const desktop = {
+    kiLiveHinweis: async () => ({ ok: true, text: "Test" }),
+    kiLiveKonten: async () => ({ ok: true, konten: LISTE, aktiv: { clientId: LISTE[0].client_id, subject: LISTE[0].subject } }),
+    kiLiveModelle: async () => ({ ok: true, modelle: liste() }),
+    kiLiveEinstellung: async wahl => ({ ok: true, ...wahl }),
+    kiLiveTutor: ziel => { auftraege.push(ziel); return offen.promise; },
+    kiAbbrechen: async () => { abbrueche++; },
+    kiLiveWechseln: async ziel => ({ ok: true, ...ziel, subject: "abweichend" })
+  };
+  const { element } = zeichne(dokument(), desktop);
+  await warten();
+  const feld = name => alle(element).find(k => k.attributes["aria-label"] === name);
+  const klick = name => alle(element).find(k => k.textContent === name).ausloesen("click");
+  const stufe = feld("Reasoning-Stufe");
+  assert.equal(stufe.value, "medium");
+  stufe.value = "high";
+  stufe.ausloesen("change");
+  feld("Lernfrage an ChatGPT").value = "Was ist ein Router?";
+  klick("Lernfrage senden");
+  assert.deepEqual(auftraege[0].wahl, { model: "gpt-6.2-sol", effort: "high" });
+  klick("Abbrechen");
+  assert.equal(abbrueche, 1);
+  offen.resolve({ ok: true, text: "zu spät" });
+  await warten();
+  assert.doesNotMatch(text(element), /zu spät/);
+  const konto = feld("Aktives Konto");
+  konto.value = kontoSchluessel(LISTE[1].client_id, LISTE[1].subject);
+  konto.ausloesen("change");
+  await warten();
+  assert.equal(konto.value, kontoSchluessel(LISTE[0].client_id, LISTE[0].subject));
+  assert.match(text(element), /Kontowechsel abgelehnt/);
 });

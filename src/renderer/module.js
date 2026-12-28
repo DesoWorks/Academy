@@ -30,11 +30,16 @@
   }
 
   function vertragVergessen() {
+    document.getElementById("academy-kontrolle")?.athenaSchliessen?.();
     if (api && typeof api.kiAngebotVergessen === "function") api.kiAngebotVergessen().catch(function () {});
   }
 
   if (window.AcademyModulvertrag) {
     window.AcademyModulvertrag.beobachte(window, rahmenJetzt, function (anfrage) {
+      if (anfrage.kontext.modus === "pruefung" || ["vorbereitung", "laufend"].includes(anfrage.kontext.kontrolle)) {
+        document.getElementById("academy-tutor")?.athenaAbbrechen?.();
+        document.getElementById("academy-live")?.athenaAbbrechen?.();
+      }
       if (api && typeof api.kiAngebot === "function") api.kiAngebot(anfrage).catch(function () {});
     });
   }
@@ -295,6 +300,18 @@
         var heading = document.createElement("h3");
         text(heading, assessment.title || "Prüfung");
         inhalt.appendChild(heading);
+        if (assessment.questions.length && api.kiStatus && api.kiKontrolle) {
+          api.kiStatus().then(function (stand) {
+            if (!stand?.vorschau || !heading.isConnected) return;
+            var dynamisch = document.createElement("button");
+            dynamisch.type = "button";
+            text(dynamisch, "Dynamische Lernzielkontrolle üben (Testadapter)");
+            dynamisch.onclick = function () {
+              window.dispatchEvent(new CustomEvent("academy-kurskontrolle", { detail: id }));
+            };
+            heading.after(dynamisch);
+          }).catch(function () { /* Statische Kursprüfung bleibt verfügbar. */ });
+        }
         assessment.questions.forEach(function (question) {
           var paragraph = document.createElement("p");
           var chosen = "";

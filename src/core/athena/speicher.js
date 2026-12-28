@@ -8,7 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 const { fassung, angenommen } = require("./datenschutz");
-const { waehlen, liste: katalogListe } = require("./modelle");
+const { bekannt, waehlen, liste: katalogListe } = require("./modelle");
 
 const GEHEIM = ["access_token", "refresh_token", "id_token"];
 
@@ -70,22 +70,32 @@ function rechteSetzen(datei) {
   });
 }
 
-function atomar(datei, inhalt, rechte) {
-  const temp = datei + ".tmp";
+async function atomar(datei, inhalt, rechte) {
+  const temp = datei + "." + crypto.randomUUID() + ".tmp";
   fs.mkdirSync(path.dirname(datei), { recursive: true });
-  fs.writeFileSync(temp, inhalt, { encoding: "utf8", flag: "w" });
-  if (rechte) {
-    return rechteSetzen(temp).then((ok) => {
-      if (!ok) {
-        fs.rmSync(temp, { force: true });
-        return false;
-      }
-      fs.renameSync(temp, datei);
-      return true;
-    });
+  fs.writeFileSync(temp, "", { flag: "wx", mode: 0o600 });
+  try {
+    if (rechte && !await rechteSetzen(temp)) return false;
+    fs.writeFileSync(temp, inhalt, "utf8");
+    fs.renameSync(temp, datei);
+    return true;
+  } finally {
+    if (fs.existsSync(temp)) fs.rmSync(temp, { force: true });
   }
-  fs.renameSync(temp, datei);
-  return Promise.resolve(true);
+}
+
+function messung(eintrag) {
+  const modell = bekannt(eintrag?.angefordert);
+  if (!modell || (modell.reasoning.length ? !modell.reasoning.includes(eintrag.effort) : eintrag.effort)) return null;
+  const sauber = {
+    am: typeof eintrag.am === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(eintrag.am) ? eintrag.am : new Date().toISOString(),
+    angefordert: modell.id, tatsaechlich: bekannt(eintrag.tatsaechlich)?.id || "",
+    abweichung: eintrag.abweichung === true, effort: eintrag.effort || ""
+  };
+  for (const feld of ["input_tokens", "output_tokens", "total_tokens", "reasoning_tokens"]) {
+    if (Number.isSafeInteger(eintrag[feld]) && eintrag[feld] >= 0) sauber[feld] = eintrag[feld];
+  }
+  return sauber;
 }
 
 function ohneGeheimnis(satz) {
@@ -98,6 +108,7 @@ function ohneGeheimnis(satz) {
     ext_agent_host_id: satz.ext_agent_host_id,
     scopes: satz.scopes || [],
     plan: satz.plan === true,
+    angemeldet: Boolean(satz.access_token),
     expires_at: satz.expires_at || "",
     saved_at: satz.saved_at || ""
   };
@@ -113,6 +124,11 @@ function erstelleSpeicher(opts) {
   const hostDatei = path.join(wurzel, "host-id.txt");
   const modellDatei = path.join(wurzel, "modell.json");
   const nutzungDatei = path.join(wurzel, "nutzung.json");
+
+  // Bestandsdateien ohne Inhaltszugriff härten, bevor die IPC sie verwendet.
+  const bereit = rechte ? Promise.all([modellDatei, nutzungDatei].map(datei =>
+    !fs.existsSync(datei) || rechteSetzen(datei))).then(werte => werte.every(Boolean)) : Promise.resolve(true);
+  const katalog = katalogListe().map(e => e.id);
 
   function hinweisLesen() {
     try {
@@ -147,6 +163,7 @@ function erstelleSpeicher(opts) {
 
   return {
     wurzel,
+    bereit,
     hinweisGueltig() {
       return angenommen(hinweisLesen(), fassung());
     },
@@ -185,7 +202,8 @@ function erstelleSpeicher(opts) {
     async lesen(clientId, subject) {
       const datei = satzPfad(clientId, subject);
       if (!fs.existsSync(datei)) return null;
-      return satzLesen(datei);
+      const satz = await satzLesen(datei);
+      return satz?.client_id === clientId && satz.subject === subject ? satz : null;
     },
     async konten() {
       return (await liste()).map(ohneGeheimnis);
@@ -212,43 +230,34 @@ function erstelleSpeicher(opts) {
     einstellungLesen() {
       try {
         const roh = JSON.parse(fs.readFileSync(modellDatei, "utf8"));
-        return { model: typeof roh.model === "string" ? roh.model : "", effort: typeof roh.effort === "string" ? roh.effort : "" };
+        const wahl = waehlen(roh, katalog);
+        if (!wahl.ok) return { model: "ungueltig", effort: "" };
+        return { model: wahl.model, effort: wahl.effort };
       } catch {
         return { model: "", effort: "" };
       }
     },
-    einstellungSetzen(wahl) {
-      const pruefung = waehlen(wahl || {}, katalogListe().map((eintrag) => eintrag.id));
+    async einstellungSetzen(wahl) {
+      const pruefung = waehlen(wahl || {}, katalog);
       if (!pruefung.ok) return pruefung;
-      fs.mkdirSync(wurzel, { recursive: true });
-      fs.writeFileSync(modellDatei, JSON.stringify({ model: pruefung.model, effort: pruefung.effort }));
+      const daten = JSON.stringify({ model: pruefung.model, effort: pruefung.effort });
+      if (!await atomar(modellDatei, daten, rechte)) return { ok: false, code: "rechte-fehlgeschlagen" };
       return { ok: true, model: pruefung.model, effort: pruefung.effort };
     },
-    nutzungMerken(eintrag) {
-      const sauber = {
-        am: new Date().toISOString(),
-        angefordert: eintrag && eintrag.angefordert || "",
-        tatsaechlich: eintrag && eintrag.tatsaechlich || "",
-        abweichung: eintrag && eintrag.abweichung === true,
-        effort: eintrag && eintrag.effort || ""
-      };
-      if (eintrag && eintrag.nutzung && eintrag.nutzung.plan === false) {
-        for (const feld of ["input_tokens", "output_tokens", "total_tokens", "reasoning_tokens"]) {
-          if (typeof eintrag.nutzung[feld] === "number") sauber[feld] = eintrag.nutzung[feld];
-        }
-      }
-      let bisher = [];
-      try { bisher = JSON.parse(fs.readFileSync(nutzungDatei, "utf8")); } catch { bisher = []; }
-      if (!Array.isArray(bisher)) bisher = [];
+    async nutzungMerken(eintrag) {
+      const werte = eintrag?.nutzung?.plan === false ? eintrag.nutzung : {};
+      const sauber = messung({ ...werte, angefordert: eintrag?.angefordert, tatsaechlich: eintrag?.tatsaechlich,
+        effort: eintrag?.effort, abweichung: eintrag?.abweichung, am: new Date().toISOString() });
+      if (!sauber) return { ok: false, code: "messung-ungueltig" };
+      const bisher = this.nutzungLesen();
       bisher.push(sauber);
-      fs.mkdirSync(wurzel, { recursive: true });
-      fs.writeFileSync(nutzungDatei, JSON.stringify(bisher.slice(-50)));
+      if (!await atomar(nutzungDatei, JSON.stringify(bisher.slice(-50)), rechte)) return { ok: false, code: "rechte-fehlgeschlagen" };
       return { ok: true, lokal: true, plan: false };
     },
     nutzungLesen() {
       try {
         const roh = JSON.parse(fs.readFileSync(nutzungDatei, "utf8"));
-        return Array.isArray(roh) ? roh : [];
+        return Array.isArray(roh) ? roh.slice(-50).map(messung).filter(Boolean) : [];
       } catch {
         return [];
       }
