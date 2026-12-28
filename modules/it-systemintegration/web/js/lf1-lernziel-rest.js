@@ -10,9 +10,24 @@
     { text: "Samira hat einen unklaren Schritt nachgefragt und danach geprüft. Wie beschreibt sie das sachlich?", optionen: ["Ich war unsicher, habe nachgefragt, geprüft und das Ergebnis festgehalten.", "Die Anleitung war schuld, deshalb ist keine Prüfung nötig.", "Alles war perfekt, auch ohne Nachweis."], richtig: "a", hinweis: "Eine sachliche Reflexion nennt Beobachtung und nächsten Schritt, keine Pauschalbehauptung." },
     { text: "Eine pauschale Behauptung ersetzt den Nachweis nicht. Was folgt daraus für den nächsten Schritt?", optionen: ["Den konkreten Fall noch einmal gegen die Kriterien prüfen.", "Die Behauptung lauter wiederholen.", "Die Prüfung streichen, damit kein Fehler sichtbar wird."], richtig: "a", hinweis: "Ohne Nachweis bleibt die Aussage ungeprüft. Der nächste Schritt ist die Prüfung am Fall." }
   ];
+  /* Fassung 2: ersetzt zwei redundante Fragen (basis[12] Bedarfsklärung, basis[19] Rechteänderung)
+   * und eine Qualitätsfrage (mehr[4]) durch Organisation, Lernweg und Reflexion.
+   * basis[17] (lf1-lernziel.js:24, Profilumfang) bleibt bewusst inaktiv. */
+  var neu = {
+    organisation: { text: "Annahme: Nordlicht ist wie Modell B organisiert. Samira hat eine organisatorische Rückfrage zum Arbeitsplatzauftrag, die das Service-Team nicht selbst klären kann. Welcher Weg passt zum Modell?", optionen: ["Direkt an die Verwaltung, weil dort jede Rückfrage landet.", "Über den Servicebereich, dem das Service-Team zugeordnet ist. Dort wird die Rückfrage weiter abgestimmt.", "Sofort an die Leitung, weil ein Organigramm jede Frage zur Leitung schickt."], richtig: "b", hinweis: "In Modell B gehört das Service-Team zum Servicebereich. Der dargestellte Weg führt über diesen Bereich; das ist der zusätzliche Abstimmungsschritt gegenüber Modell A." },
+    lernweg: { text: "Samira möchte erklären können, wie die Funktionen eines Arbeitsplatzes geprüft werden. Welcher Lernweg verbindet Ziel, Übung und Feedback?", optionen: ["Die Prüfschritte am Testfall üben und nur die benötigte Zeit notieren.", "Die Prüfschritte vortragen und nur die Gestaltung der Folien beurteilen lassen.", "Den eigenen Ablauf am Testfall erklären und genau dazu Rückmeldung einholen."], richtig: "c", hinweis: "Zeitnotizen und Folienkritik ersetzen keine Rückmeldung zum geübten Prüfablauf. Überprüfbar wird der Lernweg, wenn die Rückmeldung genau diesen Ablauf trifft." },
+    reflexion: { text: "In Samiras Übergabeprotokoll fehlte ein Prüfnachweis. Welcher nächste Lernschritt ist überprüfbar?", optionen: ["Die Checkliste um den fehlenden Prüfschritt ergänzen und beim nächsten Testarbeitsplatz zeigen, dass jeder Prüfschritt mit Ergebnis im Protokoll steht.", "Sich vornehmen, künftig sorgfältiger zu sein.", "Die Kollegin bitten, das Protokoll künftig selbst zu schreiben."], richtig: "a", hinweis: "Ein guter Vorsatz lässt sich nicht beobachten. Überprüfbar ist der nächste Schritt, wenn er am nächsten Fall nachweisbar ist." }
+  };
   var basis = global.__LF1_FRAGEN || [];
+  /* Fassung 1 bleibt unverändert, damit begonnene und gesperrte Altstände nach ihren Positionen gelten. */
   var behalten = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 23];
-  var FRAGEN = behalten.map(function (index) { return basis[index]; }).concat(mehr.slice(0, 5));
+  var FRAGEN_V1 = behalten.map(function (index) { return basis[index]; }).concat(mehr.slice(0, 5));
+  /* Fassung 2 in Lektionsreihenfolge: Betrieb, Leitbild, Markt, Leistungskette, Organisation,
+   * Handlungsspielraum, Weiterbildung, Präsentation, Qualität, Reflexion. */
+  var FRAGEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14].map(function (index) { return basis[index]; })
+    .concat([neu.organisation, basis[18], basis[20], basis[23], neu.lernweg, mehr[0], mehr[1], mehr[2], mehr[3], neu.reflexion]);
+  var FASSUNG = 2;
+  function fragenFuer(fassung) { return fassung === FASSUNG ? FRAGEN : FRAGEN_V1; }
   var HASH = global.__LF1_HASH;
   delete global.__LF1_FRAGEN;
   delete global.__LF1_HASH;
@@ -25,14 +40,16 @@
     });
   }
 
-  var api = { FRAGEN: FRAGEN, HASH: HASH, passwortPasst: passwortPasst };
+  var api = { FRAGEN: FRAGEN, FRAGEN_V1: FRAGEN_V1, FASSUNG: FASSUNG, fragenFuer: fragenFuer, HASH: HASH, passwortPasst: passwortPasst };
   global.LF1_LERNZIEL = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!global.document) return;
 
   var doc = global.document;
   var key = "it-ausbildung.lf1-lernziel.v1";
-  var state = { answers: {}, finish: false };
+  /* Gleicher Speicherschlüssel. Ein Stand ohne Kennung ist ein Altversuch der Fassung 1. */
+  var state = { answers: {}, finish: false, fassung: FASSUNG };
+  var aktiv = FRAGEN;
   var lesefehler = false;
   var beschaeftigt = false;
   function $(id) { return doc.getElementById(id); }
@@ -43,7 +60,7 @@
   var dialog = $("reset-dialog");
   var passwort = $("reset-passwort");
   var resetHinweis = $("reset-hinweis");
-  if (!form || !host || !dialog || FRAGEN.length !== 24) return;
+  if (!form || !host || !dialog || FRAGEN.length !== 24 || FRAGEN_V1.length !== 24) return;
 
   function benachrichtigen() {
     if (global.LERNFORTSCHRITT && global.LERNFORTSCHRITT.benachrichtigen) global.LERNFORTSCHRITT.benachrichtigen();
@@ -53,9 +70,16 @@
     if (raw !== null) {
       var saved = JSON.parse(raw);
       if (!saved || typeof saved.answers !== "object" || saved.answers === null || Array.isArray(saved.answers) || typeof saved.finish !== "boolean") throw new Error("ungültig");
-      state = { answers: saved.answers, finish: saved.finish };
+      if (saved.fassung !== undefined && saved.fassung !== FASSUNG) throw new Error("ungültig");
+      var leer = !saved.finish && Object.keys(saved.answers).length === 0;
+      /* Altstand mit Antworten oder gesperrt: bleibt Fassung 1. Ein leerer Altstand startet mit Fassung 2. */
+      state = saved.fassung === FASSUNG || leer
+        ? { answers: saved.answers, finish: saved.finish, fassung: FASSUNG }
+        : { answers: saved.answers, finish: saved.finish };
     }
   } catch (e) { lesefehler = true; }
+  aktiv = fragenFuer(state.fassung);
+  form.setAttribute("data-fassung", state.fassung === FASSUNG ? String(FASSUNG) : "1");
 
   function speichern() {
     try {
@@ -72,7 +96,7 @@
   function buchstabe(index) { return String.fromCharCode(97 + index); }
   function zeichnen() {
     host.textContent = "";
-    FRAGEN.forEach(function (frage, index) {
+    aktiv.forEach(function (frage, index) {
       var feld = doc.createElement("fieldset");
       feld.className = "frage";
       var legende = doc.createElement("legend");
@@ -115,8 +139,8 @@
   }
   function statusSetzen() {
     if (!status) return;
-    var richtig = FRAGEN.filter(function (frage, index) { return state.answers[index] === frage.richtig; }).length;
-    var offen = FRAGEN.filter(function (_, index) { return !state.answers[index]; }).length;
+    var richtig = aktiv.filter(function (frage, index) { return state.answers[index] === frage.richtig; }).length;
+    var offen = aktiv.filter(function (_, index) { return !state.answers[index]; }).length;
     if (!state.finish) status.textContent = offen ? "Noch " + offen + " von 24 Antworten offen." : "Alle 24 Antworten sind gewählt. Die Kontrolle ist noch nicht abgegeben.";
     else if (richtig === 24) status.textContent = "Bestanden. Alle 24 Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird.";
     else status.textContent = richtig + " von 24 richtig. Die Kontrolle ist nicht bestanden und bleibt gesperrt. Ein neuer Versuch braucht das Passwort.";
@@ -124,7 +148,7 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (state.finish || beschaeftigt) return;
-    var fehlend = FRAGEN.map(function (_, index) { return state.answers[index] ? null : index + 1; }).filter(Boolean);
+    var fehlend = aktiv.map(function (_, index) { return state.answers[index] ? null : index + 1; }).filter(Boolean);
     if (fehlend.length) {
       if (status) status.textContent = "Noch offen: Frage " + fehlend.join(", ") + ".";
       return;
@@ -160,7 +184,9 @@
         if (passwort) passwort.focus();
         return;
       }
-      state = { answers: {}, finish: false };
+      state = { answers: {}, finish: false, fassung: FASSUNG };
+      aktiv = FRAGEN;
+      form.setAttribute("data-fassung", String(FASSUNG));
       try { global.localStorage.removeItem(key); } catch (e) { speichern(); }
       dialog.close();
       benachrichtigen();

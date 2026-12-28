@@ -267,6 +267,8 @@
           "lf9-kontrolle": ["a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c"]
         };
         var soll = sollMap[id];
+        /* LF1 Fassung 2 (lf1-lernziel-rest.js). Altstände ohne Kennung bleiben bei Fassung 1. */
+        if (id === "lf1-lernziel" && state.fassung === 2) soll = ["b", "b", "a", "c", "a", "b", "a", "c", "c", "a", "b", "a", "c", "a", "b", "c", "a", "b", "c", "b", "b", "a", "b", "a"];
         return !!state.finish && soll.every(function (wert, index) { return kontrolle[index] === wert; });
       }
       if (id === "lf3-client-anbindung") {

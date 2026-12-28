@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "12c1c09b0fdcad68c43efe3a4108013e1fc4de69258486227000908568ffeefc",
-      "size": 39928
+      "sha256": "7712584a0dd68f0e7d26519fa4a759ad5ea8537f41c87e3071438534b650a24f",
+      "size": 40214
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -230,8 +230,8 @@
     },
     {
       "path": "web/js/lf1-lernziel-rest.js",
-      "sha256": "d5e8390d3363acb591aacbc14ff55114f0ef17d7c5f80ef86f1a3e6625635f0b",
-      "size": 10727
+      "sha256": "0900cd9a9ef1b3f47757cea42435fdd1ef2eea66c7b9e978ba070a978c21b7ca",
+      "size": 14370
     },
     {
       "path": "web/js/lf1-lernziel.js",
@@ -935,18 +935,18 @@
     },
     {
       "path": "web/module/lf1-praesentation.html",
-      "sha256": "1af7bf0a97780909450122391dc2ee78e9de897da77fb7699319131bd6603519",
-      "size": 7059
+      "sha256": "14b4a34f6d95b409e22710eff87211173fe0936e7c9bb7b2310460ebea874b56",
+      "size": 9219
     },
     {
       "path": "web/module/lf1-qualitaet.html",
-      "sha256": "c4b1c320348f0a84629a9389148eadff49d4e384839cf912221bdb28b76c3a5b",
-      "size": 7023
+      "sha256": "ea463909cbf24dd35cabfbc2d984f7c6a47e02b9c56600f847d5d805d3c0573f",
+      "size": 11502
     },
     {
       "path": "web/module/lf1-reflexion.html",
-      "sha256": "49b83d72fc4d0c9a1e54b82b77381a8407ea8491340a9e1fe61c43f0d80cb5c9",
-      "size": 6631
+      "sha256": "1d398ccbb0d733584b367f0b72df08aca7b1be12e74b092229487f94e0b27c7c",
+      "size": 9395
     },
     {
       "path": "web/module/lf1-weiterbildung.html",
