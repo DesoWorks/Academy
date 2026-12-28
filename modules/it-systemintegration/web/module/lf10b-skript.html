@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ein Skript zur Kontenanlage lesen: Variable, Schleife, Bedingung, Probelauf, wiederholbarer Ablauf und Protokoll.">
+  <title>Kontenanlage mit einem Skript automatisieren</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+    .skript{font-family:Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;border:1px solid var(--rahmen,#bdcde3);border-radius:.5rem}
+  </style>
+</head>
+<body data-page="lf10b-skript" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Kontenanlage mit einem Skript automatisieren</h1>
+      <p class="kopf-dauer">Leseschreibweise · nichts wird ausgeführt · keine echten Konten</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="theorie">2 · Theorie</button></li>
+      <li><button class="schritt-knopf" data-step="case">3 · Praxisbeispiel</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">4 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">5 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Ein Skript wiederholt dieselben Arbeitsschritte zuverlässig für viele Einträge.</li>
+        <li>Variable, Schleife und Bedingung sind die drei Grundbausteine.</li>
+        <li>Ein Probelauf zeigt die geplanten Änderungen, bevor etwas geschieht.</li>
+        <li>Ein gutes Skript lässt sich gefahrlos wiederholen, schreibt ein Protokoll und enthält keine Kennwörter.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Das Skript ist in einer Leseschreibweise notiert, die an PowerShell angelehnt ist. Es wird nichts ausgeführt, es gibt keine Verbindung zu einem Server und keine echten Konten.</aside>
+      <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
+    </section>
+    <section id="theorie" class="abschnitt" hidden>
+      <h2>Bausteine eines Verwaltungsskripts</h2>
+      <div class="steps">
+        <article class="step"><h3>Variable</h3><p>Merkt sich einen Wert, zum Beispiel den Namen des aktuellen Kontos: <code>$name</code>.</p></article>
+        <article class="step"><h3>Schleife</h3><p>Wiederholt dieselben Schritte für jeden Eintrag einer Liste: <code>foreach</code>.</p></article>
+        <article class="step"><h3>Bedingung</h3><p>Entscheidet, welcher Weg gilt: <code>if</code> … <code>else</code>.</p></article>
+      </div>
+      <h3>Qualitätsmerkmale</h3>
+      <ul>
+        <li><strong>Probelauf:</strong> Das Skript gibt aus, was es tun würde, ohne es zu tun. Erst nach Kontrolle der Ausgabe folgt der echte Lauf.</li>
+        <li><strong>Wiederholbar:</strong> Ein zweiter Lauf mit derselben Liste führt zum selben Ergebnis. Vorhandene Konten werden erkannt und übersprungen, nicht gelöscht oder verdoppelt.</li>
+        <li><strong>Protokoll:</strong> Jede bearbeitete und jede übersprungene Zeile wird mit Grund festgehalten. Probelauf („würde angelegt“), bestätigte Ausführung („angelegt“) und Fehler stehen getrennt.</li>
+        <li><strong>Keine Geheimnisse in der Datei:</strong> Wer die Skriptdatei lesen kann, könnte darin stehende Kennwörter lesen. Startkennwörter werden je Konto zufällig erzeugt, getrennt übergeben und bei der ersten Anmeldung geändert.</li>
+      </ul>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Praxisbeispiel: Drei neue Konten für das Lager</h2>
+      <p>Weserkontor stellt drei Lagerkräfte ein. Die Personalabteilung liefert eine Liste. Samira prüft sie mit einem Skript, statt jedes Konto von Hand anzulegen.</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Anmeldename</th><th scope="col">Gruppe</th><th scope="col">Hinweis</th></tr></thead>
+        <tbody>
+          <tr><td>j.krause</td><td>Lager</td><td>Konto existiert bereits</td></tr>
+          <tr><td>m.oezdemir</td><td>Lager</td><td>neu</td></tr>
+          <tr><td>(leer)</td><td>Lager</td><td>Name fehlt in der Liste</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Vorschau</h3>
+      <pre class="skript">$liste = Lies-Liste "neue-konten.csv"
+foreach ($zeile in $liste) {
+  $name = $zeile.Anmeldename
+  if (-not $name) {
+    Protokoll "Zeile übersprungen: Anmeldename fehlt"
+  } elseif (Konto-Vorhanden $name) {
+    Protokoll "$name übersprungen: Konto existiert bereits"
+  } else {
+    Lege-Konto-An $name -Gruppe $zeile.Gruppe -StartkennwortZufaellig -AenderungErzwingen -Probelauf
+    Protokoll "$name: würde angelegt"
+  }
+}</pre>
+      <p>Dieser Ausschnitt ist nur die Vorschau. Der Probelauf meldet: eine Zeile ohne Namen übersprungen, j.krause übersprungen, m.oezdemir würde angelegt. „Würde angelegt“ ist noch nichts geschehen.</p>
+      <h3>Echtlauf</h3>
+      <pre class="skript">$ergebnis = Lege-Konto-An $name -Gruppe $zeile.Gruppe -StartkennwortZufaellig -AenderungErzwingen
+if ($ergebnis.Bestaetigt) {
+  Protokoll "$name: angelegt"
+} else {
+  Protokoll "$name: Fehler, nicht angelegt"
+}</pre>
+      <p>Samira klärt die leere Zeile mit der Personalabteilung. Die Liste ändert sich dadurch, also prüft sie die neue Liste zuerst wieder im Probelauf. Erst wenn dieser zweite Probelauf stimmt, startet sie den Echtlauf als eigenen Ausschnitt, nicht indem sie nur <code>-Probelauf</code> aus der Vorschau streicht. „angelegt“ steht nur, wenn das Anlegen bestätigt zurückgemeldet wurde. Sonst steht „Fehler“. Ein Fehler wird nie als angelegt gezählt. Ein späterer zweiter Lauf würde nichts doppelt anlegen.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Das Skript lesen und bewerten</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Die Reihenfolge der Antworten wechselt bei jedem Besuch.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3 id="result-titel">Ergebnis</h3>
+        <ol id="feedback"></ol>
+      </section>
+      <p id="speicher-hinweis" role="alert"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Praxisbeispiel</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Variable merkt, Schleife wiederholt, Bedingung entscheidet.</li><li>Erst Probelauf, dann echter Lauf.</li><li>Vorhandenes erkennen und melden, nicht überschreiben.</li><li>Keine Kennwörter in Skriptdateien.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-ueberwachung.html">Weiter: Server überwachen</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-lektionen.js"></script>
+  <script src="../js/lf10b-lektion.js"></script>
+</body>
+</html>

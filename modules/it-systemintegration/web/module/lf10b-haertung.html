@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Einen Server aktuell halten und härten: Updates geordnet einspielen, unnötige Dienste abschalten, Standardkonten und Standardkennwörter beseitigen.">
+  <title>Einen Server aktualisieren und härten</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+  </style>
+</head>
+<body data-page="lf10b-haertung" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Einen Server aktualisieren und härten</h1>
+      <p class="kopf-dauer">Fiktiver Lagerserver · läuft nur in deinem Browser · nichts wird installiert</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="theorie">2 · Theorie</button></li>
+      <li><button class="schritt-knopf" data-step="case">3 · Praxisbeispiel</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">4 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">5 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Updates schließen bekannte Lücken. Sie werden geordnet und nicht nebenbei eingespielt.</li>
+        <li>Ein Update gilt erst als erledigt, wenn ein verlangter Neustart erfolgt ist und Wirksamkeit sowie Dienst geprüft sind.</li>
+        <li>Härten heißt: die Angriffsfläche eines Servers so klein wie möglich machen.</li>
+        <li>Was nicht gebraucht wird, wird abgeschaltet oder entfernt. Die Begründung wird festgehalten.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Der Lagerserver, seine Dienste und alle Update-Bezeichnungen sind erfunden. Es wird nichts installiert, abgeschaltet oder verändert.</aside>
+      <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
+    </section>
+    <section id="theorie" class="abschnitt" hidden>
+      <h2>Aktuell halten</h2>
+      <p>Hersteller veröffentlichen Sicherheitsupdates, sobald sie eine bekannte Lücke schließen können. Nicht jede Lücke hat am selben Tag ein Update. Ab der Veröffentlichung kennen auch Angreifer die Lücke oft. Ein ungepatchter Server wird damit leichter angreifbar. Trotzdem kann ein Update selbst Fehler bringen. Darum gilt eine feste Reihenfolge:</p>
+      <ol>
+        <li>Hinweis des Herstellers lesen: Was wird behoben, ist ein Neustart nötig, gibt es bekannte Probleme?</li>
+        <li>Auf einem Testsystem mit gleicher Rolle einspielen und den Dienst prüfen.</li>
+        <li>Sicherung des Produktivservers prüfen, bevor geändert wird.</li>
+        <li>Im vereinbarten Wartungsfenster einspielen, das die Nutzer kennen.</li>
+        <li>Neustart, wenn verlangt, und danach den Dienst prüfen.</li>
+        <li>Ergebnis dokumentieren: was, wann, von wem, mit welchem Prüfergebnis.</li>
+      </ol>
+      <h2>Härten</h2>
+      <p>Jeder laufende Dienst, jedes offene Netztor und jedes aktive Konto ist eine mögliche Stelle für einen Angriff. Härten verkleinert diese Angriffsfläche.</p>
+      <div class="steps">
+        <article class="step"><h3>Dienste und Rollen</h3><p>Nur das läuft, was die Aufgabe des Servers verlangt. Nicht benötigte Dienste werden deaktiviert, nicht benötigte Rollen entfernt.</p></article>
+        <article class="step"><h3>Konten</h3><p>Standardkonten werden deaktiviert oder umbenannt. Vom Hersteller gesetzte Standardkennwörter werden sofort ersetzt.</p></article>
+        <article class="step"><h3>Netz</h3><p>Die Firewall des Servers erlaubt nur die Verbindungen, die seine Dienste brauchen. Alles andere bleibt geschlossen.</p></article>
+        <article class="step"><h3>Nachweis</h3><p>Der Zustand wird mit einer schriftlichen Grundkonfiguration verglichen. Jede bewusste Abweichung wird begründet.</p></article>
+      </div>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Praxisbeispiel: Der Lagerserver vor der Inbetriebnahme</h2>
+      <p>Bevor der Lagerserver von Weserkontor in Betrieb geht, vergleicht Samira ihn mit der Grundkonfiguration von Nordlicht IT-Service. Sie findet vier Abweichungen:</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Befund</th><th scope="col">Bewertung</th><th scope="col">Maßnahme</th></tr></thead>
+        <tbody>
+          <tr><td>Druckwarteschlange läuft. Druckrollen, Netzwerkdruck und abhängige Anwendungen sind geprüft und ausgeschlossen. Am Server hängt kein Drucker</td><td>nicht benötigt</td><td>Dienst deaktivieren, Begründung notieren</td></tr>
+          <tr><td>Beispiel-Webseite des Webdienstes ist erreichbar</td><td>nicht benötigt</td><td>Beispielseite entfernen</td></tr>
+          <tr><td>Wartungskonto des Herstellers mit Standardkennwort</td><td>hohes Risiko</td><td>Konto deaktivieren</td></tr>
+          <tr><td>Fünf Sicherheitsupdates ausstehend</td><td>Lücken offen</td><td>auf Testsystem prüfen, dann im Wartungsfenster einspielen</td></tr>
+        </tbody>
+      </table></div>
+      <p>Das Testsystem läuft mit den Updates zwei Tage fehlerfrei. Am Dienstagabend spielt Samira sie im angekündigten Wartungsfenster ein. Das System meldet: „Neustart ausstehend.“ Sie startet neu, prüft die Inventaranwendung mit einem Testzugriff und trägt erst dann „erledigt“ in das Ticket ein.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Aktualisieren und härten</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Die Reihenfolge der Antworten wechselt bei jedem Besuch.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3 id="result-titel">Ergebnis</h3>
+        <ol id="feedback"></ol>
+      </section>
+      <p id="speicher-hinweis" role="alert"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Praxisbeispiel</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Erst lesen, dann testen, dann Sicherung prüfen, dann im Wartungsfenster einspielen.</li><li>Erledigt ist ein Update erst nach einem verlangten Neustart und der Prüfung von Wirksamkeit und Dienst.</li><li>Was nicht gebraucht wird und wovon nichts mehr abhängt, läuft nicht.</li><li>Standardkonten und Standardkennwörter verschwinden.</li><li>Abweichungen von der Grundkonfiguration werden begründet.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-virtualisierung.html">Weiter: Server virtualisieren</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-lektionen.js"></script>
+  <script src="../js/lf10b-lektion.js"></script>
+</body>
+</html>

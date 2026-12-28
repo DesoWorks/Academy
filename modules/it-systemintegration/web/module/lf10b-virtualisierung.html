@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Virtualisierung als Serverplattform einordnen: Hypervisor-Arten, Arbeitsspeicher verteilen, Snapshot und Sicherung unterscheiden, Risiken eines Hosts erkennen.">
+  <title>Server virtualisieren</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+  </style>
+</head>
+<body data-page="lf10b-virtualisierung" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Server virtualisieren</h1>
+      <p class="kopf-dauer">Fiktiver Host · läuft nur in deinem Browser · keine virtuelle Maschine wird gestartet</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="theorie">2 · Theorie</button></li>
+      <li><button class="schritt-knopf" data-step="case">3 · Praxisbeispiel</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">4 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">5 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Ein Hypervisor teilt einen physischen Rechner, den Host, in mehrere virtuelle Maschinen.</li>
+        <li>Typ-1-Hypervisoren laufen direkt auf der Hardware, Typ-2-Hypervisoren als Programm auf einem Betriebssystem.</li>
+        <li>Arbeitsspeicher wird geplant: Host-Reserve abziehen, Zuweisungen addieren, Rest ermitteln.</li>
+        <li>Ein Snapshot ist ein Rückkehrpunkt, keine Sicherung.</li>
+        <li>Fällt der Host aus, fallen alle virtuellen Maschinen darauf aus.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Host, virtuelle Maschinen und alle Zahlen sind erfunden. Es wird nichts eingerichtet oder gestartet.</aside>
+      <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
+    </section>
+    <section id="theorie" class="abschnitt" hidden>
+      <h2>Eine Hardware, mehrere Server</h2>
+      <p>Viele Server nutzen ihre Hardware nur zu einem kleinen Teil. Virtualisierung fasst mehrere Server auf einem leistungsfähigen Host zusammen. Jede virtuelle Maschine (VM) hat ein eigenes Betriebssystem und ist von den anderen getrennt.</p>
+      <div class="steps">
+        <article class="step"><h3>Typ 1</h3><p>Der Hypervisor läuft direkt auf der Hardware, ohne Betriebssystem darunter. Üblich für Server im Rechenzentrum und im Serverraum.</p></article>
+        <article class="step"><h3>Typ 2</h3><p>Der Hypervisor ist ein Programm auf einem vorhandenen Betriebssystem. Üblich für Test- und Lernumgebungen am Arbeitsplatz.</p></article>
+        <article class="step"><h3>Container</h3><p>Zur Abgrenzung: Container teilen sich den Kern des Host-Betriebssystems und bringen kein eigenes Betriebssystem mit. Sie sind leichter, aber weniger stark getrennt als VMs.</p></article>
+      </div>
+      <h3>Ressourcen planen</h3>
+      <p>Jede VM erhält Prozessorkerne, Arbeitsspeicher und Plattenplatz. Beim Arbeitsspeicher rechnet man so:</p>
+      <p><strong>verfügbar für VMs = Arbeitsspeicher des Hosts − Reserve für den Hypervisor</strong><br><strong>frei = verfügbar − Summe der zugewiesenen Arbeitsspeicher</strong></p>
+      <p>Mehr zuzuweisen als vorhanden ist (Überbuchung), ist technisch teils möglich. Wird der Speicher dann tatsächlich gebraucht, werden alle VMs langsam. Für einen kleinen Betrieb wird ohne Überbuchung geplant.</p>
+      <h3>Snapshot und Sicherung</h3>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Snapshot</th><th scope="col">Sicherung</th></tr></thead>
+        <tbody>
+          <tr><td>Zweck</td><td>Schneller Rückkehrpunkt vor einer Änderung</td><td>Wiederherstellung nach Verlust</td></tr>
+          <tr><td>Speicherort</td><td>Auf demselben Speicher wie die VM</td><td>Auf anderem Medium, eine Kopie an anderem Ort</td></tr>
+          <tr><td>Dauer</td><td>Nur kurz behalten, er wächst mit jeder Änderung</td><td>Nach Aufbewahrungsplan</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Risiko:</strong> Alle VMs hängen am Host. Fällt er aus, stehen alle Dienste zugleich. Dagegen helfen eine aktuelle Sicherung der VMs, eine Wartungsreserve und bei wichtigen Diensten ein zweiter Host.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Praxisbeispiel: Der Host bei Weserkontor</h2>
+      <p>Weserkontor betreibt den Lagerserver künftig als VM. Der Host hat 64 GB Arbeitsspeicher, 8 GB sind für den Hypervisor reserviert. Samira listet die geplanten VMs auf:</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">VM</th><th scope="col">Arbeitsspeicher</th></tr></thead>
+        <tbody>
+          <tr><td>Dateiablage</td><td>16 GB</td></tr>
+          <tr><td>Inventaranwendung</td><td>24 GB</td></tr>
+          <tr><td>Verzeichnisdienst</td><td>8 GB</td></tr>
+          <tr><td><strong>Summe</strong></td><td><strong>48 GB</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>Verfügbar sind 64 GB − 8 GB = 56 GB. Frei bleiben 56 GB − 48 GB = 8 GB. Die Leitung wünscht zusätzlich eine VM für ein Zeiterfassungsprogramm mit 12 GB. Samira meldet: Ohne Überbuchung passt sie nicht. Entweder wird der Host erweitert oder eine VM kleiner geplant, was der Hersteller der Anwendung bestätigen muss.</p>
+      <p>Vor dem nächsten Update der Inventaranwendung legt sie einen Snapshot an und löscht ihn nach erfolgreicher Prüfung wieder. Die nächtliche Sicherung der VMs läuft unabhängig davon weiter.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Den Host planen</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Die Reihenfolge der Antworten wechselt bei jedem Besuch.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3 id="result-titel">Ergebnis</h3>
+        <ol id="feedback"></ol>
+      </section>
+      <p id="speicher-hinweis" role="alert"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Praxisbeispiel</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Typ 1 direkt auf der Hardware, Typ 2 auf einem Betriebssystem.</li><li>Reserve abziehen, Zuweisungen addieren, Rest prüfen.</li><li>Snapshot vor der Änderung, Sicherung für den Verlust.</li><li>Ein Host trägt alle VMs, sein Ausfall trifft alle.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-shell.html">Weiter: Ein Linux-Shellskript lesen</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-lektionen.js"></script>
+  <script src="../js/lf10b-lektion.js"></script>
+</body>
+</html>

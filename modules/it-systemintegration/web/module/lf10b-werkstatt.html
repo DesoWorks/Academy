@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Serverwerkstatt: wirksame Rechte, Wiederherstellungsketten und Schwellwerte lokal ausprobieren. Ohne Server, ohne Speicherung.">
+  <title>Serverwerkstatt</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .werkzeug{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;margin:0 0 1rem;background:var(--flaeche,#fff)}
+    .felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;margin:.5rem 0 1rem}
+    .felder label{display:grid;gap:.3rem;font-weight:600}
+    .felder select,.felder input{font:inherit;padding:.45rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.5rem}
+    .ergebnis{padding:.8rem 1rem;border-left:4px solid var(--primaer,#0754a6);overflow-wrap:anywhere}
+  </style>
+</head>
+<body data-page="lf10b-werkstatt" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Serverwerkstatt</h1>
+      <p class="kopf-dauer">Ausprobieren · läuft nur in deinem Browser · nichts wird gespeichert</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Drei Werkzeuge zum Ausprobieren</h2>
+      <p>Hier rechnest du Fälle aus den Lektionen mit eigenen Werten nach. Die Werkstatt zählt nicht zum Lernfortschritt und nicht zur Lernzielkontrolle. Es gibt keine Verbindung zu einem Server, keine Anmeldung und keine Speicherung.</p>
+    </section>
+    <section class="abschnitt werkzeug" aria-labelledby="w1-titel">
+      <h2 id="w1-titel">1. Wirksame Rechte über eine Freigabe</h2>
+      <div class="felder">
+        <label for="w-freigabe">Freigaberecht
+          <select id="w-freigabe"><option value="keine">kein Zugriff</option><option value="lesen">Lesen</option><option value="aendern" selected>Ändern</option><option value="voll">Vollzugriff</option></select></label>
+        <label for="w-dateisystem">Dateisystemrecht
+          <select id="w-dateisystem"><option value="keine">kein Zugriff</option><option value="lesen" selected>Lesen</option><option value="aendern">Ändern</option><option value="voll">Vollzugriff</option></select></label>
+      </div>
+      <p id="w-rechte-ergebnis" class="ergebnis" aria-live="polite"></p>
+    </section>
+    <section class="abschnitt werkzeug" aria-labelledby="w2-titel">
+      <h2 id="w2-titel">2. Wiederherstellungskette</h2>
+      <p>Vollsicherung in der Nacht zum Montag. Danach jede Nacht eine Sicherung nach dem gewählten Verfahren.</p>
+      <div class="felder">
+        <label for="w-verfahren">Verfahren
+          <select id="w-verfahren"><option value="voll">jede Nacht Vollsicherung</option><option value="inkrementell" selected>inkrementell</option><option value="differenziell">differenziell</option></select></label>
+        <label for="w-ausfall">Ausfall tagsüber am
+          <select id="w-ausfall"><option value="0">Montag</option><option value="1">Dienstag</option><option value="2">Mittwoch</option><option value="3" selected>Donnerstag</option><option value="4">Freitag</option><option value="5">Samstag</option></select></label>
+      </div>
+      <ol id="w-kette"></ol>
+      <p id="w-kette-hinweis" class="ergebnis" aria-live="polite"></p>
+    </section>
+    <section class="abschnitt werkzeug" aria-labelledby="w3-titel">
+      <h2 id="w3-titel">3. Schwellwerte und Trend</h2>
+      <div class="felder">
+        <label for="w-art">Messart
+          <select id="w-art"><option value="frei" selected>freier Speicher (niedrig ist schlecht)</option><option value="last">Last (hoch ist schlecht)</option></select></label>
+        <label for="w-wert">Messwert in %<input id="w-wert" type="number" min="0" max="100" step="1" value="12"></label>
+        <label for="w-warn">Warngrenze in %<input id="w-warn" type="number" min="0" max="100" step="1" value="20"></label>
+        <label for="w-krit">Kritische Grenze in %<input id="w-krit" type="number" min="0" max="100" step="1" value="10"></label>
+        <label for="w-abnahme">Abnahme pro Tag in Prozentpunkten<input id="w-abnahme" type="number" min="0" max="100" step="0.5" value="2"></label>
+      </div>
+      <p id="w-schwelle-ergebnis" class="ergebnis" aria-live="polite"></p>
+      <p>Die Abnahme pro Tag wird nur bei freiem Speicher berücksichtigt.</p>
+    </section>
+    <section class="abschnitt">
+      <div class="knopf-reihe"><a class="knopf" href="lf10b-sicherung.html">Zur Lektion Sichern und wiederherstellen</a><a class="knopf knopf-haupt" href="lf10b-kontrolle.html">Zur Lernzielkontrolle</a></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serverwerkstatt · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-werkstatt.js"></script>
+</body>
+</html>

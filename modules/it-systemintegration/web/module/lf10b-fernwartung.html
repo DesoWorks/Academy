@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fernadministration planen: verschlüsselte Protokolle, Anmeldung mit Schlüsselpaar, Fingerabdruck prüfen und den Zugang nicht offen ins Internet stellen.">
+  <title>Server aus der Ferne verwalten</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+  </style>
+</head>
+<body data-page="lf10b-fernwartung" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Server aus der Ferne verwalten</h1>
+      <p class="kopf-dauer">Schreibtischübung · keine echte Verbindung · keine Schlüssel und keine Zugangsdaten</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="theorie">2 · Theorie</button></li>
+      <li><button class="schritt-knopf" data-step="case">3 · Praxisbeispiel</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">4 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">5 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Fernadministration läuft nur über verschlüsselte Protokolle.</li>
+        <li>Ein Schlüsselpaar ersetzt das Kennwort: der private Teil bleibt bei dir, der öffentliche liegt auf dem Server.</li>
+        <li>Beim ersten Kontakt wird der Fingerabdruck des Servers über einen zweiten Weg geprüft.</li>
+        <li>Der Verwaltungszugang wird nicht offen ins Internet gestellt.</li>
+        <li>Jede Sitzung wird beendet und dokumentiert.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Diese Lektion baut keine Verbindung auf. Es gibt keinen Server, keinen Schlüssel und keine Adresse, die du benutzen könntest. Alle gezeigten Werte sind erfunden und gekürzt.</aside>
+      <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
+    </section>
+    <section id="theorie" class="abschnitt" hidden>
+      <h2>Sicher aus der Ferne arbeiten</h2>
+      <p>Wer einen Server nicht vor Ort bedient, schickt Befehle und Anmeldedaten über das Netz. Alles, was dabei unverschlüsselt übertragen wird, kann unterwegs mitgelesen werden.</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Protokoll</th><th scope="col">Zweck</th><th scope="col">Für die Verwaltung geeignet?</th></tr></thead>
+        <tbody>
+          <tr><td>SSH</td><td>Verschlüsselte Befehlszeile, vor allem bei Linux-Servern</td><td>ja</td></tr>
+          <tr><td>RDP</td><td>Grafische Fernsitzung, vor allem bei Windows-Servern</td><td>ja, mit Verschlüsselung und nur aus dem Verwaltungsnetz</td></tr>
+          <tr><td>Telnet</td><td>Alte Befehlszeile ohne Verschlüsselung</td><td>nein, Anmeldedaten gehen im Klartext über das Netz</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Anmelden mit einem Schlüsselpaar</h3>
+      <div class="steps">
+        <article class="step"><h3>Privater Schlüssel</h3><p>Bleibt auf dem Arbeitsgerät der Administratorin, geschützt durch eine Passphrase. Er wird nie weitergegeben, nicht per E-Mail und nicht in einen Teamordner.</p></article>
+        <article class="step"><h3>Öffentlicher Schlüssel</h3><p>Wird auf dem Server hinterlegt. Mit ihm kann der Server prüfen, ob sich der passende private Schlüssel meldet. Er verrät den privaten Schlüssel nicht.</p></article>
+        <article class="step"><h3>Fingerabdruck des Servers</h3><p>Auch der Server weist sich aus. Beim ersten Kontakt zeigt das Programm seinen Fingerabdruck. Er wird mit einem Wert verglichen, der auf einem zweiten Weg bekannt ist, etwa von einer Kollegin vor Ort.</p></article>
+      </div>
+      <p><strong>Erreichbarkeit:</strong> Der Verwaltungszugang gehört nicht offen ins Internet. Er wird nur aus dem internen Verwaltungsnetz oder über einen verschlüsselten Tunnel (VPN) erreicht. Jede Person nutzt ein eigenes, benanntes Konto, damit sich jede Sitzung einer Person zuordnen lässt.</p>
+      <p><strong>Nach der Arbeit:</strong> Sitzung abmelden, nicht nur das Fenster schließen. Was geändert wurde, kommt in das Betriebsprotokoll oder das Ticket.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Praxisbeispiel: Wartung vom Büro aus</h2>
+      <p>Nordlicht IT-Service soll den Lagerserver von Weserkontor künftig vom eigenen Büro aus betreuen. Samira schreibt mit ihrer Ausbilderin den Ablauf auf, bevor irgendetwas eingerichtet wird:</p>
+      <ol>
+        <li>Samira erzeugt auf ihrem Dienstlaptop ein Schlüsselpaar mit Passphrase. Der private Schlüssel bleibt dort.</li>
+        <li>Der öffentliche Schlüssel wird beim nächsten Vor-Ort-Termin auf dem Server hinterlegt, unter Samiras eigenem Konto.</li>
+        <li>Die Anmeldung mit Kennwort wird danach für den Fernzugang abgeschaltet.</li>
+        <li>Der Zugang ist nur über den VPN-Tunnel von Nordlicht in das Verwaltungsnetz von Weserkontor erreichbar.</li>
+      </ol>
+      <p>Bei der ersten Verbindung zeigt das Programm: „Fingerabdruck des Servers: SHA256:Xq3…f8 (erfunden). Unbekannter Server. Fortfahren?“ Samira bricht ab und ruft im Lager an. Die Kollegin vor Ort liest den Wert am Server ab. Er stimmt überein. Erst jetzt bestätigt Samira.</p>
+      <p>Nach dem Einspielen einer Einstellung meldet sie sich ab und trägt Zeit, Konto und Änderung in das Ticket ein.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Den Fernzugang beurteilen</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Die Reihenfolge der Antworten wechselt bei jedem Besuch.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3 id="result-titel">Ergebnis</h3>
+        <ol id="feedback"></ol>
+      </section>
+      <p id="speicher-hinweis" role="alert"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Praxisbeispiel</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Nur verschlüsselte Protokolle, kein Telnet.</li><li>Privater Schlüssel bleibt bei dir, öffentlicher kommt auf den Server.</li><li>Unbekannten Fingerabdruck über einen zweiten Weg prüfen.</li><li>Zugang nur über Verwaltungsnetz oder VPN.</li><li>Abmelden und dokumentieren.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-haertung.html">Weiter: Aktualisieren und härten</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-lektionen.js"></script>
+  <script src="../js/lf10b-lektion.js"></script>
+</body>
+</html>
