@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "e4814af22acd63a6379389d48cdd5f8432543e42d3eb5a0bdb5a50b6ba595afe",
-      "size": 34385
+      "sha256": "3801c812680ab5d023bff807d7812c68cfee0f3ed23081284f309564f2b4d96d",
+      "size": 34941
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -282,6 +282,11 @@
       "path": "web/js/lf11b-stoerung.js",
       "sha256": "114b54209ae69526ec25f30a0ca9d034ca6e62433b1a70701ff970ae6c830dc7",
       "size": 13117
+    },
+    {
+      "path": "web/js/lf12b-reihenfolge.js",
+      "sha256": "4b55ba118d5e7e84e94fd659f551cdb9c71ff63c6c6c5a0dffb02c1f21c4190f",
+      "size": 16830
     },
     {
       "path": "web/js/lf2-angebot.js",
@@ -750,8 +755,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "3b871c63c4a9c0cd1fe0027d0981ff27c973f98e2dbf942670261855c3f9851c",
-      "size": 44821
+      "sha256": "f1601579d7c442e666d4e67b2c09499b8fd3f7301ddbe5a960ad573ca2d6b2a5",
+      "size": 45209
     },
     {
       "path": "web/js/navigation.js",
@@ -927,6 +932,11 @@
       "path": "web/module/lf11b-stoerung.html",
       "sha256": "7432c454df816553e9a60a3560cba0407cf1f8c5b62284137ae65ff9f04855c0",
       "size": 7683
+    },
+    {
+      "path": "web/module/lf12b-reihenfolge.html",
+      "sha256": "b2d909d1ba95f44d7df29795e8dc4052c4780d421e6fd4544d016714981910b1",
+      "size": 8533
     },
     {
       "path": "web/module/lf2-angebot.html",

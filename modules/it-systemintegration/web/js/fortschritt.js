@@ -103,7 +103,8 @@
     "lf9-zukunft": "it-ausbildung.lf9-zukunft.v1",
     "lf9-kontrolle": "it-ausbildung.lf9-kontrolle.v1",
     "lf10b-dienst": "it-ausbildung.lf10b-dienst.v1",
-    "lf11b-stoerung": "it-ausbildung.lf11b-stoerung.v1"
+    "lf11b-stoerung": "it-ausbildung.lf11b-stoerung.v1",
+    "lf12b-reihenfolge": "it-ausbildung.lf12b-reihenfolge.v1"
   };
 
   function abgeschlossen(id) {
@@ -520,6 +521,11 @@
       if (id === "lf11b-stoerung") {
         var lf11b_stoerung = state.answers || {};
         return !!state.finish && !!state.checked && lf11b_stoerung.q1 === "beeintraechtigung" && lf11b_stoerung.q2 === "messwert" && lf11b_stoerung.q3 === "p1" && lf11b_stoerung.q4 === "melden";
+      }
+      if (id === "lf12b-reihenfolge") {
+        var lf12b_reihenfolge = state.answers || {};
+        var lf12b_folge = Array.isArray(state.order) ? state.order.join(",") : "";
+        return !!state.finish && !!state.checked && !!state.orderChecked && lf12b_folge === "anforderung,ist,konzept,freigabe,umsetzung,test,abnahme" && lf12b_reihenfolge.q1 === "anforderung" && lf12b_reihenfolge.q2 === "grundlage" && lf12b_reihenfolge.q3 === "warten" && lf12b_reihenfolge.q4 === "nachtest";
       }
     } catch (e) { return false; }
     return false;

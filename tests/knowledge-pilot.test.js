@@ -147,12 +147,11 @@ test("KF-01 trennt Abdeckung und Zugriff und schaltet nichts frei", () => {
   assert.equal(feld("lf11b").status, "verfuegbar");
   assert.equal(feld("lf11b").abdeckung, "im-aufbau");
   assert.equal(status.feldzeile(feld("lf11b"), 0), "Im Aufbau · 0 abgeschlossen");
-  for (const id of ["lf12b"]) {
-    assert.equal(feld(id).status, "kommt-bald", id);
-    assert.equal(feld(id).abdeckung, "geplant", id);
-    assert.equal(feld(id).unterthemen, undefined, id);
-    assert.equal(status.feldzeile(feld(id), 0), "Geplant · noch keine Lerninhalte");
-  }
+  /* LF12b hat eine erste erreichbare Lektion und bleibt im Aufbau, nicht fertig. */
+  assert.equal(feld("lf12b").status, "verfuegbar");
+  assert.equal(feld("lf12b").abdeckung, "im-aufbau");
+  assert.equal(feld("lf12b").unterthemen.length, 1);
+  assert.equal(status.feldzeile(feld("lf12b"), 0), "Im Aufbau · 0 abgeschlossen");
   assert.equal(felder().some((eintrag) => eintrag.abdeckung === "verfuegbar"), false);
 });
 

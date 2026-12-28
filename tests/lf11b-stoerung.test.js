@@ -94,8 +94,8 @@ test("Katalog, Seite und Fortschritt passen zusammen, LF11b bleibt im Aufbau", (
   assert.equal(sandbox.UEBERSICHT_STATUS.lektionOffen(eintrag[0], lf11b), true);
   assert.equal(sandbox.LEKTION_ART(eintrag[0]), "Mit Übung");
   const lf12b = felder.find((m) => m.id === "lf12b");
-  assert.equal(lf12b.status, "kommt-bald");
-  assert.equal(lf12b.abdeckung, "geplant");
+  assert.equal(lf12b.status, "verfuegbar");
+  assert.equal(lf12b.abdeckung, "im-aufbau");
 
   const html = fs.readFileSync(path.join(web, "module", "lf11b-stoerung.html"), "utf8");
   assert.match(html, /data-page="lf11b-stoerung"/);

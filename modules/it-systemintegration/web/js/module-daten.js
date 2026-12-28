@@ -186,7 +186,10 @@
           unterthemen: [
             { id: "lf11b-stoerung", typ: "lektion", titel: "Eine Störung einordnen, ohne etwas zu verändern", beschreibung: "An einem fiktiven Buchungsportal Art, Auswirkung, Dringlichkeit und Priorität einer Störung bestimmen und Beobachtung von Vermutung trennen.", page: "lf11b-stoerung", status: "verfuegbar", datei: "module/lf11b-stoerung.html" }
           ] },
-        { id: "lf12b", lernfeld: "Lernfeld 12b", titel: "Planung und Umsetzung eines Systemintegrationsprojekts", status: "kommt-bald", abdeckung: "geplant" }
+        { id: "lf12b", lernfeld: "Lernfeld 12b", titel: "Planung und Umsetzung eines Systemintegrationsprojekts", status: "verfuegbar", abdeckung: "im-aufbau",
+          unterthemen: [
+            { id: "lf12b-reihenfolge", typ: "lektion", titel: "Ein Projekt begründet ordnen, ohne etwas auszuführen", beschreibung: "Die Schritte eines fiktiven Systemintegrationsprojekts nach ihren Voraussetzungen ordnen und die Reihenfolge begründen.", page: "lf12b-reihenfolge", status: "verfuegbar", datei: "module/lf12b-reihenfolge.html" }
+          ] }
       ]
     }
   ];
