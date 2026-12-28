@@ -178,7 +178,10 @@
       jahr: 3,
       titel: "3. Ausbildungsjahr",
       module: [
-        { id: "lf10b", lernfeld: "Lernfeld 10b", titel: "Serveradministration und Automatisierung", status: "kommt-bald", abdeckung: "geplant" },
+        { id: "lf10b", lernfeld: "Lernfeld 10b", titel: "Serveradministration und Automatisierung", status: "verfuegbar", abdeckung: "im-aufbau",
+          unterthemen: [
+            { id: "lf10b-dienst", typ: "lektion", titel: "Einen Dienst prüfen und den Prüfschritt automatisieren", beschreibung: "Auf einem fiktiven Übungsserver einen auffälligen Dienst erkennen und eine lesende Prüfschleife einordnen.", page: "lf10b-dienst", status: "verfuegbar", datei: "module/lf10b-dienst.html" }
+          ] },
         { id: "lf11b", lernfeld: "Lernfeld 11b", titel: "Sicherer Betrieb vernetzter IT-Systeme", status: "kommt-bald", abdeckung: "geplant" },
         { id: "lf12b", lernfeld: "Lernfeld 12b", titel: "Planung und Umsetzung eines Systemintegrationsprojekts", status: "kommt-bald", abdeckung: "geplant" }
       ]

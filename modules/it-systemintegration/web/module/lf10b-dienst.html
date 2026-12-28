@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dienste auf einem fiktiven Übungsserver prüfen, einen auffälligen Dienst erkennen und den Prüfschritt als Schleife lesen.">
+  <title>Einen Dienst prüfen und den Prüfschritt automatisieren</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+    .skript{font-family:Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;border:1px solid var(--rahmen,#bdcde3);border-radius:.5rem}
+  </style>
+</head>
+<body data-page="lf10b-dienst" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Einen Dienst prüfen und den Prüfschritt automatisieren</h1>
+      <p class="kopf-dauer">Fiktiver Übungsserver · läuft nur in deinem Browser · kein echter Server</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="case">2 · Server</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">3 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">4 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Ein Dienst hat einen Zustand (läuft oder gestoppt) und eine Startart (automatisch, manuell oder deaktiviert).</li>
+        <li>Auffällig ist ein Dienst, der automatisch starten soll, aber nicht läuft.</li>
+        <li>Vor jeder Änderung liest du den Befund und notierst ihn.</li>
+        <li>Eine Prüfschleife wendet dieselbe Regel auf jeden Dienst an und verändert dabei nichts.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Nordlicht IT-Service, Samira und der Server SRV-LAGER-01 sind erfunden. Die Seite liest nur fünf feste Übungsdienste. Es gibt keine Verbindung zu einem Server, keine Anmeldung und keine Befehle, die ausgeführt werden.</aside>
+      <button class="knopf knopf-haupt" data-next="case">Weiter zum Server</button>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Samiras Morgenprüfung auf SRV-LAGER-01</h2>
+      <p>Samira betreut bei <strong>Nordlicht IT-Service</strong> den Lagerserver. Das Lager meldet, dass die Inventarliste im Browser nicht lädt. Bevor sie etwas ändert, verschafft sie sich einen Überblick über die Dienste.</p>
+      <div class="steps">
+        <article class="step"><h3>Zustand</h3><p>Ob der Dienst gerade arbeitet: <code>läuft</code> oder <code>gestoppt</code>.</p></article>
+        <article class="step"><h3>Startart</h3><p>Ob der Dienst beim Hochfahren selbst starten soll: <code>automatisch</code>, <code>manuell</code> oder <code>deaktiviert</code>.</p></article>
+        <article class="step"><h3>Regel</h3><p>Startart automatisch und Zustand nicht läuft: Der Dienst ist auffällig und wird gemeldet.</p></article>
+      </div>
+      <p>Ein manuell gestarteter Dienst darf gestoppt sein, bis jemand ihn braucht. Ein deaktivierter Dienst soll gar nicht laufen.</p>
+      <h3>Dienste auf SRV-LAGER-01</h3>
+      <div id="basis" class="tabelle-rahmen"></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Befund erkennen und Prüfschritt einordnen</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Danach siehst du, wie eine Prüfschleife dieselbe Regel auf alle Dienste anwendet.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3>Ergebnis</h3>
+        <ol id="feedback"></ol>
+        <h4>Die Prüfschleife als Leseschreibweise</h4>
+        <pre id="skript" class="skript"></pre>
+        <div id="pruef-tabelle" class="tabelle-rahmen"></div>
+      </section>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Server</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Zustand und Startart gehören zusammen gelesen.</li><li>Erst Befund lesen und notieren, dann ändern.</li><li>Eine Prüfschleife prüft jeden Dienst nach derselben Regel.</li><li>Ein Prüfschritt meldet, er behebt nicht ungefragt.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-dienst.js"></script>
+</body>
+</html>

@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "d9c0135096e6cac70cfcd94f5c141cd0acbd4f29b361ada031c61f4c58d0d1a2",
-      "size": 33712
+      "sha256": "b652db235796d4a5a6c42b72f0633f69aec4b07b71d7472955848aaaabc8a0db",
+      "size": 34038
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -272,6 +272,11 @@
       "path": "web/js/lf1-wertschoepfung.js",
       "sha256": "f8129d3036c1cff8d49e25e5ae22831e205af7ea70f8b6df6b55005fa8eb7d85",
       "size": 3507
+    },
+    {
+      "path": "web/js/lf10b-dienst.js",
+      "sha256": "f4e7767ce679728b5e4fc91d6f803832a35689fd443c2edd1b226d66c0a53f16",
+      "size": 11334
     },
     {
       "path": "web/js/lf2-angebot.js",
@@ -740,8 +745,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "12d108f22c8792ffaae23685ecbf223c4eb048a1d454a347967d672f292b3688",
-      "size": 44061
+      "sha256": "42738983ebad9a289ff267bf4dac609c8ef07e4dfe706e4f04de813987131540",
+      "size": 44425
     },
     {
       "path": "web/js/navigation.js",
@@ -907,6 +912,11 @@
       "path": "web/module/lf1-wertschoepfung.html",
       "sha256": "e97b31adc961fce274c751382e4748d014212dbfe74f4fe65ef6df102453504d",
       "size": 7261
+    },
+    {
+      "path": "web/module/lf10b-dienst.html",
+      "sha256": "d93511a8453c5f5732f8aca840125f61b39a3e8124b329918c77d5ab8d822c89",
+      "size": 7486
     },
     {
       "path": "web/module/lf2-angebot.html",
