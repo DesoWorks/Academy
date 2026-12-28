@@ -65,7 +65,7 @@
       options: [
         { id: "summe765", label: "Die 765 Euro aus dem Angebot übernehmen, weil nur Angebotszahlen zählen.", feedback: "Dann wirkt C billiger, als es für die Praxis ist. Der Filter und die Einrichtung werden trotzdem gebraucht und kosten Geld, nur bei einer anderen Stelle." },
         { id: "ergaenzen", label: "Fehlendes als gekennzeichnete Schätzung ergänzen: 765 + 30 + 100 = 895 Euro.", feedback: "Richtig. Du rechnest alle sechs Bestandteile ein und sagst offen, dass 30 und 100 Euro Schätzungen sind. Erst dann sind die drei Angebote vergleichbar." },
-        { id: "ausschluss", label: "Angebot C ausschließen, weil ein unvollständiges Angebot nicht vergleichbar ist.", feedback: "Fehlende Teile sind kein Pflichtkriterium. Sie lassen sich ergänzen oder zukaufen. Ausgeschlossen wird nur, wer ein Pflichtkriterium wie die 1.200 Euro verfehlt." }
+        { id: "ausschluss", label: "Angebot C ausschließen, weil ein unvollständiges Angebot nicht vergleichbar ist.", feedback: "Filter und Einrichtung werden benötigt, dürfen aber getrennt beschafft werden. Vor der Zusage Kosten und Termine bestätigen lassen." }
       ] },
     { id: "q2", correct: "s960",
       prompt: "Wie hoch sind die Gesamtkosten von Angebot B (Nordwind Systemhaus)? Rechnung: Rechner 610, Bildschirm 140, Filter 30, Tastatur und Maus 35, Versand 25, Einrichtung 120 Euro.",

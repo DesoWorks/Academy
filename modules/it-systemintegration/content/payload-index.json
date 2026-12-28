@@ -325,13 +325,13 @@
     },
     {
       "path": "web/js/lf2-angebot.js",
-      "sha256": "1c15e7ec6673e4ecddb6f3e31e300d47b69437c74b5fbf9ff4d502c5aba3305e",
-      "size": 13495
+      "sha256": "0f64ca8fe637c8f098d54e99431d171cd9b40c57c2dc3a372da398b9de9abaee",
+      "size": 19872
     },
     {
       "path": "web/js/lf2-angebote.js",
-      "sha256": "7ad756c799b912f6c1e5ca67c57c3e8bbd3e73595cd61ed61cf3e3d3f5c02cb4",
-      "size": 14331
+      "sha256": "dabcf023630636627d3aa32eda0baca9a6897871fb84a82da47a910888d92285",
+      "size": 14303
     },
     {
       "path": "web/js/lf2-auswertung.js",
@@ -385,8 +385,8 @@
     },
     {
       "path": "web/js/lf2-uebergabe.js",
-      "sha256": "0e82cdbe114f3e7b06ec143643a21c8f09d40ad02943e650c577ca53af41516a",
-      "size": 18130
+      "sha256": "48a7306e85547c4b8b27110a4f2e02d0ab70bec2208b9e7c88dc7c04bc129381",
+      "size": 18519
     },
     {
       "path": "web/js/lf2-varianten.js",
@@ -1080,8 +1080,8 @@
     },
     {
       "path": "web/module/lf2-angebot.html",
-      "sha256": "7007f759a94c65db0f24390ca9961de26694c884675b87143f32f1c5a1b29948",
-      "size": 15170
+      "sha256": "64c9a92b6fe1840fc065b0666a4b66b4e3a248340c0da4aa40e431eb3869296d",
+      "size": 21477
     },
     {
       "path": "web/module/lf2-angebote.html",
@@ -1095,8 +1095,8 @@
     },
     {
       "path": "web/module/lf2-beschaffung.html",
-      "sha256": "d38fede0fa38228b3a8021b43fa2f74e8fc0c08eb668824d37c81db5e0fb7213",
-      "size": 16450
+      "sha256": "b878367979f02e1df0595da7bf7364a5fa2b977cc7ab8a72b6ee3934dc858c15",
+      "size": 17297
     },
     {
       "path": "web/module/lf2-betriebssystem.html",
@@ -1110,8 +1110,8 @@
     },
     {
       "path": "web/module/lf2-einrichten.html",
-      "sha256": "8ce0ce4075fd81b2b90472384f081a3098c8b78cfda12f19cc1df1cc7b780b61",
-      "size": 14695
+      "sha256": "44fde28ba2df959cb19aa88ba96bc1f23355934ba82cd198316d84d282cd9824",
+      "size": 14709
     },
     {
       "path": "web/module/lf2-energie.html",
@@ -1170,8 +1170,8 @@
     },
     {
       "path": "web/module/lf2-uebergabe.html",
-      "sha256": "10a7f7e65698f1dd35e14baafff784c460e0fa1be38791ec3825cb9090eb9c2e",
-      "size": 18014
+      "sha256": "61d48aad83724524c30737c4990f0f5f5bb562d59570fd85df36432dda3e4de8",
+      "size": 18224
     },
     {
       "path": "web/module/lf2-varianten.html",

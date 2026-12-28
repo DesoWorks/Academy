@@ -27,11 +27,11 @@
       nachpruefung: "Mit einem neuen erfundenen Testnamen an allen vereinbarten Positionen und am Sitzplatz erneut prüfen." },
     { id: "empfangsrolle", label: "Terminverwaltung mit der Empfangsrolle",
       auftrag: "Am Empfang werden Termine verwaltet.",
-      soll: "Das Standardkonto der Empfangsrolle speichert einen erfundenen Testtermin und ruft ihn nach erneuter Anmeldung wieder auf.",
+      soll: "Nach freigegebener Korrektur speichert die Empfangsrolle einen erfundenen Testtermin, meldet sich ab, meldet sich mit demselben Standardkonto wieder an und ruft genau diesen Termin ab.",
       beobachtung: "Speichern gelingt nur mit dem Administratorkonto. Das Empfangskonto meldet „Zugriff verweigert“.",
       result: "offen",
       zustaendig: "Die zuständige IT gleicht die Rolle mit der vorgesehenen Berechtigung ab. Korrektur nur nach Freigabe, keine dauerhaften Administratorrechte.",
-      nachpruefung: "Dasselbe Standardkonto abmelden, neu anmelden, Testtermin speichern und wieder aufrufen." }
+      nachpruefung: "Nach freigegebener Korrektur mit der Empfangsrolle einen erfundenen Testtermin speichern, abmelden, mit demselben Standardkonto erneut anmelden und genau diesen Termin abrufen." }
   ];
 
   // Ausdrücklich abgegrenzt, kein Prüfpunkt dieser Übergabe.
@@ -97,10 +97,10 @@
       options: [
         { id: "haken", label: "Dem Empfangskonto dauerhaft Administratorrechte geben, den Testtermin speichern und den Punkt ohne Vermerk auf „bestanden“ setzen.", feedback: "Dauerhafte Administratorrechte sind keine Korrektur, sondern ein neues Risiko. Außerdem verschwindet die Spur des Befunds." },
         { id: "neu", label: "Die Übergabe gilt als möglich, weil alle sechs technischen Punkte bestanden sind. Das Speicherrecht klärt sich im Betrieb.", feedback: "Die sechs Punkte sind nur die technische Vorprüfung. Kann die Empfangsrolle keine Termine speichern, ist der Auftrag nicht erfüllt. Die Übergabe bleibt zurückgestellt." },
-        { id: "nachpruefen", label: "Zurückstellen. Nach freigegebener Rollenkorrektur meldet sich dasselbe Standardkonto neu an, speichert und ruft den Testtermin ab.", feedback: "Richtig. Gespeichert wird mit der Standardrolle, nicht mit dauerhaften Administratorrechten. Ergebnis und Datum ergänzt du, der frühere Befund bleibt erkennbar." }
+        { id: "nachpruefen", label: "Zurückstellen. Nach freigegebener Korrektur mit der Empfangsrolle einen erfundenen Testtermin speichern, abmelden, mit demselben Standardkonto erneut anmelden und genau diesen Termin abrufen.", feedback: "Richtig. Gespeichert wird mit der Standardrolle, nicht mit dauerhaften Administratorrechten. Erst nach Abmelden und erneutem Anmelden gilt der Abruf. Ergebnis und Datum ergänzt du, der frühere Befund bleibt erkennbar." }
       ] },
     { id: "q6", correct: "einweisung",
-      prompt: "Die Vorprüfung zeigt 6 von 6. Nach erneutem Anmelden ruft das Standardkonto den Testtermin ab, und die Sichtprüfung ist an allen vereinbarten Positionen bestanden. Was gehört jetzt zur Übergabe?",
+      prompt: "Die Vorprüfung zeigt 6 von 6. Nach freigegebener Korrektur hat die Empfangsrolle einen erfundenen Testtermin gespeichert, sich abgemeldet, mit demselben Standardkonto erneut angemeldet und genau diesen Termin abgerufen. Die Sichtprüfung ist an allen vereinbarten Positionen bestanden. Was gehört jetzt zur Übergabe?",
       options: [
         { id: "einweisung", label: "Eine kurze Einweisung, die Ansprechperson nennen, beides mit Datum dokumentieren und das Protokoll von beiden Seiten bestätigen lassen.", feedback: "Richtig. Jetzt ist die Übergabe möglich. Die Kundschaft weiß, wie sie den Platz nutzt und wen sie erreicht. Frühere Befunde und ihre Zeitpunkte bleiben im Protokoll stehen." },
         { id: "schluessel", label: "Nur den Platz stehen lassen und kurz Bescheid geben. Wer ihn braucht, findet sich schon zurecht.", feedback: "Eine Übergabe ist mehr als Abstellen. Ohne Hinweise und Bestätigung bleibt offen, ob der Platz wirklich angenommen wurde." },

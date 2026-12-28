@@ -3,7 +3,7 @@
   "use strict";
   var ID = "lf2-angebot";
   var KEY = "it-ausbildung.lf2-angebot.v1";
-  var STEPS = ["start", "case", "positions", "surcharges", "exercise", "finish"];
+  var STEPS = ["start", "case", "positions", "surcharges", "draft", "exercise", "finish"];
 
   // Positionen: Menge und Einzelpreis (netto, in Cent). Einzelpreise stammen aus dem fiktiven Angebot A der Lektion LF2.7.
   var ITEMS = [
@@ -40,6 +40,50 @@
   function fmt(cents) {
     var e = Math.floor(cents / 100), c = cents % 100;
     return String(e).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + (c < 10 ? "0" : "") + c;
+  }
+  // Budgetabgleich für den Kundenentwurf: Budget minus Nettoangebotspreis (ganze Cent)
+  function budgetCheck() {
+    var r = calc(), budget = WORKPLACES * BUDGET_PER_WORKPLACE;
+    return { budget: budget, netto: r.netto, spielraum: budget - r.netto, eingehalten: r.netto <= budget };
+  }
+  // Die Einrichtung wird von Nordlicht selbst erbracht und genau einmal einkalkuliert.
+  var SETUP_PROVIDER = "Nordlicht IT-Service";
+
+  // J2: Selbstprüfung für den eigenen Angebotsentwurf. Freier Text wird nicht bewertet und nicht gespeichert.
+  var DRAFT_CHECKS = [
+    { id: "umfang", label: "Leistungsumfang je Arbeitsplatz (Geräte, Zubehör und Einrichtung vor Ort)" },
+    { id: "menge", label: "Menge: drei gleiche Arbeitsplätze" },
+    { id: "preis", label: "Preisbasis und Kundensumme: 3.201,98 Euro netto für alle drei Plätze" },
+    { id: "budget", label: "Budgetabgleich: Rahmen von 3.600,00 Euro eingehalten, 398,02 Euro Spielraum" },
+    { id: "termin", label: "Lieferung der Geräte und Einrichtungstermin, auch was bei einer Verschiebung passiert" },
+    { id: "annahmen", label: "Beschaffungsannahmen: Verfügbarkeit und vollständige Lieferung" },
+    { id: "zustaendig", label: "Zuständigkeit: Nordlicht IT-Service richtet ein, Küstenblick liefert die Geräte" },
+    { id: "offen", label: "Noch zu bestätigen: Unterstützung der Praxissoftware und Nutzungsrechte" }
+  ];
+
+  // Hinweise zum Entwurfstext. Sie ersetzen keine Bewertung durch eine Person.
+  function analyseDraft(text) {
+    var t = String(text || ""), hints = [];
+    if (!t.trim()) return ["Dein Entwurf ist noch leer. Du kannst das Muster trotzdem lesen und danach selbst schreiben."];
+    if (!/3\.?201,98/.test(t)) hints.push("Die Kundensumme 3.201,98 Euro netto ist im Text nicht zu finden.");
+    if (/3\.?192,00|3\.?049,50/.test(t)) hints.push("Im Text steht 3.192,00 oder 3.049,50 Euro. Das ist nicht der Nettoangebotspreis.");
+    if (!/3\.?600/.test(t)) hints.push("Der Budgetabgleich mit 3.600,00 Euro fehlt.");
+    if (!/einricht/i.test(t)) hints.push("Die Einrichtung und wer sie übernimmt, wird nicht genannt.");
+    if (!/termin|liefer/i.test(t)) hints.push("Lieferung und Einrichtungstermin fehlen.");
+    if (!/bestätig|voraussetz|vorbehalt|offen/i.test(t)) hints.push("Offene Voraussetzungen wie Praxissoftware und Nutzungsrechte fehlen oder sind als sicher dargestellt.");
+    if (/handlungskosten|gewinn/i.test(t)) hints.push("Du nennst interne Zuschläge oder den Gewinn. Das ist erlaubt, aber nicht nötig. Prüfe, ob der Betrieb das im Kundenangebot zeigen will.");
+    return hints;
+  }
+
+  // J2: Fall mit offener Lizenz. Eigenständige Rückmeldung, zählt nicht zum Lektionsfortschritt.
+  var LICENSE_CASE = { id: "lizenz", correct: "vorbehalt", options: [
+    { id: "zusage", label: "„Wir sichern zu, dass TerminPlus auf allen drei Plätzen läuft.“", feedback: "Das ist ein Versprechen ohne Grundlage. Unterstützung und Nutzungsrechte sind nicht bestätigt. Nordlicht könnte die Zusage nicht halten." },
+    { id: "vorbehalt", label: "„Unterstützung und Nutzungsrechte für TerminPlus sind noch offen. Sie werden vor der Einrichtung durch Anbieter und Praxis bestätigt. Bis dahin sagen wir den Betrieb von TerminPlus nicht verbindlich zu.“", feedback: "Richtig. Der offene Punkt steht als Voraussetzung im Entwurf. Die Praxis weiß, was noch geklärt werden muss, und Nordlicht verspricht nichts, was es nicht prüfen konnte." },
+    { id: "weglassen", label: "Den Punkt weglassen, damit die Praxis nicht verunsichert wird.", feedback: "Die Frage verschwindet dadurch nicht. Fehlt die Zusage später, steht Nordlicht ohne Absprache da. Offene Voraussetzungen gehören sichtbar in den Entwurf." }
+  ] };
+  function evaluateLicense(optionId) {
+    var o = LICENSE_CASE.options.find(function (x) { return x.id === optionId; });
+    return { status: !o ? "empty" : o.id === LICENSE_CASE.correct ? "correct" : "wrong", feedback: o ? o.feedback : "Noch nicht beantwortet. Wähle eine Antwort." };
   }
 
   var Q = [
@@ -106,7 +150,8 @@
     return "Fortschritt: " + done + " von " + (Q.length + 1) + " Schritten \u00b7 Abschluss " + (s.finish ? "ge\u00f6ffnet" : "noch nicht ge\u00f6ffnet");
   }
 
-  var api = { ID: ID, KEY: KEY, STEPS: STEPS, ITEMS: ITEMS, RATE_HK: RATE_HK, RATE_GEWINN: RATE_GEWINN, WORKPLACES: WORKPLACES, BUDGET_PER_WORKPLACE: BUDGET_PER_WORKPLACE, QUESTIONS: Q, lineTotal: lineTotal, positionsSum: positionsSum, percent: percent, calc: calc, fmt: fmt, evaluate: evaluate, progress: progress, progressText: progressText };
+  var api = { ID: ID, KEY: KEY, STEPS: STEPS, ITEMS: ITEMS, RATE_HK: RATE_HK, RATE_GEWINN: RATE_GEWINN, WORKPLACES: WORKPLACES, BUDGET_PER_WORKPLACE: BUDGET_PER_WORKPLACE, QUESTIONS: Q, lineTotal: lineTotal, positionsSum: positionsSum, percent: percent, calc: calc, fmt: fmt, evaluate: evaluate, progress: progress, progressText: progressText,
+    SETUP_PROVIDER: SETUP_PROVIDER, DRAFT_CHECKS: DRAFT_CHECKS, LICENSE_CASE: LICENSE_CASE, budgetCheck: budgetCheck, analyseDraft: analyseDraft, evaluateLicense: evaluateLicense };
   g.LF2_ANGEBOT = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!g.document) return;
@@ -203,6 +248,40 @@
   $("reset-all").addEventListener("click", function () {
     if (g.confirm("Gespeicherten Lernfortschritt dieser Lektion zurücksetzen?")) { reset(); go("start"); }
   });
+  function buildDraft() {
+    var box = $("draft-checks"), opts = $("license-opts");
+    if (box) DRAFT_CHECKS.forEach(function (c) {
+      var label = d.createElement("label"), input = d.createElement("input"), span = d.createElement("span");
+      input.type = "checkbox"; input.value = c.id; span.textContent = c.label;
+      label.className = "opt"; label.append(input, span); box.appendChild(label);
+    });
+    if (opts) LICENSE_CASE.options.forEach(function (o) {
+      var label = d.createElement("label"), input = d.createElement("input"), span = d.createElement("span");
+      input.type = "radio"; input.name = LICENSE_CASE.id; input.value = o.id; span.textContent = o.label;
+      label.className = "opt"; label.append(input, span); opts.appendChild(label);
+    });
+    if ($("draft-compare")) $("draft-compare").addEventListener("click", function () {
+      var hints = analyseDraft($("draft-text").value), list = $("draft-hints"), open = 0;
+      d.querySelectorAll('#draft-checks input[type="checkbox"]').forEach(function (i) { if (!i.checked) open++; });
+      list.textContent = "";
+      var p = d.createElement("p");
+      p.textContent = open ? "Selbstprüfung: " + open + " von " + DRAFT_CHECKS.length + " Punkten hast du noch nicht abgehakt." : "Selbstprüfung: Du hast alle " + DRAFT_CHECKS.length + " Punkte abgehakt.";
+      list.appendChild(p);
+      if (hints.length) {
+        var h = d.createElement("p"), ul = d.createElement("ul");
+        h.textContent = "Hinweise zu deinem Text (automatisch, ohne Bewertung):";
+        hints.forEach(function (t) { var li = d.createElement("li"); li.textContent = t; ul.appendChild(li); });
+        list.append(h, ul);
+      }
+      $("draft-result").hidden = false;
+    });
+    if ($("license-check")) $("license-check").addEventListener("click", function () {
+      var i = d.querySelector('input[name="' + LICENSE_CASE.id + '"]:checked'), r = evaluateLicense(i ? i.value : ""), fb = $("license-fb");
+      fb.textContent = (r.status === "correct" ? "✓ Richtig: " : r.status === "wrong" ? "✗ Noch nicht richtig: " : "○ ") + r.feedback;
+      fb.hidden = false;
+    });
+  }
+  buildDraft();
   load();
   build();
   Q.forEach(function (q) {
