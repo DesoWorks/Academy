@@ -27,13 +27,13 @@
     <div class="kopf-inhalt">
       <p class="kopf-marke">IT-Ausbildung · Lernfeld 11b · Werkzeug</p>
       <h1>Betriebswerkstatt</h1>
-      <p class="kopf-dauer">Rechnet nur in deinem Browser · kein Server · nichts wird gespeichert oder gesendet</p>
+      <p class="kopf-dauer">Rechnet nur in deinem Browser · kein Server · Rechenergebnisse werden nicht gespeichert oder gesendet</p>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="abschnitt">
       <h2>Rechnen wie in den Lektionen</h2>
-      <p>Die Werkstatt rechnet mit den vereinfachten Lernregeln aus Lernfeld 11b und zeigt jeden Rechenweg. Sie verbindet sich mit keinem System und verändert nichts. Kommazahlen darfst du mit Komma oder Punkt eingeben.</p>
+      <p>Die Werkstatt rechnet mit den vereinfachten Lernregeln aus Lernfeld 11b und zeigt jeden Rechenweg. Sie verbindet sich mit keinem System. Eingaben und Ergebnisse der Rechner werden nicht gespeichert. Anzeigeeinstellungen der Academy können lokal bleiben. Kommazahlen darfst du mit Komma oder Punkt eingeben.</p>
       <div class="knopf-reihe"><button type="button" class="knopf knopf-haupt" id="ws-beispiel">Beispielwerte aus den Lektionen laden</button><button type="button" class="knopf" id="ws-leeren">Alles leeren</button></div>
     </section>
     <section class="abschnitt werkstatt-raster" aria-label="Rechner">
@@ -66,6 +66,7 @@
       </form>
       <form id="ko-form" class="werkstatt-karte" novalidate>
         <h2>Bausteine kombinieren</h2>
+        <p>Die Rechnung gilt nur, wenn die Ausfälle voneinander unabhängig sind.</p>
         <label for="ko-art">Anordnung</label>
         <select id="ko-art"><option value="reihe">hintereinander, alle werden gebraucht</option><option value="parallel">nebeneinander, einer genügt</option></select>
         <label for="ko-a">Baustein A in %</label><input id="ko-a" inputmode="decimal" autocomplete="off">

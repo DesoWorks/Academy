@@ -280,18 +280,18 @@
     },
     {
       "path": "web/js/lf11b-betriebswerkstatt.js",
-      "sha256": "f672a2ab20cbc616cea5e07671d937d9fb2216c8f37197616e4ddbd97d369dd8",
-      "size": 11973
+      "sha256": "8f17c414e583279167b1757e9d24f9b0eb04e8c9dba3a2564bc363910c239d34",
+      "size": 12085
     },
     {
       "path": "web/js/lf11b-kontrolle.js",
-      "sha256": "81af5969a818bf72fbfc0556de93a2b0e3255407db60c23c3176862e9cb473c6",
-      "size": 17797
+      "sha256": "87bc66822b6dfb1fb27b76a6fa09a669f46b13064ec803bcc0d54e7e4ebf52fb",
+      "size": 17994
     },
     {
       "path": "web/js/lf11b-lektionen.js",
-      "sha256": "a7be5d7ef0c5e9564c92a549375ff82055ffc2224f4b783dbd7fc890decb2f86",
-      "size": 43784
+      "sha256": "9b21418c94df729dc9d1e776adf16b5faf58178e34a410796255aad8219c5cad",
+      "size": 44549
     },
     {
       "path": "web/js/lf11b-stoerung.js",
@@ -945,8 +945,8 @@
     },
     {
       "path": "web/module/lf11b-betriebswerkstatt.html",
-      "sha256": "6f2ef08b115c6262657d06976ad985eee87382f14847ab5ee265848e87f5b56c",
-      "size": 7544
+      "sha256": "08d73030aeea625131f4d347e059d7cffaf5aa48d7509ea67cf2fa91259525ee",
+      "size": 7745
     },
     {
       "path": "web/module/lf11b-kontrolle.html",

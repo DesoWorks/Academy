@@ -78,7 +78,8 @@
     else a = 1 - werte.reduce(function (m, x) { return m * (1 - x); }, 1);
     var prozentWert = runden(a * 100, 4);
     var text = werte.map(function (x) { return deutsch(x, 4).replace(/0+$/, "").replace(/,$/, ""); });
-    return { prozent: prozentWert, weg: [art === "reihe" ? text.join(" × ") + " = " + deutsch(a, 6) : "1 − " + werte.map(function (x) { return "(1 − " + deutsch(x, 4).replace(/0+$/, "").replace(/,$/, "") + ")"; }).join(" × ") + " = " + deutsch(a, 6),
+    return { prozent: prozentWert, weg: ["Annahme: die Ausfälle sind voneinander unabhängig. Liegen sie ineinander, gilt diese Rechnung nicht.",
+      art === "reihe" ? text.join(" × ") + " = " + deutsch(a, 6) : "1 − " + werte.map(function (x) { return "(1 − " + deutsch(x, 4).replace(/0+$/, "").replace(/,$/, "") + ")"; }).join(" × ") + " = " + deutsch(a, 6),
       "Gesamtverfügbarkeit rund " + deutsch(prozentWert, 4) + " %"] };
   }
 

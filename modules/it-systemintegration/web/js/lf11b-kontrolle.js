@@ -41,10 +41,10 @@
       ["keine", "Es gibt keine, mehr Meldungen sind immer besser."]
     ], "Eine Alarmflut verdeckt wichtige Meldungen. Grenzen werden begründet festgelegt."),
     f("k07", "lf11b-protokolle", "Die Uhr eines Servers geht vier Minuten nach. Was folgt für die Auswertung?", "reihenfolge", [
-      ["reihenfolge", "Einträge dieses Servers erscheinen im Vergleich mit anderen in falscher Reihenfolge."],
+      ["reihenfolge", "Die Reihenfolge der Einträge kann verfälscht sein, muss es aber nicht."],
       ["nichts", "Nichts, Protokolle zeigen immer die richtige Zeit."],
       ["loeschen", "Die Einträge dieses Servers müssen gelöscht werden."]
-    ], "Ohne synchronisierte Uhren lässt sich keine verlässliche Reihenfolge bilden."),
+    ], "Eine abweichende Uhr kann die Reihenfolge verfälschen. Ob sie es in einem konkreten Fall tut, zeigt erst der Vergleich."),
     f("k08", "lf11b-protokolle", "Welcher Bestandteil macht einen Protokolleintrag zeitlich auswertbar?", "zeitstempel", [
       ["schweregrad", "Der Schweregrad"],
       ["zeitstempel", "Der Zeitstempel"],
@@ -106,10 +106,10 @@
       ["seitletzter", "Nur die Änderungen seit der letzten Sicherung gleich welcher Art."]
     ], "Differenziell bezieht sich immer auf die letzte Vollsicherung, inkrementell auf die letzte Sicherung."),
     f("k20", "lf11b-sicherung", "Was beschreibt die 3-2-1-Regel?", "regel", [
-      ["regel", "Drei Kopien, zwei verschiedene Medien, eine Kopie außer Haus oder vom Netz getrennt."],
+      ["regel", "Drei Kopien, zwei verschiedene Medien, eine Kopie an einem anderen Standort."],
       ["tage", "Drei Vollsicherungen in zwei Wochen, eine davon am Monatsende."],
       ["platten", "Drei Platten im Spiegel, zwei davon im Server, eine als Ersatz."]
-    ], "Die Regel verteilt Kopien so, dass ein einzelnes Ereignis nicht alle trifft."),
+    ], "Die dritte Kopie liegt räumlich getrennt. Eine vom Netz getrennte Kopie ist zusätzlicher Schutz, kein Ersatz für den anderen Standort."),
     f("k21", "lf11b-sicherung", "Vollsicherung am Sonntag, differenziell Montag bis Samstag um 22 Uhr. Ausfall Freitag 08 Uhr. Was wird gebraucht?", "sodo", [
       ["sodo", "Die Vollsicherung vom Sonntag und die differenzielle vom Donnerstag."],
       ["kette", "Die Vollsicherung vom Sonntag und alle Sicherungen von Montag bis Donnerstag."],
@@ -125,11 +125,11 @@
       ["reihe", "Die Verfügbarkeit sinkt, weil zwei Bauteile ausfallen können."],
       ["gleich", "Es ändert nichts, ein Netzteil ist ein Netzteil."]
     ], "Nebeneinander geschaltete Bausteine entschärfen einen einzelnen Ausfallpunkt."),
-    f("k24", "lf11b-verfuegbarkeit", "Eine Vereinbarung sagt nichts über geplante Wartung. Wie zählt eine Wartung von 30 Minuten?", "ausfall", [
+    f("k24", "lf11b-verfuegbarkeit", "Eine Vereinbarung sagt nichts über geplante Wartung. Der Dienst ist während der gesamten Wartung 30 Minuten nicht nutzbar. Wie zählt diese Zeit?", "ausfall", [
       ["frei", "Gar nicht, Wartung ist immer ausgenommen."],
       ["halb", "Zur Hälfte."],
-      ["ausfall", "Als Ausfallzeit, weil die Vereinbarung sie nicht ausnimmt."]
-    ], "Ob Wartung zählt, regelt die Vereinbarung. Ohne Regelung zählt sie als Ausfall.")
+      ["ausfall", "Als 30 Minuten Ausfallzeit, weil der Dienst nicht nutzbar war und die Vereinbarung Wartung nicht ausnimmt."]
+    ], "Gezählt wird die Zeit ohne Nutzbarkeit. Ohne Regelung in der Vereinbarung ist das Ausfallzeit.")
   ];
   FRAGEN.forEach(function (q) { q.optionen.forEach(Object.freeze); Object.freeze(q.optionen); Object.freeze(q); });
   Object.freeze(FRAGEN);

@@ -25,7 +25,7 @@
           "Typische Kennzahlen sind Erreichbarkeit, Antwortzeit, Auslastung von Prozessor und Arbeitsspeicher, freier Speicherplatz, Fehlerrate und die Restlaufzeit von Zertifikaten."
         ] },
         { titel: "Zwei Grenzen je Kennzahl", absaetze: [
-          "Für jede Kennzahl legt der Betrieb eine Warngrenze und eine kritische Grenze fest. Unterhalb der Warngrenze ist der Zustand in Ordnung, ab der Warngrenze besteht eine Warnung, ab der kritischen Grenze ist der Zustand kritisch.",
+          "Für jede Kennzahl legt der Betrieb eine Warngrenze und eine kritische Grenze fest. Ist ein hoher Wert schlecht, ist der Zustand unterhalb der Warngrenze in Ordnung, ab der Warngrenze eine Warnung und ab der kritischen Grenze kritisch. Ist ein niedriger Wert schlecht, kehrt sich das um: unterhalb der Warngrenze besteht mindestens eine Warnung.",
           "Die Richtung zählt: Bei der Antwortzeit ist ein hoher Wert schlecht. Beim freien Speicherplatz oder der Restlaufzeit eines Zertifikats ist ein niedriger Wert schlecht. Diese Lektion zählt das Erreichen einer Grenze bereits zur schlechteren Stufe."
         ] },
         { titel: "Ausreißer und Alarmflut", absaetze: [
@@ -92,7 +92,7 @@
           "Protokolle (Logs) halten fest, was ein System oder Dienst getan hat. Ein auswertbarer Eintrag enthält einen Zeitstempel, die Quelle, einen Schweregrad wie Information, Warnung oder Fehler und einen Meldungstext."
         ] },
         { titel: "Zeit ist der rote Faden", absaetze: [
-          "Wer Einträge mehrerer Dienste oder Server vergleicht, ordnet sie nach der Zeit. Das klappt nur, wenn die Uhren der Systeme synchronisiert sind, etwa über einen Zeitdienst. Weichen Uhren voneinander ab, entsteht eine falsche Reihenfolge.",
+          "Wer Einträge mehrerer Dienste oder Server vergleicht, ordnet sie nach der Zeit. Das klappt nur, wenn die Uhren der Systeme synchronisiert sind, etwa über einen Zeitdienst. Weichen Uhren voneinander ab, kann die Reihenfolge verfälscht sein. Sie muss es aber nicht: Liegt der frühere Vorgang auch nach der abweichenden Uhr vor dem späteren, bleibt die Reihenfolge erhalten.",
           "Der früheste auffällige Eintrag ist oft ein besserer Ansatzpunkt als der lauteste Fehler am Ende."
         ] },
         { titel: "Zusammenhang ist kein Beweis", absaetze: [
@@ -362,7 +362,7 @@
         ] },
         { titel: "Wie viel darf verloren gehen", absaetze: [
           "Was nach der letzten Sicherung geändert wurde, ist bei einem Ausfall verloren. Der Betrieb legt fest, wie viel Datenverlust, gemessen in Zeit, höchstens hinnehmbar ist (Recovery Point Objective, RPO), und wie lange die Wiederherstellung höchstens dauern darf (Recovery Time Objective, RTO).",
-          "Für die Aufbewahrung hilft die 3-2-1-Regel: drei Kopien der Daten, auf zwei verschiedenen Medien, eine davon außer Haus oder vom Netz getrennt."
+          "Für die Aufbewahrung hilft die 3-2-1-Regel: drei Kopien der Daten, auf zwei verschiedenen Medien, eine davon an einem anderen Standort. Eine vom Netz getrennte Kopie schützt zusätzlich vor einem Netzangriff. Sie ersetzt die räumliche Trennung nicht: Eine abgezogene Platte neben dem Server trifft derselbe Raumbrand."
         ] },
         { titel: "Belegt ist, was zurückkommt", absaetze: [
           "Eine Meldung „Sicherung erfolgreich“ zeigt nur, dass geschrieben wurde. Ob sich die Daten zurückholen lassen, zeigt erst ein Wiederherstellungstest.",
@@ -426,10 +426,10 @@
         { titel: "Verfügbarkeit in Prozent", absaetze: [
           "Verfügbarkeit ist der Anteil der vereinbarten Zeit, in der ein Dienst nutzbar war: Verfügbarkeit = (Gesamtzeit − Ausfallzeit) ÷ Gesamtzeit.",
           "Umgekehrt ergibt sich die erlaubte Ausfallzeit: Gesamtzeit × (100 % − Verfügbarkeit). Ein Monat mit 30 Tagen hat 43 200 Minuten. Bei 99,9 % sind 0,1 % davon erlaubt, also 43,2 Minuten.",
-          "Ob geplante Wartung als Ausfall zählt, regelt die Vereinbarung. Ohne Regelung zählt sie als Ausfallzeit."
+          "Ob geplante Wartung als Ausfall zählt, regelt die Vereinbarung. Ohne Regelung zählt die Zeit, in der der Dienst nicht nutzbar war. Eine unterbrechungsfreie Wartung ist dann kein Ausfall, eine durchgehende Unterbrechung schon."
         ] },
         { titel: "Bausteine hintereinander", absaetze: [
-          "Braucht ein Dienst mehrere Bausteine gleichzeitig, etwa Server und Internetleitung, werden ihre Verfügbarkeiten multipliziert. Das Ergebnis ist kleiner als der schwächste Baustein."
+          "Braucht ein Dienst mehrere Bausteine gleichzeitig, etwa Server und Internetleitung, und fallen sie unabhängig voneinander aus, werden ihre Verfügbarkeiten multipliziert. Das Ergebnis ist dann kleiner als der schwächste Baustein. Liegen alle Ausfälle eines Bausteins innerhalb der Ausfälle eines anderen, gilt diese Multiplikation nicht."
         ] },
         { titel: "Redundanz", absaetze: [
           "Ein einzelner Ausfallpunkt ist ein Baustein ohne Ersatz, dessen Ausfall den ganzen Dienst stoppt. Redundanz stellt einen zweiten Baustein daneben, etwa eine zweite Leitung oder ein zweites Netzteil.",
@@ -455,7 +455,7 @@
           { id: "m43", text: "43,2 Minuten" },
           { id: "m432", text: "432 Minuten" }
         ] },
-        { id: "q2", text: "Server (99,9 %) und Leitung (99,5 %) werden beide gebraucht. Wie hoch ist die Gesamtverfügbarkeit?", richtig: "kleiner", optionen: [
+        { id: "q2", text: "Server (99,9 %) und Leitung (99,5 %) werden beide gebraucht. Die Ausfälle gelten als unabhängig. Wie hoch ist die Gesamtverfügbarkeit?", richtig: "kleiner", optionen: [
           { id: "groesser", text: "99,9 %, denn der bessere Wert zählt." },
           { id: "mittel", text: "99,7 %, der Mittelwert beider Bausteine." },
           { id: "kleiner", text: "Rund 99,40 %, kleiner als der schwächste Baustein." }
@@ -473,7 +473,7 @@
       ],
       merke: [
         "Erlaubte Ausfallzeit = Gesamtzeit × (100 % − Verfügbarkeit).",
-        "Hintereinander geschaltete Bausteine werden multipliziert.",
+        "Hintereinander und unabhängig: die Verfügbarkeiten werden multipliziert.",
         "Redundanz entschärft einen einzelnen Ausfallpunkt.",
         "Ob Wartung zählt, regelt die Vereinbarung."
       ]
