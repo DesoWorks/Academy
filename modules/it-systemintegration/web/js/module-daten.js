@@ -14,6 +14,8 @@
     { id: "lf3-ipv4-rechner", typ: "werkzeug", titel: "IPv4-Subnetzrechner", beschreibung: "Präfix oder Netzmaske, Adressgrenzen und Rechenweg nachvollziehen.", page: "ipv4-rechner", status: "verfuegbar", datei: "module/ipv4-rechner.html" },
     { id: "bwl-werkstatt", typ: "werkzeug", titel: "BWL-Werkstatt", beschreibung: "Angebot, Gewinn, Rabatt sowie Netto und Brutto centgenau rechnen, mit sichtbarem Rechenweg.", page: "bwl-werkstatt", status: "verfuegbar", datei: "module/bwl-werkstatt.html" },
     { id: "pc-explorer", typ: "werkzeug", titel: "PC-Explorer", beschreibung: "Desktop und Notebook von innen: Bauteile wählen und Funktion, Einbauort und Zusammenspiel nachlesen. Entwurf, nicht fachlich freigegeben.", page: "pc-explorer", status: "verfuegbar", datei: "module/pc-explorer.html" }
+    ,
+    { id: "lf11b-betriebswerkstatt", typ: "werkzeug", titel: "Betriebswerkstatt", beschreibung: "Schwellwerte, Risikostufen, Verfügbarkeit und Sicherungsketten mit sichtbarem Rechenweg prüfen. Läuft lokal ohne Server.", page: "lf11b-betriebswerkstatt", status: "verfuegbar", datei: "module/lf11b-betriebswerkstatt.html" }
 
   ];
 
@@ -184,7 +186,15 @@
           ] },
         { id: "lf11b", lernfeld: "Lernfeld 11b", titel: "Sicherer Betrieb vernetzter IT-Systeme", status: "verfuegbar", abdeckung: "im-aufbau",
           unterthemen: [
-            { id: "lf11b-stoerung", typ: "lektion", titel: "Eine Störung einordnen, ohne etwas zu verändern", beschreibung: "An einem fiktiven Buchungsportal Art, Auswirkung, Dringlichkeit und Priorität einer Störung bestimmen und Beobachtung von Vermutung trennen.", page: "lf11b-stoerung", status: "verfuegbar", datei: "module/lf11b-stoerung.html" }
+            { id: "lf11b-stoerung", typ: "lektion", titel: "Eine Störung einordnen, ohne etwas zu verändern", beschreibung: "An einem fiktiven Buchungsportal Art, Auswirkung, Dringlichkeit und Priorität einer Störung bestimmen und Beobachtung von Vermutung trennen.", page: "lf11b-stoerung", status: "verfuegbar", datei: "module/lf11b-stoerung.html" },
+            { id: "lf11b-ueberwachung", typ: "lektion", titel: "Systeme überwachen und Schwellwerte begründen", beschreibung: "Kennzahlen eines fiktiven Buchungsservers mit Warn- und Kritischgrenzen einordnen und eine Alarmflut vermeiden.", page: "lf11b-ueberwachung", status: "verfuegbar", datei: "module/lf11b-ueberwachung.html" },
+            { id: "lf11b-protokolle", typ: "lektion", titel: "Protokolle lesen und zeitlich auswerten", beschreibung: "Fiktive Protokolleinträge nach Zeit ordnen, Hinweis von Ursache trennen und nur nötige Daten festhalten.", page: "lf11b-protokolle", status: "verfuegbar", datei: "module/lf11b-protokolle.html" },
+            { id: "lf11b-schutzziele", typ: "lektion", titel: "Schutzziele, Bedrohungen und Schwachstellen unterscheiden", beschreibung: "Vertraulichkeit, Integrität und Verfügbarkeit an einem fiktiven Betrieb zuordnen und Bedrohung von Schwachstelle trennen.", page: "lf11b-schutzziele", status: "verfuegbar", datei: "module/lf11b-schutzziele.html" },
+            { id: "lf11b-risiko", typ: "lektion", titel: "Risiken bewerten und Maßnahmen zuordnen", beschreibung: "Mit einer einfachen Matrix Risikostufen bestimmen, Maßnahmen technisch oder organisatorisch zuordnen und Entscheidungen der Leitung erkennen.", page: "lf11b-risiko", status: "verfuegbar", datei: "module/lf11b-risiko.html" },
+            { id: "lf11b-zugriff", typ: "lektion", titel: "Zugriffe regeln: Anmeldung, Rechte, Rollen", beschreibung: "Anmeldung von Berechtigung trennen, Rechte nach Rollen und dem Prinzip der geringsten Rechte vergeben und bei Wechseln anpassen.", page: "lf11b-zugriff", status: "verfuegbar", datei: "module/lf11b-zugriff.html" },
+            { id: "lf11b-sicherung", typ: "lektion", titel: "Datensicherung planen und Wiederherstellung prüfen", beschreibung: "Voll-, differenzielle und inkrementelle Sicherung unterscheiden, eine Wiederherstellungskette bestimmen und den Test begründen.", page: "lf11b-sicherung", status: "verfuegbar", datei: "module/lf11b-sicherung.html" },
+            { id: "lf11b-verfuegbarkeit", typ: "lektion", titel: "Verfügbarkeit berechnen und Ausfallpunkte erkennen", beschreibung: "Erlaubte Ausfallzeit aus einer fiktiven Vereinbarung berechnen, Bausteine in Reihe und parallel kombinieren und einzelne Ausfallpunkte benennen.", page: "lf11b-verfuegbarkeit", status: "verfuegbar", datei: "module/lf11b-verfuegbarkeit.html" },
+            { id: "lf11b-kontrolle", typ: "lernzielkontrolle", titel: "LF11b Lernzielkontrolle", beschreibung: "24 Fragen zu den acht LF11b-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf11b-kontrolle", status: "verfuegbar", datei: "module/lf11b-kontrolle.html" }
           ] },
         { id: "lf12b", lernfeld: "Lernfeld 12b", titel: "Planung und Umsetzung eines Systemintegrationsprojekts", status: "verfuegbar", abdeckung: "im-aufbau",
           unterthemen: [
@@ -262,6 +272,7 @@
     { id: "lf3-ipv4-rechner", quelle: "werkzeug" },
     { id: "bwl-werkstatt", quelle: "werkzeug" },
     { id: "pc-explorer", quelle: "werkzeug" },
+    { id: "lf11b-betriebswerkstatt", quelle: "werkzeug" },
     { id: "ipv6-erweiterung", status: "geplant", titel: "IPv6-Erweiterung", beschreibung: "Geplante Ergänzung der vorhandenen Netzwerkwerkzeuge. Noch kein eigenes Labor.", fachrichtungen: ["systemintegration", "digitale-vernetzung"] },
     { id: "mac-labor", status: "geplant", titel: "MAC-Labor", beschreibung: "Geplantes Labor zu MAC-Adressen. Die Lektion bleibt die Quelle, bis ein Labor gebaut ist.", fachrichtungen: ["systemintegration"] },
     { id: "switch-labor", status: "geplant", titel: "Switch-Labor", beschreibung: "Geplantes Labor zu Switching. Noch nicht gebaut.", fachrichtungen: ["systemintegration"] },

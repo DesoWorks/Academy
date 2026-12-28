@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verfügbarkeit berechnen und Redundanz einordnen: Theorie, fiktives Praxisbeispiel und Übung aus Lernfeld 11b.">
+  <title>Verfügbarkeit berechnen und Redundanz einordnen</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff);margin:0 0 .8rem}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto;margin:0 0 1rem}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen caption{text-align:left;font-weight:700;padding:.3rem 0}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+  </style>
+</head>
+<body data-page="lf11b-verfuegbarkeit" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 11b</p>
+      <h1>Verfügbarkeit berechnen und Redundanz einordnen</h1>
+      <p class="kopf-dauer">Fiktiver Betrieb · läuft nur in deinem Browser · kein echter Server</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="theorie">2 · Theorie</button></li>
+      <li><button class="schritt-knopf" data-step="praxis">3 · Praxisbeispiel</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">4 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">5 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul id="ziele">
+        <li>Du berechnest die erlaubte Ausfallzeit aus einer vereinbarten Verfügbarkeit.</li>
+        <li>Du prüfst, ob gemessene Ausfallzeiten eine Vereinbarung einhalten.</li>
+        <li>Du berechnest die Gesamtverfügbarkeit hintereinander geschalteter Bausteine.</li>
+        <li>Du erkennst einen einzelnen Ausfallpunkt und wie Redundanz ihn entschärft.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> <span id="fall-hinweis">Nordlicht IT-Service, Jonas, die Fährgesellschaft und der Server SRV-HAFEN-02 sind erfunden. Die Seite zeigt feste Übungswerte. Es gibt keine Verbindung zu einem Server, keine Anmeldung und keine Befehle, die ausgeführt werden.</span> Die Regeln sind vereinfachte Lernregeln dieser Lektion; im Betrieb gelten die Vereinbarungen des jeweiligen Betriebs.</aside>
+      <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
+    </section>
+    <section id="theorie" class="abschnitt" hidden>
+      <h2>Theorie</h2>
+      <div id="theorie-inhalt"></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="praxis">Weiter zum Praxisbeispiel</button></div>
+    </section>
+    <section id="praxis" class="abschnitt" hidden>
+      <h2>Praxisbeispiel</h2>
+      <div id="praxis-inhalt"></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zur Theorie</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung</h2>
+      <p>Beantworte die 4 Fragen und werte sie aus. Antworten bleiben auf diesem Gerät gespeichert.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3>Ergebnis</h3>
+        <ol id="feedback"></ol>
+      </section>
+      <div class="knopf-reihe"><button class="knopf" data-next="praxis">Zum Praxisbeispiel</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul id="merke">
+        <li>Erlaubte Ausfallzeit = Gesamtzeit × (100 % − Verfügbarkeit).</li>
+        <li>Hintereinander geschaltete Bausteine werden multipliziert.</li>
+        <li>Redundanz entschärft einen einzelnen Ausfallpunkt.</li>
+        <li>Ob Wartung zählt, regelt die Vereinbarung.</li>
+      </ul>
+      <p id="done" aria-live="polite"></p>
+      <button class="knopf" data-next="exercise">Übung wiederholen</button>
+      <button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 11b · Sicherer Betrieb vernetzter IT-Systeme · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf11b-lektionen.js"></script>
+</body>
+</html>

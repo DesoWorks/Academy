@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Werkzeug: Schwellwerte, Risikostufen, Verfügbarkeit und Sicherungsketten mit sichtbarem Rechenweg prüfen. Läuft lokal ohne Server.">
+  <title>Betriebswerkstatt</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .werkstatt-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+    .werkstatt-karte{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .werkstatt-karte label{display:block;margin:.5rem 0 .2rem;font-weight:600}
+    .werkstatt-karte input,.werkstatt-karte select{width:100%;padding:.45rem .6rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.5rem;font:inherit}
+    .werkstatt-karte input:focus,.werkstatt-karte select:focus{outline:3px solid var(--fokus,#0754a6)}
+    .werkstatt-ausgabe{margin-top:.8rem;min-height:1.5rem}
+    .werkstatt-ergebnis{font-weight:700}
+  </style>
+</head>
+<body data-page="lf11b-betriebswerkstatt" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 11b · Werkzeug</p>
+      <h1>Betriebswerkstatt</h1>
+      <p class="kopf-dauer">Rechnet nur in deinem Browser · kein Server · nichts wird gespeichert oder gesendet</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="abschnitt">
+      <h2>Rechnen wie in den Lektionen</h2>
+      <p>Die Werkstatt rechnet mit den vereinfachten Lernregeln aus Lernfeld 11b und zeigt jeden Rechenweg. Sie verbindet sich mit keinem System und verändert nichts. Kommazahlen darfst du mit Komma oder Punkt eingeben.</p>
+      <div class="knopf-reihe"><button type="button" class="knopf knopf-haupt" id="ws-beispiel">Beispielwerte aus den Lektionen laden</button><button type="button" class="knopf" id="ws-leeren">Alles leeren</button></div>
+    </section>
+    <section class="abschnitt werkstatt-raster" aria-label="Rechner">
+      <form id="sw-form" class="werkstatt-karte" novalidate>
+        <h2>Schwellwert einordnen</h2>
+        <label for="sw-wert">Messwert</label><input id="sw-wert" inputmode="decimal" autocomplete="off">
+        <label for="sw-warn">Warnung ab</label><input id="sw-warn" inputmode="decimal" autocomplete="off">
+        <label for="sw-krit">Kritisch ab</label><input id="sw-krit" inputmode="decimal" autocomplete="off">
+        <label for="sw-richtung">Schlecht ist ein</label>
+        <select id="sw-richtung"><option value="hoch">hoher Wert, etwa Antwortzeit</option><option value="niedrig">niedriger Wert, etwa freier Speicher</option></select>
+        <button type="submit" class="knopf">Einordnen</button>
+        <div id="sw-ergebnis" class="werkstatt-ausgabe" aria-live="polite"></div>
+      </form>
+      <form id="ri-form" class="werkstatt-karte" novalidate>
+        <h2>Risikostufe bestimmen</h2>
+        <label for="ri-w">Wahrscheinlichkeit</label>
+        <select id="ri-w"><option value="1">1 gering</option><option value="2">2 mittel</option><option value="3">3 hoch</option></select>
+        <label for="ri-s">Schaden</label>
+        <select id="ri-s"><option value="1">1 gering</option><option value="2">2 mittel</option><option value="3">3 hoch</option></select>
+        <button type="submit" class="knopf">Bewerten</button>
+        <div id="ri-ergebnis" class="werkstatt-ausgabe" aria-live="polite"></div>
+      </form>
+      <form id="vf-form" class="werkstatt-karte" novalidate>
+        <h2>Erlaubte Ausfallzeit</h2>
+        <label for="vf-soll">Vereinbarte Verfügbarkeit in %</label><input id="vf-soll" inputmode="decimal" autocomplete="off">
+        <label for="vf-tage">Zeitraum in Tagen</label><input id="vf-tage" inputmode="numeric" autocomplete="off">
+        <label for="vf-ausfall">Gemessener Ausfall in Minuten (freiwillig)</label><input id="vf-ausfall" inputmode="decimal" autocomplete="off">
+        <button type="submit" class="knopf">Berechnen</button>
+        <div id="vf-ergebnis" class="werkstatt-ausgabe" aria-live="polite"></div>
+      </form>
+      <form id="ko-form" class="werkstatt-karte" novalidate>
+        <h2>Bausteine kombinieren</h2>
+        <label for="ko-art">Anordnung</label>
+        <select id="ko-art"><option value="reihe">hintereinander, alle werden gebraucht</option><option value="parallel">nebeneinander, einer genügt</option></select>
+        <label for="ko-a">Baustein A in %</label><input id="ko-a" inputmode="decimal" autocomplete="off">
+        <label for="ko-b">Baustein B in %</label><input id="ko-b" inputmode="decimal" autocomplete="off">
+        <label for="ko-c">Baustein C in % (freiwillig)</label><input id="ko-c" inputmode="decimal" autocomplete="off">
+        <button type="submit" class="knopf">Berechnen</button>
+        <div id="ko-ergebnis" class="werkstatt-ausgabe" aria-live="polite"></div>
+      </form>
+      <form id="si-form" class="werkstatt-karte" novalidate>
+        <h2>Sicherungskette bestimmen</h2>
+        <p>Plan: sonntags Vollsicherung, montags bis samstags Teilsicherung, jeweils zur gleichen Uhrzeit.</p>
+        <label for="si-art">Teilsicherung</label>
+        <select id="si-art"><option value="inkrementell">inkrementell</option><option value="differenziell">differenziell</option></select>
+        <label for="si-um">Sicherung um (Stunde, 0 bis 23)</label><input id="si-um" inputmode="decimal" autocomplete="off">
+        <label for="si-tag">Ausfalltag</label>
+        <select id="si-tag"><option value="0">Sonntag</option><option value="1">Montag</option><option value="2">Dienstag</option><option value="3">Mittwoch</option><option value="4">Donnerstag</option><option value="5">Freitag</option><option value="6">Samstag</option></select>
+        <label for="si-stunde">Ausfall um (Stunde, 0 bis 23)</label><input id="si-stunde" inputmode="decimal" autocomplete="off">
+        <button type="submit" class="knopf">Bestimmen</button>
+        <div id="si-ergebnis" class="werkstatt-ausgabe" aria-live="polite"></div>
+      </form>
+    </section>
+    <aside class="abschnitt hinweis-box"><strong>Hinweis:</strong> Die Ergebnisse folgen den vereinfachten Lernregeln aus Lernfeld 11b. Im Betrieb gelten die Vereinbarungen und Skalen des jeweiligen Betriebs. Eine Rechnung ersetzt keinen Wiederherstellungstest und keine Entscheidung der Leitung.</aside>
+  </main>
+  <footer class="fuss"><p>Lernfeld 11b · Betriebswerkstatt · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf11b-betriebswerkstatt.js"></script>
+</body>
+</html>

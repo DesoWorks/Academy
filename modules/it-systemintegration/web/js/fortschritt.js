@@ -104,6 +104,14 @@
     "lf9-kontrolle": "it-ausbildung.lf9-kontrolle.v1",
     "lf10b-dienst": "it-ausbildung.lf10b-dienst.v1",
     "lf11b-stoerung": "it-ausbildung.lf11b-stoerung.v1",
+    "lf11b-ueberwachung": "it-ausbildung.lf11b-ueberwachung.v1",
+    "lf11b-protokolle": "it-ausbildung.lf11b-protokolle.v1",
+    "lf11b-schutzziele": "it-ausbildung.lf11b-schutzziele.v1",
+    "lf11b-risiko": "it-ausbildung.lf11b-risiko.v1",
+    "lf11b-zugriff": "it-ausbildung.lf11b-zugriff.v1",
+    "lf11b-sicherung": "it-ausbildung.lf11b-sicherung.v1",
+    "lf11b-verfuegbarkeit": "it-ausbildung.lf11b-verfuegbarkeit.v1",
+    "lf11b-kontrolle": "it-ausbildung.lf11b-kontrolle.v1",
     "lf12b-reihenfolge": "it-ausbildung.lf12b-reihenfolge.v1"
   };
 
@@ -521,6 +529,26 @@
       if (id === "lf11b-stoerung") {
         var lf11b_stoerung = state.answers || {};
         return !!state.finish && !!state.checked && lf11b_stoerung.q1 === "beeintraechtigung" && lf11b_stoerung.q2 === "messwert" && lf11b_stoerung.q3 === "p1" && lf11b_stoerung.q4 === "melden";
+      }
+      /* Weitere LF11b-Lektionen: Antworten werden je Frage über die feste Options-ID gespeichert. */
+      var lf11bSoll = {
+        "lf11b-ueberwachung": { q1: "warnung", q2: "grenze", q3: "dauer", q4: "melden" },
+        "lf11b-protokolle": { q1: "w0809", q2: "zusammenhang", q3: "zeit", q4: "noetig" },
+        "lf11b-schutzziele": { q1: "vertraulichkeit", q2: "integritaet", q3: "schwachstelle", q4: "verfuegbarkeit" },
+        "lf11b-risiko": { q1: "hoch", q2: "schulung", q3: "leitung", q4: "mittel" },
+        "lf11b-zugriff": { q1: "trennung", q2: "entziehen", q3: "nachvollzug", q4: "getrennt" },
+        "lf11b-sicherung": { q1: "kette", q2: "zwoelf", q3: "test", q4: "nein" },
+        "lf11b-verfuegbarkeit": { q1: "m43", q2: "kleiner", q3: "einzeln", q4: "nein" }
+      };
+      if (Object.prototype.hasOwnProperty.call(lf11bSoll, id)) {
+        var lf11bAntworten = state.answers || {}, lf11bErwartet = lf11bSoll[id];
+        return !!state.finish && !!state.checked && Object.keys(lf11bErwartet).every(function (q) { return lf11bAntworten[q] === lf11bErwartet[q]; });
+      }
+      if (id === "lf11b-kontrolle") {
+        /* Lernzielkontrolle: Frage-ID auf Options-ID, nicht Position oder Beschriftung. */
+        var lf11bKontrolle = state.answers || {};
+        var lf11bKontrolleSoll = { k01: "beeintraechtigung", k02: "messwert", k03: "p2", k04: "kritisch", k05: "speicher", k06: "untergehen", k07: "reihenfolge", k08: "zeitstempel", k09: "hinweis", k10: "integritaet", k11: "wasser", k12: "intern", k13: "mittel", k14: "uebertragen", k15: "verschluesselung", k16: "zusatz", k17: "rollen", k18: "anpassen", k19: "seitvoll", k20: "regel", k21: "sodo", k22: "m216", k23: "parallel", k24: "ausfall" };
+        return !!state.finish && Object.keys(lf11bKontrolleSoll).every(function (q) { return lf11bKontrolle[q] === lf11bKontrolleSoll[q]; });
       }
       if (id === "lf12b-reihenfolge") {
         var lf12b_reihenfolge = state.answers || {};
