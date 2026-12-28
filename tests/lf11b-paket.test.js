@@ -1,6 +1,6 @@
 "use strict";
 
-/* LF11b-Paket: sieben weitere Lektionen, Betriebswerkstatt ohne Server, getrennte Lernzielkontrolle. */
+/* LF11b-Paket: elf weitere Lektionen, Betriebswerkstatt ohne Server, getrennte Lernzielkontrolle. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -14,7 +14,8 @@ const L = require("../modules/it-systemintegration/web/js/lf11b-lektionen.js");
 const W = require("../modules/it-systemintegration/web/js/lf11b-betriebswerkstatt.js");
 const K = require("../modules/it-systemintegration/web/js/lf11b-kontrolle.js");
 
-const NEU = ["lf11b-ueberwachung", "lf11b-protokolle", "lf11b-schutzziele", "lf11b-risiko", "lf11b-zugriff", "lf11b-sicherung", "lf11b-verfuegbarkeit"];
+const NEU = ["lf11b-ueberwachung", "lf11b-protokolle", "lf11b-schutzziele", "lf11b-risiko", "lf11b-zugriff", "lf11b-sicherung", "lf11b-verfuegbarkeit",
+  "lf11b-netzsicherheit", "lf11b-patch", "lf11b-notfall", "lf11b-dokumentation"];
 const ALLE_LEKTIONEN = ["lf11b-stoerung"].concat(NEU);
 
 function richtigeAntworten(id) {
@@ -36,7 +37,7 @@ function katalog() {
   return sandbox;
 }
 
-test("Sieben neue Lektionen mit Theorie, Praxis, Übung und Merksatz", () => {
+test("Elf neue Lektionen mit Theorie, Praxis, Übung und Merksatz", () => {
   assert.deepEqual(Object.keys(L.LEKTIONEN), NEU);
   for (const id of NEU) {
     const l = L.LEKTIONEN[id];
@@ -99,6 +100,11 @@ test("Betriebswerkstatt rechnet wie die Lektionen", () => {
   assert.equal(W.verfuegbarkeit({ soll: "99,5", tage: 30 }).erlaubtMinuten, 216);
   assert.equal(W.kombination(b.kombination).prozent, 99.4005);
   assert.equal(W.kombination({ art: "parallel", werte: ["99,5", "99,5"] }).prozent, 99.9975);
+  const ketteMitRedundanz = W.kombination({ art: "reihe", werte: ["99,9", "99,9975"] });
+  assert.ok(ketteMitRedundanz.weg.includes("0,999 × 0,999975 = 0,998975025"), "zweiter Faktor nicht auf 1 gekürzt");
+  assert.ok(ketteMitRedundanz.genau < 99.9, "vor dem Runden verglichen");
+  assert.ok(ketteMitRedundanz.weg.some((z) => /höchstens so hoch wie die geringste Einzelverfügbarkeit/.test(z)), "Reihe: Obergrenze genannt");
+  assert.ok(W.kombination({ art: "parallel", werte: ["99,5", "99,5"] }).weg.some((z) => /unabhängig/.test(z)), "Parallel: Unabhängigkeit genannt");
   const s = W.sicherung(b.sicherung);
   assert.equal(s.letzteSicherung, "Mi"); assert.equal(s.kette.length, 4); assert.equal(s.verlustStunden, 12);
   assert.deepEqual(W.sicherung({ ...b.sicherung, art: "differenziell" }).kette.map((k) => k.text), ["So voll", "Mi differenziell"]);
@@ -124,13 +130,13 @@ test("Betriebswerkstatt läuft ohne Server, Speicher und Netz", () => {
   assert.doesNotMatch(html, /<form[^>]*action=/);
 });
 
-test("Lernzielkontrolle: 24 Fragen, drei je Lektion, getrennt von den Lektionsübungen", () => {
-  assert.equal(K.FRAGEN.length, 24);
+test("Lernzielkontrolle: 36 Fragen, drei je Lektion, getrennt von den Lektionsübungen", () => {
+  assert.equal(K.FRAGEN.length, 36);
   const je = {};
   K.FRAGEN.forEach((q) => { je[q.quelle] = (je[q.quelle] || 0) + 1; });
   assert.deepEqual(Object.keys(je).sort(), ALLE_LEKTIONEN.slice().sort());
   Object.values(je).forEach((n) => assert.equal(n, 3));
-  assert.equal(new Set(K.FRAGEN.map((q) => q.id)).size, 24);
+  assert.equal(new Set(K.FRAGEN.map((q) => q.id)).size, 36);
   for (const q of K.FRAGEN) {
     const ids = q.optionen.map((o) => o.id);
     assert.equal(new Set(ids).size, ids.length, q.id);
@@ -147,8 +153,8 @@ test("Lernzielkontrolle speichert je Frage-ID die Options-ID, nicht Position ode
   const richtig = {};
   K.FRAGEN.forEach((q) => { richtig[q.id] = q.richtig; });
   assert.equal(K.evaluate(richtig).allCorrect, true);
-  assert.equal(K.evaluate({ ...richtig, k05: "antwortzeit" }).correct, 23);
-  assert.equal(K.evaluate({}).empty, 24);
+  assert.equal(K.evaluate({ ...richtig, k05: "antwortzeit" }).correct, 35);
+  assert.equal(K.evaluate({}).empty, 36);
   const position = {}, beschriftung = {};
   K.FRAGEN.forEach((q, i) => { position[i] = "a"; position[q.id] = "a"; beschriftung[q.id] = q.optionen.find((o) => o.id === q.richtig).text; });
   assert.deepEqual(K.normalize({ answers: position, finish: true }).answers, {});
@@ -167,7 +173,7 @@ test("Lernzielkontrolle speichert je Frage-ID die Options-ID, nicht Position ode
   assert.doesNotMatch(html, /https?:\/\//);
 });
 
-test("Katalog: LF11b hat acht Lektionen und Kontrolle, bleibt im Aufbau, Werkstatt im Werkzeugkatalog", () => {
+test("Katalog: LF11b hat zwölf Lektionen und Kontrolle, bleibt im Aufbau, Werkstatt im Werkzeugkatalog", () => {
   const s = katalog();
   const lf11b = s.MODULE_DATEN.flatMap((j) => j.module).find((m) => m.id === "lf11b");
   assert.equal(lf11b.status, "verfuegbar");
@@ -201,12 +207,107 @@ test("Fortschrittsschlüssel und Abschlussregeln für Lektionen und Kontrolle", 
   assert.ok(LF.bekannteSchluessel[K.KEY]);
   const richtig = {};
   K.FRAGEN.forEach((q) => { richtig[q.id] = q.richtig; });
-  store[K.KEY] = JSON.stringify({ answers: richtig, finish: true });
+  store[K.KEY] = JSON.stringify({ fassung: 2, answers: richtig, finish: true });
   assert.equal(LF.abgeschlossen("lf11b-kontrolle"), true);
-  store[K.KEY] = JSON.stringify({ answers: richtig, finish: false });
+  store[K.KEY] = JSON.stringify({ fassung: 2, answers: richtig, finish: false });
   assert.equal(LF.abgeschlossen("lf11b-kontrolle"), false, "nicht abgegeben");
-  store[K.KEY] = JSON.stringify({ answers: { ...richtig, k24: "frei" }, finish: true });
+  store[K.KEY] = JSON.stringify({ fassung: 2, answers: { ...richtig, k24: "frei" }, finish: true });
   assert.equal(LF.abgeschlossen("lf11b-kontrolle"), false, "eine falsche Antwort");
+  store[K.KEY] = JSON.stringify({ fassung: 2, answers: { ...richtig, k36: "verschweigen" }, finish: true });
+  assert.equal(LF.abgeschlossen("lf11b-kontrolle"), false, "Fassung 2: falsche Antwort in k25 bis k36");
+});
+
+/* Fassungsschlüssel: Altstände ohne state.fassung bleiben Fassung 1 mit 24 Fragen. */
+function altRichtig() {
+  const a = {};
+  K.FRAGEN.slice(0, 24).forEach((q) => { a[q.id] = q.richtig; });
+  return a;
+}
+
+test("Kontrolle Fassung: alter bestandener 24er-Stand bleibt bestanden und gesperrt", () => {
+  const alt = { answers: altRichtig(), finish: true };
+  const n = K.normalize(alt);
+  assert.equal(n.fassung, 1);
+  assert.equal(n.finish, true, "bleibt gesperrt");
+  assert.equal(K.fragenFuer(n.fassung).length, 24);
+  const ev = K.evaluate(n.answers, n.fassung);
+  assert.equal(ev.allCorrect, true); assert.equal(ev.anzahl, 24); assert.equal(ev.empty, 0);
+  assert.equal(K.evaluate(n.answers).allCorrect, false, "unter Fassung 2 wäre er durchgefallen, darum kein Wechsel");
+  const { LF, store } = fortschritt();
+  store[K.KEY] = JSON.stringify(alt);
+  assert.equal(LF.abgeschlossen("lf11b-kontrolle"), true, "Fortschritt: alter Erfolg bleibt Erfolg");
+  store[K.KEY] = JSON.stringify({ ...alt, fassung: 1 });
+  assert.equal(LF.abgeschlossen("lf11b-kontrolle"), true, "ausdrückliche Fassung 1 wie Altstand");
+});
+
+test("Kontrolle Fassung: alter Fehlversuch bleibt gesperrt und nicht bestanden, ohne Neubewertung", () => {
+  const alt = { answers: { ...altRichtig(), k05: "antwortzeit" }, finish: true };
+  const n = K.normalize(alt);
+  assert.equal(n.fassung, 1); assert.equal(n.finish, true);
+  assert.equal(n.answers.k05, "antwortzeit", "alte Antwort unverändert");
+  const ev = K.evaluate(n.answers, n.fassung);
+  assert.equal(ev.correct, 23); assert.equal(ev.allCorrect, false); assert.equal(ev.anzahl, 24);
+  const { LF, store } = fortschritt();
+  store[K.KEY] = JSON.stringify(alt);
+  assert.equal(LF.abgeschlossen("lf11b-kontrolle"), false);
+});
+
+test("Kontrolle Fassung: offener Altstand bleibt Fassung 1, leerer Stand wird Fassung 2", () => {
+  const offen = K.normalize({ answers: { k01: "beeintraechtigung", k30: "nichtfertig" }, finish: false });
+  assert.equal(offen.fassung, 1, "Altstand mit Antworten bleibt beim 24er-Schlüssel");
+  assert.equal(offen.finish, false);
+  assert.deepEqual(offen.answers, { k01: "beeintraechtigung" }, "Fassung 1 kennt k25 bis k36 nicht");
+  assert.equal(K.evaluate(offen.answers, offen.fassung).empty, 23);
+  assert.equal(K.normalize({ answers: {}, finish: false }).fassung, 2, "leerer Altstand ohne Antworten ist ein neuer Versuch");
+  assert.equal(K.normalize(null).fassung, 2);
+  assert.equal(K.normalize().fassung, 2, "Zurücksetzen mit Passwort führt zu Fassung 2");
+  const { LF, store } = fortschritt();
+  store[K.KEY] = JSON.stringify({ answers: altRichtig(), finish: false });
+  assert.equal(LF.abgeschlossen("lf11b-kontrolle"), false, "offen ist nicht abgeschlossen");
+});
+
+test("Kontrolle Fassung: neue Abgabe nutzt Fassung 2 mit 36 Fragen", () => {
+  const richtig = {};
+  K.FRAGEN.forEach((q) => { richtig[q.id] = q.richtig; });
+  const neu = K.normalize({ fassung: 2, answers: richtig, finish: true });
+  assert.equal(neu.fassung, 2); assert.equal(K.FASSUNG, 2);
+  assert.equal(K.evaluate(neu.answers, neu.fassung).anzahl, 36);
+  assert.equal(K.evaluate(neu.answers, neu.fassung).allCorrect, true);
+  const nur24 = K.normalize({ fassung: 2, answers: altRichtig(), finish: true });
+  assert.equal(K.evaluate(nur24.answers, nur24.fassung).allCorrect, false, "24 Antworten reichen in Fassung 2 nicht");
+  const { LF, store } = fortschritt();
+  store[K.KEY] = JSON.stringify({ fassung: 2, answers: altRichtig(), finish: true });
+  assert.equal(LF.abgeschlossen("lf11b-kontrolle"), false, "Fortschritt: Fassung 2 verlangt 36");
+  store[K.KEY] = JSON.stringify({ fassung: 2, answers: richtig, finish: true });
+  assert.equal(LF.abgeschlossen("lf11b-kontrolle"), true);
+  const quelle = lesen("js", "lf11b-kontrolle.js");
+  assert.match(quelle, /state = normalize\(\); save\(\)/, "Zurücksetzen speichert einen neuen Stand");
+});
+
+test("Patch: vorläufige Schutzmaßnahme endet erst nach bestandener Kontrolle, Theorie und Kontrolle stimmen überein", () => {
+  const patch = JSON.stringify(L.LEKTIONEN["lf11b-patch"]);
+  assert.doesNotMatch(patch, /aufgehoben, wenn das Update da ist/);
+  assert.match(patch, /erst, wenn es wirksam eingespielt ist und die Kontrolle von Version und Funktion bestanden hat/);
+  assert.match(patch, /Schlägt die Funktionsprüfung fehl[^"]*Schutz wird erneut sichergestellt/);
+  const k28 = K.frage("k28"), k30 = K.frage("k30");
+  assert.match(k28.optionen.find((o) => o.id === k28.richtig).text, /bis das Update eingespielt ist und die Kontrolle bestanden hat/);
+  assert.match(k28.hinweis, /erst aufgehoben, wenn das Update wirksam eingespielt ist und die Kontrolle/);
+  assert.match(k28.hinweis, /verfügbar ist, reicht dafür nicht/);
+  assert.match(k30.optionen.find((o) => o.id === k30.richtig).text, /Schutzmaßnahme wird erneut sichergestellt/);
+  assert.match(k30.hinweis, /Schutz wird erneut sichergestellt/);
+  assert.doesNotMatch(lesen("js", "lf11b-kontrolle.js"), /mit dem Update aufgehoben/);
+});
+
+test("Netzsicherheit: Regel 5 greift für Gäste nur bei Zugriffen auf die internen Segmente nicht", () => {
+  const netz = L.LEKTIONEN["lf11b-netzsicherheit"];
+  const text = JSON.stringify(netz);
+  assert.doesNotMatch(text, /Regel 5 greift für sie nie|Regel 5 nie greift/);
+  assert.match(text, /alle vier internen Segmente/);
+  const q2 = netz.fragen.find((q) => q.id === "q2");
+  assert.match(q2.optionen.find((o) => o.id === q2.richtig).text, /Für diese Zugriffe greift Regel 5 nicht/);
+  const k26 = K.frage("k26");
+  assert.equal(k26.richtig, "erste");
+  assert.match(k26.hinweis, /erste passende Regel entscheidet/);
 });
 
 test("Nutzlastindex enthält alle LF11b-Webdateien mit echter Größe und SHA-256, sizeBytes stimmt", () => {

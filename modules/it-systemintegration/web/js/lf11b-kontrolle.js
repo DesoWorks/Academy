@@ -1,11 +1,16 @@
-/* LF11b Lernzielkontrolle: 24 Fragen, getrennt von den Übungen der acht Lektionen.
+/* LF11b Lernzielkontrolle: 36 Fragen, getrennt von den Übungen der zwölf Lektionen.
  * Abgabe sperrt den Versuch. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle. Hier steht nur der SHA-256-Hash.
  * Gespeichert wird je Frage-ID die feste Options-ID, nie die Beschriftung oder die angezeigte Position.
+ * Fassungen: Fassung 1 hatte 24 Fragen (k01 bis k24), Fassung 2 hat 36 Fragen (k01 bis k36).
+ * Ein gespeicherter Stand ohne state.fassung, der schon abgegeben ist oder Antworten enthält, bleibt Fassung 1:
+ * Er wird weiter mit dem 24er-Schlüssel bewertet und behält bestanden oder gesperrt. Kein stilles Entsperren,
+ * keine Neubewertung alter Antworten. Neue Versuche (leerer Stand, Zurücksetzen mit Passwort) nutzen Fassung 2.
  * Kein Server, keine Fernverbindung. Alle Fälle sind erfunden. */
 (function (g) {
   "use strict";
   var KEY = "it-ausbildung.lf11b-kontrolle.v1";
   var HASH = "15fb2a9581621437953d399ad3e4eb44e51c9df2d10c19b9754dba7d432fcd84";
+  var FASSUNG = 2, FASSUNG_1_ANZAHL = 24;
   function f(id, quelle, text, richtig, optionen, hinweis) {
     return { id: id, quelle: quelle, text: text, richtig: richtig, optionen: optionen.map(function (o) { return { id: o[0], text: o[1] }; }), hinweis: hinweis };
   }
@@ -129,24 +134,95 @@
       ["frei", "Gar nicht, Wartung ist immer ausgenommen."],
       ["halb", "Zur Hälfte."],
       ["ausfall", "Als 30 Minuten Ausfallzeit, weil der Dienst nicht nutzbar war und die Vereinbarung Wartung nicht ausnimmt."]
-    ], "Gezählt wird die Zeit ohne Nutzbarkeit. Ohne Regelung in der Vereinbarung ist das Ausfallzeit.")
+    ], "Gezählt wird die Zeit ohne Nutzbarkeit. Ohne Regelung in der Vereinbarung ist das Ausfallzeit."),
+    f("k25", "lf11b-netzsicherheit", "Ein Arbeitsplatz ist mit Schadsoftware befallen. Was leistet die Trennung in Segmente?", "begrenzen", [
+      ["verhindern", "Sie verhindert, dass der Arbeitsplatz befallen wird."],
+      ["begrenzen", "Sie begrenzt, welche anderen Bereiche die Schadsoftware erreichen kann."],
+      ["entfernen", "Sie entfernt die Schadsoftware automatisch."]
+    ], "Segmente verringern den Schaden eines Vorfalls. Den Vorfall selbst verhindern sie nicht."),
+    f("k26", "lf11b-netzsicherheit", "Regel 1 erlaubt einen Weg, Regel 2 verwirft denselben Weg. Was gilt nach der Lernregel?", "erste", [
+      ["erste", "Regel 1, weil die erste passende Regel entscheidet."],
+      ["letzte", "Regel 2, weil die spätere Regel die frühere überschreibt."],
+      ["strenger", "Immer die strengere Regel, egal an welcher Stelle."]
+    ], "Die Liste wird von oben nach unten gelesen. Die erste passende Regel entscheidet."),
+    f("k27", "lf11b-netzsicherheit", "Wofür schützt ein VPN nicht?", "geraet", [
+      ["mitlesen", "Gegen Mitlesen der Verbindung im fremden Netz."],
+      ["veraendern", "Gegen unbemerktes Verändern der Daten unterwegs."],
+      ["geraet", "Gegen Schadsoftware auf dem verbundenen Gerät."]
+    ], "Ein VPN schützt den Weg, nicht das Gerät."),
+    f("k28", "lf11b-patch", "Eine schwere Lücke ist von außen erreichbar, ein Update gibt es noch nicht. Was ist angemessen?", "vorlaeufig", [
+      ["abwarten", "Abwarten, bis das Update erscheint, und bis dahin nichts tun."],
+      ["vorlaeufig", "Eine befristete vorläufige Maßnahme, etwa den Zugang beschränken. Sie bleibt, bis das Update eingespielt ist und die Kontrolle bestanden hat."],
+      ["dauerhaft", "Den Dienst dauerhaft abschalten und nicht mehr betreiben."]
+    ], "Ohne Update hilft eine vorläufige Maßnahme. Sie wird befristet und erst aufgehoben, wenn das Update wirksam eingespielt ist und die Kontrolle von Version und Funktion bestanden hat. Dass ein Update verfügbar ist, reicht dafür nicht."),
+    f("k29", "lf11b-patch", "Welche Angaben bestimmen die Dringlichkeit eines Updates?", "bewertung", [
+      ["bewertung", "Schwere der Lücke, Erreichbarkeit von außen und ob sie schon ausgenutzt wird."],
+      ["groesse", "Die Dateigröße des Updates."],
+      ["reihenfolge", "Die Reihenfolge, in der die Meldungen eingegangen sind."]
+    ], "Erst Betroffenheit prüfen, dann nach Schwere, Erreichbarkeit und Ausnutzung bewerten."),
+    f("k30", "lf11b-patch", "Nach dem Update zeigt die Versionsnummer den neuen Stand, eine Probebuchung schlägt aber fehl. Was folgt?", "nichtfertig", [
+      ["fertig", "Das Update ist eingespielt, die Versionsnummer stimmt."],
+      ["nichtfertig", "Die Kontrolle ist nicht bestanden. Die vorläufige Schutzmaßnahme wird erneut sichergestellt, dann folgt der Rückfallweg oder eine Fehlersuche."],
+      ["spaeter", "Die Probebuchung wird im nächsten Monat wiederholt."]
+    ], "Eingespielt ist, was in Version und Funktion geprüft ist. Schlägt die Funktionsprüfung fehl, ist die Lücke nicht wirksam behoben: Der Schutz wird erneut sichergestellt, dann folgt der Rückfallweg oder eine Fehlersuche."),
+    f("k31", "lf11b-notfall", "Wer erklärt nach der Lernregel einen Notfall?", "stelle", [
+      ["jeder", "Jede Person, die den Ausfall zuerst bemerkt."],
+      ["stelle", "Eine festgelegte Stelle, meist die Leitung."],
+      ["hersteller", "Der Hersteller der ausgefallenen Technik."]
+    ], "Den Notfall erklärt eine festgelegte Stelle. Danach gilt der Notfallplan."),
+    f("k32", "lf11b-notfall", "Wodurch unterscheidet sich ein Notfall von einer Störung?", "hinnehmbar", [
+      ["hinnehmbar", "Wichtige Abläufe fallen länger aus, als hinnehmbar ist, und die normale Störungsbearbeitung reicht nicht."],
+      ["anzahl", "Ein Notfall liegt vor, sobald mehr als ein Gerät betroffen ist."],
+      ["uhrzeit", "Ein Notfall liegt vor, wenn der Ausfall außerhalb der Arbeitszeit beginnt."]
+    ], "Entscheidend sind Dauer und Folgen für wichtige Abläufe, nicht die Zahl der Geräte."),
+    f("k33", "lf11b-notfall", "Welche Angaben gehören zu jedem Schritt eines Wiederanlaufplans?", "angaben", [
+      ["angaben", "Zuständige, Hilfsmittel und die Zielzeit."],
+      ["nur", "Nur der Name des Dienstes."],
+      ["kosten", "Nur die Kosten des Ausfalls."]
+    ], "Für jeden Schritt stehen Zuständige, Hilfsmittel und die Zielzeit aus der Vereinbarung fest."),
+    f("k34", "lf11b-dokumentation", "Wo steht ein Zugangskennwort für einen Dienst?", "speicher", [
+      ["doku", "In der Betriebsdokumentation, damit es schnell gefunden wird."],
+      ["speicher", "In einem geschützten Kennwortspeicher. Die Dokumentation verweist nur darauf."],
+      ["zettel", "Auf einem Zettel am Server."]
+    ], "Zugangsdaten gehören nicht in den Text. Die Dokumentation nennt nur, wo der Eintrag liegt und wer ihn öffnen darf."),
+    f("k35", "lf11b-dokumentation", "Für wen wird eine Betriebsdokumentation nach der Lernregel geschrieben?", "bereitschaft", [
+      ["autor", "Für die Person, die das System aufgebaut hat."],
+      ["bereitschaft", "Für die Person, die nachts allein Bereitschaft hat und handeln muss."],
+      ["pruefer", "Nur für eine spätere Prüfung."]
+    ], "Gute Dokumentation beantwortet die Fragen der Person, die allein handeln muss."),
+    f("k36", "lf11b-dokumentation", "Bei der Übergabe fehlt ein Punkt der Liste. Was ist richtig?", "festhalten", [
+      ["verschweigen", "Nicht erwähnen, damit die Übergabe nicht verzögert wird."],
+      ["festhalten", "Als offenen Punkt mit Zuständigem und Termin festhalten."],
+      ["abbrechen", "Das Projekt abbrechen."]
+    ], "Offene Punkte werden mit Zuständigem und Termin festgehalten, nicht verschwiegen.")
   ];
   FRAGEN.forEach(function (q) { q.optionen.forEach(Object.freeze); Object.freeze(q.optionen); Object.freeze(q); });
   Object.freeze(FRAGEN);
+  var FRAGEN_FASSUNG_1 = Object.freeze(FRAGEN.slice(0, FASSUNG_1_ANZAHL));
 
+  function fragenFuer(fassung) { return fassung === 1 ? FRAGEN_FASSUNG_1 : FRAGEN; }
   function frage(id) { return FRAGEN.filter(function (q) { return q.id === id; })[0]; }
   function gueltig(q, wert) { return q.optionen.some(function (o) { return o.id === wert; }); }
+  /* Fassung eines gespeicherten Stands. Ohne gültige Angabe: Fassung 1, wenn der Stand abgegeben ist
+   * oder mindestens eine gültige Antwort zu k01 bis k24 enthält. Sonst ist es ein neuer Versuch: Fassung 2. */
+  function fassungVon(raw) {
+    if (!raw || typeof raw !== "object") return FASSUNG;
+    if (raw.fassung === 1 || raw.fassung === 2) return raw.fassung;
+    if (raw.finish === true) return 1;
+    var antworten = raw.answers && typeof raw.answers === "object" ? raw.answers : {};
+    return FRAGEN_FASSUNG_1.some(function (q) { return gueltig(q, antworten[q.id]); }) ? 1 : FASSUNG;
+  }
   function normalize(raw) {
-    var s = { answers: {}, finish: false };
+    var s = { fassung: fassungVon(raw), answers: {}, finish: false };
     if (!raw || typeof raw !== "object") return s;
-    FRAGEN.forEach(function (q) { if (raw.answers && gueltig(q, raw.answers[q.id])) s.answers[q.id] = raw.answers[q.id]; });
+    fragenFuer(s.fassung).forEach(function (q) { if (raw.answers && gueltig(q, raw.answers[q.id])) s.answers[q.id] = raw.answers[q.id]; });
     s.finish = raw.finish === true; return s;
   }
-  function evaluate(answers) {
+  function evaluate(answers, fassung) {
     answers = answers || {};
-    var correct = 0, empty = 0;
-    FRAGEN.forEach(function (q) { if (!gueltig(q, answers[q.id])) empty++; else if (answers[q.id] === q.richtig) correct++; });
-    return { correct: correct, empty: empty, wrong: FRAGEN.length - correct - empty, allCorrect: correct === FRAGEN.length };
+    var liste = fragenFuer(fassung === 1 ? 1 : FASSUNG), correct = 0, empty = 0;
+    liste.forEach(function (q) { if (!gueltig(q, answers[q.id])) empty++; else if (answers[q.id] === q.richtig) correct++; });
+    return { correct: correct, empty: empty, wrong: liste.length - correct - empty, allCorrect: correct === liste.length, anzahl: liste.length };
   }
   /* Nur die sichtbare Reihenfolge wird gemischt (Fisher-Yates, einmal je Seitenbesuch). */
   function mischen(n, rnd) {
@@ -155,7 +231,7 @@
     for (i = n - 1; i > 0; i--) { j = Math.min(i, Math.floor(r() * (i + 1))); t = order[i]; order[i] = order[j]; order[j] = t; }
     return order;
   }
-  var api = { mischen: mischen, ID: "lf11b-kontrolle", KEY: KEY, FRAGEN: FRAGEN, frage: frage, evaluate: evaluate, normalize: normalize };
+  var api = { mischen: mischen, ID: "lf11b-kontrolle", KEY: KEY, FASSUNG: FASSUNG, FRAGEN: FRAGEN, FRAGEN_FASSUNG_1: FRAGEN_FASSUNG_1, fragenFuer: fragenFuer, fassungVon: fassungVon, frage: frage, evaluate: evaluate, normalize: normalize };
   g.LF11B_KONTROLLE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!g.document || !g.document.body || g.document.body.getAttribute("data-page") !== "lf11b-kontrolle") return;
@@ -175,7 +251,7 @@
   }
   function render() {
     var host = $("lernziel-fragen"); host.textContent = "";
-    FRAGEN.forEach(function (q, index) {
+    fragenFuer(state.fassung).forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"); field.className = "frage";
       legend.textContent = (index + 1) + ". " + q.text; field.appendChild(legend);
       anordnung[index].forEach(function (pos) {
@@ -197,12 +273,13 @@
     $("lernziel-abgeben").hidden = state.finish; statusText();
   }
   function statusText() {
-    var ev = evaluate(state.answers), n = FRAGEN.length;
-    $("lernziel-status").textContent = !state.finish ? ev.empty ? "Noch " + ev.empty + " von " + n + " Antworten offen." : "Alle " + n + " Antworten sind gewählt. Noch nicht abgegeben." : ev.allCorrect ? "Bestanden. Alle " + n + " Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird." : ev.correct + " von " + n + " richtig. Die Kontrolle ist nicht bestanden und bleibt gesperrt. Ein neuer Versuch braucht das Passwort.";
+    var ev = evaluate(state.answers, state.fassung), n = ev.anzahl;
+    var alt = state.fassung === 1 ? " Dieser Versuch gehört zur früheren Fassung mit 24 Fragen und wird nach ihr bewertet. Ein neuer Versuch nach dem Zurücksetzen hat 36 Fragen." : "";
+    $("lernziel-status").textContent = (!state.finish ? ev.empty ? "Noch " + ev.empty + " von " + n + " Antworten offen." : "Alle " + n + " Antworten sind gewählt. Noch nicht abgegeben." : ev.allCorrect ? "Bestanden. Alle " + n + " Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird." : ev.correct + " von " + n + " richtig. Die Kontrolle ist nicht bestanden und bleibt gesperrt. Ein neuer Versuch braucht das Passwort.") + alt;
   }
   $("lernziel-form").addEventListener("submit", function (event) {
     event.preventDefault(); if (state.finish) return;
-    var missing = FRAGEN.map(function (q, index) { return state.answers[q.id] ? null : index + 1; }).filter(Boolean);
+    var missing = fragenFuer(state.fassung).map(function (q, index) { return state.answers[q.id] ? null : index + 1; }).filter(Boolean);
     if (missing.length) { $("lernziel-status").textContent = "Noch offen: Frage " + missing.join(", ") + "."; $("lernziel-status").focus(); return; }
     state.finish = true; save(); render(); $("lernziel-status").focus();
   });

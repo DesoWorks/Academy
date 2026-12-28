@@ -76,11 +76,21 @@
     var a;
     if (art === "reihe") a = werte.reduce(function (m, x) { return m * x; }, 1);
     else a = 1 - werte.reduce(function (m, x) { return m * (1 - x); }, 1);
-    var prozentWert = runden(a * 100, 4);
-    var text = werte.map(function (x) { return deutsch(x, 4).replace(/0+$/, "").replace(/,$/, ""); });
-    return { prozent: prozentWert, weg: ["Annahme: die Ausfälle sind voneinander unabhängig. Liegen sie ineinander, gilt diese Rechnung nicht.",
-      art === "reihe" ? text.join(" × ") + " = " + deutsch(a, 6) : "1 − " + werte.map(function (x) { return "(1 − " + deutsch(x, 4).replace(/0+$/, "").replace(/,$/, "") + ")"; }).join(" × ") + " = " + deutsch(a, 6),
-      "Gesamtverfügbarkeit rund " + deutsch(prozentWert, 4) + " %"] };
+    var genau = a * 100;
+    var prozentWert = runden(genau, 4);
+    function faktor(x) {
+      return x.toFixed(9).replace(/0+$/, "").replace(/\.$/, "").replace(".", ",");
+    }
+    var text = werte.map(faktor);
+    var weg = ["Annahme: die Ausfälle sind voneinander unabhängig. Gleiche Einzelverfügbarkeit reicht nicht. Liegen die Ausfälle ineinander, gilt diese Rechnung nicht.",
+      art === "reihe" ? text.join(" × ") + " = " + faktor(a) : "1 − " + werte.map(function (x) { return "(1 − " + faktor(x) + ")"; }).join(" × ") + " = " + faktor(a),
+      "Vor dem Runden: " + deutsch(genau, 7).replace(/0+$/, "").replace(/,$/, "") + " %. Gerundet auf vier Stellen: " + deutsch(prozentWert, 4) + " %."];
+    if (art === "reihe") {
+      var geringste = Math.min.apply(null, werte) * 100;
+      weg.push("Hintereinander liegt das Ergebnis höchstens so hoch wie die geringste Einzelverfügbarkeit, hier " + deutsch(geringste, 7).replace(/0+$/, "").replace(/,$/, "") + " %.");
+    }
+    weg.push("Mit einer Vereinbarung vor dem Runden vergleichen: 99,8975025 % erreichen 99,9 % nicht, auch wenn gerundet 99,90 % dastünde.");
+    return { prozent: prozentWert, genau: genau, weg: weg };
   }
 
   /* 4. Sicherungskette: sonntags Vollsicherung, Mo bis Sa inkrementell oder differenziell, jeweils zur gleichen Stunde. */

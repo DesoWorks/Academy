@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "f1b35075a11f59680c2d6adc0f23377d9a6938de621330485500ab6dd152bf7e",
-      "size": 37294
+      "sha256": "1f34e6e042f332fdb5baee28efb15c18b099941cbe0058b2efddb44afa96645b",
+      "size": 38443
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -280,18 +280,18 @@
     },
     {
       "path": "web/js/lf11b-betriebswerkstatt.js",
-      "sha256": "8f17c414e583279167b1757e9d24f9b0eb04e8c9dba3a2564bc363910c239d34",
-      "size": 12085
+      "sha256": "0faffa857701be897add829d4b577d44d89fba3a2d2c04b87edfbc9f2381afd0",
+      "size": 12694
     },
     {
       "path": "web/js/lf11b-kontrolle.js",
-      "sha256": "87bc66822b6dfb1fb27b76a6fa09a669f46b13064ec803bcc0d54e7e4ebf52fb",
-      "size": 17994
+      "sha256": "2e8d8f20e042a33c1ad88d4cc1f6e1d94c3e3cd602103544464ae5e9c9992586",
+      "size": 25473
     },
     {
       "path": "web/js/lf11b-lektionen.js",
-      "sha256": "9b21418c94df729dc9d1e776adf16b5faf58178e34a410796255aad8219c5cad",
-      "size": 44549
+      "sha256": "b831f2ab734996778668af5a4c0eface6483c6f8f474491ef858a774b4311f77",
+      "size": 65249
     },
     {
       "path": "web/js/lf11b-stoerung.js",
@@ -770,8 +770,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "33656acf68594c07eb35fb0f72d35a155d3234357d6357c7d399df405917d9b5",
-      "size": 48333
+      "sha256": "264c19c2f5f58b9389319d0d2ee415d0229d0f03bde7b1227a05c400d8a97577",
+      "size": 49710
     },
     {
       "path": "web/js/navigation.js",
@@ -949,9 +949,29 @@
       "size": 7745
     },
     {
+      "path": "web/module/lf11b-dokumentation.html",
+      "sha256": "7eadb2a03aa553183fa319022792bc8a61f29486986be93a7c519a2e4b4fa86e",
+      "size": 6631
+    },
+    {
       "path": "web/module/lf11b-kontrolle.html",
-      "sha256": "0e4d6dbe8c89806d1512e4e7c2538ff27a789f9489628599351d99b0f6462844",
-      "size": 4661
+      "sha256": "ba368d0636fb8062960869cb4370479018274b4588143ffb727f77c95bfe11ae",
+      "size": 4754
+    },
+    {
+      "path": "web/module/lf11b-netzsicherheit.html",
+      "sha256": "dbf6d723c99eee81dcdfb7b6a8e108a482fd56e9f6cbc1f0cb09df83bfb41197",
+      "size": 6670
+    },
+    {
+      "path": "web/module/lf11b-notfall.html",
+      "sha256": "7c9e0d956ccd027faa1cdd19ed38846dcf655fa36cdcd07fbea7d44c02dcce0f",
+      "size": 6674
+    },
+    {
+      "path": "web/module/lf11b-patch.html",
+      "sha256": "040bc9b0a77910820fce7ac3daf5557b8ec4ef8329d42a7056001db031ec65a2",
+      "size": 6607
     },
     {
       "path": "web/module/lf11b-protokolle.html",

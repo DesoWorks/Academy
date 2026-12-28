@@ -1,5 +1,5 @@
 /* Lernfeld 11b: weitere Lektionen zum sicheren Betrieb vernetzter IT-Systeme.
- * Eine Datei mit den Inhalten aller sieben Lektionen und einer gemeinsamen Laufzeit.
+ * Eine Datei mit den Inhalten aller elf Lektionen und einer gemeinsamen Laufzeit.
  * Die Seite wählt ihre Lektion über data-page. Läuft vollständig im Browser bzw. in Node.
  * Kein Server, keine Fernverbindung, keine Zugangsdaten. Alle Fälle und Messwerte sind erfunden.
  * Die Regeln sind vereinfachte Lernregeln dieser Lektionen, keine Vorgabe eines echten Betriebs.
@@ -429,25 +429,25 @@
           "Ob geplante Wartung als Ausfall zählt, regelt die Vereinbarung. Ohne Regelung zählt die Zeit, in der der Dienst nicht nutzbar war. Eine unterbrechungsfreie Wartung ist dann kein Ausfall, eine durchgehende Unterbrechung schon."
         ] },
         { titel: "Bausteine hintereinander", absaetze: [
-          "Braucht ein Dienst mehrere Bausteine gleichzeitig, etwa Server und Internetleitung, und fallen sie unabhängig voneinander aus, werden ihre Verfügbarkeiten multipliziert. Das Ergebnis ist dann kleiner als der schwächste Baustein. Liegen alle Ausfälle eines Bausteins innerhalb der Ausfälle eines anderen, gilt diese Multiplikation nicht."
+          "Braucht ein Dienst mehrere Bausteine gleichzeitig, etwa Server und Internetleitung, und fallen sie unabhängig voneinander aus, werden ihre Verfügbarkeiten multipliziert. Das Ergebnis ist höchstens so hoch wie die geringste Einzelverfügbarkeit, nie höher. Gleich hoch ist es nur, wenn alle anderen Bausteine 100 % haben. Liegen alle Ausfälle eines Bausteins innerhalb der Ausfälle eines anderen, gilt diese Multiplikation nicht."
         ] },
         { titel: "Redundanz", absaetze: [
           "Ein einzelner Ausfallpunkt ist ein Baustein ohne Ersatz, dessen Ausfall den ganzen Dienst stoppt. Redundanz stellt einen zweiten Baustein daneben, etwa eine zweite Leitung oder ein zweites Netzteil.",
-          "Für zwei gleichwertige Bausteine nebeneinander gilt: Der Dienst fällt nur aus, wenn beide zugleich ausfallen. Die Verfügbarkeit ist 1 − (1 − a) × (1 − b)."
+          "Für zwei Bausteine nebeneinander, von denen einer genügt, gilt nur unter der Annahme unabhängiger Ausfälle: Die Verfügbarkeit ist 1 − (1 − a) × (1 − b). Gleiche Einzelverfügbarkeit reicht dafür nicht. Zwei Leitungen mit je 99,5 % über dasselbe Kabel im selben Graben fallen beim Baggerschaden gemeinsam aus, dann bringt die Formel einen zu guten Wert."
         ] }
       ],
       praxis: {
-        einleitung: "Das Buchungsportal braucht den Server (99,9 %) und eine Internetleitung (99,5 %). Vereinbart sind 99,9 % auf einen Monat mit 30 Tagen.",
+        einleitung: "Das Buchungsportal braucht den Server (99,9 %) und eine Internetleitung (99,5 %). Vereinbart sind 99,9 % auf einen Monat mit 30 Tagen. Für alle Rechnungen unten wird angenommen, dass die Bausteine unabhängig voneinander ausfallen, auch die beiden Leitungen.",
         tabellen: [
           { titel: "Rechnung", spalten: ["Frage", "Rechenweg", "Ergebnis"], zeilen: [
             ["Erlaubte Ausfallzeit bei 99,9 %", "43 200 min × 0,001", "43,2 Minuten"],
             ["Gemessen: 90 Minuten Ausfall", "(43 200 − 90) ÷ 43 200", "rund 99,79 %, Vereinbarung nicht eingehalten"],
-            ["Server und eine Leitung hintereinander", "0,999 × 0,995", "rund 99,40 %"],
-            ["Zwei Leitungen nebeneinander", "1 − 0,005 × 0,005", "99,9975 %"],
-            ["Server und zwei Leitungen", "0,999 × 0,999975", "rund 99,90 %"]
+            ["Server und eine Leitung hintereinander (unabhängig)", "0,999 × 0,995 = 0,994005", "99,4005 %"],
+            ["Zwei Leitungen nebeneinander (nur bei unabhängigen Ausfällen)", "1 − 0,005 × 0,005 = 0,999975", "99,9975 %"],
+            ["Server und zwei Leitungen (unabhängig)", "0,999 × 0,999975 = 0,998975025", "99,8975025 %, vor dem Runden verglichen: unter 99,9 %"]
           ] }
         ],
-        hinweis: "Mit nur einer Leitung kann die vereinbarte Verfügbarkeit rechnerisch nicht erreicht werden. Die Leitung ist der einzelne Ausfallpunkt. Die Werte sind erfundene Übungswerte."
+        hinweis: "Mit einer Leitung ist sie der einzelne Ausfallpunkt. Auch mit zwei Leitungen werden 99,9 % rechnerisch knapp verfehlt: 99,8975025 % ist kleiner als 99,9 %. Gerundet auf zwei Stellen stünde dort 99,90 %. Deshalb wird vor dem Runden verglichen. Jetzt begrenzt der Server mit 99,9 % das Ergebnis. Die Werte sind erfundene Übungswerte."
       },
       fragen: [
         { id: "q1", text: "Vereinbart sind 99,9 % auf 30 Tage. Wie viel Ausfallzeit ist erlaubt?", richtig: "m43", optionen: [
@@ -458,7 +458,7 @@
         { id: "q2", text: "Server (99,9 %) und Leitung (99,5 %) werden beide gebraucht. Die Ausfälle gelten als unabhängig. Wie hoch ist die Gesamtverfügbarkeit?", richtig: "kleiner", optionen: [
           { id: "groesser", text: "99,9 %, denn der bessere Wert zählt." },
           { id: "mittel", text: "99,7 %, der Mittelwert beider Bausteine." },
-          { id: "kleiner", text: "Rund 99,40 %, kleiner als der schwächste Baustein." }
+          { id: "kleiner", text: "99,4005 %, also höchstens so hoch wie der schwächste Baustein, hier sogar darunter." }
         ] },
         { id: "q3", text: "Was ist ein einzelner Ausfallpunkt?", richtig: "einzeln", optionen: [
           { id: "einzeln", text: "Ein Baustein ohne Ersatz, dessen Ausfall den ganzen Dienst stoppt." },
@@ -473,9 +473,293 @@
       ],
       merke: [
         "Erlaubte Ausfallzeit = Gesamtzeit × (100 % − Verfügbarkeit).",
-        "Hintereinander und unabhängig: die Verfügbarkeiten werden multipliziert.",
-        "Redundanz entschärft einen einzelnen Ausfallpunkt.",
+        "Hintereinander und unabhängig: die Verfügbarkeiten werden multipliziert. Das Ergebnis liegt höchstens bei der geringsten Einzelverfügbarkeit.",
+        "Redundanz entschärft einen einzelnen Ausfallpunkt. Die Parallelformel gilt nur bei unabhängigen Ausfällen.",
+        "Vor dem Runden vergleichen: 99,8975025 % erreichen 99,9 % nicht.",
         "Ob Wartung zählt, regelt die Vereinbarung."
+      ]
+    },
+
+    "lf11b-netzsicherheit": {
+      key: "it-ausbildung.lf11b-netzsicherheit.v1",
+      titel: "Netze trennen: Segmente, Paketfilter und VPN",
+      ziele: [
+        "Du begründest, warum ein Netz in Segmente mit unterschiedlichem Schutzbedarf geteilt wird.",
+        "Du liest eine Paketfilterregel als Satz: von wo, wohin, welcher Dienst, erlauben oder verwerfen.",
+        "Du erklärst, warum am Ende einer Regelliste alles Übrige verworfen wird.",
+        "Du ordnest ein, wofür ein VPN schützt und wofür nicht."
+      ],
+      theorie: [
+        { titel: "Segmente", absaetze: [
+          "Ein flaches Netz lässt jedes Gerät mit jedem anderen sprechen. Gelangt Schadsoftware auf einen Arbeitsplatz, erreicht sie auch Server, Drucker und Kassen. Segmentierung teilt das Netz in Bereiche mit ähnlichem Schutzbedarf, zum Beispiel Arbeitsplätze, Server, Gäste und Verwaltung der Netztechnik.",
+          "Zwischen den Segmenten entscheidet ein Paketfilter, welche Verbindungen erlaubt sind. Ein Segment verringert so den Schaden eines Vorfalls, es verhindert den Vorfall aber nicht."
+        ] },
+        { titel: "Regeln lesen", absaetze: [
+          "Eine Regel beschreibt Herkunft, Ziel, Dienst und Aktion. Die Liste wird von oben nach unten gelesen, die erste passende Regel entscheidet.",
+          "Am Ende steht eine Regel, die alles Übrige verwirft. Erlaubt ist damit nur, was ausdrücklich freigegeben wurde. Eine Regel „alles erlauben“ weiter oben hebt diesen Schutz auf, auch wenn die Schlussregel noch dasteht."
+        ] },
+        { titel: "VPN", absaetze: [
+          "Ein VPN baut einen verschlüsselten Tunnel durch ein fremdes Netz, etwa vom Notebook im Homeoffice ins Firmennetz. Unterwegs kann niemand mitlesen oder unbemerkt verändern.",
+          "Ein VPN prüft nicht, ob das Notebook selbst sauber ist. Wer im Tunnel ist, darf nur in die Segmente, die die Regeln für VPN-Zugänge freigeben."
+        ] }
+      ],
+      praxis: {
+        einleitung: "Jonas prüft den Entwurf für das Netz der Fährgesellschaft. Es gibt vier Segmente: Arbeitsplätze, Server, Gäste-WLAN im Terminal und VPN-Zugänge. Die Regeln sind in Worten beschrieben, es gibt keine echten Adressen und keine echte Firewall.",
+        tabellen: [
+          { titel: "Regelentwurf, von oben nach unten", spalten: ["Nr.", "Von", "Nach", "Dienst", "Aktion"], zeilen: [
+            ["1", "Arbeitsplätze", "Server", "Buchungsdienst", "erlauben"],
+            ["2", "VPN-Zugänge", "Server", "Buchungsdienst", "erlauben"],
+            ["3", "Gäste-WLAN", "Internet", "Webseiten", "erlauben"],
+            ["4", "Gäste-WLAN", "alle Segmente", "alle Dienste", "erlauben"],
+            ["5", "alle", "alle", "alle", "verwerfen"]
+          ] },
+          { titel: "Befund", spalten: ["Regel", "Problem", "Vorschlag"], zeilen: [
+            ["4", "Gäste erreichen alle vier internen Segmente, auch Server und Arbeitsplätze. Für diese Zugriffe passt Regel 4 zuerst, Regel 5 greift dort nicht.", "Regel 4 streichen"],
+            ["5", "keins", "bleibt als letzte Regel"]
+          ] }
+        ],
+        hinweis: "Jonas ändert keine Regel selbst. Er meldet den Befund mit Begründung an die zuständige Stelle. Die Regeln sind erfundene Übungsregeln."
+      },
+      fragen: [
+        { id: "q1", text: "Warum wird das Gäste-WLAN vom Servernetz getrennt?", richtig: "schaden", optionen: [
+          { id: "schneller", text: "Damit das WLAN schneller wird." },
+          { id: "schaden", text: "Damit ein unbekanntes Gerät im Gästenetz die Server nicht erreicht." },
+          { id: "lizenz", text: "Weil Gäste sonst Lizenzen verbrauchen." }
+        ] },
+        { id: "q2", text: "Was bewirkt Regel 4 im Entwurf?", richtig: "aufheben", optionen: [
+          { id: "aufheben", text: "Gäste erreichen alle vier internen Segmente, weil die erste passende Regel entscheidet. Für diese Zugriffe greift Regel 5 nicht." },
+          { id: "nichts", text: "Nichts, Regel 5 verwirft ohnehin alles." },
+          { id: "internet", text: "Sie erlaubt nur den Weg ins Internet." }
+        ] },
+        { id: "q3", text: "Wozu dient die letzte Regel „alle, alle, alle, verwerfen“?", richtig: "rest", optionen: [
+          { id: "rest", text: "Alles, was keine Regel darüber ausdrücklich erlaubt, wird verworfen." },
+          { id: "neustart", text: "Sie startet den Paketfilter neu." },
+          { id: "protokoll", text: "Sie schaltet nur die Protokollierung ein." }
+        ] },
+        { id: "q4", text: "Eine Mitarbeiterin arbeitet über VPN. Was leistet das VPN?", richtig: "tunnel", optionen: [
+          { id: "virus", text: "Es entfernt Schadsoftware vom Notebook." },
+          { id: "alles", text: "Es erlaubt ihr den Zugang zu allen Segmenten." },
+          { id: "tunnel", text: "Es schützt die Verbindung unterwegs vor Mitlesen und Verändern. Wohin sie darf, regeln die Filterregeln." }
+        ] }
+      ],
+      merke: [
+        "Segmente begrenzen den Schaden eines Vorfalls.",
+        "Die erste passende Regel entscheidet.",
+        "Am Ende wird alles Übrige verworfen.",
+        "Ein VPN schützt den Weg, nicht das Gerät."
+      ]
+    },
+
+    "lf11b-patch": {
+      key: "it-ausbildung.lf11b-patch.v1",
+      titel: "Schwachstellen behandeln: der Patchablauf",
+      ziele: [
+        "Du beschreibst die Schritte eines geordneten Patchablaufs.",
+        "Du ordnest ein Update nach Schweregrad und Betroffenheit ein.",
+        "Du begründest Test, Wartungsfenster und Rückfallweg.",
+        "Du weißt, dass ein Patch erst nach einer Kontrolle als eingespielt gilt."
+      ],
+      theorie: [
+        { titel: "Von der Meldung zum Patch", absaetze: [
+          "Ein Hersteller meldet eine Schwachstelle und ein Update. Der Betrieb prüft zuerst, ob er betroffen ist: Läuft das Produkt hier, in der genannten Version?",
+          "Danach wird bewertet: Wie schwer ist die Lücke, ist sie von außen erreichbar, wird sie schon ausgenutzt? Daraus folgt die Dringlichkeit."
+        ] },
+        { titel: "Testen und planen", absaetze: [
+          "Das Update wird zuerst auf einem Testsystem eingespielt. Erst wenn der Dienst dort läuft, folgt das Produktivsystem im vereinbarten Wartungsfenster.",
+          "Vorher steht der Rückfallweg fest, zum Beispiel eine geprüfte Sicherung oder der Stand vor dem Update. Die Nutzer werden über das Fenster informiert."
+        ] },
+        { titel: "Kontrolle", absaetze: [
+          "Nach dem Einspielen prüft der Betrieb die Versionsnummer und die Funktion des Dienstes. Erst dann gilt das Update als eingespielt und wird dokumentiert.",
+          "Gibt es noch kein Update, hilft eine vorläufige Maßnahme: einen Dienst abschalten, den Zugang beschränken oder enger überwachen. Sie wird befristet. Aufgehoben wird sie nicht schon, wenn das Update verfügbar ist, sondern erst, wenn es wirksam eingespielt ist und die Kontrolle von Version und Funktion bestanden hat.",
+          "Schlägt die Funktionsprüfung fehl, gilt die Lücke nicht als behoben. Der Schutz wird erneut sichergestellt, dann folgt der Rückfallweg oder eine Fehlersuche."
+        ] }
+      ],
+      praxis: {
+        einleitung: "Für den Webserver des Buchungsportals erscheint ein Sicherheitsupdate. Die Lücke ist von außen erreichbar und gilt als schwer. Jonas plant mit seiner Betreuerin den Ablauf. Produkt, Version und Meldung sind erfunden.",
+        tabellen: [
+          { titel: "Patchablauf", spalten: ["Schritt", "Ergebnis im Beispiel"], zeilen: [
+            ["1 Betroffenheit prüfen", "Version auf SRV-HAFEN-02 ist betroffen"],
+            ["2 Bewerten", "schwer, von außen erreichbar: hohe Dringlichkeit"],
+            ["3 Testen", "Testsystem: Portal läuft nach dem Update"],
+            ["4 Planen", "Wartungsfenster Dienstag 05:00 bis 05:30 Uhr, Rückfallweg: Sicherung von 04:30 Uhr, Wiederherstellung vorher erprobt"],
+            ["5 Einspielen", "im Fenster"],
+            ["6 Kontrollieren", "Version neu, Probebuchung erfolgreich"],
+            ["7 Dokumentieren", "Datum, Version, Ergebnis, Verantwortliche"]
+          ] }
+        ],
+        hinweis: "Die Seite spielt nichts ein. Jonas führt keine Befehle aus, die Schritte sind Planung auf Papier."
+      },
+      fragen: [
+        { id: "q1", text: "Was prüft der Betrieb als Erstes nach einer Herstellermeldung?", richtig: "betroffen", optionen: [
+          { id: "sofort", text: "Nichts, das Update wird sofort auf allen Servern eingespielt." },
+          { id: "betroffen", text: "Ob das Produkt in der genannten Version hier läuft." },
+          { id: "warten", text: "Ob andere Betriebe schon Probleme gemeldet haben, und sonst nichts." }
+        ] },
+        { id: "q2", text: "Warum wird das Update zuerst auf dem Testsystem eingespielt?", richtig: "test", optionen: [
+          { id: "test", text: "Um zu sehen, ob der Dienst danach noch läuft, bevor der Betrieb betroffen ist." },
+          { id: "pflicht", text: "Weil der Hersteller es sonst nicht freigibt." },
+          { id: "schneller", text: "Weil es dort schneller geht und dann nicht mehr nötig ist." }
+        ] },
+        { id: "q3", text: "Was muss vor dem Wartungsfenster feststehen?", richtig: "rueckfall", optionen: [
+          { id: "rueckfall", text: "Ein Rückfallweg, zum Beispiel eine geprüfte Sicherung." },
+          { id: "nichts", text: "Nichts, Updates gehen nicht schief." },
+          { id: "neu", text: "Ein neuer Server als Ersatz." }
+        ] },
+        { id: "q4", text: "Wann gilt das Update als eingespielt?", richtig: "kontrolle", optionen: [
+          { id: "start", text: "Sobald die Installation gestartet wurde." },
+          { id: "meldung", text: "Sobald die Installationsroutine „fertig“ anzeigt." },
+          { id: "kontrolle", text: "Wenn Version und Funktion des Dienstes geprüft und dokumentiert sind." }
+        ] }
+      ],
+      merke: [
+        "Erst Betroffenheit prüfen, dann bewerten.",
+        "Testen, Fenster planen, Rückfallweg festlegen.",
+        "Eingespielt ist, was kontrolliert und dokumentiert ist.",
+        "Ohne Update: befristete vorläufige Maßnahme, aufgehoben erst nach bestandener Kontrolle."
+      ]
+    },
+
+    "lf11b-notfall": {
+      key: "it-ausbildung.lf11b-notfall.v1",
+      titel: "Für den Notfall vorsorgen: Wiederanlauf, Eskalation, Übung",
+      ziele: [
+        "Du unterscheidest eine Störung von einem Notfall.",
+        "Du ordnest Dienste nach ihrer Wiederanlaufreihenfolge.",
+        "Du liest eine Eskalationskette und weißt, wann sie greift.",
+        "Du begründest, warum ein Notfallplan geübt werden muss."
+      ],
+      theorie: [
+        { titel: "Störung oder Notfall", absaetze: [
+          "Eine Störung wird im normalen Betrieb behoben. Ein Notfall liegt vor, wenn wichtige Abläufe länger ausfallen, als der Betrieb hinnehmen kann, und die normale Störungsbearbeitung nicht reicht.",
+          "Den Notfall erklärt eine festgelegte Stelle, meist die Leitung. Danach gilt der Notfallplan statt des Alltags."
+        ] },
+        { titel: "Wiederanlaufplan", absaetze: [
+          "Der Plan legt fest, welche Dienste in welcher Reihenfolge wieder anlaufen. Zuerst kommt, wovon andere abhängen, etwa Netz und Anmeldung, dann die Dienste, die das Geschäft am dringendsten braucht.",
+          "Für jeden Schritt stehen Zuständige, Hilfsmittel und die Zielzeit aus der Vereinbarung fest. Der Plan liegt auch auf Papier vor, denn im Notfall kann das Netzlaufwerk fehlen."
+        ] },
+        { titel: "Eskalation und Übung", absaetze: [
+          "Die Eskalationskette sagt, wer nach welcher Zeit informiert wird, wenn eine Stufe nicht weiterkommt.",
+          "Ein Plan, der nie geübt wurde, enthält meist Lücken: veraltete Telefonnummern, fehlende Rechte, vergessene Abhängigkeiten. Eine Übung deckt sie auf, danach wird der Plan verbessert."
+        ] }
+      ],
+      praxis: {
+        einleitung: "Die Fährgesellschaft übt den Ausfall des Serverraums. Annahme der Übung: Alle Server sind aus, die Ersatztechnik steht bereit. Jonas protokolliert. Alles ist erfunden, kein Server wird abgeschaltet.",
+        tabellen: [
+          { titel: "Wiederanlauf, Reihenfolge", spalten: ["Rang", "Dienst", "Grund"], zeilen: [
+            ["1", "Netz und Namensauflösung", "ohne sie erreicht kein Dienst den anderen"],
+            ["2", "Anmeldedienst", "ohne Anmeldung kann niemand arbeiten"],
+            ["3", "Buchungsportal", "Kundschaft bucht Überfahrten"],
+            ["4", "Intranet mit Speiseplan", "kann warten"]
+          ] },
+          { titel: "Eskalation", spalten: ["Nach", "Wer wird informiert"], zeilen: [
+            ["sofort", "Bereitschaft der IT"],
+            ["30 Minuten ohne Fortschritt", "Leitung IT"],
+            ["1 Stunde ohne Fortschritt", "Geschäftsführung, sie entscheidet über den Notfall"]
+          ] },
+          { titel: "Befunde der Übung", spalten: ["Befund", "Maßnahme"], zeilen: [
+            ["Telefonnummer der Bereitschaft veraltet", "Liste korrigieren"],
+            ["Plan lag nur auf dem ausgefallenen Netzlaufwerk", "Ausdruck im Notfallordner"]
+          ] }
+        ],
+        hinweis: "Die Übung hat zwei Lücken gefunden. Das ist ein gutes Ergebnis: Sie wurden gefunden, bevor ein echter Notfall eintrat."
+      },
+      fragen: [
+        { id: "q1", text: "Warum laufen Netz und Namensauflösung vor dem Buchungsportal an?", richtig: "abhaengig", optionen: [
+          { id: "abhaengig", text: "Das Portal hängt von ihnen ab und könnte ohne sie nicht erreicht werden." },
+          { id: "klein", text: "Weil sie kleiner sind und schneller starten." },
+          { id: "egal", text: "Die Reihenfolge ist gleichgültig." }
+        ] },
+        { id: "q2", text: "Seit 30 Minuten gibt es keinen Fortschritt. Wer wird laut Kette jetzt informiert?", richtig: "leitungit", optionen: [
+          { id: "niemand", text: "Niemand, die Bereitschaft arbeitet weiter." },
+          { id: "leitungit", text: "Die Leitung IT." },
+          { id: "presse", text: "Die Presse." }
+        ] },
+        { id: "q3", text: "Warum liegt der Notfallplan auch ausgedruckt vor?", richtig: "papier", optionen: [
+          { id: "papier", text: "Im Notfall kann gerade das Laufwerk fehlen, auf dem der Plan liegt." },
+          { id: "vorschrift", text: "Weil digitale Pläne nicht gelten." },
+          { id: "lesbar", text: "Weil Papier besser lesbar ist." }
+        ] },
+        { id: "q4", text: "Die Übung findet eine veraltete Telefonnummer. Wie ist das zu bewerten?", richtig: "nutzen", optionen: [
+          { id: "fehlschlag", text: "Die Übung ist gescheitert und wird nicht wiederholt." },
+          { id: "nutzen", text: "Die Übung hat ihren Zweck erfüllt. Die Nummer wird korrigiert, der Plan verbessert." },
+          { id: "egal", text: "Unwichtig, im Notfall findet man die Nummer schon." }
+        ] }
+      ],
+      merke: [
+        "Notfall: länger ausgefallen, als hinnehmbar ist. Die Leitung erklärt ihn.",
+        "Wiederanlauf: erst die Grundlagen, dann das Dringendste.",
+        "Eskalation nach Zeit ohne Fortschritt.",
+        "Ein Plan gilt erst als belastbar, wenn er geübt wurde."
+      ]
+    },
+
+    "lf11b-dokumentation": {
+      key: "it-ausbildung.lf11b-dokumentation.v1",
+      titel: "Den Betrieb dokumentieren und an den Betrieb übergeben",
+      ziele: [
+        "Du nennst die Bestandteile einer Betriebsdokumentation.",
+        "Du trennst Betriebswissen von Zugangsdaten.",
+        "Du prüfst eine Übergabe mit einer Liste.",
+        "Du hältst offene Punkte bei der Übergabe fest."
+      ],
+      theorie: [
+        { titel: "Was dazugehört", absaetze: [
+          "Eine Betriebsdokumentation beschreibt, was läuft, wo es läuft und wie man es betreibt: Systemübersicht, Abhängigkeiten, Zuständige, regelmäßige Aufgaben, Überwachung, Sicherung und Wiederherstellung sowie Verweise auf Notfallplan und Änderungsprotokoll.",
+          "Gute Dokumentation beantwortet die Fragen der Person, die nachts allein Bereitschaft hat."
+        ] },
+        { titel: "Keine Geheimnisse im Text", absaetze: [
+          "Zugangsdaten gehören nicht in die Dokumentation. Sie stehen in einem geschützten Kennwortspeicher. Die Dokumentation nennt nur, wo der Eintrag liegt und wer ihn öffnen darf."
+        ] },
+        { titel: "Übergabe", absaetze: [
+          "Bei der Übergabe an den Betrieb geht der Dienst vom Projekt in den Alltag. Eine Übergabeliste prüft Punkt für Punkt, ob alles vorhanden und verstanden ist.",
+          "Was fehlt, wird als offener Punkt mit Zuständigem und Termin festgehalten. Beide Seiten bestätigen die Übergabe. Offene Punkte werden nicht verschwiegen."
+        ] }
+      ],
+      praxis: {
+        einleitung: "Das neue Buchungsportal geht vom Projektteam in den Betrieb von Nordlicht IT-Service. Jonas prüft die Übergabeliste. Alle Einträge sind erfunden.",
+        tabellen: [
+          { titel: "Übergabeliste", spalten: ["Punkt", "Stand"], zeilen: [
+            ["Systemübersicht und Abhängigkeiten", "vorhanden"],
+            ["Zuständige und Bereitschaft", "vorhanden"],
+            ["Überwachung mit Grenzen", "vorhanden"],
+            ["Sicherung und Wiederherstellungstest", "Sicherung vorhanden, Test fehlt"],
+            ["Notfallplan", "vorhanden"],
+            ["Verwaltungskennwort", "steht im Klartext auf Seite 4"]
+          ] },
+          { titel: "Offene Punkte", spalten: ["Punkt", "Zuständig", "Termin"], zeilen: [
+            ["Wiederherstellungstest durchführen", "Projektteam", "vor der Übergabe"],
+            ["Kennwort aus dem Dokument entfernen, ändern, in den Kennwortspeicher legen", "Projektteam", "sofort"]
+          ] }
+        ],
+        hinweis: "Die Übergabe wird erst bestätigt, wenn der Wiederherstellungstest bestanden ist. Das Kennwort im Text gilt als bekannt und wird deshalb geändert, nicht nur gelöscht."
+      },
+      fragen: [
+        { id: "q1", text: "Wofür ist eine Betriebsdokumentation vor allem da?", richtig: "betrieb", optionen: [
+          { id: "betrieb", text: "Damit andere den Dienst betreiben und im Fehlerfall handeln können." },
+          { id: "werbung", text: "Als Werbung für das Projekt." },
+          { id: "ablage", text: "Für die Ablage, gelesen wird sie nicht." }
+        ] },
+        { id: "q2", text: "Das Verwaltungskennwort steht im Klartext im Dokument. Was ist richtig?", richtig: "aendern", optionen: [
+          { id: "lassen", text: "Stehen lassen, dann findet man es schnell." },
+          { id: "loeschen", text: "Nur die Zeile löschen." },
+          { id: "aendern", text: "Entfernen, das Kennwort ändern und im Kennwortspeicher ablegen." }
+        ] },
+        { id: "q3", text: "Der Wiederherstellungstest fehlt. Wie wird das bei der Übergabe behandelt?", richtig: "offen", optionen: [
+          { id: "offen", text: "Als offener Punkt mit Zuständigem und Termin. Er muss vor der Übergabe erledigt sein." },
+          { id: "weglassen", text: "Gar nicht, eine Sicherung ist ja vorhanden." },
+          { id: "spaeter", text: "Der Betrieb macht ihn irgendwann." }
+        ] },
+        { id: "q4", text: "Wer bestätigt die Übergabe?", richtig: "beide", optionen: [
+          { id: "projekt", text: "Nur das Projektteam." },
+          { id: "beide", text: "Projektteam und Betrieb." },
+          { id: "niemand", text: "Niemand, sie geschieht automatisch." }
+        ] }
+      ],
+      merke: [
+        "Dokumentation für die Person, die nachts allein Bereitschaft hat.",
+        "Keine Zugangsdaten im Text, nur der Verweis auf den Kennwortspeicher.",
+        "Übergabe nach Liste. Fehlendes wird offener Punkt mit Termin.",
+        "Beide Seiten bestätigen."
       ]
     }
   };
