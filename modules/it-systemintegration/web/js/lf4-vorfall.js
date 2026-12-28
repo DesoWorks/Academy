@@ -20,10 +20,10 @@
       { id: "melden", label: "An die ausbildende Person, nicht in einen öffentlichen Ordner.", feedback: "Richtig. Die ausbildende Person ist die erste Anlaufstelle. Sie entscheidet, wie es weitergeht, und die Meldung bleibt im richtigen Kreis." },
       { id: "nachbar", label: "An die Kollegin am Nachbarplatz, die dann selbst entscheiden soll, was weiter geschieht.", feedback: "Die Kollegin am Nachbarplatz ist nicht die zuständige Stelle. Die Meldung geht zuerst an die ausbildende Person." }
     ] },
-    { id: "q4", prompt: "Was tut Samira nicht selbst?", correct: "nichtuntersuchen", options: [
-      { id: "nichtuntersuchen", label: "Sie untersucht den Vorfall nicht weiter und ändert nichts an dem Rechner.", feedback: "Richtig. Samira beobachtet und meldet. Sie untersucht nicht weiter und verändert nichts am Rechner, damit der Stand erhalten bleibt." },
-      { id: "durchsuchen", label: "Sie durchsucht den Rechner nach weiteren Spuren und öffnet dafür andere Dateien und Programme.", feedback: "Das ist genau das, was Samira nicht tut. Weiteres Öffnen und Suchen verändert den Stand und ist nicht ihre Aufgabe." },
-      { id: "aufraeumen", label: "Sie räumt den Rechner auf und löscht Einträge, damit der Vorfall nicht mehr sichtbar ist.", feedback: "Das ist genau das, was Samira nicht tut. Löschen oder Aufräumen verändert den Stand und verdeckt, was gemeldet werden soll." }
+    { id: "q4", prompt: "Wie verhält sich Samira nach der Beobachtung richtig?", correct: "nichtuntersuchen", options: [
+      { id: "nichtuntersuchen", label: "Sie meldet die Beobachtung und überlässt jede Änderung der ausbildenden Person, die dafür befugt ist.", feedback: "Richtig. Der unbeaufsichtigte Bildschirm ist die Beobachtung. Untersuchen und Ändern bleiben bei der Person, die dafür befugt ist, damit der Stand erhalten bleibt." },
+      { id: "durchsuchen", label: "Sie durchsucht den Rechner nach weiteren Spuren und öffnet dafür andere Dateien und Programme.", feedback: "Weiteres Öffnen und Suchen verändert den Stand. Dafür ist Samira nicht befugt. Sie meldet die Beobachtung." },
+      { id: "aufraeumen", label: "Sie räumt den Rechner auf und löscht Einträge, damit der Vorfall nicht mehr sichtbar ist.", feedback: "Löschen oder Aufräumen verändert den Stand und verdeckt, was gemeldet werden soll. Dafür ist Samira nicht befugt." }
     ] }
   ];
   function evaluate(a) {
@@ -51,7 +51,17 @@
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst die Beispielkarten erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
-  function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  function hide() {
+    var b = $("result");
+    b.hidden = true;
+    b.textContent = "";
+    Q.forEach(function (q) {
+      var fb = $("fb-" + q.id);
+      if (!fb) return;
+      fb.hidden = true;
+      fb.textContent = "";
+    });
+  }
   function build() {
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");

@@ -52,7 +52,17 @@
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst die Beispielkarten erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
-  function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  function hide() {
+    var b = $("result");
+    b.hidden = true;
+    b.textContent = "";
+    Q.forEach(function (q) {
+      var fb = $("fb-" + q.id);
+      if (!fb) return;
+      fb.hidden = true;
+      fb.textContent = "";
+    });
+  }
   function build() {
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");

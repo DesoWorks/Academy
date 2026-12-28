@@ -58,6 +58,11 @@
     }
   }
   function buchstabe(index) { return String.fromCharCode(97 + index); }
+  function standSetzen() {
+    if (!status || state.finish) return;
+    var offen = FRAGEN.filter(function (_, index) { return !state.answers[index]; }).length;
+    status.textContent = offen ? "Noch " + offen + " von 24 Antworten offen." : "Alle 24 Antworten sind gewählt. Die Kontrolle ist noch nicht abgegeben.";
+  }
   function zeichnen() {
     host.textContent = "";
     FRAGEN.forEach(function (frage, index) {
@@ -82,6 +87,7 @@
           if (state.finish) return;
           state.answers[index] = input.value;
           speichern();
+          standSetzen();
         });
         label.appendChild(input);
         label.appendChild(doc.createTextNode(" " + option));
@@ -90,7 +96,8 @@
       if (state.finish) {
         var hinweis = doc.createElement("p");
         hinweis.className = "hinweis";
-        hinweis.textContent = state.answers[index] === frage.richtig ? "Richtig." : "Nicht richtig. " + frage.hinweis;
+        var kern = String(frage.hinweis || "").replace(/^Richtig[.,]?\s*/, "");
+        hinweis.textContent = state.answers[index] === frage.richtig ? "Richtig. " + kern : "Nicht richtig. " + kern;
         feld.appendChild(hinweis);
       }
       host.appendChild(feld);
@@ -99,9 +106,8 @@
     if (abgeben) abgeben.hidden = !!state.finish;
     form.querySelectorAll("input").forEach(function (input) { input.disabled = !!state.finish; });
     var richtig = FRAGEN.filter(function (frage, index) { return state.answers[index] === frage.richtig; }).length;
-    var offen = FRAGEN.filter(function (_, index) { return !state.answers[index]; }).length;
     if (!status) return;
-    if (!state.finish) status.textContent = offen ? "Noch " + offen + " von 24 Antworten offen." : "Alle 24 Antworten sind gewählt. Die Kontrolle ist noch nicht abgegeben.";
+    if (!state.finish) standSetzen();
     else if (richtig === 24) status.textContent = "Bestanden. Alle 24 Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird.";
     else status.textContent = richtig + " von 24 richtig. Die Kontrolle ist nicht bestanden und bleibt gesperrt. Ein neuer Versuch braucht das Passwort.";
   }

@@ -7,11 +7,11 @@
   var Q = [
     { id: "q1", prompt: "Was ist hier die sichere Handlung?", correct: "sperren", options: [
       { id: "offen", label: "Samira lässt den Bildschirm offen, weil sie nur kurz zum Drucker geht und gleich zurück ist.", feedback: "Auch ein kurzer Weg ist ein Risiko. Auf einem offenen Bildschirm können andere Personen mitlesen, während Samira nicht am Platz ist." },
-      { id: "sperren", label: "Samira sperrt den Bildschirm, bevor sie den Platz verlässt.", feedback: "Richtig. Ein gesperrter Bildschirm zeigt nichts mehr an. So kann niemand mitlesen, solange Samira nicht am Platz ist." },
+      { id: "sperren", label: "Samira sperrt den Bildschirm, bevor sie den Platz verlässt.", feedback: "Richtig. Erst die aktive Sperre verdeckt die offene Liste. Solange der Bildschirm nicht gesperrt ist, bleibt die Liste sichtbar. Benachrichtigungen können auch bei aktiver Sperre sichtbar bleiben." },
       { id: "aufpassen", label: "Samira bittet einen Besucher, auf den offenen Bildschirm aufzupassen, bis sie wieder da ist.", feedback: "Ein Besucher ist keine Absicherung. Der Bildschirm bleibt lesbar. Sicher ist nur, ihn vor dem Weggehen zu sperren." }
     ] },
     { id: "q2", prompt: "Was ist hier unsicher?", correct: "liegenlassen", options: [
-      { id: "gesperrt", label: "Ein Bildschirm wird beim Verlassen des Platzes gesperrt, sodass niemand mitlesen kann.", feedback: "Das ist eine sichere Handlung. Der gesperrte Bildschirm schützt die Inhalte, solange niemand am Platz sitzt." },
+      { id: "gesperrt", label: "Ein Bildschirm wird beim Verlassen des Platzes gesperrt, sodass die offene Liste verdeckt ist.", feedback: "Das ist eine sichere Handlung. Die aktive Sperre verdeckt die Liste. Benachrichtigungen können sichtbar bleiben." },
       { id: "abgesprochen", label: "Eine Datei wird vor dem Weitergeben mit der ausbildenden Person abgesprochen und dann gesendet.", feedback: "Das ist eine sichere Handlung. Durch die Absprache wird vor dem Weitergeben geklärt, ob die Datei gesendet werden darf." },
       { id: "liegenlassen", label: "Eine Kundenliste bleibt auf dem unbeaufsichtigten Bildschirm offen.", feedback: "Richtig. Die Kundenliste enthält personenbezogene Daten. Auf einem unbeaufsichtigten Bildschirm kann sie jede vorbeikommende Person lesen." }
     ] },
@@ -51,7 +51,17 @@
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst die Beispielkarten erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
-  function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  function hide() {
+    var b = $("result");
+    b.hidden = true;
+    b.textContent = "";
+    Q.forEach(function (q) {
+      var fb = $("fb-" + q.id);
+      if (!fb) return;
+      fb.hidden = true;
+      fb.textContent = "";
+    });
+  }
   function build() {
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");

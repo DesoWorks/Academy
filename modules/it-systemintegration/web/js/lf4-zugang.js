@@ -10,10 +10,10 @@
       { id: "eigen", label: "Nur ihren eigenen, von der ausbildenden Person freigegebenen Zugang.", feedback: "Richtig. Samira arbeitet nur mit dem Zugang, der ihr persönlich zugeteilt und von der ausbildenden Person freigegeben wurde." },
       { id: "gemeinsam", label: "Einen gemeinsamen Zugang, den alle im Team über einen Zettel am Monitor kennen.", feedback: "Ein gemeinsamer Zugang, der offen bekannt ist, schützt nichts. Man könnte nicht mehr nachvollziehen, wer was getan hat." }
     ] },
-    { id: "q2", prompt: "Was tut sie nicht?", correct: "nichtteilen", options: [
-      { id: "nichtteilen", label: "Sie gibt ihren Zugang nicht an eine andere Person weiter.", feedback: "Richtig. Der Zugang ist persönlich. Wer ihn weitergibt, macht es möglich, dass andere in Samiras Namen handeln." },
-      { id: "kollegin2", label: "Sie gibt ihren Zugang an eine Kollegin weiter, wenn diese gerade viel zu tun hat.", feedback: "Das ist genau das, was Samira nicht tut. Zeitdruck ist kein Grund, einen persönlichen Zugang weiterzugeben." },
-      { id: "besucher", label: "Sie nennt ihren Zugang einem Besucher, damit er kurz etwas am Rechner nachsehen kann.", feedback: "Das ist genau das, was Samira nicht tut. Besucher bekommen keinen Zugang, auch nicht für einen kurzen Moment." }
+    { id: "q2", prompt: "Wie geht Samira mit ihrem persönlichen Zugang um?", correct: "nichtteilen", options: [
+      { id: "nichtteilen", label: "Sie behält ihn bei sich. Andere Personen arbeiten mit ihrem eigenen Zugang.", feedback: "Richtig. Der Zugang ist persönlich. Eine Weitergabe würde es möglich machen, dass andere in Samiras Namen handeln." },
+      { id: "kollegin2", label: "Sie gibt ihn an eine Kollegin weiter, wenn diese gerade viel zu tun hat.", feedback: "Zeitdruck ist kein Grund, einen persönlichen Zugang weiterzugeben. Dann könnten andere in Samiras Namen handeln." },
+      { id: "besucher", label: "Sie nennt ihn einem Besucher, damit er kurz etwas am Rechner nachsehen kann.", feedback: "Besucher bekommen keinen persönlichen Zugang, auch nicht für einen kurzen Blick." }
     ] },
     { id: "q3", prompt: "Was ist mit einem Zettel, auf dem ein Zugangswort steht?", correct: "zettelweg", options: [
       { id: "monitor", label: "Sie klebt den Zettel an den Monitor, damit alle im Team den Zugang schnell finden.", feedback: "Ein Zettel am Monitor ist für alle lesbar, die vorbeikommen. Dadurch ist der Zugang nicht mehr geschützt." },
@@ -51,7 +51,17 @@
     if (id === "finish") { s.finish = true; save(); $("done").textContent = s.checked && evaluate(s.answers).allCorrect ? "Lektion abgeschlossen. Du kannst sie jederzeit wiederholen." : "Du kannst die Beispielkarten erneut ansehen und die Übung später bearbeiten."; }
     update(); $("main").focus(); g.scrollTo(0, 0);
   }
-  function hide() { var b = $("result"); b.hidden = true; b.textContent = ""; }
+  function hide() {
+    var b = $("result");
+    b.hidden = true;
+    b.textContent = "";
+    Q.forEach(function (q) {
+      var fb = $("fb-" + q.id);
+      if (!fb) return;
+      fb.hidden = true;
+      fb.textContent = "";
+    });
+  }
   function build() {
     Q.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"), group = d.createElement("div"), feedback = d.createElement("p");
