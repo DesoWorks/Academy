@@ -12,537 +12,1137 @@
     "id": "it",
     "title": "IT-Ausbildung"
   },
-  "responsibility": "Die fachlichen Seiten stammen unverändert aus dem Projekt IT-Ausbildung. Die Academy ist nur der Rahmen.",
+  "responsibility": "Das Modul liefert die Lerninhalte. Vorhandene Seiten und freigegebene Lernfelder sind getrennt ausgewiesen. Die Academy stellt den Rahmen bereit.",
   "tutorPolicy": {
     "revealSolutions": false,
     "level": "ausbildung"
   },
   "sections": [
     {
-      "id": "it-seiten",
-      "title": "Vorhandene Lernseiten",
+      "id": "jahr-1",
+      "title": "1. Ausbildungsjahr",
+      "lessons": [
+        {
+          "id": "lf1",
+          "title": "LF1: Ausbildungsbetrieb und berufliche Rolle · Im Aufbau",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf1-betrieb-aufgaben",
+              "page": "module/lf1-ausbildungsbetrieb.html",
+              "text": "Dein Ausbildungsbetrieb und deine Aufgaben",
+              "available": true,
+              "objective": "Betrieb, Abteilung und Team unterscheiden; Aufgaben und Ansprechpersonen einordnen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-leitbild-ziele",
+              "page": "module/lf1-leitbild.html",
+              "text": "Woran orientiert sich ein Betrieb?",
+              "available": true,
+              "objective": "Ökonomische, ökologische und soziale Ziele sowie das Leitbild unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-markt-kundschaft",
+              "page": "module/lf1-markt-kundschaft.html",
+              "text": "Betrieb, Markt und Kundschaft",
+              "available": true,
+              "objective": "Branche, Marktbeziehungen, Kundengruppen, Lieferanten und Wettbewerber im fiktiven Beispiel einordnen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-wertschoepfung",
+              "page": "module/lf1-wertschoepfung.html",
+              "text": "Von der Anfrage zur IT-Leistung",
+              "available": true,
+              "objective": "Leistungsschritte und Wertbeitrag im fiktiven Kundenauftrag beschreiben."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-organisation",
+              "page": "module/lf1-organisation.html",
+              "text": "Wie ein Betrieb organisiert sein kann",
+              "available": true,
+              "objective": "Fiktive Aufbauorganisation und bereitgestellte Rechtsformprofile einordnen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-handlungsspielraum",
+              "page": "module/lf1-handlungsspielraum.html",
+              "text": "Was darf ich entscheiden?",
+              "available": true,
+              "objective": "Eigene Aufgaben, Handlungsspielraum und Freigaben anhand sicherer Fälle unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-weiterbildung",
+              "page": "module/lf1-weiterbildung.html",
+              "text": "Lernen und sich weiterentwickeln",
+              "available": true,
+              "objective": "Passende Lernwege, Feedback und Entwicklung im Beruf einordnen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-praesentation",
+              "page": "module/lf1-praesentation.html",
+              "text": "Arbeitsergebnisse verständlich präsentieren",
+              "available": true,
+              "objective": "Einen fiktiven IT-Arbeitsstand strukturiert und adressatengerecht vorstellen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-qualitaet",
+              "page": "module/lf1-qualitaet.html",
+              "text": "Qualität prüfen und verbessern",
+              "available": true,
+              "objective": "Eine fiktive Darstellung nach klaren Kriterien prüfen und Verbesserungsvorschläge ableiten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf1-reflexion",
+              "page": "module/lf1-reflexion.html",
+              "text": "Rolle und eigenes Handeln reflektieren",
+              "available": true,
+              "objective": "Eine fiktive berufliche Situation auswerten und einen nächsten Entwicklungsschritt benennen."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf1-lernziel",
+              "page": "module/lf1-lernziel.html",
+              "text": "LF1 Lernzielkontrolle",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "lf2",
+          "title": "LF2: Arbeitsplätze nach Kundenwunsch ausstatten · Im Aufbau",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf2-kundenbedarf",
+              "page": "module/lf2-kundenbedarf.html",
+              "text": "Kundenbedarf verstehen",
+              "available": true,
+              "objective": "Fiktiven Auftrag in Wünsche, Anforderungen und offene Rückfragen gliedern."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-kriterien",
+              "page": "module/lf2-kriterien.html",
+              "text": "Anforderungen in Kriterien übersetzen",
+              "available": true,
+              "objective": "Pflicht- und Wunschkriterien aus dem Bedarf ableiten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-sichere-auswahl",
+              "page": "module/lf2-sichere-auswahl.html",
+              "text": "Sicher auswählen und Kennzeichnungen prüfen",
+              "available": true,
+              "objective": "Sicherheitsinformationen aus bereitgestellten Quellen prüfen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-technische-daten",
+              "page": "module/lf2-technische-daten.html",
+              "text": "Technische Daten lesen",
+              "available": true,
+              "objective": "Fiktive Produktdaten und fremdsprachige Angaben auswerten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-cpu-ram",
+              "page": "module/lf2-cpu-ram.html",
+              "text": "Prozessor und Arbeitsspeicher",
+              "available": true,
+              "objective": "Am Empfang der Praxis Rechenleistung und Speicherbedarf unterscheiden und eine Aufrüstung beurteilen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-mainboard",
+              "page": "module/lf2-mainboard.html",
+              "text": "Mainboard und Schnittstellen",
+              "available": true,
+              "objective": "Die Freigabe für Prozessor und RAM prüfen und zwei Monitore passend anschließen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-massenspeicher",
+              "page": "module/lf2-massenspeicher.html",
+              "text": "Massenspeicher",
+              "available": true,
+              "objective": "Den Platzbedarf berechnen und bei einer SSD Bauform, Anbindung und Protokoll auseinanderhalten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-strom-kuehlung",
+              "page": "module/lf2-strom-kuehlung.html",
+              "text": "Stromversorgung und Kühlung",
+              "available": true,
+              "objective": "Nennleistung und Verbrauch unterscheiden und für den Einbauort die Luftführung prüfen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-varianten",
+              "page": "module/lf2-varianten.html",
+              "text": "Arbeitsplatzvarianten vergleichen",
+              "available": true,
+              "objective": "Technische, wirtschaftliche, ergonomische und ökologische Kriterien abwägen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-energie",
+              "page": "module/lf2-energie.html",
+              "text": "Energiebedarf transparent vergleichen",
+              "available": true,
+              "objective": "Energieverbrauch anhand fiktiver Daten berechnen und Annahmen nennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-angebote",
+              "page": "module/lf2-angebote.html",
+              "text": "Angebote und Bezugsquellen vergleichen",
+              "available": true,
+              "objective": "Fiktive Anbieter anhand Preis, Lieferzeit und Service vergleichen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-angebot",
+              "page": "module/lf2-angebot.html",
+              "text": "Ein nachvollziehbares Angebot erstellen",
+              "available": true,
+              "objective": "Beispielwerte und vorgegebene Zuschläge transparent berechnen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-beschaffung",
+              "page": "module/lf2-beschaffung.html",
+              "text": "Beschaffung und Wareneingang planen",
+              "available": true,
+              "objective": "Fiktiven Bestellablauf und Mängelmeldung einordnen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-einrichten",
+              "page": "module/lf2-einrichten.html",
+              "text": "Arbeitsplatz einrichten und prüfen",
+              "available": true,
+              "objective": "Simulierte, sichere Einrichtung und Prüfung planen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-uebergabe",
+              "page": "module/lf2-uebergabe.html",
+              "text": "Arbeitsplatz übergeben und dokumentieren",
+              "available": true,
+              "objective": "Prüfergebnisse in einem fiktiven Übergabeprotokoll festhalten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-auswertung",
+              "page": "module/lf2-auswertung.html",
+              "text": "Auftrag auswerten und verbessern",
+              "available": true,
+              "objective": "Fiktiven Auftrag anhand von Kriterien auswerten und Verbesserungen ableiten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-monitore",
+              "page": "module/lf2-monitore.html",
+              "text": "Monitore und Ergonomie",
+              "available": true,
+              "objective": "Zwei Anzeigen für den Empfang einstellen und die Sicht aus dem Wartebereich prüfen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-betriebssystem",
+              "page": "module/lf2-betriebssystem.html",
+              "text": "Betriebssystem und Arbeitsplatzbereitstellung",
+              "available": true,
+              "objective": "Systemstand, Treiber und Rechte planen und den Arbeitsplatz mit einem Standardkonto testen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-wirtschaftlichkeit",
+              "page": "module/lf2-wirtschaftlichkeit.html",
+              "text": "Wirtschaftlichkeit über die Nutzungsdauer",
+              "available": true,
+              "objective": "Bei der Beschaffung einmalige Ausgaben und Folgekosten für zwei Laufzeiten vergleichen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf2-praxisfall",
+              "page": "module/lf2-praxisfall.html",
+              "text": "Praxisfall: Ein zweiter Bildschirm für Platz 3",
+              "available": true,
+              "objective": "Für die Praxis am Park eine Entscheidung begründen, einen Mangel protokollieren und die Nachprüfung auswerten."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf2-lernziel",
+              "page": "module/lf2-lernziel.html",
+              "text": "LF2 Lernzielkontrolle",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "lf3",
+          "title": "LF3: Netzwerkgrundlagen und Client-Anbindung · Im Aufbau",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf3-osi",
+              "page": "module/lf3-osi.html",
+              "text": "Das ISO/OSI-Modell: sieben Schichten",
+              "available": true,
+              "objective": "Eine Anfrage von Mira-01 zum Wiki durch die sieben Schichten verfolgen und OSI mit TCP/IP vergleichen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-ethernet-mac-arp",
+              "page": "module/lf3-ethernet-mac-arp.html",
+              "text": "Ethernet, MAC und ARP: Wer bekommt den Rahmen?",
+              "available": true,
+              "objective": "Mit Mira-01 Ethernet-Rahmen lesen und per ARP die MAC-Adresse des Wikis oder des Gateways ermitteln."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-switching-routing",
+              "page": "module/lf3-switching-routing.html",
+              "text": "Switching und Routing: Wie kommt der Plan ins Archiv?",
+              "available": true,
+              "objective": "Mit Mira-01 die MAC-Tabelle und die Routingtabelle lesen und eine fehlende Standardroute erkennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-tcp-udp",
+              "page": "module/lf3-tcp-udp.html",
+              "text": "TCP und UDP: Was passiert bei Verlust?",
+              "available": true,
+              "objective": "Eine DNS-Frage und einen Download vergleichen. An einer Lücke im Datenstrom nachvollziehen, wer fehlende Bytes erneut sendet."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-ports-dienste",
+              "page": "module/lf3-ports-dienste.html",
+              "text": "Ports und Dienste: Wohin geht die Antwort?",
+              "available": true,
+              "objective": "An zwei Verbindungen zum Wiki Quellport und Zielport unterscheiden und Standardports von DNS, HTTP, HTTPS und DHCP lesen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-ipv6",
+              "page": "module/lf3-ipv6.html",
+              "text": "IPv6-Grundlagen: Zwei Adressen für das Wiki",
+              "available": true,
+              "objective": "IPv6-Adressen kürzen und ausschreiben, das Präfix erkennen und den IPv6-Weg vom IPv4-Weg unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-client-anbindung",
+              "page": "module/lf3-client-anbindung.html",
+              "text": "Client-Anbindung: vom Anschluss bis zur Verbindung",
+              "available": true,
+              "objective": "Bausteine einer fiktiven Client-Anbindung benennen und eine Verbindungsskizze lesen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-ipv4-konfiguration",
+              "page": "module/lf3-ipv4-konfiguration.html",
+              "text": "IPv4-Konfiguration eines Clients lesen",
+              "available": true,
+              "objective": "Adresse, Präfix/Netzmaske und Gateway einer fiktiven Client-Anzeige lesen und mit einer Testnetz-Karte vergleichen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-dhcp",
+              "page": "module/lf3-dhcp.html",
+              "text": "DHCP: automatische Konfiguration nachvollziehen",
+              "available": true,
+              "objective": "Zweck von DHCP und eine vereinfachte fiktive Adressvergabe in einem Ablaufbild lesen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-dns",
+              "page": "module/lf3-dns.html",
+              "text": "DNS: Namen und IP-Adressen unterscheiden",
+              "available": true,
+              "objective": "Eine fiktive Namensauflösung in einer Übungstabelle lesen und Namen von IP-Adressen unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-verbindung-eingrenzen",
+              "page": "module/lf3-verbindung-eingrenzen.html",
+              "text": "Verbindung systematisch eingrenzen",
+              "available": true,
+              "objective": "Netzwerkdiagnose mit Mira-01: Konfiguration, Ping, DNS, TCP und Webantwort vergleichen und den nächsten Schritt begründen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-fehlerbild-protokoll",
+              "page": "module/lf3-fehlerbild-protokoll.html",
+              "text": "Typische Client-Fehlerbilder dokumentieren und übergeben",
+              "available": true,
+              "objective": "Beobachtung, getesteten Schritt und Ergebnis in einem fiktiven Supportprotokoll trennen und geordnet übergeben."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-ipv4",
+              "page": "module/netzwerkgrundlagen.html",
+              "text": "IPv4",
+              "available": true,
+              "objective": "Lektion 1: IPv4-Adresse und vier Oktette."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-netzmaske",
+              "page": "module/netzmaske.html",
+              "text": "Netzmaske und Netz-/Geräteanteil",
+              "available": true,
+              "objective": "Lektion 2: Beispiel 192.168.1.20/24."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-subnetting",
+              "page": "module/subnetting.html",
+              "text": "Subnetting: /24 in zwei /25-Netze teilen",
+              "available": true,
+              "objective": "Lektion 3: zwei gleich große Teilnetze Schritt für Schritt."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-diagnose-pilot",
+              "page": "module/lf3-diagnose-labor.html",
+              "text": "Diagnoselabor: Dienst nicht erreichbar",
+              "available": true,
+              "objective": "Fiktive Aufträge untersuchen. Der Pilotstand bleibt von den Lernzielkontrollen getrennt."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-abnahme",
+              "page": "module/lf3-abnahme.html",
+              "text": "Lernfeld 3: Lektionsabnahme",
+              "available": true,
+              "objective": "Ausfüllbare Abnahme für vorhandene Lernfeld-3-Lektionen. Gleiche Kriterien wie die LF2-Abnahme, Ergebnis bleibt lokal im Browser."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf3-lernziel",
+              "page": "module/lf3-lernziel.html",
+              "text": "LF3 Lernzielkontrolle",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "lf4",
+          "title": "LF4: Schutzbedarf und Grundlagen der IT-Sicherheit · Im Aufbau",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf4-schutzbedarf",
+              "page": "module/lf4-schutzbedarf.html",
+              "text": "Schutzbedarf erkennen",
+              "available": true,
+              "objective": "Hohen, mittleren und niedrigen Schutzbedarf an fiktiven Beispielen unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf4-schutzziele",
+              "page": "module/lf4-schutzziele.html",
+              "text": "Schutzziele unterscheiden",
+              "available": true,
+              "objective": "Vertraulichkeit, Integrität und Verfügbarkeit an fiktiven Beispielen unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf4-massnahmen",
+              "page": "module/lf4-massnahmen.html",
+              "text": "Schutzmaßnahmen aus dem Schutzbedarf ableiten",
+              "available": true,
+              "objective": "Zu hohem, mittlerem und niedrigem Schutzbedarf fiktiver Beispiele eine passende technische, organisatorische oder räumliche Maßnahme wählen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf4-risiken",
+              "page": "module/lf4-risiken.html",
+              "text": "Einfache Risiken einordnen",
+              "available": true,
+              "objective": "Erkennbare Risiken in einem fiktiven Arbeitsplatzfall benennen und die passende Meldung wählen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf4-handlungen",
+              "page": "module/lf4-handlungen.html",
+              "text": "Sichere und unsichere Handlungen unterscheiden",
+              "available": true,
+              "objective": "Sichere und unsichere Handlungen an einem fiktiven Arbeitsplatz unterscheiden und bei Unklarheit nachfragen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf4-zugang",
+              "page": "module/lf4-zugang.html",
+              "text": "Zugangsgrundlagen ohne echte Zugangswörter",
+              "available": true,
+              "objective": "Eigene Zugänge nutzen, Funde melden und keine Beispielwörter oder fremden Zugänge verwenden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf4-vorfall",
+              "page": "module/lf4-vorfall.html",
+              "text": "Einen Vorfall beobachten und melden",
+              "available": true,
+              "objective": "Beobachtung, Meldung und offenen Stand trennen, ohne Ursache zu behaupten."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf4-lernziel",
+              "page": "module/lf4-lernziel.html",
+              "text": "LF4 Lernzielkontrolle",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "lf5",
+          "title": "LF5: Programmiergrundlagen und Datenverwaltung · Im Aufbau",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf5-anweisung",
+              "page": "module/lf5-anweisung.html",
+              "text": "Anweisung und Daten unterscheiden",
+              "available": true,
+              "objective": "An einer fiktiven Übungskarte Anweisung und Daten trennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-werte",
+              "page": "module/lf5-werte.html",
+              "text": "Einfache Werte lesen",
+              "available": true,
+              "objective": "Text, ganze Zahl und Ja oder Nein an einer fiktiven Karte unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-ablauf",
+              "page": "module/lf5-ablauf.html",
+              "text": "Reihenfolge und Entscheidung lesen",
+              "available": true,
+              "objective": "Einen fiktiven Ablaufzettel in Reihenfolge und Entscheidung lesen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-wiederholung",
+              "page": "module/lf5-wiederholung.html",
+              "text": "Eine Wiederholung erkennen",
+              "available": true,
+              "objective": "Dieselbe Prüfung an mehreren fiktiven Karten als Wiederholung erkennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-ablage",
+              "page": "module/lf5-ablage.html",
+              "text": "Daten ablegen und wiederfinden",
+              "available": true,
+              "objective": "Eine fiktive Datei an einem vereinbarten Namen ablegen und wiederfinden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-einordnen",
+              "page": "module/lf5-einordnen.html",
+              "text": "Daten vor dem Speichern einordnen",
+              "available": true,
+              "objective": "Herkunft, Art, Schutz und Speicherbedarf an einem fiktiven Gerätenamen unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-testfall",
+              "page": "module/lf5-testfall.html",
+              "text": "Einen Testfall formulieren",
+              "available": true,
+              "objective": "Ausgangslage, Handlung, erwartetes Ergebnis und Abweichung an einer fiktiven Übungskarte trennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-doku",
+              "page": "module/lf5-doku.html",
+              "text": "Eine kurze Dokumentation lesen",
+              "available": true,
+              "objective": "Zweck, Eingabe, Prüfung und offenen Punkt in einer fiktiven Notiz unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-format",
+              "page": "module/lf5-format.html",
+              "text": "Ein Datenformat wählen",
+              "available": true,
+              "objective": "Text, ganze Zahl und eine kleine Tabelle an einer fiktiven Übungskarte unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-prozess",
+              "page": "module/lf5-prozess.html",
+              "text": "Den Arbeitsprozess bewerten",
+              "available": true,
+              "objective": "Geplant, geprüft und offen an einem fiktiven Zettel unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf5-abfrage",
+              "page": "module/lf5-abfrage.html",
+              "text": "Eine Abfrage auswerten",
+              "available": true,
+              "objective": "Mit Feld, Vergleich und Wert die passenden Zeilen aus einer fiktiven Gerätetabelle abfragen."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf5-lernziel",
+              "page": "module/lf5-lernziel.html",
+              "text": "LF5 Lernzielkontrolle",
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jahr-2",
+      "title": "2. Ausbildungsjahr",
+      "lessons": [
+        {
+          "id": "lf6",
+          "title": "LF6: Support und Bearbeitung von Servicefällen · Im Aufbau",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf6-anfrage",
+              "page": "module/lf6-anfrage.html",
+              "text": "Eine Serviceanfrage einordnen",
+              "available": true,
+              "objective": "Eine fiktive Anfrage notieren, ohne die Ursache festzulegen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-fragen",
+              "page": "module/lf6-fragen.html",
+              "text": "Die Störung enger fassen",
+              "available": true,
+              "objective": "Eine fiktive Serviceanfrage durch sichere Rückfragen eingrenzen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-level",
+              "page": "module/lf6-level.html",
+              "text": "Das Support-Level einordnen",
+              "available": true,
+              "objective": "First-Level und Second-Level an einer fiktiven Anfrage unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-notiz",
+              "page": "module/lf6-notiz.html",
+              "text": "Den Bearbeitungsstand notieren",
+              "available": true,
+              "objective": "Beobachteten Stand, nächsten Schritt und informierte Person notieren."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-sla",
+              "page": "module/lf6-sla.html",
+              "text": "Die vertragliche Grundlage prüfen",
+              "available": true,
+              "objective": "An einem fiktiven SLA Reaktionszeit, Leistungsumfang und Ausschlüsse prüfen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-status",
+              "page": "module/lf6-status.html",
+              "text": "Den Status einer Anfrage unterscheiden",
+              "available": true,
+              "objective": "Neu, in Bearbeitung, wartet auf Rückmeldung und erledigt unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-kontakt",
+              "page": "module/lf6-kontakt.html",
+              "text": "Direkten und indirekten Kundenkontakt unterscheiden",
+              "available": true,
+              "objective": "Direkten und indirekten Kundenkontakt an fiktiven Serviceanfragen unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-ursache",
+              "page": "module/lf6-ursache.html",
+              "text": "Eine Fehlerursache eingrenzen",
+              "available": true,
+              "objective": "Eine Fehlerursache an einem fiktiven Fall eingrenzen und sie erst nennen, wenn die Beobachtung reicht."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-loesung",
+              "page": "module/lf6-loesung.html",
+              "text": "Eine Lösung im eigenen Support-Level wählen",
+              "available": true,
+              "objective": "An einem fiktiven Fall eine Lösung im eigenen Support-Level wählen und weitergehende Arbeit abgeben."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-gespraech",
+              "page": "module/lf6-gespraech.html",
+              "text": "Situationsgerecht kommunizieren und deeskalieren",
+              "available": true,
+              "objective": "In einem fiktiven Gespräch ruhig kommunizieren, deeskalieren und einen einfachen englischen Satz erkennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf6-qualitaet",
+              "page": "module/lf6-qualitaet.html",
+              "text": "Den Bearbeitungsprozess reflektieren",
+              "available": true,
+              "objective": "Einen fiktiven Bearbeitungsprozess auswerten und eine prüfbare Maßnahme zur Qualität vorschlagen."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf6-kontrolle",
+              "page": "module/lf6-kontrolle.html",
+              "text": "LF6 Lernzielkontrolle",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "lf7",
+          "title": "LF7: Cyber-physische Systeme ergänzen · In Vorbereitung",
+          "coverage": "in-vorbereitung",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf7-system",
+              "page": "module/lf7-system.html",
+              "text": "Ein cyber-physisches System erkennen",
+              "available": false,
+              "objective": "Kundenauftrag, Sensor, Steuerung, Aktor und IT-System an einer fiktiven Raumklima-Station unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf7-schnittstelle",
+              "page": "module/lf7-schnittstelle.html",
+              "text": "Den Datenfluss an der Schnittstelle beschreiben",
+              "available": false,
+              "objective": "Physische Größe, digitalen Messwert, Einheit, Zeitpunkt und vorgesehenen Nachrichtenaustausch unterscheiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf7-fluesse",
+              "page": "module/lf7-fluesse.html",
+              "text": "Energiefluss, Stofffluss und Informationsfluss unterscheiden",
+              "available": false,
+              "objective": "Energie, Materietransport und Information im fiktiven Funktionsplan getrennt betrachten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf7-auswahl",
+              "page": "module/lf7-auswahl.html",
+              "text": "Kriterien für Energieversorgung, Hardware und Software aufstellen",
+              "available": false,
+              "objective": "Versorgung, Sensor, Schnittstellen, Bibliotheken und Protokolle nach belegten Kriterien vergleichen, ohne einen Kauf."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf7-unterlage",
+              "page": "module/lf7-unterlage.html",
+              "text": "Eine technische Unterlage lesen und eine fehlende Angabe erkennen",
+              "available": false,
+              "objective": "Fiktiven Auszug lesen, fehlende Genauigkeit erkennen und die eigene technische Notiz nachvollziehbar ergänzen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf7-zusammenfuehren",
+              "page": "module/lf7-zusammenfuehren.html",
+              "text": "Komponenten funktional zusammenführen",
+              "available": false,
+              "objective": "Quelle, Ziel und Aufgabe von Funktionspfeilen benennen, ohne echte Komponenten anzuschließen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf7-pruefung",
+              "page": "module/lf7-pruefung.html",
+              "text": "Funktion, Messwert und Energiebedarf prüfen",
+              "available": false,
+              "objective": "Fiktive Testfälle, Betriebswerte und Energiebedarf auswerten; Abweichungen und nächste Schritte protokollieren."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf7-sicherheit",
+              "page": "module/lf7-sicherheit.html",
+              "text": "Betriebssicherheit und Datensicherheit unterscheiden",
+              "available": false,
+              "objective": "Sicheren Betrieb, Vertraulichkeit, Integrität und Verfügbarkeit am Lernmodell abgrenzen."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf7-kontrolle",
+              "page": "module/lf7-kontrolle.html",
+              "text": "LF7 Lernzielkontrolle",
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "lf8",
+          "title": "LF8: Datenaustausch zwischen Systemen · In Vorbereitung",
+          "coverage": "in-vorbereitung",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf8-quellen",
+              "page": "module/lf8-quellen.html",
+              "text": "Datenquellen und ihren Zweck unterscheiden",
+              "available": false,
+              "objective": "Kasse und Schichttabelle als Quellen eines fiktiven Auftrags benennen und ihren Zweck beschreiben."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf8-struktur",
+              "page": "module/lf8-struktur.html",
+              "text": "Struktur, Format und Zugriff einer Quelle beschreiben",
+              "available": false,
+              "objective": "Felder, Format und Zugriff einer fiktiven Quelle beschreiben und fehlende Angaben sichtbar lassen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf8-recht",
+              "page": "module/lf8-recht.html",
+              "text": "Rechtliche Grenze und Zugriffszweck klären",
+              "available": false,
+              "objective": "Zugriffszweck und Personenbezug an einem fiktiven Fall klären; offene Rechtsfragen werden gestellt, nicht erfunden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf8-auswahl",
+              "page": "module/lf8-auswahl.html",
+              "text": "Quellen nach Auftrag auswählen, nicht nach Gewohnheit",
+              "available": false,
+              "objective": "Quellen nach Feld, Format und Zugriff zum Auftrag wählen und eine Ablehnung begründen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf8-konzept",
+              "page": "module/lf8-konzept.html",
+              "text": "Ein Bereitstellungskonzept mit Schutzbedarf skizzieren",
+              "available": false,
+              "objective": "Empfänger, Aktualisierung und Schutzbedarf als Papierskizze festhalten, ohne etwas einzurichten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf8-aufbereiten",
+              "page": "module/lf8-aufbereiten.html",
+              "text": "Daten für die Übersicht aufbereiten, ohne sie zu verfälschen",
+              "available": false,
+              "objective": "Schreibweise und Darstellung anpassen, fehlende Werte als fehlend zeigen und Regeln nennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf8-uebergabe",
+              "page": "module/lf8-uebergabe.html",
+              "text": "Übergabe und Dokumentation vorbereiten",
+              "available": false,
+              "objective": "Quellen, Zweck, Regeln und offene Fragen in einer nachvollziehbaren Notiz übergeben."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf8-reflexion",
+              "page": "module/lf8-reflexion.html",
+              "text": "Werkzeug und Dokumentationsqualität beurteilen",
+              "available": false,
+              "objective": "Das gewählte Werkzeug und die eigene Notiz an einem fiktiven Fall beurteilen."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf8-kontrolle",
+              "page": "module/lf8-kontrolle.html",
+              "text": "LF8 Lernzielkontrolle",
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "lf9",
+          "title": "LF9: Planung und Einrichtung von Netzwerken und Diensten · In Vorbereitung",
+          "coverage": "in-vorbereitung",
+          "assessmentStatus": "vorhanden",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf9-anforderung",
+              "page": "module/lf9-anforderung.html",
+              "text": "Anforderungen an das Netzwerk mit dem Kunden klären",
+              "available": false,
+              "objective": "Anforderungen an das Netzwerk im fiktiven Kundenauftrag klären."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf9-ist",
+              "page": "module/lf9-ist.html",
+              "text": "Den vorhandenen Zustand beschreiben, ohne ihn zu verändern",
+              "available": false,
+              "objective": "Den vorhandenen Zustand im fiktiven Beispiel beschreiben, ohne ihn zu verändern."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf9-dienste",
+              "page": "module/lf9-dienste.html",
+              "text": "Benötigte Dienste vom Kundenauftrag ableiten",
+              "available": false,
+              "objective": "Benötigte Dienste aus dem fiktiven Kundenauftrag ableiten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf9-infrastruktur",
+              "page": "module/lf9-infrastruktur.html",
+              "text": "Infrastruktur skizzieren: Trennung, Weg und Grenze",
+              "available": false,
+              "objective": "Trennung, Weg und Grenze der fiktiven Infrastruktur auf Papier skizzieren."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf9-eignung",
+              "page": "module/lf9-eignung.html",
+              "text": "Technische, wirtschaftliche und nachhaltige Eignung vergleichen",
+              "available": false,
+              "objective": "Die technische, wirtschaftliche und nachhaltige Eignung der fiktiven Planung vergleichen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf9-standard",
+              "page": "module/lf9-standard.html",
+              "text": "Einen Standard und eine Funktionsprüfung festlegen",
+              "available": false,
+              "objective": "Einen Standard und eine Funktionsprüfung für die fiktive Planung festlegen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf9-schutz",
+              "page": "module/lf9-schutz.html",
+              "text": "Datenschutz und Datensicherheit am geplanten Dienst beurteilen",
+              "available": false,
+              "objective": "Datenschutz und Datensicherheit am fiktiv geplanten Dienst beurteilen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf9-zukunft",
+              "page": "module/lf9-zukunft.html",
+              "text": "Kundenzufriedenheit und Zukunftsfähigkeit der Planung beurteilen",
+              "available": false,
+              "objective": "Kundenzufriedenheit und Zukunftsfähigkeit der fiktiven Planung beurteilen."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf9-kontrolle",
+              "page": "module/lf9-kontrolle.html",
+              "text": "LF9 Lernzielkontrolle",
+              "available": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jahr-3",
+      "title": "3. Ausbildungsjahr",
+      "lessons": [
+        {
+          "id": "lf10b",
+          "title": "LF10b: Serveradministration und Automatisierung · Im Aufbau · Lernzielkontrolle offen",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "offen",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf10b-dienst",
+              "page": "module/lf10b-dienst.html",
+              "text": "Einen Dienst prüfen und den Prüfschritt automatisieren",
+              "available": true,
+              "objective": "Auf einem fiktiven Übungsserver einen auffälligen Dienst erkennen und eine lesende Prüfschleife einordnen."
+            }
+          ]
+        },
+        {
+          "id": "lf11b",
+          "title": "LF11b: Sicherer Betrieb vernetzter IT-Systeme · Im Aufbau · Lernzielkontrolle offen",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "offen",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-stoerung",
+              "page": "module/lf11b-stoerung.html",
+              "text": "Eine Störung einordnen, ohne etwas zu verändern",
+              "available": true,
+              "objective": "An einem fiktiven Buchungsportal Art, Auswirkung, Dringlichkeit und Priorität einer Störung bestimmen und Beobachtung von Vermutung trennen."
+            }
+          ]
+        },
+        {
+          "id": "lf12b",
+          "title": "LF12b: Planung und Umsetzung eines Systemintegrationsprojekts · Im Aufbau · Lernzielkontrolle offen",
+          "coverage": "im-aufbau",
+          "assessmentStatus": "offen",
+          "blocks": [
+            {
+              "type": "lerninhalt",
+              "id": "lf12b-reihenfolge",
+              "page": "module/lf12b-reihenfolge.html",
+              "text": "Ein Projekt begründet ordnen, ohne etwas auszuführen",
+              "available": true,
+              "objective": "Die Schritte eines fiktiven Systemintegrationsprojekts nach ihren Voraussetzungen ordnen und die Reihenfolge begründen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "begleitmaterial",
+      "title": "Jahrgangsübergreifend",
       "lessons": [
         {
           "id": "index",
-          "title": "Themenübersicht",
-          "objectives": [
-            "Die vorhandene IT-Ausbildung über die Academy öffnen."
-          ],
+          "title": "Übersichten und Glossar",
           "blocks": [
             {
-              "type": "text",
-              "id": "glossar-html",
-              "text": "glossar.html — Wörter & Begriffe · IT-Ausbildung"
+              "type": "navigation",
+              "id": "fachwissen",
+              "page": "fachwissen.html",
+              "text": "IT-Ausbildung – Fachwissen",
+              "available": true
+            },
+            {
+              "type": "navigation",
+              "id": "glossar",
+              "page": "glossar.html",
+              "text": "Wörter & Begriffe · IT-Ausbildung",
+              "available": true
+            },
+            {
+              "type": "navigation",
+              "id": "index",
+              "page": "index.html",
+              "text": "IT-Ausbildung – Start",
+              "available": true
+            },
+            {
+              "type": "navigation",
+              "id": "lernfelder",
+              "page": "lernfelder.html",
+              "text": "IT-Ausbildung – Lernfelder",
+              "available": true
+            },
+            {
+              "type": "navigation",
+              "id": "tests",
+              "page": "tests.html",
+              "text": "IT-Ausbildung – Tests",
+              "available": true
+            },
+            {
+              "type": "navigation",
+              "id": "uebungen",
+              "page": "uebungen.html",
+              "text": "IT-Ausbildung – Übungen",
+              "available": true
+            },
+            {
+              "type": "navigation",
+              "id": "werkzeuge",
+              "page": "werkzeuge.html",
+              "text": "IT-Ausbildung – Werkzeuge",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "einstieg",
+          "title": "Einstieg",
+          "blocks": [
+            {
+              "type": "einstieg",
+              "id": "computer-grundlagen",
+              "page": "module/computer-grundlagen.html",
+              "text": "Den Computer kennenlernen",
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "werkzeuge",
+          "title": "Werkzeuge",
+          "blocks": [
+            {
+              "type": "werkzeug",
+              "id": "raid-labor",
+              "page": "module/raid-labor.html",
+              "text": "RAID-Lernlabor",
+              "available": true
+            },
+            {
+              "type": "werkzeug",
+              "id": "windows-werkzeugkiste",
+              "page": "module/windows-werkzeugkiste.html",
+              "text": "Windows-Werkzeugkiste",
+              "available": true
+            },
+            {
+              "type": "werkzeug",
+              "id": "lf3-zahlensysteme",
+              "page": "module/zahlensysteme.html",
+              "text": "Zahlensystemrechner",
+              "available": true
+            },
+            {
+              "type": "werkzeug",
+              "id": "lf3-einheiten",
+              "page": "module/einheiten.html",
+              "text": "Bit-/Byte- und Einheitenrechner",
+              "available": true
+            },
+            {
+              "type": "werkzeug",
+              "id": "lf3-ipv4-rechner",
+              "page": "module/ipv4-rechner.html",
+              "text": "IPv4-Subnetzrechner",
+              "available": true
             },
             {
-              "type": "text",
-              "id": "index-html",
-              "text": "index.html — IT-Ausbildung – Themenübersicht"
+              "type": "werkzeug",
+              "id": "bwl-werkstatt",
+              "page": "module/bwl-werkstatt.html",
+              "text": "BWL-Werkstatt",
+              "available": true
             },
             {
-              "type": "text",
-              "id": "module-bwl-werkstatt-html",
-              "text": "module/bwl-werkstatt.html — Werkzeug: BWL-Werkstatt"
-            },
-            {
-              "type": "text",
-              "id": "module-computer-grundlagen-html",
-              "text": "module/computer-grundlagen.html — Den Computer kennenlernen"
-            },
-            {
-              "type": "text",
-              "id": "module-einheiten-html",
-              "text": "module/einheiten.html — Werkzeug: Bit-/Byte- und Einheitenrechner"
-            },
-            {
-              "type": "text",
-              "id": "module-ipv4-rechner-html",
-              "text": "module/ipv4-rechner.html — IPv4-Subnetzrechner – Tools &amp; Nachschlagen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-ausbildungsbetrieb-html",
-              "text": "module/lf1-ausbildungsbetrieb.html — Dein Ausbildungsbetrieb und deine Aufgaben · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-handlungsspielraum-html",
-              "text": "module/lf1-handlungsspielraum.html — Was darf ich entscheiden? · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-leitbild-html",
-              "text": "module/lf1-leitbild.html — Woran orientiert sich ein Betrieb? · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-lernziel-html",
-              "text": "module/lf1-lernziel.html — LF1 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-markt-kundschaft-html",
-              "text": "module/lf1-markt-kundschaft.html — Betrieb, Markt und Kundschaft · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-organisation-html",
-              "text": "module/lf1-organisation.html — Wie ein Betrieb organisiert sein kann · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-praesentation-html",
-              "text": "module/lf1-praesentation.html — Arbeitsergebnisse verständlich präsentieren · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-qualitaet-html",
-              "text": "module/lf1-qualitaet.html — Qualität prüfen und verbessern · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-reflexion-html",
-              "text": "module/lf1-reflexion.html — Rolle und eigenes Handeln reflektieren · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-weiterbildung-html",
-              "text": "module/lf1-weiterbildung.html — Lernen und sich weiterentwickeln · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf1-wertschoepfung-html",
-              "text": "module/lf1-wertschoepfung.html — Von der Anfrage zur IT-Leistung · Lernfeld 1"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-angebot-html",
-              "text": "module/lf2-angebot.html — Ein nachvollziehbares Angebot erstellen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-angebote-html",
-              "text": "module/lf2-angebote.html — Angebote und Bezugsquellen vergleichen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-auswertung-html",
-              "text": "module/lf2-auswertung.html — Auftrag auswerten und verbessern · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-beschaffung-html",
-              "text": "module/lf2-beschaffung.html — Beschaffung und Wareneingang planen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-einrichten-html",
-              "text": "module/lf2-einrichten.html — Arbeitsplatz einrichten und prüfen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-energie-html",
-              "text": "module/lf2-energie.html — Energiebedarf transparent vergleichen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-kriterien-html",
-              "text": "module/lf2-kriterien.html — Anforderungen in Kriterien übersetzen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-kundenbedarf-html",
-              "text": "module/lf2-kundenbedarf.html — Kundenbedarf verstehen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-lernziel-html",
-              "text": "module/lf2-lernziel.html — LF2 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-sichere-auswahl-html",
-              "text": "module/lf2-sichere-auswahl.html — Sicher auswählen und Kennzeichnungen prüfen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-technische-daten-html",
-              "text": "module/lf2-technische-daten.html — Technische Daten lesen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-uebergabe-html",
-              "text": "module/lf2-uebergabe.html — Arbeitsplatz übergeben und dokumentieren · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf2-varianten-html",
-              "text": "module/lf2-varianten.html — Arbeitsplatzvarianten vergleichen · Lernfeld 2"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-abnahme-html",
-              "text": "module/lf3-abnahme.html — Lernfeld 3: Lektionsabnahme · IT-Ausbildung"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-client-anbindung-html",
-              "text": "module/lf3-client-anbindung.html — Client-Anbindung: vom Anschluss bis zur Verbindung · Lernfeld 3"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-dhcp-html",
-              "text": "module/lf3-dhcp.html — DHCP: automatische Konfiguration nachvollziehen · Lernfeld 3"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-diagnose-labor-html",
-              "text": "module/lf3-diagnose-labor.html — Diagnoselabor: Dienst nicht erreichbar · Lernfeld 3"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-dns-html",
-              "text": "module/lf3-dns.html — DNS: Namen und IP-Adressen unterscheiden · Lernfeld 3"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-fehlerbild-protokoll-html",
-              "text": "module/lf3-fehlerbild-protokoll.html — Typische Client-Fehlerbilder dokumentieren und übergeben · Lernfeld 3"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-ipv4-konfiguration-html",
-              "text": "module/lf3-ipv4-konfiguration.html — IPv4-Konfiguration eines Clients lesen · Lernfeld 3"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-lernziel-html",
-              "text": "module/lf3-lernziel.html — LF3 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf3-verbindung-eingrenzen-html",
-              "text": "module/lf3-verbindung-eingrenzen.html — Verbindung systematisch eingrenzen · Lernfeld 3"
-            },
-            {
-              "type": "text",
-              "id": "module-lf4-handlungen-html",
-              "text": "module/lf4-handlungen.html — Sichere und unsichere Handlungen unterscheiden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf4-lernziel-html",
-              "text": "module/lf4-lernziel.html — LF4 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf4-risiken-html",
-              "text": "module/lf4-risiken.html — Einfache Risiken einordnen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf4-schutzbedarf-html",
-              "text": "module/lf4-schutzbedarf.html — Schutzbedarf erkennen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf4-schutzziele-html",
-              "text": "module/lf4-schutzziele.html — Schutzziele unterscheiden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf4-vorfall-html",
-              "text": "module/lf4-vorfall.html — Einen Vorfall beobachten und melden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf4-zugang-html",
-              "text": "module/lf4-zugang.html — Zugangsgrundlagen ohne echte Zugangswörter"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-ablage-html",
-              "text": "module/lf5-ablage.html — Daten ablegen und wiederfinden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-ablauf-html",
-              "text": "module/lf5-ablauf.html — Reihenfolge und Entscheidung lesen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-anweisung-html",
-              "text": "module/lf5-anweisung.html — Anweisung und Daten unterscheiden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-doku-html",
-              "text": "module/lf5-doku.html — Eine kurze Dokumentation lesen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-einordnen-html",
-              "text": "module/lf5-einordnen.html — Daten vor dem Speichern einordnen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-format-html",
-              "text": "module/lf5-format.html — Ein Datenformat wählen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-lernziel-html",
-              "text": "module/lf5-lernziel.html — LF5 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-prozess-html",
-              "text": "module/lf5-prozess.html — Den Arbeitsprozess bewerten"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-testfall-html",
-              "text": "module/lf5-testfall.html — Einen Testfall formulieren"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-werte-html",
-              "text": "module/lf5-werte.html — Einfache Werte lesen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf5-wiederholung-html",
-              "text": "module/lf5-wiederholung.html — Eine Wiederholung erkennen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-anfrage-html",
-              "text": "module/lf6-anfrage.html — Eine Serviceanfrage einordnen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-fragen-html",
-              "text": "module/lf6-fragen.html — Die Störung enger fassen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-gespraech-html",
-              "text": "module/lf6-gespraech.html — Situationsgerecht kommunizieren und deeskalieren"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-kontakt-html",
-              "text": "module/lf6-kontakt.html — Direkten und indirekten Kundenkontakt unterscheiden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-kontrolle-html",
-              "text": "module/lf6-kontrolle.html — LF6 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-level-html",
-              "text": "module/lf6-level.html — Das Support-Level einordnen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-loesung-html",
-              "text": "module/lf6-loesung.html — Eine Lösung im eigenen Support-Level wählen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-notiz-html",
-              "text": "module/lf6-notiz.html — Den Bearbeitungsstand notieren"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-qualitaet-html",
-              "text": "module/lf6-qualitaet.html — Den Bearbeitungsprozess reflektieren"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-sla-html",
-              "text": "module/lf6-sla.html — Die vertragliche Grundlage prüfen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-status-html",
-              "text": "module/lf6-status.html — Den Status einer Anfrage unterscheiden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf6-ursache-html",
-              "text": "module/lf6-ursache.html — Eine Fehlerursache eingrenzen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-auswahl-html",
-              "text": "module/lf7-auswahl.html — Kriterien für Energieversorgung, Hardware und Software aufstellen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-fluesse-html",
-              "text": "module/lf7-fluesse.html — Energiefluss, Stofffluss und Informationsfluss unterscheiden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-kontrolle-html",
-              "text": "module/lf7-kontrolle.html — LF7 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-pruefung-html",
-              "text": "module/lf7-pruefung.html — Funktion, Messwert und Energiebedarf prüfen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-schnittstelle-html",
-              "text": "module/lf7-schnittstelle.html — Den Datenfluss an der Schnittstelle beschreiben"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-sicherheit-html",
-              "text": "module/lf7-sicherheit.html — Betriebssicherheit und Datensicherheit unterscheiden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-system-html",
-              "text": "module/lf7-system.html — Ein cyber-physisches System erkennen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-unterlage-html",
-              "text": "module/lf7-unterlage.html — Eine technische Unterlage lesen und eine fehlende Angabe erkennen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf7-zusammenfuehren-html",
-              "text": "module/lf7-zusammenfuehren.html — Komponenten funktional zusammenführen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-aufbereiten-html",
-              "text": "module/lf8-aufbereiten.html — Daten für die Übersicht aufbereiten, ohne sie zu verfälschen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-auswahl-html",
-              "text": "module/lf8-auswahl.html — Quellen nach Auftrag auswählen, nicht nach Gewohnheit"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-kontrolle-html",
-              "text": "module/lf8-kontrolle.html — LF8 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-konzept-html",
-              "text": "module/lf8-konzept.html — Ein Bereitstellungskonzept mit Schutzbedarf skizzieren"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-quellen-html",
-              "text": "module/lf8-quellen.html — Datenquellen und ihren Zweck unterscheiden"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-recht-html",
-              "text": "module/lf8-recht.html — Rechtliche Grenze und Zugriffszweck klären"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-reflexion-html",
-              "text": "module/lf8-reflexion.html — Werkzeug und Dokumentationsqualität beurteilen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-struktur-html",
-              "text": "module/lf8-struktur.html — Struktur, Format und Zugriff einer Quelle beschreiben"
-            },
-            {
-              "type": "text",
-              "id": "module-lf8-uebergabe-html",
-              "text": "module/lf8-uebergabe.html — Übergabe und Dokumentation vorbereiten"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-anforderung-html",
-              "text": "module/lf9-anforderung.html — Anforderungen an das Netzwerk mit dem Kunden klären"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-dienste-html",
-              "text": "module/lf9-dienste.html — Benötigte Dienste vom Kundenauftrag ableiten"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-eignung-html",
-              "text": "module/lf9-eignung.html — Technische, wirtschaftliche und nachhaltige Eignung vergleichen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-infrastruktur-html",
-              "text": "module/lf9-infrastruktur.html — Infrastruktur skizzieren: Trennung, Weg und Grenze"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-ist-html",
-              "text": "module/lf9-ist.html — Den vorhandenen Zustand beschreiben, ohne ihn zu verändern"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-kontrolle-html",
-              "text": "module/lf9-kontrolle.html — LF9 Lernzielkontrolle"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-schutz-html",
-              "text": "module/lf9-schutz.html — Datenschutz und Datensicherheit am geplanten Dienst beurteilen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-standard-html",
-              "text": "module/lf9-standard.html — Einen Standard und eine Funktionsprüfung festlegen"
-            },
-            {
-              "type": "text",
-              "id": "module-lf9-zukunft-html",
-              "text": "module/lf9-zukunft.html — Kundenzufriedenheit und Zukunftsfähigkeit der Planung beurteilen"
-            },
-            {
-              "type": "text",
-              "id": "module-netzmaske-html",
-              "text": "module/netzmaske.html — Netzwerkgrundlagen – Lektion 2: Netzmaske"
-            },
-            {
-              "type": "text",
-              "id": "module-netzwerkgrundlagen-html",
-              "text": "module/netzwerkgrundlagen.html — Netzwerkgrundlagen – Lektion 1: IPv4-Adresse"
-            },
-            {
-              "type": "text",
-              "id": "module-pc-explorer-html",
-              "text": "module/pc-explorer.html — PC-Explorer: Desktop-PC und Notebook (Entwurf)"
-            },
-            {
-              "type": "text",
-              "id": "module-raid-labor-html",
-              "text": "module/raid-labor.html — RAID-Lernlabor · IT-Ausbildung"
-            },
-            {
-              "type": "text",
-              "id": "module-subnetting-html",
-              "text": "module/subnetting.html — Netzwerkgrundlagen – Lektion 3: Subnetting"
-            },
-            {
-              "type": "text",
-              "id": "module-windows-werkzeugkiste-html",
-              "text": "module/windows-werkzeugkiste.html — Werkzeug: Windows-Werkzeugkiste"
-            },
-            {
-              "type": "text",
-              "id": "module-zahlensysteme-html",
-              "text": "module/zahlensysteme.html — Werkzeug: Zahlensystemrechner"
+              "type": "werkzeug",
+              "id": "pc-explorer",
+              "page": "module/pc-explorer.html",
+              "text": "PC-Explorer",
+              "available": true
             }
           ]
         }
@@ -551,8 +1151,8 @@
   ],
   "sources": [
     {
-      "title": "DesoWorks/IT-Ausbildung",
-      "note": "Gelesen von feature/operation-academy-unified-platform, Commit b7c60e1. Das Ursprungsrepository wurde nicht verändert."
+      "title": "IT-Systemintegration",
+      "note": "Lokaler Webkatalog web/js/module-daten.js und die HTML-Seiten unter web/. Abgleich mit scripts/sync-it-course.js."
     }
   ]
 }

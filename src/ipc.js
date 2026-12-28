@@ -69,7 +69,19 @@ function validReport(data) {
 function registerIpc(options) {
   const { ipcMain, dialog, storeRef, updates, versions, channel } = options;
   const kurse = new WeakMap();
+  const webkurse = new WeakMap();
   require("./core/athena/ipc").registerAthenaIpc(ipcMain, fromApp, null, {
+    webZiele(event) {
+      const kurs = webkurse.get(event.senderFrame);
+      if (!kurs) return undefined; // ältere Module ohne strukturierten Webkatalog
+      const seite = reportPage(event.senderFrame);
+      if (!seite || seite.modul !== kurs.modul) return null;
+      const pfad = seite.seite.split("#")[0].slice(1);
+      const feld = kurs.felder.find(f => f.blocks.some(b => b.type === "lernzielkontrolle" && b.page === pfad && b.available));
+      if (!feld || !["im-aufbau", "verfuegbar"].includes(feld.coverage)) return null;
+      return feld.blocks.filter(b => b.type === "lerninhalt" && b.available && b.objective && b.text && b.text.length <= 160)
+        .map(b => ({ ziel: b.objective, titel: b.text }));
+    },
     kurs(event, id) {
       const kurs = kurse.get(event.senderFrame);
       return kurs && kurs.modul === id ? kurs : null;
@@ -434,6 +446,7 @@ function registerIpc(options) {
       const classroom = require("./classroom/d1-product");
       classroom.revoke(event.sender);
       if (event.senderFrame) kurse.delete(event.senderFrame);
+      if (event.senderFrame) webkurse.delete(event.senderFrame);
       const opened = options.modules.open(String(id || ""));
       const pruefung = opened.course?.assessment;
       if (event.senderFrame && pruefung?.questions?.length && opened.runtime?.kind !== "hosted-web") {
@@ -448,6 +461,10 @@ function registerIpc(options) {
         // null = installed version predates D-1 (0.1.1): open as before, arm nothing.
         const target = options.modules.classroomTarget();
         if (target) classroom.arm(event, target);
+      }
+      if (event.senderFrame && opened.runtime?.kind === "hosted-web") {
+        const felder = (opened.course?.sections || []).flatMap(s => s.lessons || []).filter(f => f.coverage);
+        if (felder.length) webkurse.set(event.senderFrame, { modul: opened.module.id, felder });
       }
       return ok(opened);
     } catch (error) {

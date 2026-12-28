@@ -10,11 +10,13 @@ const FRAGEN = 10;
 const OPTIONEN = 3;
 
 const KENNUNG = {
+  lernziele: "Lokale Zuordnungsübung mit dem Testadapter. Kein ChatGPT. Das Ergebnis zählt nicht für die Modulprüfung.",
   test: "Testadapter. Kein ChatGPT. Satz vom Kern geprüft.",
   statisch: "Statischer Mustersatz. Keine generierte Prüfung."
 };
 
 const FEHLERTEXTE = {
+  "bindung": "Für diese Seite ist keine Übung freigegeben. Die reguläre Modulprüfung bleibt unverändert.",
   "nicht-zulaessig": "Die Lernzielkontrolle ist in diesem Zustand nicht zulässig.",
   "gesperrt": "Eine Kontrolle läuft bereits.",
   "zustand": "Diese Kontrolle ist nicht mehr offen.",
@@ -49,7 +51,7 @@ function ansicht(antwort) {
     versuchId: String(antwort.versuchId || ""),
     statisch,
     generiert: statisch ? false : antwort.generiert === true,
-    kennung: statisch ? KENNUNG.statisch : KENNUNG.test,
+    kennung: statisch ? KENNUNG.statisch : antwort.lernziele === true ? KENNUNG.lernziele : KENNUNG.test,
     fragen
   };
 }
@@ -100,18 +102,24 @@ function oeffneKontrolle(document, optionen) {
   document.body.appendChild(flaeche);
 
   const wahl = {};
+  const zeilen = new Map();
+  const eingaben = [];
+  let wertungLaeuft = false;
   let satz = null;
   let fertig = false;
   let geschlossen = false;
   let vorbereitet = false;
 
   function zeichneFragen() {
+    zeilen.clear();
+    eingaben.length = 0;
     if (liste.replaceChildren) liste.replaceChildren();
     else liste.textContent = "";
     if (!satz) return;
     for (const frage of satz.fragen) {
       const punkt = document.createElement("li");
       punkt.className = "academy-kontrolle-frage";
+      zeilen.set(frage.id, punkt);
       const fragetext = document.createElement("p");
       fragetext.textContent = frage.text;
       punkt.appendChild(fragetext);
@@ -122,6 +130,7 @@ function oeffneKontrolle(document, optionen) {
         knopf.type = "radio";
         knopf.name = "kontrolle-" + frage.id;
         knopf.value = option.id;
+        eingaben.push(knopf);
         const waehlen = function () { if (!fertig) wahl[frage.id] = option.id; };
         if (knopf.addEventListener) knopf.addEventListener("change", waehlen);
         knopf.onchange = waehlen;
@@ -141,14 +150,14 @@ function oeffneKontrolle(document, optionen) {
       return satz;
     },
     waehlen(frageId, optionId) {
-      if (fertig || !satz) return { ok: false, code: "zustand" };
+      if (geschlossen || fertig || wertungLaeuft || !satz) return { ok: false, code: "zustand" };
       const frage = satz.fragen.find((f) => f.id === frageId);
       if (!frage || !frage.optionen.some((o) => o.id === optionId)) return { ok: false, code: "wahl" };
       wahl[frageId] = optionId;
       return { ok: true };
     },
     async starten() {
-      if (geschlossen || vorbereitet) return { ok: false, code: "zustand" };
+      if (geschlossen || vorbereitet || wertungLaeuft || (satz && !fertig)) return { ok: false, code: "zustand" };
       vorbereitet = true;
       meldung.textContent = "Kontrolle wird vorbereitet.";
       let antwort = null;
@@ -181,7 +190,10 @@ function oeffneKontrolle(document, optionen) {
       return stand;
     },
     async abgeben() {
-      if (!satz || fertig) return { ok: false, code: "zustand" };
+      if (!satz || fertig || geschlossen || wertungLaeuft) return { ok: false, code: "zustand" };
+      wertungLaeuft = true;
+      abgeben.disabled = true;
+      for (const knopf of eingaben) knopf.disabled = true;
       let ende = null;
       try {
         ende = typeof eingabe.abschliessen === "function"
@@ -190,12 +202,22 @@ function oeffneKontrolle(document, optionen) {
       } catch (_fehler) {
         ende = null;
       }
+      wertungLaeuft = false;
+      if (geschlossen) return { ok: false, code: "verworfen" };
       if (!ende || ende.ok !== true || !Number.isInteger(ende.richtig)) {
+        abgeben.disabled = false;
+        for (const knopf of eingaben) knopf.disabled = false;
         meldung.textContent = fehlerText((ende && ende.code) || "zustand");
         return { ok: false, code: (ende && ende.code) || "zustand" };
       }
       fertig = true;
-      abgeben.disabled = true;
+      for (const detail of Array.isArray(ende.details) ? ende.details : []) {
+        const punkt = zeilen.get(detail.id);
+        if (!punkt) continue;
+        const rueckmeldung = document.createElement("p");
+        rueckmeldung.textContent = !wahl[detail.id] ? "Nicht beantwortet." : detail.ok === true ? "Richtig." : "Noch einmal üben.";
+        punkt.appendChild(rueckmeldung);
+      }
       meldung.textContent = ende.richtig + " von " + ende.von + " richtig." +
         (satz.statisch ? " Statischer Mustersatz." : "");
       return { ok: true, richtig: ende.richtig, von: ende.von };

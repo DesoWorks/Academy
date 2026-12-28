@@ -128,6 +128,9 @@ test("Geprüfter Satz: zehn Fragen, drei Antworten, kein Schlüssel, Tutor gespe
   assert.equal(ende.ok, true);
   assert.equal(ende.von, 10);
   assert.equal(ende.richtig, 0);
+  assert.ok(radios.every(radio => radio.disabled));
+  assert.match(sichtbar(zweite), /Noch einmal üben/);
+  assert.equal((await zweite.abgeben()).code, "zustand");
 
   // Nach der Abgabe ist der Tutor wieder frei.
   assert.equal((await desktop.kiFrage("Nach der Kontrolle")).ok, true);

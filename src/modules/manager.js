@@ -206,12 +206,20 @@ function sanitizeCourse(raw) {
       lessons: Array.isArray(section.lessons) ? section.lessons.slice(0, 40).map((lesson) => ({
         id: asText(lesson.id, 80),
         title: asText(lesson.title, 160),
+        ...(["im-aufbau", "in-vorbereitung", "offen", "verfuegbar", "geplant"].includes(lesson.coverage) ? {
+          coverage: lesson.coverage,
+          assessmentStatus: lesson.assessmentStatus === "vorhanden" ? "vorhanden" : "offen"
+        } : {}),
         objectives: Array.isArray(lesson.objectives) ? lesson.objectives.slice(0, 12).map((item) => asText(item, 240)) : [],
         prerequisites: Array.isArray(lesson.prerequisites) ? lesson.prerequisites.slice(0, 12).map((item) => asText(item, 240)) : [],
         blocks: Array.isArray(lesson.blocks) ? lesson.blocks.slice(0, 40).map((block) => ({
           type: asText(block.type, 20),
           id: asText(block.id, 80),
           text: asText(block.text, 4000),
+          ...(typeof block.page === "string" && block.page.length <= 180 && /^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.html$/.test(block.page) ? {
+            page: block.page, available: block.available === true,
+            objective: asText(block.objective, 160)
+          } : {}),
           prompt: asText(block.prompt, 800),
           hint: asText(block.hint, 400)
         })) : []

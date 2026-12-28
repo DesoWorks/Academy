@@ -151,7 +151,8 @@ function erstelleKern(options) {
       delete vorbereitung.ergebnis;
       delete vorbereitung.fortschritt;
       delete vorbereitung.aufgabe;
-      roh = await anbieter.kontrollsatz(payload("kontrolle-vorbereitung", vorbereitung, [], null));
+      // Ausschließlich lokale Katalogdaten der Shell, kein Bestandteil des Anbieter-Payloads.
+      roh = await anbieter.kontrollsatz(payload("kontrolle-vorbereitung", vorbereitung, [], null), anfrage.lernziele);
     } catch (error) {
       if (generation !== sperre.snapshot().generation) return { ok: false, code: "verworfen" };
       sperre.abbruch();

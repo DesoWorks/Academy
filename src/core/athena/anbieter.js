@@ -3,6 +3,34 @@
 const { mustersatz } = require("./fragen");
 const { randomInt } = require("node:crypto");
 
+function mischen(liste) {
+  for (let j = liste.length - 1; j > 0; j--) {
+    const k = randomInt(j + 1);
+    [liste[j], liste[k]] = [liste[k], liste[j]];
+  }
+  return liste;
+}
+
+// Die Übung ordnet veröffentlichte Lernziele den Lektionen zu. Sie liest weder
+// Aufgaben noch Antworten der regulären Modulprüfung und ändert keinen Lernstand.
+function zielSatz(lernziele) {
+  const pool = mischen(lernziele.slice());
+  if (pool.length < 5 || ["titel", "ziel"].some(key => new Set(pool.map(t => t[key].toLowerCase())).size !== pool.length)) {
+    return null; // kein eindeutiger Zehnersatz: vorhandener statischer Rückfall
+  }
+  const satz = mustersatz();
+  for (const [i, frage] of satz.fragen.entries()) {
+    const ziel = pool[i % pool.length];
+    const umgekehrt = i >= pool.length;
+    frage.text = umgekehrt ? `Welches Lernziel gehört zur Lektion „${ziel.titel}“?` : `Welche Lektion passt zum Lernziel „${ziel.ziel}“?`;
+    const andere = mischen(pool.filter(t => t !== ziel)).slice(0, 2);
+    frage.optionen = mischen([ziel, ...andere]).map((t, j) => ({
+      id: ["a", "b", "c"][j], text: umgekehrt ? t.ziel : t.titel, richtig: t === ziel
+    }));
+  }
+  return satz;
+}
+
 // Die vertragsgebundene Vorschau simuliert wechselnde Aufgaben je Lernziel.
 // Keine Lösung in den Options-IDs; der statische Mustersatz bleibt unverändert.
 function vorschauSatz(kontext) {
@@ -26,10 +54,7 @@ function vorschauSatz(kontext) {
     const [text, ...antworten] = aufgaben.splice(randomInt(aufgaben.length), 1)[0];
     frage.text = `${kontext.lernziel || kontext.seitenId} (${ziele[i % ziele.length]}): ${text}`;
     frage.optionen.forEach((option, j) => { option.text = antworten[j]; });
-    for (let j = frage.optionen.length - 1; j > 0; j--) {
-      const k = randomInt(j + 1);
-      [frage.optionen[j], frage.optionen[k]] = [frage.optionen[k], frage.optionen[j]];
-    }
+    mischen(frage.optionen);
     frage.optionen.forEach((option, j) => { option.id = ["a", "b", "c"][j]; });
   }
   return satz;
@@ -59,10 +84,11 @@ function erstelleTestadapter(verhalten) {
         text: "Testantwort. Kein echter Dienst."
       });
     },
-    kontrollsatz(payload) {
+    kontrollsatz(payload, lernziele) {
       aufrufe += 1;
       letzter = payload;
       if (wunsch.satz) return Promise.resolve(wunsch.satz);
+      if (wunsch.dynamisch === true && lernziele) return Promise.resolve(zielSatz(lernziele));
       return Promise.resolve(wunsch.dynamisch === true ? vorschauSatz(payload.kontext) : mustersatz());
     }
   };

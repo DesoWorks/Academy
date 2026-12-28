@@ -607,7 +607,8 @@
       ruf.id = "academy-kontrolle-ruf";
       ruf.type = "button";
       ruf.className = "academy-kontrolle-ruf";
-      ruf.textContent = "Lernzielkontrolle, Testadapter";
+      ruf.textContent = "Lernzielkontrolle üben (Testadapter)";
+      ruf.title = "Öffne eine freigegebene Lernzielkontrolle im Modul, um die zugehörigen Lernziele zu üben.";
       function oeffnen(kurs) {
         if (!window.AcademyKontrolle || document.getElementById("academy-kontrolle")) return;
         document.getElementById("academy-tutor")?.athenaAbbrechen?.();

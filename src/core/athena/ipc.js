@@ -194,7 +194,12 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     const abgewiesen = guard(event);
     if (abgewiesen) return abgewiesen;
     if (dienst.status().vorschau !== true) return { ok: false, code: "nicht-zulaessig" };
-    let kontext = dienst.modulKontext() || pruefungsrahmen(event.sender) || KONTROLLE_KONTEXT;
+    const rahmen = pruefungsrahmen(event.sender);
+    let kontext = dienst.modulKontext() || rahmen || KONTROLLE_KONTEXT;
+    if (kontext.kontrolle === "laufend") return { ok: false, code: "gesperrt" };
+    const lernziele = rahmen && eingabe.webZiele?.(event);
+    if (lernziele === null) return { ok: false, code: "bindung" };
+    if (lernziele) kontext = rahmen;
     if (kurs != null) {
       // Nur der in der Shell geöffnete Kurs, niemals Fragen oder Antworten des Frames.
       const angebot = eingabe.kurs?.(event, kurs);
@@ -204,6 +209,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     if (kontext.kontrolle === "laufend") return { ok: false, code: "gesperrt" };
     const start = await dienst.kontrolleStarten({
       kontext,
+      lernziele,
       beobachtet: bindung(kontext),
       rechte: { tutorContext: true, kontrolleVorbereitung: true }
     });
@@ -214,6 +220,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     return {
       ok: true,
       versuchId: versuch,
+      lernziele: Boolean(lernziele && !start.statisch),
       statisch: start.statisch === true,
       generiert: start.statisch === true ? false : start.generiert === true,
       test: start.statisch === true ? false : start.test === true,
