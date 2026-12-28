@@ -24,6 +24,65 @@ function klemme(wert, min, max) {
   return Math.min(max, Math.max(min, wert));
 }
 
+/* Reine Zustandslogik der Anfrage, ohne DOM und ohne Electron prüfbar.
+   Laden und Fehler sind getrennte Felder: ein neuer Lauf löscht den alten Fehler,
+   ein Fehler beendet das Laden. Abbrechen und Neuer Chat verwerfen späte Antworten. */
+function erstelleTutorZustand() {
+  let laufNummer = 0;
+  let aktiv = 0;
+  let fehler = null;
+
+  function lesen() {
+    return { laedt: aktiv !== 0, fehler: fehler, lauf: aktiv };
+  }
+
+  return {
+    lesen,
+    starten() {
+      if (aktiv !== 0) return { ok: false, code: "laeuft" };
+      laufNummer += 1;
+      aktiv = laufNummer;
+      fehler = null;
+      return { ok: true, lauf: aktiv };
+    },
+    gueltig(lauf) {
+      return lauf !== 0 && lauf === aktiv;
+    },
+    erfolg(lauf) {
+      if (lauf === 0 || lauf !== aktiv) return { ok: false, code: "verworfen" };
+      aktiv = 0;
+      return { ok: true };
+    },
+    fehlschlag(lauf, code) {
+      if (lauf === 0 || lauf !== aktiv) return { ok: false, code: "verworfen" };
+      aktiv = 0;
+      fehler = String(code || "anbieter");
+      return { ok: true };
+    },
+    abbrechen() {
+      if (aktiv === 0) return { ok: false, code: "nichts-offen" };
+      aktiv = 0;
+      return { ok: true };
+    },
+    zuruecksetzen() {
+      aktiv = 0;
+      fehler = null;
+      return lesen();
+    }
+  };
+}
+
+const FEHLERTEXTE = {
+  "kein-anbieter": "Kein Dienst verbunden.",
+  "nicht-zulaessig": "Die Anfrage ist in diesem Zustand nicht zulässig.",
+  "unbrauchbar": "Die Antwort war nicht verwendbar.",
+  "anbieter": "Keine Antwort vom Dienst."
+};
+
+function fehlerText(code) {
+  return FEHLERTEXTE[code] || "Anfrage nicht abgeschlossen (" + code + ").";
+}
+
 function sicherClass(el) {
   if (el.classList && typeof el.classList.add === "function") return;
   const klassen = new Set(String(el.className || "").split(/\s+/).filter(Boolean));
@@ -95,13 +154,38 @@ function oeffneTutor(document, optionen) {
   const eingabe = document.createElement("textarea");
   eingabe.className = "academy-tutor-eingabe";
   eingabe.setAttribute("aria-label", "Frage an den Lernassistenten");
+  const zustand = erstelleTutorZustand();
+  const ladeAnzeige = document.createElement("p");
+  ladeAnzeige.className = "academy-tutor-laden";
+  ladeAnzeige.setAttribute("role", "status");
+  ladeAnzeige.hidden = true;
+  const fehlerAnzeige = document.createElement("p");
+  fehlerAnzeige.className = "academy-tutor-fehler";
+  fehlerAnzeige.setAttribute("role", "alert");
+  fehlerAnzeige.hidden = true;
   const senden = knopf("Fragen", function () {
     api.fragen(eingabe.value);
     eingabe.value = "";
   });
+  const abbrechen = knopf("Abbrechen", function () { api.abbrechen(); });
+  abbrechen.disabled = true;
   koerper.appendChild(log);
+  koerper.appendChild(ladeAnzeige);
+  koerper.appendChild(fehlerAnzeige);
   koerper.appendChild(eingabe);
   koerper.appendChild(senden);
+  koerper.appendChild(abbrechen);
+
+  function zeichneZustand() {
+    const stand = zustand.lesen();
+    ladeAnzeige.hidden = !stand.laedt;
+    ladeAnzeige.textContent = stand.laedt ? "Antwort wird geladen." : "";
+    fehlerAnzeige.hidden = !stand.fehler;
+    fehlerAnzeige.textContent = stand.fehler ? fehlerText(stand.fehler) : "";
+    senden.disabled = stand.laedt;
+    abbrechen.disabled = !stand.laedt;
+    flaeche.setAttribute("aria-busy", stand.laedt ? "true" : "false");
+  }
 
   const api = {
     offen: true,
@@ -150,7 +234,17 @@ function oeffneTutor(document, optionen) {
       document.body.appendChild(wieder);
       return { offen: false, texte: texte.slice() };
     },
+    zustand() {
+      return zustand.lesen();
+    },
+    abbrechen() {
+      const ergebnis = zustand.abbrechen();
+      zeichneZustand();
+      return ergebnis;
+    },
     async neuerChat() {
+      zustand.zuruecksetzen();
+      zeichneZustand();
       if (typeof optionen.neuerChat === "function") await optionen.neuerChat();
       texte.splice(0, texte.length);
       zeichneLog();
@@ -159,18 +253,38 @@ function oeffneTutor(document, optionen) {
     async fragen(text) {
       const sauber = String(text || "").trim();
       if (!sauber) return { ok: false, code: "leer" };
+      const start = zustand.starten();
+      if (!start.ok) return start;
+      const lauf = start.lauf;
       texte.push({ rolle: "lernende", text: sauber });
       zeichneLog();
-      if (typeof optionen.fragen !== "function") return { ok: false, code: "kein-anbieter" };
-      const antwort = await optionen.fragen(sauber);
+      zeichneZustand();
+      if (typeof optionen.fragen !== "function") {
+        zustand.fehlschlag(lauf, "kein-anbieter");
+        zeichneZustand();
+        return { ok: false, code: "kein-anbieter" };
+      }
+      let antwort;
+      try {
+        antwort = await optionen.fragen(sauber);
+      } catch (_fehler) {
+        antwort = null;
+      }
+      if (!zustand.gueltig(lauf)) return { ok: false, code: "verworfen" };
       const brauchbar = antwort && antwort.ok === true && typeof antwort.text === "string" &&
         (modus === "test" ? antwort.test === true : antwort.test !== true);
-      texte.push({
-        rolle: "tutor",
-        text: brauchbar ? antwort.text : "Keine Antwort. Es ist kein echter Dienst verbunden."
-      });
+      if (!brauchbar) {
+        const code = antwort && antwort.ok !== true && antwort.code ? antwort.code
+          : (antwort && antwort.ok === true ? "unbrauchbar" : "anbieter");
+        zustand.fehlschlag(lauf, code);
+        zeichneZustand();
+        return { ok: false, code: code };
+      }
+      zustand.erfolg(lauf);
+      texte.push({ rolle: "tutor", text: antwort.text });
       zeichneLog();
-      return antwort || { ok: false, code: "anbieter" };
+      zeichneZustand();
+      return antwort;
     }
   };
 
@@ -191,6 +305,7 @@ function oeffneTutor(document, optionen) {
   flaeche.appendChild(griff);
   document.body.appendChild(flaeche);
   zeichneLog();
+  zeichneZustand();
 
   if (kopf.addEventListener && document.addEventListener) {
     kopf.addEventListener("pointerdown", function (event) {
@@ -237,6 +352,6 @@ function oeffneTutor(document, optionen) {
   return api;
 }
 
-const api = { zeichneTutor, oeffneTutor };
+const api = { zeichneTutor, oeffneTutor, erstelleTutorZustand };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof window !== "undefined") window.AcademyTutor = api;

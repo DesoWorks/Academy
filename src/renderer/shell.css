@@ -666,6 +666,11 @@ body.modul-offen #ergebnis:empty { display: none; }
 .academy-tutor-koerper { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; }
 .academy-tutor.ist-min .academy-tutor-koerper { display: none; }
 .academy-tutor-log { overflow: auto; flex: 1; }
+.academy-tutor-laden,
+.academy-tutor-fehler { margin: 0; }
+.academy-tutor-laden { color: var(--text-gedaempft); }
+.academy-tutor-fehler { border-left: 3px solid var(--farbe-fokus); padding-left: 8px; }
+.academy-tutor-knopf:disabled { opacity: 0.5; cursor: not-allowed; }
 .academy-tutor-eingabe {
   width: 100%;
   min-height: 4.5rem;
