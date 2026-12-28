@@ -103,6 +103,12 @@
     "lf9-zukunft": "it-ausbildung.lf9-zukunft.v1",
     "lf9-kontrolle": "it-ausbildung.lf9-kontrolle.v1",
     "lf10b-dienst": "it-ausbildung.lf10b-dienst.v1",
+    "lf10b-anforderung": "it-ausbildung.lf10b-anforderung.v1",
+    "lf10b-rechte": "it-ausbildung.lf10b-rechte.v1",
+    "lf10b-skript": "it-ausbildung.lf10b-skript.v1",
+    "lf10b-ueberwachung": "it-ausbildung.lf10b-ueberwachung.v1",
+    "lf10b-sicherung": "it-ausbildung.lf10b-sicherung.v1",
+    "lf10b-kontrolle": "it-ausbildung.lf10b-kontrolle.v1",
     "lf11b-stoerung": "it-ausbildung.lf11b-stoerung.v1",
     "lf12b-reihenfolge": "it-ausbildung.lf12b-reihenfolge.v1"
   };
@@ -517,6 +523,24 @@
       if (id === "lf10b-dienst") {
         var lf10b_dienst = state.answers || {};
         return !!state.finish && !!state.checked && lf10b_dienst.q1 === "inventar" && lf10b_dienst.q2 === "protokoll" && lf10b_dienst.q3 === "gleich" && lf10b_dienst.q4 === "lesen";
+      }
+      /* LF10b-Lektionen und -Kontrolle: Vergleich über Options-IDs, nicht über Position oder Beschriftung. */
+      var lf10bSoll = {
+        "lf10b-anforderung": { q1: "dhcp", q2: "verfuegbar", q3: "abhaengig", q4: "offen" },
+        "lf10b-rechte": { q1: "gruppe", q2: "lesen", q3: "alltag", q4: "wechseln" },
+        "lf10b-skript": { q1: "schleife", q2: "vorschau", q3: "melden", q4: "klartext" },
+        "lf10b-ueberwachung": { q1: "warnung", q2: "zwei", q3: "muede", q4: "melden" },
+        "lf10b-sicherung": { q1: "kette", q2: "morgen", q3: "regel", q4: "test" }
+      };
+      if (Object.prototype.hasOwnProperty.call(lf10bSoll, id)) {
+        var lf10b_antworten = state.answers || {}, lf10b_ziel = lf10bSoll[id];
+        return !!state.finish && !!state.checked && Object.keys(lf10b_ziel).every(function (q) { return lf10b_antworten[q] === lf10b_ziel[q]; });
+      }
+      if (id === "lf10b-kontrolle") {
+        var lf10b_k = state.answers || {};
+        var lf10b_kSoll = { k1: "unauffaellig", k2: "meldet", k3: "gewollt", k4: "dns", k5: "funktion", k6: "offen", k7: "lesen", k8: "minimal", k9: "pflege",
+          k10: "bedingung", k11: "gleich", k12: "nachweis", k13: "ok", k14: "vorlauf", k15: "angaben", k16: "seitvoll", k17: "ort", k18: "probe" };
+        return state.finish === true && Object.keys(lf10b_kSoll).every(function (q) { return lf10b_k[q] === lf10b_kSoll[q]; });
       }
       if (id === "lf11b-stoerung") {
         var lf11b_stoerung = state.answers || {};

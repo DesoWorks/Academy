@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "3801c812680ab5d023bff807d7812c68cfee0f3ed23081284f309564f2b4d96d",
-      "size": 34941
+      "sha256": "a852ab4e3881a34c6a5bb7ea9c2b3b29369c8eaef4156b2df0b01f737baa94b4",
+      "size": 36699
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -755,8 +755,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "f1601579d7c442e666d4e67b2c09499b8fd3f7301ddbe5a960ad573ca2d6b2a5",
-      "size": 45209
+      "sha256": "255a2df4df1e927dad2475d7a26de62da15ff268308cf67c0084123008473ad3",
+      "size": 47555
     },
     {
       "path": "web/js/navigation.js",

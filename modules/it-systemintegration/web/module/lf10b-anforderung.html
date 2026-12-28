@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anforderungen an einen Server lesen, funktional und nicht-funktional unterscheiden und den passenden Diensten zuordnen.">
+  <title>Anforderungen an Serverdienste analysieren</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+  </style>
+</head>
+<body data-page="lf10b-anforderung" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Anforderungen an Serverdienste analysieren</h1>
+      <p class="kopf-dauer">Fiktiver Kundenauftrag · läuft nur in deinem Browser · kein echter Server</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="theorie">2 · Theorie</button></li>
+      <li><button class="schritt-knopf" data-step="case">3 · Praxisbeispiel</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">4 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">5 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Eine Anforderung beschreibt, was ein System leisten soll, nicht wie es gebaut wird.</li>
+        <li>Funktionale Anforderungen sagen, was der Server tut. Nicht-funktionale sagen, wie gut, wie sicher oder wann.</li>
+        <li>Jede bestätigte Anforderung lässt sich einem Dienst zuordnen. Manche Dienste braucht man, weil andere von ihnen abhängen.</li>
+        <li>Unbestätigte Wünsche bleiben offene Fragen, bis die auftraggebende Stelle entscheidet.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Nordlicht IT-Service, Samira und die Spedition Weserkontor sind erfunden. Es wird nichts installiert und kein echtes Netz untersucht.</aside>
+      <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
+    </section>
+    <section id="theorie" class="abschnitt" hidden>
+      <h2>Vom Auftrag zur Dienstliste</h2>
+      <div class="steps">
+        <article class="step"><h3>1. Sammeln</h3><p>Alle Aussagen der Kundschaft werden wörtlich notiert: im Gespräch, aus E-Mails, aus vorhandenen Unterlagen.</p></article>
+        <article class="step"><h3>2. Einordnen</h3><p>Jede Aussage wird als funktional, nicht-funktional oder Rahmenbedingung (zum Beispiel Budget, Termin, vorhandene Technik) markiert.</p></article>
+        <article class="step"><h3>3. Zuordnen</h3><p>Jede funktionale Anforderung bekommt den Dienst, der genau diese Aufgabe erfüllt.</p></article>
+        <article class="step"><h3>4. Abhängigkeiten prüfen</h3><p>Gibt es Dienste, die niemand bestellt hat, auf die aber andere angewiesen sind?</p></article>
+      </div>
+      <h3>Typische Dienste eines kleinen Servers</h3>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Dienst</th><th scope="col">Aufgabe</th><th scope="col">Typischer Auslöser in einem Auftrag</th></tr></thead>
+        <tbody>
+          <tr><td>DHCP</td><td>Verteilt IP-Adresse, Netzmaske, Gateway und DNS-Server an Clients.</td><td>„Neue Geräte sollen ohne Einrichtung ins Netz kommen.“</td></tr>
+          <tr><td>DNS</td><td>Ordnet Namen und IP-Adressen einander zu.</td><td>„Der Server soll unter einem Namen erreichbar sein.“</td></tr>
+          <tr><td>Dateidienst</td><td>Stellt Ordner über das Netz bereit und prüft Rechte.</td><td>„Jede Abteilung braucht eine gemeinsame Ablage.“</td></tr>
+          <tr><td>Webdienst</td><td>Liefert Anwendungen und Seiten an den Browser aus.</td><td>„Die Inventarliste soll im Browser laufen.“</td></tr>
+          <tr><td>NTP</td><td>Gleicht die Uhrzeit aller Geräte ab.</td><td>Selten bestellt, aber Voraussetzung für verlässliche Protokolle und Anmeldungen.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Merke:</strong> Ein Wunsch einer einzelnen Person ist noch keine Anforderung. Er wird als offene Frage festgehalten und der Stelle vorgelegt, die den Auftrag erteilt.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Praxisbeispiel: Der neue Lagerserver bei Weserkontor</h2>
+      <p>Die Spedition Weserkontor ersetzt ihren alten Lagerrechner durch einen Server. Samira hat die Aussagen aus dem Vorgespräch gesammelt und eingeordnet.</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Aussage</th><th scope="col">Art</th><th scope="col">Dienst</th></tr></thead>
+        <tbody>
+          <tr><td>Scanner und Arbeitsplätze erhalten ihre IP-Adresse automatisch.</td><td>funktional</td><td>DHCP</td></tr>
+          <tr><td>Der Server ist im Lager unter einem internen Namen erreichbar.</td><td>funktional</td><td>DNS</td></tr>
+          <tr><td>Jede Abteilung erhält einen eigenen Ordner in der Dateiablage.</td><td>funktional</td><td>Dateidienst</td></tr>
+          <tr><td>Die Inventaranwendung ist werktags von 6 bis 20 Uhr erreichbar.</td><td>nicht-funktional</td><td>betrifft den Webdienst</td></tr>
+          <tr><td>Das Budget liegt bei 4.000 Euro einschließlich Einrichtung.</td><td>Rahmenbedingung</td><td>–</td></tr>
+          <tr><td>Ein Lagerarbeiter möchte von zu Hause zugreifen.</td><td>offene Frage</td><td>nicht bestätigt</td></tr>
+        </tbody>
+      </table></div>
+      <p>Samira ergänzt einen Zeitabgleich per NTP. Niemand hat ihn bestellt, aber ohne gleiche Uhrzeit lassen sich die Protokolle von Server, Scannern und Arbeitsplätzen nicht zuverlässig nebeneinanderlegen. Sie schreibt diese Ergänzung samt Begründung in die Planung, damit die Leitung sie nachvollziehen kann.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Anforderungen einordnen</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Die Reihenfolge der Antworten wechselt bei jedem Besuch.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3 id="result-titel">Ergebnis</h3>
+        <ol id="feedback"></ol>
+      </section>
+      <p id="speicher-hinweis" role="alert"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Praxisbeispiel</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Erst sammeln und einordnen, dann Dienste wählen.</li><li>Funktional heißt „was“, nicht-funktional heißt „wie gut“.</li><li>Abhängige Dienste werden begründet ergänzt.</li><li>Unbestätigte Wünsche bleiben offene Fragen.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-rechte.html">Weiter: Benutzer, Gruppen und Rechte</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-lektionen.js"></script>
+  <script src="../js/lf10b-lektion.js"></script>
+</body>
+</html>

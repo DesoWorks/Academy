@@ -180,7 +180,14 @@
       module: [
         { id: "lf10b", lernfeld: "Lernfeld 10b", titel: "Serveradministration und Automatisierung", status: "verfuegbar", abdeckung: "im-aufbau",
           unterthemen: [
-            { id: "lf10b-dienst", typ: "lektion", titel: "Einen Dienst prüfen und den Prüfschritt automatisieren", beschreibung: "Auf einem fiktiven Übungsserver einen auffälligen Dienst erkennen und eine lesende Prüfschleife einordnen.", page: "lf10b-dienst", status: "verfuegbar", datei: "module/lf10b-dienst.html" }
+            { id: "lf10b-dienst", typ: "lektion", titel: "Einen Dienst prüfen und den Prüfschritt automatisieren", beschreibung: "Auf einem fiktiven Übungsserver einen auffälligen Dienst erkennen und eine lesende Prüfschleife einordnen.", page: "lf10b-dienst", status: "verfuegbar", datei: "module/lf10b-dienst.html" },
+            { id: "lf10b-anforderung", typ: "lektion", titel: "Anforderungen an Serverdienste analysieren", beschreibung: "Aussagen eines fiktiven Kundenauftrags einordnen und den passenden Diensten zuordnen. Abhängige Dienste begründet ergänzen.", page: "lf10b-anforderung", status: "verfuegbar", datei: "module/lf10b-anforderung.html" },
+            { id: "lf10b-rechte", typ: "lektion", titel: "Benutzer, Gruppen und Rechte auf dem Server", beschreibung: "Rechte über Gruppen vergeben, minimale Rechte anwenden und Freigabe- und Dateisystemrechte zusammen lesen.", page: "lf10b-rechte", status: "verfuegbar", datei: "module/lf10b-rechte.html" },
+            { id: "lf10b-skript", typ: "lektion", titel: "Kontenanlage mit einem Skript automatisieren", beschreibung: "Ein Verwaltungsskript lesen: Schleife, Bedingung, Probelauf, Wiederholbarkeit, Protokoll und keine Kennwörter in der Datei.", page: "lf10b-skript", status: "verfuegbar", datei: "module/lf10b-skript.html" },
+            { id: "lf10b-ueberwachung", typ: "lektion", titel: "Einen Server überwachen", beschreibung: "Messwerte mit Warn- und kritischer Schwelle bewerten, einen Trend abschätzen und Protokolleinträge als Befund festhalten.", page: "lf10b-ueberwachung", status: "verfuegbar", datei: "module/lf10b-ueberwachung.html" },
+            { id: "lf10b-sicherung", typ: "lektion", titel: "Daten sichern und wiederherstellen", beschreibung: "Sicherungsverfahren unterscheiden, eine Wiederherstellungskette bestimmen, die 3-2-1-Regel anwenden und eine Probewiederherstellung fordern.", page: "lf10b-sicherung", status: "verfuegbar", datei: "module/lf10b-sicherung.html" },
+            { id: "lf10b-werkstatt", typ: "lektion", titel: "Serverwerkstatt", beschreibung: "Wirksame Rechte, Wiederherstellungsketten und Schwellwerte lokal ausprobieren. Zählt nicht zum Fortschritt und nicht zur Lernzielkontrolle.", page: "lf10b-werkstatt", status: "verfuegbar", datei: "module/lf10b-werkstatt.html", fortschritt: "isoliert" },
+            { id: "lf10b-kontrolle", typ: "lernzielkontrolle", titel: "LF10b Lernzielkontrolle", beschreibung: "18 Fragen zu den sechs LF10b-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf10b-kontrolle", status: "verfuegbar", datei: "module/lf10b-kontrolle.html" }
           ] },
         { id: "lf11b", lernfeld: "Lernfeld 11b", titel: "Sicherer Betrieb vernetzter IT-Systeme", status: "verfuegbar", abdeckung: "im-aufbau",
           unterthemen: [
@@ -287,7 +294,8 @@
     "lf1-ausbildungsbetrieb", "lf1-leitbild", "lf1-wertschoepfung", "lf1-weiterbildung", "lf1-praesentation", "lf1-qualitaet", "lf1-reflexion",
     "lf2-cpu-ram", "lf2-mainboard", "lf2-massenspeicher", "lf2-strom-kuehlung", "lf2-monitore", "lf2-betriebssystem", "lf2-wirtschaftlichkeit", "lf2-praxisfall",
     "lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste", "lf3-ipv6",
-    "netzwerkgrundlagen", "netzmaske", "subnetting", "lf3-diagnose-labor", "lf3-abnahme"
+    "netzwerkgrundlagen", "netzmaske", "subnetting", "lf3-diagnose-labor", "lf3-abnahme",
+    "lf10b-werkstatt"
   ];
   function lektionArt(lesson) {
     if (!lesson || lesson.typ !== "lektion") return "";
