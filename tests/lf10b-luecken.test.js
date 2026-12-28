@@ -108,7 +108,8 @@ test("QA: Shell meldet Erfolg nur nach geschriebenem Bericht", () => {
   const s = seite("lf10b-shell");
   const kontrolle = require("../modules/it-systemintegration/web/js/lf10b-kontrolle.js");
   assert.match(s, /Bericht nicht beschreibbar/);
-  assert.match(s, /exit 1/);
+  assert.match(s, /done &lt; "\$LISTE" \|\| exit 1/);
+  assert.match(s, /Öffnen der Liste nach der Existenzprüfung/);
   assert.doesNotMatch(s, /Am Ende meldet <code>exit 0<\/code> Erfolg\./);
   const k31 = kontrolle.FRAGEN.find((f) => f.id === "k31");
   assert.match(k31.text, /für dieses Skript vereinbart/);

@@ -101,7 +101,7 @@ if ! echo "Probelauf gestartet" &gt; "$BERICHT"; then
 fi
 while read -r name; do
   echo "würde prüfen: $name" &gt;&gt; "$BERICHT" || exit 1
-done &lt; "$LISTE"
+done &lt; "$LISTE" || exit 1
 
 echo "Probelauf beendet, Bericht geschrieben"
 exit 0</code></pre>
@@ -111,7 +111,7 @@ exit 0</code></pre>
         <li>Zwei Variablen nennen die Eingabedatei und den Bericht.</li>
         <li>Fehlt die Liste, endet das Skript mit 1. <code>-f</code> sagt nichts über den Schreibzugriff auf den Bericht.</li>
         <li>Scheitert das Öffnen des Berichts, endet das Skript mit 1, bevor eine Erfolgsmeldung kommt.</li>
-        <li>In der Schleife wird jede Zeile angehängt. Scheitert das Anhängen, endet das Skript ebenfalls mit 1.</li>
+        <li>Scheitert das Öffnen der Liste nach der Existenzprüfung oder das Anhängen einer Zeile, endet das Skript mit 1. Die Erfolgsmeldung kommt dann nicht.</li>
         <li><code>exit 0</code> gilt nur für dieses Skript: Liste gelesen und Bericht geschrieben. Ein Status ungleich null kann je nach Befehl auch ein negativer Test sein, hier ist er kein Erfolg.</li>
       </ol>
       <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
