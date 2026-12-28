@@ -215,8 +215,8 @@
     },
     {
       "path": "web/js/lf1-ausbildungsbetrieb.js",
-      "sha256": "8c0c10bf606330ae6ac8f02fae50ad3d5fb45ca997c3e789d95b00a95a61199f",
-      "size": 7813
+      "sha256": "d937c4eb7626ae25b313364c523f3cbf2bcf445d4c8b3b00f9bfdcd2777d6787",
+      "size": 8076
     },
     {
       "path": "web/js/lf1-handlungsspielraum.js",
@@ -230,13 +230,13 @@
     },
     {
       "path": "web/js/lf1-lernziel-rest.js",
-      "sha256": "3e02284b3ba73276cb07b41fece052141781751b0320943616cbfae89c4c32a0",
-      "size": 10649
+      "sha256": "d5e8390d3363acb591aacbc14ff55114f0ef17d7c5f80ef86f1a3e6625635f0b",
+      "size": 10727
     },
     {
       "path": "web/js/lf1-lernziel.js",
-      "sha256": "27d7922e8c43b5fe47904d8860a76fbb94c0aaa458d27c804ad766b87e7fe3a6",
-      "size": 10216
+      "sha256": "a8f03906150cd4c9a7f20778137e4ce9ef87574113872979fdcef2f3d7a06182",
+      "size": 10292
     },
     {
       "path": "web/js/lf1-markt-kundschaft.js",
@@ -920,8 +920,8 @@
     },
     {
       "path": "web/module/lf1-lernziel.html",
-      "sha256": "8c984d1cb57497a0175e931ee19a5953725937ed60f4a3f4d778b55feb94a458",
-      "size": 3958
+      "sha256": "d3b1cfc900785b02291f20e6418fd14568382b05a91079ec707dd08126aa2c83",
+      "size": 3882
     },
     {
       "path": "web/module/lf1-markt-kundschaft.html",
