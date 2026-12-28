@@ -694,3 +694,29 @@ body.modul-offen #ergebnis:empty { display: none; }
 }
 .academy-tutor-ruf { position: fixed; right: 16px; bottom: 16px; z-index: 40; }
 .academy-tutor :focus-visible { outline: 3px solid var(--farbe-fokus); outline-offset: 2px; }
+
+/* Lernzielkontrolle: eigene Fläche, keine Lösung im Dokument. */
+.academy-kontrolle {
+  position: fixed;
+  z-index: 41;
+  right: 24px;
+  top: 24px;
+  width: min(560px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 12px 16px;
+  background: var(--flaeche);
+  color: var(--text);
+  border: 1px solid var(--rahmen);
+  border-radius: 12px;
+}
+.academy-kontrolle-kopf h2 { margin: 0; font-size: 1rem; }
+.academy-kontrolle-kennung { margin: 4px 0 8px; color: var(--text-gedaempft); }
+.academy-kontrolle-liste { padding-left: 1.4rem; }
+.academy-kontrolle-frage p { margin: 8px 0 4px; }
+.academy-kontrolle-option { display: flex; gap: 8px; align-items: center; padding: 2px 0; }
+.academy-kontrolle-knopf,
+.academy-kontrolle-ruf { font: inherit; color: var(--text); padding: 4px 10px; border-radius: 8px; }
+.academy-kontrolle-knopf:disabled { opacity: 0.5; cursor: not-allowed; }
+.academy-kontrolle-ruf { position: fixed; left: 16px; bottom: 16px; z-index: 40; }
+.academy-kontrolle :focus-visible { outline: 3px solid var(--farbe-fokus); outline-offset: 2px; }

@@ -75,6 +75,7 @@ function erstelleTutorZustand() {
 const FEHLERTEXTE = {
   "kein-anbieter": "Kein Dienst verbunden.",
   "nicht-zulaessig": "Die Anfrage ist in diesem Zustand nicht zulässig.",
+  "gesperrt": "Während der Lernzielkontrolle ist der Lernassistent gesperrt.",
   "unbrauchbar": "Die Antwort war nicht verwendbar.",
   "anbieter": "Keine Antwort vom Dienst."
 };

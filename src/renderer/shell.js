@@ -595,6 +595,43 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", starteTutorVorschau);
   else starteTutorVorschau();
 
+  // Lernzielkontrolle der Vorschau. Gleiche Bedingung wie der Testadapter, nie ohne Vorschau.
+  function starteKontrolleVorschau() {
+    var desktop = window.academyDesktop;
+    if (!desktop || typeof desktop.kiStatus !== "function" || typeof desktop.kiKontrolle !== "function") return;
+    desktop.kiStatus().then(function (status) {
+      if (!status || status.vorschau !== true || status.echt === true) return;
+      if (document.getElementById("academy-kontrolle-ruf")) return;
+      var ruf = document.createElement("button");
+      ruf.id = "academy-kontrolle-ruf";
+      ruf.type = "button";
+      ruf.className = "academy-kontrolle-ruf";
+      ruf.textContent = "Lernzielkontrolle, Testadapter";
+      function oeffnen() {
+        if (!window.AcademyKontrolle) return;
+        var flaeche = window.AcademyKontrolle.oeffneKontrolle(document, {
+          starten: function () { return desktop.kiKontrolle(); },
+          abschliessen: function (versuchId, antworten) { return desktop.kiKontrolleAbschliessen(versuchId, antworten); }
+        });
+        flaeche.starten();
+      }
+      ruf.onclick = function () {
+        if (window.AcademyKontrolle) {
+          oeffnen();
+          return;
+        }
+        var script = document.createElement("script");
+        script.src = "/athena-kontrolle.js";
+        script.onload = oeffnen;
+        document.head.appendChild(script);
+      };
+      document.body.appendChild(ruf);
+    }).catch(function () {});
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", starteKontrolleVorschau);
+  else starteKontrolleVorschau();
+
   function starteLiveDev() {
     var desktop = window.academyDesktop;
     if (!desktop || typeof desktop.kiStatus !== "function" || typeof desktop.kiLiveHinweis !== "function") return;

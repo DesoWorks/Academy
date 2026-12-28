@@ -11,6 +11,40 @@ const { erstelleTransport } = require("./transport");
 const live = require("./live");
 const { liste } = require("./modelle");
 
+// Fester Vorschaukontext. Der Renderer bestimmt weder Modul noch Rechte der Kontrolle.
+const KONTROLLE_KONTEXT = {
+  version: "v2",
+  modul: "academy.shell",
+  seitenId: "kontrolle-vorschau",
+  modus: "lernen",
+  lernziel: "Testadapter",
+  fachrahmen: { ziele: ["testadapter"] }
+};
+const KONTROLLE_BEOBACHTET = { modulId: "academy.shell", seitenId: "kontrolle-vorschau", modus: "lernen" };
+
+// Zweite Linie hinter fragen.ohneSchluessel: nur Anzeigefelder verlassen den Hauptprozess.
+function anzeigeSatz(liste) {
+  if (!Array.isArray(liste)) return [];
+  return liste.map((frage) => ({
+    id: String(frage.id),
+    text: String(frage.text),
+    optionen: (Array.isArray(frage.optionen) ? frage.optionen : []).map((option) => ({
+      id: String(option.id),
+      text: String(option.text)
+    }))
+  }));
+}
+
+function antwortenSauber(roh) {
+  const sauber = {};
+  if (!roh || typeof roh !== "object" || Array.isArray(roh)) return sauber;
+  for (const [frage, wahl] of Object.entries(roh)) {
+    if (!/^[a-z0-9-]{1,40}$/.test(frage) || typeof wahl !== "string" || !/^[a-z0-9-]{1,40}$/.test(wahl)) continue;
+    sauber[frage] = wahl;
+  }
+  return sauber;
+}
+
 function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
   const vorschauGewuenscht = process.env.ACADEMY_ATHENA_VORSCHAU === "1";
   const dienst = kern || erstelleKern(vorschauGewuenscht
@@ -76,6 +110,43 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
   });
   ipcMain.handle("academy:ki-angebot", (event, anfrage) => guard(event) || dienst.angebot(anfrage));
   ipcMain.handle("academy:ki-angebot-vergessen", (event) => guard(event) || dienst.angebotVergessen());
+  // Lernzielkontrolle der Vorschau: geprüfter Satz ohne Schlüssel, sonst statischer Mustersatz.
+  ipcMain.handle("academy:ki-kontrolle", async (event) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    if (dienst.status().vorschau !== true) return { ok: false, code: "nicht-zulaessig" };
+    const start = await dienst.kontrolleStarten({
+      kontext: Object.assign({}, KONTROLLE_KONTEXT, { fachrahmen: { ziele: KONTROLLE_KONTEXT.fachrahmen.ziele.slice() } }),
+      beobachtet: Object.assign({}, KONTROLLE_BEOBACHTET),
+      rechte: { tutorContext: true, kontrolleVorbereitung: true }
+    });
+    if (!start || start.ok !== true) {
+      return { ok: false, code: (start && start.code) || "anbieter", statisch: true };
+    }
+    return {
+      ok: true,
+      versuchId: String(start.versuchId),
+      statisch: start.statisch === true,
+      generiert: start.statisch === true ? false : start.generiert === true,
+      test: start.statisch === true ? false : start.test === true,
+      grund: start.statisch === true ? String(start.grund || "anbieter") : "",
+      fragen: anzeigeSatz(start.fragen)
+    };
+  });
+  ipcMain.handle("academy:ki-kontrolle-abschliessen", (event, versuchId, antworten) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    if (dienst.status().vorschau !== true) return { ok: false, code: "nicht-zulaessig" };
+    const ende = dienst.abschliessen(String(versuchId || ""), antwortenSauber(antworten));
+    if (!ende || ende.ok !== true) return { ok: false, code: (ende && ende.code) || "zustand" };
+    // Nur Punktzahl und je Frage richtig oder falsch. Die richtige Option verlässt den Kern nicht.
+    return {
+      ok: true,
+      richtig: ende.ergebnis.richtig,
+      von: ende.ergebnis.von,
+      details: ende.ergebnis.details.map((d) => ({ id: d.id, ok: d.ok === true }))
+    };
+  });
   ipcMain.handle("academy:ki-frage", (event, text) => {
     const abgewiesen = guard(event);
     if (abgewiesen) return abgewiesen;

@@ -155,6 +155,14 @@ contextBridge.exposeInMainWorld("academyDesktop", {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-angebot-vergessen");
   },
+  kiKontrolle() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-kontrolle");
+  },
+  kiKontrolleAbschliessen(versuchId, antworten) {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-kontrolle-abschliessen", String(versuchId || "").slice(0, 40), antworten || {});
+  },
   kiLiveHinweis() {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-live-hinweis");

@@ -48,6 +48,13 @@ function erstelleKern(options) {
   const vorschau = Boolean(options && options.vorschau === true && istZulaessig(anbieter));
   let laufend = 0;
 
+  // Codes, bei denen der Anbieter fehlte, scheiterte oder einen ungeprüften Satz lieferte.
+  // Nur dann greift der statische Rückfall. Vertrags-, Rechte- und Zustandsfehler bleiben Fehler.
+  const RUECKFALL = new Set([
+    "anbieter", "kein-anbieter",
+    "ungueltig", "fremdes-feld", "anzahl", "frage", "doppelt", "optionen", "schluessel"
+  ]);
+
   function status() {
     const live = eligibility.status();
     const snap = sperre.snapshot();
@@ -128,6 +135,46 @@ function erstelleKern(options) {
     return { ok: true, versuchId, fragen: fragen.ohneSchluessel(gepruefterSatz.satz) };
   }
 
+  /* Statischer Rückfall: der vorhandene Mustersatz, durch dieselbe Prüfung und dieselbe Sperre.
+     Er ist ausdrücklich keine generierte Prüfung. */
+  function statischeKontrolle(grund) {
+    if (!sitzung.offen()) return { ok: false, code: "sitzung-ende", statisch: true };
+    const begonnen = sperre.vorbereitung();
+    if (!begonnen.ok) return Object.assign(begonnen, { statisch: true });
+    const geprueft = fragen.pruefeSatz(fragen.mustersatz());
+    if (!geprueft.ok) {
+      sperre.abbruch();
+      return { ok: false, code: "rueckfall", statisch: true };
+    }
+    const versuchId = "s" + begonnen.generation;
+    sperre.kontrolle(geprueft.satz, versuchId);
+    return {
+      ok: true,
+      versuchId,
+      statisch: true,
+      generiert: false,
+      grund: String(grund || "anbieter"),
+      fragen: fragen.ohneSchluessel(geprueft.satz)
+    };
+  }
+
+  async function kontrolleStarten(anfrage) {
+    if (!istZulaessig(anbieter)) {
+      // Ohne Anbieter prüft der Kern den Vertrag trotzdem, bevor der Mustersatz kommt.
+      const rechte = Object.assign({}, anfrage && anfrage.rechte, { tutorContext: true });
+      const geprueft = vertrag.pruefe(anfrage && anfrage.kontext, anfrage && anfrage.beobachtet, rechte);
+      if (!geprueft.ok) return Object.assign(geprueft, { statisch: true });
+      if (!anfrage.rechte || anfrage.rechte.kontrolleVorbereitung !== true) {
+        return { ok: false, code: "recht", statisch: true };
+      }
+      return statischeKontrolle("kein-anbieter");
+    }
+    const versuch = await vorbereiten(anfrage);
+    if (versuch.ok) return Object.assign({}, versuch, { statisch: false, generiert: true, test: true });
+    if (!RUECKFALL.has(versuch.code)) return versuch;
+    return statischeKontrolle(versuch.code);
+  }
+
   function abschliessen(versuchId, antworten) {
     const snap = sperre.snapshot();
     if (snap.zustand !== "kontrolle" || snap.versuchId !== versuchId) return { ok: false, code: "zustand" };
@@ -176,6 +223,7 @@ function erstelleKern(options) {
     },
     tutor,
     vorbereiten,
+    kontrolleStarten,
     abschliessen,
     besprechen,
     angebot,
