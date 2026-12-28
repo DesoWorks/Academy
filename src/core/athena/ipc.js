@@ -67,6 +67,13 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
     return abgewiesen || dienst.tutor(anfrage);
   });
   ipcMain.handle("academy:ki-neuer-chat", (event) => guard(event) || dienst.neuerChat());
+  // Nur lesend und nur im Speicher: die neue Ansicht holt den laufenden Verlauf zurück.
+  ipcMain.handle("academy:ki-verlauf", (event) => {
+    const abgewiesen = guard(event);
+    if (abgewiesen) return abgewiesen;
+    if (dienst.status().vorschau !== true) return { ok: false, code: "nicht-zulaessig" };
+    return dienst.verlauf();
+  });
   ipcMain.handle("academy:ki-angebot", (event, anfrage) => guard(event) || dienst.angebot(anfrage));
   ipcMain.handle("academy:ki-angebot-vergessen", (event) => guard(event) || dienst.angebotVergessen());
   ipcMain.handle("academy:ki-frage", (event, text) => {

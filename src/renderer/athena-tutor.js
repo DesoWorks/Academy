@@ -83,6 +83,28 @@ function fehlerText(code) {
   return FEHLERTEXTE[code] || "Anfrage nicht abgeschlossen (" + code + ").";
 }
 
+/* Ansichtswechsel: jede Shell-Ansicht ist ein eigenes Dokument, das Renderer-Array geht beim
+   Wechsel verloren. Der Verlauf lebt nur im Speicher des Hauptprozesses und wird beim Aufbau
+   der neuen Ansicht zurückgeholt. Diese Funktion übernimmt ihn rein, ohne DOM und ohne Platte.
+   Ungültige oder gesperrte Antworten lassen das Ziel unverändert. */
+const MAX_VERLAUF = 12;
+
+function uebernimmVerlauf(ziel, antwort) {
+  if (!Array.isArray(ziel)) return { ok: false, code: "ziel" };
+  if (!antwort || antwort.ok !== true || !Array.isArray(antwort.verlauf)) {
+    return { ok: false, code: (antwort && antwort.code) || "kein-verlauf", anzahl: ziel.length };
+  }
+  const sauber = [];
+  for (const eintrag of antwort.verlauf) {
+    if (!eintrag || (eintrag.rolle !== "lernende" && eintrag.rolle !== "tutor")) continue;
+    if (typeof eintrag.text !== "string") continue;
+    sauber.push({ rolle: eintrag.rolle, text: eintrag.text.slice(0, 400) });
+  }
+  const behalten = sauber.slice(Math.max(0, sauber.length - MAX_VERLAUF));
+  ziel.splice(0, ziel.length, ...behalten);
+  return { ok: true, anzahl: ziel.length };
+}
+
 function sicherClass(el) {
   if (el.classList && typeof el.classList.add === "function") return;
   const klassen = new Set(String(el.className || "").split(/\s+/).filter(Boolean));
@@ -352,6 +374,6 @@ function oeffneTutor(document, optionen) {
   return api;
 }
 
-const api = { zeichneTutor, oeffneTutor, erstelleTutorZustand };
+const api = { zeichneTutor, oeffneTutor, erstelleTutorZustand, uebernimmVerlauf };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof window !== "undefined") window.AcademyTutor = api;

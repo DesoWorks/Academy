@@ -143,6 +143,10 @@ contextBridge.exposeInMainWorld("academyDesktop", {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-neuer-chat");
   },
+  kiVerlauf() {
+    if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
+    return ipcRenderer.invoke("academy:ki-verlauf");
+  },
   kiAngebot(anfrage) {
     if (!process.isMainFrame || location.origin !== "academy://app") return Promise.resolve({ ok: false, code: "forbidden" });
     return ipcRenderer.invoke("academy:ki-angebot", anfrage);

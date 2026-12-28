@@ -562,12 +562,24 @@
       if (!status || status.vorschau !== true || status.echt === true) return;
       function oeffnen() {
         if (!window.AcademyTutor) return;
-        window.AcademyTutor.oeffneTutor(document, {
-          modus: "test",
-          texte: window.__academyTutorTexte || (window.__academyTutorTexte = []),
-          fragen: function (text) { return desktop.kiFrage(text); },
-          neuerChat: function () { return desktop.kiNeuerChat(); }
-        });
+        var texte = window.__academyTutorTexte || (window.__academyTutorTexte = []);
+        function zeigen() {
+          window.AcademyTutor.oeffneTutor(document, {
+            modus: "test",
+            texte: texte,
+            fragen: function (text) { return desktop.kiFrage(text); },
+            neuerChat: function () { return desktop.kiNeuerChat(); }
+          });
+        }
+        // Ein Ansichtswechsel lädt das Dokument neu. Der Verlauf kommt aus dem Speicher des Hauptprozesses.
+        if (typeof desktop.kiVerlauf !== "function" || typeof window.AcademyTutor.uebernimmVerlauf !== "function") {
+          zeigen();
+          return;
+        }
+        desktop.kiVerlauf().then(function (antwort) {
+          window.AcademyTutor.uebernimmVerlauf(texte, antwort);
+          zeigen();
+        }).catch(function () { zeigen(); });
       }
       if (window.AcademyTutor) {
         oeffnen();
