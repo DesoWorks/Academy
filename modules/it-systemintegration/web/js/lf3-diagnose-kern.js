@@ -80,7 +80,7 @@
       config: [
         {
           id: configAbweichung ? "config-falsches-netz" : "config-passend",
-          text: "Mira-01: " + fakten.adresse + "/" + fakten.maske + ", Gateway " + fakten.gateway + ", DNS " + fakten.dns + ". " +
+          text: "Mira-01 (Ist): IPv4 " + fakten.adresse + ", Maske " + fakten.maske + ", Gateway " + fakten.gateway + ", DNS " + fakten.dns + ". " +
             (configAbweichung
               ? "Die Adresse liegt nicht im vorgesehenen Netz " + NETZ.vorgesehen + "."
               : "Adresse und Maske passen zum vorgesehenen Netz " + NETZ.vorgesehen + ".")

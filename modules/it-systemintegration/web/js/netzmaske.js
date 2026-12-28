@@ -4,7 +4,7 @@
   var KEY = "it-ausbildung.netzmaske.v1";
   var QUESTIONS = [
     { text: "/24 bedeutet 24 Geräte.", correct: false, why: "Die 24 zählt die Bits im Netzanteil. Sie ist keine Geräteanzahl." },
-    { text: "Die Maske 255.255.255.0 entspricht /24.", correct: true, why: "Richtig. Die ersten 24 Bits der Maske sind 1 und bilden den Netzanteil." },
+    { text: "Die Maske 255.255.255.0 entspricht /24.", correct: true, why: "Die ersten 24 Bits der Maske sind 1 und bilden den Netzanteil." },
     { text: "192.168.1.20 ist bei /24 die Netzadresse.", correct: false, why: "Das ist eine Geräteadresse. Die Netzadresse lautet 192.168.1.0." }
   ];
   var state = load();
@@ -17,6 +17,13 @@
   function make(tag, cls, text) { var n = global.document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function isComplete() { return QUESTIONS.every(function (q, i) { return state.answers[i] === true; }) && state.network && state.broadcast && state.finish; }
   function progress() { var done = QUESTIONS.filter(function (q, i) { return state.answers[i] === true; }).length + (state.network ? 1 : 0) + (state.broadcast ? 1 : 0) + (state.finish ? 1 : 0); return Math.round(done / (QUESTIONS.length + 3) * 100); }
+  /* Gespeichert wird die Bewertung (true = richtig gewählt), nicht die Wahl selbst.
+   * Daraus die ursprüngliche Wahl ableiten: true -> Sollantwort, false -> deren Gegenteil, fehlend -> keine Auswahl. */
+  function gewaehlt(i) {
+    var bewertung = state.answers[i];
+    if (bewertung !== true && bewertung !== false) return null;
+    return bewertung ? QUESTIONS[i].correct : !QUESTIONS[i].correct;
+  }
   function informProgress() { if (global.LERNFORTSCHRITT) global.LERNFORTSCHRITT.benachrichtigen(); }
   function update() {
     var pct = progress(); el("fortschritt-balken").style.width = pct + "%"; el("fortschritt-text").textContent = "Fortschritt: " + pct + " %";
@@ -27,7 +34,7 @@
     QUESTIONS.forEach(function (q, i) {
       var row = make("div", "netz-aussage"); row.appendChild(make("p", "", q.text));
       [true, false].forEach(function (value) {
-        var label = make("label", "quiz-option"); var input = make("input"); input.type = "radio"; input.name = "netzmaske-q-" + i; input.checked = state.answers[i] === value;
+        var label = make("label", "quiz-option"); var input = make("input"); input.type = "radio"; input.name = "netzmaske-q-" + i; input.checked = gewaehlt(i) === value;
         input.addEventListener("change", function () { state.answers[i] = value === q.correct; save(); var f = el("quiz-feedback"); f.textContent = (value === q.correct ? "Richtig. " : "Noch nicht. ") + q.why; f.hidden = false; update(); informProgress(); });
         label.append(input, make("span", "option-text", value ? "Richtig" : "Falsch")); row.appendChild(label);
       });
@@ -85,7 +92,7 @@
     if (state.network) el("netz-eingabe").value = "192.168.1.0"; if (state.broadcast) el("broadcast-eingabe").value = "192.168.1.255";
     step("erklaerung");
   }
-  global.NETZMASKE = { questions: QUESTIONS, progress: progress, isComplete: isComplete, key: KEY };
+  global.NETZMASKE = { questions: QUESTIONS, progress: progress, isComplete: isComplete, key: KEY, gewaehlt: gewaehlt, zustand: function () { return state; } };
   if (typeof global.document !== "undefined") { if (global.document.readyState === "loading") global.document.addEventListener("DOMContentLoaded", init); else init(); }
   if (typeof module !== "undefined" && module.exports) module.exports = global.NETZMASKE;
 })(typeof window !== "undefined" ? window : globalThis);

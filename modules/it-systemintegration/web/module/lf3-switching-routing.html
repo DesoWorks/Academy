@@ -135,6 +135,26 @@
         <li>The archive also needs a return route. Its gateway is 192.168.11.1.</li>
       </ul>
     </section>
+    <section class="abschnitt" lang="de">
+      <h2>Freiwillige Selbstkontrolle ohne Wertung</h2>
+      <p>Überlege zuerst selbst, dann vergleiche. Nichts wird gespeichert, und die Lernzielkontrolle bleibt davon unberührt.</p>
+      <details>
+        <summary>1. Ein Switch empfängt an Port 4 einen Rahmen mit der Absender-MAC 02:00:5E:00:00:07. Was lernt er daraus?</summary>
+        <p>Er trägt in seine MAC-Tabelle ein, dass 02:00:5E:00:00:07 über Port 4 erreichbar ist. Er lernt aus der Absender-MAC, nicht aus der Ziel-MAC und nicht aus IP-Adressen.</p>
+      </details>
+      <details>
+        <summary>2. Ein Client kennt die Routen 10.0.0.0/8 über 10.1.1.1 und 10.20.0.0/16 über 10.1.1.2. Über welches Gateway geht ein Paket an 10.20.5.9?</summary>
+        <p>Über 10.1.1.2. Beide Routen passen, aber /16 ist das längere Präfix und gewinnt.</p>
+      </details>
+      <details>
+        <summary>3. Ein Paket läuft über einen Router in ein anderes Netz, ohne Adressumsetzung. Was ändert sich, was bleibt?</summary>
+        <p>Der Router setzt einen neuen Rahmen mit neuen MAC-Adressen und senkt die TTL. Ziel- und Quell-IP bleiben gleich.</p>
+      </details>
+      <details>
+        <summary>4. Das Archiv bekommt Anfragen, aber der Client sieht keine Antwort. Woran denkst du neben der Hinroute?</summary>
+        <p>An die Rückroute. Auch das Ziel braucht ein passendes Gateway oder eine Route zurück ins Netz des Clients.</p>
+      </details>
+    </section>
     <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-tcp-udp.html">Weiter: TCP und UDP</a></div>
   </main>
   <footer class="fuss"><p>Lernfeld 3 · Lernorientierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>

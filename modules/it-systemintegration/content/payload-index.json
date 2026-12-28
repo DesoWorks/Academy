@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "1f78013017a6e062af30bddd1a4518c63420bc57fa32b714bc00fafa709023c6",
-      "size": 43716
+      "sha256": "b539ad1bf3aa0a12dd6a93a8734e5d4213cb5d42c3fdd532c33a840a9514183c",
+      "size": 44002
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -414,6 +414,16 @@
       "size": 16520
     },
     {
+      "path": "web/js/lf3-anbindung-auftrag-kern.js",
+      "sha256": "96365e78bf4ace4c3e78a929647bfd5750b86a10341b3b77fe97bd58de8e547e",
+      "size": 30287
+    },
+    {
+      "path": "web/js/lf3-anbindung-auftrag.js",
+      "sha256": "275ad57101acecb57d5f7d5910c44dce04919b43e3eb67b41ff44a75d96f2f4a",
+      "size": 7133
+    },
+    {
       "path": "web/js/lf3-client-anbindung.js",
       "sha256": "28e67f9be3e2f57ec6b81867e2fedfd5d7c2cf6c80905f047ba51ed333c1dcf1",
       "size": 10795
@@ -430,13 +440,13 @@
     },
     {
       "path": "web/js/lf3-diagnose-kern.js",
-      "sha256": "d600a74f50ba82a116df87f0118951d71ddb5e3d62f911cb38029b0b925545e9",
-      "size": 19662
+      "sha256": "b63be54f5fc6d9e93724cada4fbf0fedb42666f7260ae4b1acd0ae39b1835250",
+      "size": 19680
     },
     {
       "path": "web/js/lf3-diagnose-labor.js",
-      "sha256": "3c5d41134f7bd1a3db8d7e6020416d7133154cd4b947cc77560b9a098900077f",
-      "size": 14693
+      "sha256": "cf695b7a4b1da4e1b0ae5eb465aee7de6fcfd43803f6cfb5c137d385cddebef1",
+      "size": 14788
     },
     {
       "path": "web/js/lf3-dns.js",
@@ -455,18 +465,18 @@
     },
     {
       "path": "web/js/lf3-lernziel-rest.js",
-      "sha256": "289d9f3dd9e165ecaa84ab4ae0892b2272d08533e084b1bbdf6bb087ef751668",
-      "size": 7303
+      "sha256": "d2a08286a17456996b4bd78ba305ec61fa4d169f723604d659a8d32d522d6e1e",
+      "size": 21114
     },
     {
       "path": "web/js/lf3-lernziel.js",
-      "sha256": "11cd4a8e1b3b7ef55d37b3db916c94dcd92961d2e889e554f9b95c08a292d138",
-      "size": 9563
+      "sha256": "231e25511a112f3a9bf84d00f06a4c05a6c899d3cc1f41b10b46588aabe3ffaf",
+      "size": 9870
     },
     {
       "path": "web/js/lf3-verbindung-eingrenzen.js",
-      "sha256": "5d946f712e041a312bf78a664cee5ac1067568332bfdb6064ae7b7bfe8318b19",
-      "size": 11419
+      "sha256": "daa6722d0bb67c934baffdf3f607dfdbd5c757e7e167fa6005fb1fcb6603338e",
+      "size": 11539
     },
     {
       "path": "web/js/lf4-handlungen.js",
@@ -815,8 +825,8 @@
     },
     {
       "path": "web/js/netzmaske.js",
-      "sha256": "dcee1529b45754e62a2b763f7c15d6ae96b3ce1d6a3378f349e241e9d07df9ce",
-      "size": 7813
+      "sha256": "691cf8832aefae4c627a3946b41db5bc6ae8d9e28a7e4b20048c73ca064e4020",
+      "size": 8267
     },
     {
       "path": "web/js/netzwerk-lektion1.js",
@@ -1305,38 +1315,38 @@
     },
     {
       "path": "web/module/lf3-ipv6.html",
-      "sha256": "ef1dea5012217beab4a258aea75f27bf01b64c99a15df434bc8ee9ee8cb10541",
-      "size": 6974
+      "sha256": "b908f1baefebfe409ac9006d24fa4d8a5fa7869859c4e0bd8fbac0f1ec12e4e7",
+      "size": 8231
     },
     {
       "path": "web/module/lf3-lernziel.html",
-      "sha256": "73690ccda3573d170259b86adf4af59d0c0ae8dfe9992d4f43b314abd93e9e8e",
-      "size": 3955
+      "sha256": "90a4f5507f869579401b32e114979f40ea7878c4ff5951adc4ee3ce258b7861e",
+      "size": 4485
     },
     {
       "path": "web/module/lf3-osi.html",
-      "sha256": "a04a889ad9a5a1e67f41a48bda7381d28426795ccaeffffd60041cf2cb4ea955",
-      "size": 15240
+      "sha256": "dff526cae82ea459da8851a438a64a49d08860e750837918a019ea32ddaf053c",
+      "size": 16379
     },
     {
       "path": "web/module/lf3-ports-dienste.html",
-      "sha256": "4e5541480d39fb749004fb093ef9fb109071cef12e4a98edb0b939c80682f602",
-      "size": 6470
+      "sha256": "7c1e92bf56991e26f1ec5688acaa99cc3cc9495a6d0fed3a6d97c267d17f9fa6",
+      "size": 7744
     },
     {
       "path": "web/module/lf3-switching-routing.html",
-      "sha256": "7faa1fe0136d7b0182cfe5eec319f9ff6027cda60f77c9e0eae175e2ab8909bb",
-      "size": 14397
+      "sha256": "88f9ea0a0bdbad92d7098a82727f0ca117d1478ee770313a8d4e917b4fcdc035",
+      "size": 15882
     },
     {
       "path": "web/module/lf3-tcp-udp.html",
-      "sha256": "f7ae2bb72559ae1ce3d8422758a54e3003be5654b4cd323251d244e05f5806a7",
-      "size": 6693
+      "sha256": "f9a450ec89b725f8a3560973771a70d647c18e0133e248f48d3fede0b382022b",
+      "size": 8064
     },
     {
       "path": "web/module/lf3-verbindung-eingrenzen.html",
-      "sha256": "97c56744d7ab496bd30a7386c80fa235ad7ce17f2e3b494f6f2ff08ad5b4ad7d",
-      "size": 14378
+      "sha256": "080b7ed6d4e04003d0745e217b753896d3d3b44e7371b1373ea6a795208301ca",
+      "size": 15431
     },
     {
       "path": "web/module/lf4-handlungen.html",

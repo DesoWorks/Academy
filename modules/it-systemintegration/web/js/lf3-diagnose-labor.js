@@ -159,7 +159,7 @@
     kopf.appendChild(titel);
     kopf.appendChild(el("p", null, "Mira-01 soll den Dienst Auftragskarte erreichen. Der Benutzer sagt: Ich kann den vorgesehenen Netzwerkdienst nicht erreichen."));
     var plan = el("p", "diagnose-plan");
-    plan.appendChild(el("span", null, "Vorgesehenes Netz " + netz.vorgesehen + ", Gateway " + netz.gateway + ", DNS " + netz.dns + ". Dienst " + netz.dienstName + " unter " + netz.dienstIp + "."));
+    plan.appendChild(el("span", null, "Vorgesehenes Netz " + netz.vorgesehen + ", Gateway " + netz.gateway + ", DNS " + netz.dns + ". Für Mira-01 statisch zugewiesen (Soll): IPv4 " + netz.miraSoll + ", Maske " + netz.maske + ". Dienst " + netz.dienstName + " unter " + netz.dienstIp + "."));
     kopf.appendChild(plan);
     wurzel.appendChild(kopf);
 

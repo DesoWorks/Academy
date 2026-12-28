@@ -61,6 +61,24 @@
         <summary>Freiwillig: Mira-01 fragt von UDP 54001 an UDP 53. Welcher Port empfängt die Antwort?</summary>
         <p>Im direkten Austausch geht die Antwort von 192.168.10.2:53 an 192.168.10.25:54001. 53 ist auf dem Rückweg der Quellport. Die parallelen TCP-Verbindungen zum Wiki gehören nicht zu diesem Austausch.</p>
       </details>
+      <h3>Freiwillige Selbstkontrolle ohne Wertung</h3>
+      <p>Überlege zuerst selbst, dann vergleiche. Nichts wird gespeichert, und die Lernzielkontrolle bleibt davon unberührt.</p>
+      <details>
+        <summary>1. Ein Browser auf 10.0.0.15 baut von Port 50211 eine Verbindung zu 10.0.0.80:443 auf. Welche Quell- und Zielports trägt die Antwort des Servers?</summary>
+        <p>Quellport 443, Zielport 50211. Die Nummern bleiben bei ihrem Rechner, nur die Rollen Quelle und Ziel tauschen.</p>
+      </details>
+      <details>
+        <summary>2. Sind TCP 53 und UDP 53 dasselbe Ziel?</summary>
+        <p>Nein. TCP und UDP haben getrennte Nummernräume. Ein Dienst kann auf beiden warten, muss es aber nicht.</p>
+      </details>
+      <details>
+        <summary>3. Ein TCP-Aufbau zu Port 443 gelingt. Ist damit das richtige Wiki nachgewiesen?</summary>
+        <p>Nein. Es fehlen die Prüfung des Zertifikats und die Antwort mit dem richtigen Inhalt auf den angeforderten Pfad.</p>
+      </details>
+      <details>
+        <summary>4. Von welchem Port und an welchen Port sendet ein IPv4-Client sein erstes DHCP Discover?</summary>
+        <p>Von UDP 68 an UDP 67. Ein Clientport muss also nicht immer eine hohe, vorübergehende Nummer sein.</p>
+      </details>
       <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-ipv6.html">Weiter: IPv6-Grundlagen</a></div>
     </section>
   </main>

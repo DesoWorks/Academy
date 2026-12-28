@@ -6,9 +6,9 @@
   var STEPS = ["start", "case", "exercise", "finish"];
   var Q = [
     { id: "q1", prompt: "Was zeigt die Simulation für Mira-01 bereits?", correct: "adresse", options: [
-      { id: "nurname", label: "Die DNS-Anfrage liefert eine Adresse, der Ping bleibt ohne Antwort.", feedback: "Vergleiche Zeile 2 mit Zeile 3. Die Echo-Antwort gehört zum Ping. Bei der DNS-Anfrage fehlt die Antwort." },
-      { id: "adresse", label: "Der Ping an 192.168.10.40 klappt, die DNS-Anfrage zu wiki.lernnetz.test bleibt ohne Antwort.", feedback: "Richtig. Weil die IP-Adresse für den Ping schon feststand, war dafür keine DNS-Antwort nötig." },
-      { id: "keins", label: "Weder der Ping noch die DNS-Anfrage erhalten eine Antwort.", feedback: "Sieh noch einmal in Zeile 2 nach: Die Echo-Antwort belegt, dass der Ping sein Ziel erreicht hat. Nur die DNS-Antwort fehlt." }
+      { id: "nurname", label: "Die DNS-Anfrage zu wiki.lernnetz.test liefert eine Adresse, der Ping an 192.168.10.40 bleibt ohne Echo-Antwort.", feedback: "Vergleiche Zeile 2 mit Zeile 3. Die Echo-Antwort gehört zum Ping. Bei der DNS-Anfrage fehlt die Antwort." },
+      { id: "adresse", label: "Von 192.168.10.40 kommt eine ICMP-Echo-Antwort, die DNS-Anfrage zu wiki.lernnetz.test bleibt ohne Antwort.", feedback: "Richtig. Weil die IP-Adresse für den Ping schon feststand, war dafür keine DNS-Antwort nötig. Die Echo-Antwort belegt nur ICMP, nicht den Webdienst." },
+      { id: "keins", label: "Weder der Ping an 192.168.10.40 noch die DNS-Anfrage zu wiki.lernnetz.test erhalten eine Antwort.", feedback: "Sieh noch einmal in Zeile 2 nach: Von 192.168.10.40 kam eine ICMP-Echo-Antwort. Nur die DNS-Antwort fehlt." }
     ]},
     { id: "q2", prompt: "Warum sind Namensauflösung und IP-Erreichbarkeit verschiedene Beobachtungen?", correct: "getrennt", options: [
       { id: "gleich", label: "Ein erfolgreicher Ping bestätigt auch die Namensauflösung und den Webdienst.", feedback: "Der Ping an die IP-Adresse umgeht die Namensauflösung. Seine ICMP-Nachricht spricht auch keinen TCP-Port an. Für den Webdienst brauchst du einen eigenen Nachweis, etwa den geladenen Raumplan." },
@@ -16,7 +16,7 @@
       { id: "getrennt", label: "DNS liefert die Adresse zum Namen. Der Ping prüft, ob von der angegebenen Adresse eine Echo-Antwort kommt.", feedback: "Richtig. Die DNS-Anfrage geht hier an 192.168.10.2. Das Ziel des Pings ist dagegen 192.168.10.40." }
     ]},
     { id: "q3", prompt: "Welche Beobachtung ist in dieser Übung als Nächstes sinnvoll?", correct: "tabelle", options: [
-      { id: "tabelle", label: "Nachsehen, welchen Antwortwert die Übungstabelle dem Namen zuordnet.", feedback: "Richtig. Vergleiche die erwartete Adresse mit dem Ping-Ziel. Die Tabelle zeigt aber nicht, ob die DNS-Antwort heute beim Laptop ankommt." },
+      { id: "tabelle", label: "Nachsehen, welchen Antwortwert die Übungstabelle dem Namen zuordnet.", feedback: "Richtig. Vergleiche die erwartete Adresse mit dem Ping-Ziel. Die Tabelle zeigt den Sollwert, keinen aktuellen DNS-Erfolg." },
       { id: "kabel", label: "Sofort das Netzwerkkabel tauschen, weil die DNS-Antwort fehlt.", feedback: "Die Echo-Antwort ist über dieses Kabel angekommen. Vergleiche zuerst das Ping-Ziel mit dem Eintrag für das Wiki, ohne etwas zu ändern." },
       { id: "firewall", label: "Den Ping an 192.168.10.40 wiederholen, um die DNS-Antwort zu prüfen.", feedback: "Auch der zweite Ping an die IP-Adresse kommt ohne den Namen aus. Eine DNS-Antwort lässt sich damit nicht prüfen." }
     ]},

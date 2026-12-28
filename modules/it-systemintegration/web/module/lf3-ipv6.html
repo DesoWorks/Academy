@@ -62,6 +62,24 @@
         <summary>Freiwillig: Sind 2001:db8:10:1::40 und 2001:db8:10:1:0:0:0:400 gleich?</summary>
         <p>Nein. Beim ersten Ziel wird die letzte Gruppe zu 0040, beim zweiten zu 0400. Nur Nullen am Anfang einer Gruppe darfst du streichen. Beide Ziele passen zwar zum selben /64-Präfix, aber die Adressen unterscheiden sich.</p>
       </details>
+      <h3>Freiwillige Selbstkontrolle ohne Wertung</h3>
+      <p>Überlege zuerst selbst, dann vergleiche. Nichts wird gespeichert, und die Lernzielkontrolle bleibt davon unberührt.</p>
+      <details>
+        <summary>1. Kürze 2001:0db8:0000:0000:0000:0000:0000:0001.</summary>
+        <p>2001:db8::1. Führende Nullen fallen weg, die Folge von fünf aufeinanderfolgenden Nullgruppen (Gruppen 3 bis 7) wird zu ::.</p>
+      </details>
+      <details>
+        <summary>2. Ist 2001:db8::5::9 eine gültige Schreibweise?</summary>
+        <p>Nein. :: darf nur einmal vorkommen, sonst ist nicht eindeutig, wie viele Gruppen jede Lücke ersetzt.</p>
+      </details>
+      <details>
+        <summary>3. Womit ermittelt ein IPv6-Client die MAC-Adresse eines Nachbarn?</summary>
+        <p>Mit der Nachbarerkennung über ICMPv6: Neighbor Solicitation an eine Multicast-Gruppe, Antwort per Neighbor Advertisement. ARP und Broadcast gibt es bei IPv6 nicht.</p>
+      </details>
+      <details>
+        <summary>4. Ein Dual-Stack-Client erreicht das Wiki über IPv4. Ist damit auch der IPv6-Weg belegt?</summary>
+        <p>Nein. A- und AAAA-Eintrag sind zwei Ziele mit eigenen Wegen. Entscheidend ist die tatsächlich verwendete Zieladresse.</p>
+      </details>
       <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-client-anbindung.html">Weiter: Client-Anbindung</a></div>
     </section>
   </main>

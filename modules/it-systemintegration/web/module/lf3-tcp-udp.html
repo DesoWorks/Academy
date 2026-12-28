@@ -61,6 +61,24 @@
         <summary>Freiwillig: Die DNS-Frage taucht zweimal auf. Hat UDP sie wiederholt?</summary>
         <p>UDP selbst wiederholt nichts. Der Client könnte nach einer Wartezeit erneut gefragt haben. Auch eine doppelte Übertragung im Netz ist möglich. Zwei Beobachtungen allein erklären die Ursache noch nicht.</p>
       </details>
+      <h3>Freiwillige Selbstkontrolle ohne Wertung</h3>
+      <p>Überlege zuerst selbst, dann vergleiche. Nichts wird gespeichert, und die Lernzielkontrolle bleibt davon unberührt.</p>
+      <details>
+        <summary>1. Welche drei Nachrichten bilden den TCP-Verbindungsaufbau, und in welcher Reihenfolge?</summary>
+        <p>SYN vom Client, SYN und ACK vom Server, ACK vom Client. Danach können Daten fließen; bei HTTPS handelt zuerst TLS den geschützten Kanal aus.</p>
+      </details>
+      <details>
+        <summary>2. Ein Empfänger hat die Bytes 1 bis 500 und 601 bis 800 erhalten. Welche Nummer nennt seine fortlaufende Bestätigung?</summary>
+        <p>501. Die fortlaufende Bestätigung nennt das nächste erwartete Byte. 601 bis 800 können im Puffer warten, bis die Lücke gefüllt ist.</p>
+      </details>
+      <details>
+        <summary>3. Eine UDP-Nachricht geht verloren. Wer sorgt für eine Wiederholung?</summary>
+        <p>Wenn überhaupt, die Anwendung, zum Beispiel ein DNS-Client nach einer Wartezeit. UDP selbst bestätigt und wiederholt nichts.</p>
+      </details>
+      <details>
+        <summary>4. Belegt ein TCP-ACK, dass der Browser die Seite richtig anzeigt?</summary>
+        <p>Nein. Es belegt nur empfangene Bytes. Ob der richtige Inhalt angekommen ist, zeigt erst die Antwort auf den angeforderten Pfad.</p>
+      </details>
       <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-ports-dienste.html">Weiter: Ports und Dienste</a></div>
     </section>
   </main>

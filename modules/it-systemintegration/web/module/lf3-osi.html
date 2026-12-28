@@ -147,6 +147,20 @@
         <li><a href="lf3-ipv4-konfiguration.html">IPv4 und ARP</a>: Für den Ethernet-Rahmen braucht Mira-01 die passende MAC-Adresse. ARP ermittelt sie zu einer IPv4-Adresse im lokalen Netz. Beim Wiki im selben Netz ist es die MAC-Adresse des Servers, bei einem entfernten Ziel die des nächsten Routers.</li>
       </ul>
       <p>Bei der Antwort 404 lohnt sich zuerst ein Blick auf den angeforderten Pfad. Vielleicht hat jemand den Raumplan verschoben. Bleibt dagegen schon die Anzeige an der Buchse dunkel, beginnst du mit dem Anschluss. Wie du solche Beobachtungen trennst, zeigt <a href="lf3-verbindung-eingrenzen.html">Verbindung systematisch eingrenzen</a>.</p>
+      <h3>Freiwillige Selbstkontrolle ohne Wertung</h3>
+      <p>Überlege zuerst selbst, dann vergleiche. Nichts wird gespeichert, und die Lernzielkontrolle bleibt davon unberührt.</p>
+      <details>
+        <summary>1. Ein Switch leitet einen Rahmen anhand der Ziel-MAC weiter. Welcher Schicht ordnest du diese Entscheidung zu?</summary>
+        <p>Schicht 2, der Sicherungsschicht. MAC-Adressen und Ethernet-Rahmen gehören dorthin. IP-Adressen wertet erst Schicht 3 aus.</p>
+      </details>
+      <details>
+        <summary>2. Ein Router entscheidet nach der Ziel-IP, wohin ein Paket weitergeht. Welche Schicht ist das?</summary>
+        <p>Schicht 3, die Vermittlungsschicht. Der Router packt den Rahmen aus, wertet das IP-Paket aus und setzt für den nächsten Abschnitt einen neuen Rahmen darum.</p>
+      </details>
+      <details>
+        <summary>3. In welcher Reihenfolge wird die HTTPS-Anfrage beim Senden verpackt?</summary>
+        <p>HTTP, dann TLS, dann TCP mit den Ports, dann IP mit den Adressen, zuletzt der Ethernet-Rahmen. Beim Empfang geht es in umgekehrter Reihenfolge von außen nach innen.</p>
+      </details>
       <div class="knopf-reihe"><a class="knopf knopf-haupt" href="lf3-ethernet-mac-arp.html">Weiter: Ethernet, MAC und ARP</a></div>
     </section>
   </main>
