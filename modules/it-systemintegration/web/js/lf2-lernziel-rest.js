@@ -90,7 +90,7 @@
       if (state.finish) {
         var hinweis = doc.createElement("p");
         hinweis.className = "hinweis";
-        hinweis.textContent = state.answers[index] === frage.richtig ? "Richtig." : "Nicht richtig. " + frage.hinweis;
+        hinweis.textContent = (state.answers[index] === frage.richtig ? "Richtig. " : "Nicht richtig. ") + frage.hinweis;
         feld.appendChild(hinweis);
       }
       host.appendChild(feld);

@@ -9,7 +9,7 @@
   var CHECKLIST = [
     { id: "komponenten", label: "Komponenten laut Auftrag vorhanden", soll: "Rechner, Bildschirm, Blickschutzfilter, Tastatur und Maus", ist: "Blickschutzfilter fehlt (Fehlmenge aus dem Wareneingang)", result: "offen" },
     { id: "sicht", label: "Sichtprüfung von Gehäuse, Kabeln und Steckern", soll: "keine sichtbaren Schäden", ist: "keine sichtbaren Schäden", result: "ok" },
-    { id: "aufbau", label: "Aufbau und Kabelführung", soll: "Kabel ohne Zug, Platz frei, Bildschirm in Augenhöhe", ist: "wie vorgesehen", result: "ok" },
+    { id: "aufbau", label: "Aufbau und Kabelführung", soll: "Kabel ohne Zug, Platz frei, Bildschirm so eingestellt, dass der Blick leicht nach unten fällt und der Kopf entspannt bleibt", ist: "wie vorgesehen", result: "ok" },
     { id: "start", label: "Rechner startet bis zur Anmeldeseite des Musterprofils", soll: "Anmeldeseite sichtbar", ist: "Anmeldeseite sichtbar", result: "ok" },
     { id: "bild", label: "Bildschirm zeigt ein Bild", soll: "stabiles Bild", ist: "zuerst schwarz, nach Prüfung des Bildkabels stabiles Bild", result: "ok" },
     { id: "eingabe", label: "Tastatur und Maus reagieren", soll: "Eingaben werden angezeigt, Zeiger bewegt sich", ist: "wie erwartet", result: "ok" }
@@ -61,7 +61,7 @@
     { id: "q6", correct: "nichtfrei",
       prompt: "Alle Punkte außer „Komponenten vorhanden“ sind bestanden. Was gilt für Platz 3?",
       options: [
-        { id: "nichtfrei", label: "Noch nicht übergabefähig: Platz 3 gilt bis zur Entscheidung als „nicht freigegeben“.", feedback: "Richtig. Ein offener Punkt bleibt sichtbar. Erst wenn er behoben oder von der zuständigen Person entschieden ist, geht der Platz in die Übergabe." },
+        { id: "nichtfrei", label: "Noch nicht übergabefähig: Platz 3 gilt als „nicht freigegeben“, der offene Punkt bleibt sichtbar.", feedback: "Richtig. Ein offener Punkt bleibt sichtbar. Die Teamleitung koordiniert die Abhilfe. Platz 3 bleibt bis zur erfolgreichen Nachprüfung zurückgestellt." },
         { id: "uebergeben", label: "Der Platz wird übergeben, der Filter kann ja später nachgereicht werden, das fällt kaum auf.", feedback: "Das entscheidest nicht du. Ohne Abstimmung bekäme die Kundschaft einen Platz, der vom Auftrag abweicht, ohne es zu wissen." },
         { id: "abwarten", label: "Der Platz wird erst übergeben, wenn die Praxis nachfragt. Bis dahin wird nichts gesagt.", feedback: "Verschweigen ist keine Lösung. Offene Punkte werden aktiv gemeldet, nicht erst auf Nachfrage." }
       ] }

@@ -15,17 +15,51 @@
     { id: "eingabe", label: "Tastatur und Maus reagieren", ist: "wie erwartet", result: "ok" }
   ];
 
-  // Der Übergabestatus folgt aus den Prüfergebnissen: Erst ohne offenen Punkt gilt die Übergabe als möglich.
-  function status(list) {
+  // Kundenprüfung am Platz (erfunden). Gegenprobe: Filter nachgeliefert, technische Vorprüfung 6 von 6.
+  // Sie prüft den Auftrag der Praxis, nicht nur die Technik. "ok" erst nach freigegebener Korrektur und bestandener Nachprüfung.
+  var KUNDENPRUEFUNG = [
+    { id: "sichtschutz", label: "Sichtschutz am Empfang",
+      auftrag: "Wartende Personen sollen nicht mitlesen.",
+      soll: "Ein erfundener Testname ist von allen vereinbarten Positionen am Tresen und im Wartebereich nicht lesbar, am Sitzplatz aber gut lesbar.",
+      beobachtung: "Filter angebracht. Aus der Warteschlange am Tresen ist der Testname trotzdem lesbar.",
+      result: "offen",
+      zustaendig: "Die Teamleitung (Frau Brandt) koordiniert die Abhilfe, etwa Blickwinkel oder Aufstellung.",
+      nachpruefung: "Mit einem neuen erfundenen Testnamen an allen vereinbarten Positionen und am Sitzplatz erneut prüfen." },
+    { id: "empfangsrolle", label: "Terminverwaltung mit der Empfangsrolle",
+      auftrag: "Am Empfang werden Termine verwaltet.",
+      soll: "Das Standardkonto der Empfangsrolle speichert einen erfundenen Testtermin und ruft ihn nach erneuter Anmeldung wieder auf.",
+      beobachtung: "Speichern gelingt nur mit dem Administratorkonto. Das Empfangskonto meldet „Zugriff verweigert“.",
+      result: "offen",
+      zustaendig: "Die zuständige IT gleicht die Rolle mit der vorgesehenen Berechtigung ab. Korrektur nur nach Freigabe, keine dauerhaften Administratorrechte.",
+      nachpruefung: "Dasselbe Standardkonto abmelden, neu anmelden, Testtermin speichern und wieder aufrufen." }
+  ];
+
+  // Ausdrücklich abgegrenzt, kein Prüfpunkt dieser Übergabe.
+  var ABGRENZUNG = [
+    { id: "telefon", label: "Telefon", grund: "Antwort der Praxis (erfunden): „Die bestehende Telefonanlage am Empfang nutzen wir weiter. Ein neues Telefon ist nicht Teil des Auftrags.“" },
+    { id: "zweiter-bildschirm", label: "Zweiter Bildschirm", grund: "Der Rechner hat mindestens zwei Bildschirmanschlüsse. Ein zweiter Bildschirm ist damit möglich, aber nicht beauftragt." }
+  ];
+
+  function offene(list) { return list.filter(function (x) { return x.result !== "ok"; }); }
+
+  // Der Übergabestatus folgt aus technischer Vorprüfung UND Kundenprüfung.
+  // total/ok/open/openIds beschreiben weiterhin die technische Vorprüfung (sechs Punkte).
+  // Ein formell vollständiger Sechs-Punkte-Check gibt die Übergabe allein nicht frei.
+  function status(list, kunde) {
     list = list || RESULTS;
-    var open = list.filter(function (x) { return x.result !== "ok"; });
+    kunde = kunde || KUNDENPRUEFUNG;
+    var open = offene(list), kOpen = offene(kunde);
+    var success = open.length === 0 && kOpen.length === 0;
     return {
       total: list.length,
       ok: list.length - open.length,
       open: open.length,
       openIds: open.map(function (x) { return x.id; }),
-      state: open.length === 0 ? "uebergabebereit" : "zurueckgestellt",
-      success: open.length === 0
+      vorpruefung: open.length === 0 ? "bestanden" : "offen",
+      kunde: { total: kunde.length, ok: kunde.length - kOpen.length, open: kOpen.length, openIds: kOpen.map(function (x) { return x.id; }) },
+      kundenpruefung: kOpen.length === 0 ? "bestanden" : "offen",
+      state: success ? "uebergabebereit" : "zurueckgestellt",
+      success: success
     };
   }
 
@@ -34,11 +68,11 @@
       prompt: "Wozu dient das Übergabeprotokoll für Platz 3?",
       options: [
         { id: "formular", label: "Es ist vor allem ein Formular, das irgendwann ausgefüllt wird, damit die Akte vollständig aussieht und abgelegt werden kann.", feedback: "Zu schwach gedacht. Ein Protokoll, das nur der Form dient, hilft später niemandem. Es soll tatsächlich belegen, was übergeben wurde." },
-        { id: "nachweis", label: "Es hält fest, was geprüft wurde, in welchem Zustand der Platz ist und was offen ist. So bleibt es nachvollziehbar.", feedback: "Richtig. Das Protokoll ist ein gemeinsamer Nachweis über den Stand. Dazu gehören Prüfergebnisse, offene Punkte und die Bestätigung." },
+        { id: "nachweis", label: "Es hält getrennt fest, was technisch vorgeprüft wurde, was die Kundenprüfung am Platz ergab und was noch offen ist.", feedback: "Richtig. Das Protokoll ist ein gemeinsamer Nachweis über den Stand. Dazu gehören technische Vorprüfung, Kundenprüfung, offene Punkte und die Bestätigung." },
         { id: "werbung", label: "Es soll die Praxis beeindrucken, daher lässt man offene Punkte besser weg, damit alles gut aussieht.", feedback: "Das wäre irreführend. Ein Protokoll lebt davon, dass es den wahren Stand zeigt, auch wenn dieser nicht perfekt ist." }
       ] },
     { id: "q2", correct: "zurueckgestellt",
-      prompt: "Die Prüfung ergab 5 von 6 Punkten bestanden, der Blickschutzfilter fehlt. Welchen Status trägst du im Protokoll für Platz 3 ein?",
+      prompt: "Die technische Vorprüfung ergab 5 von 6 Punkten bestanden, der Blickschutzfilter fehlt. Welchen Status trägst du im Protokoll für Platz 3 ein?",
       options: [
         { id: "uebergeben", label: "„Übergeben“, weil fast alles bestanden ist und der Platz in den geprüften Punkten sonst funktioniert.", feedback: "Fast ist nicht vollständig. Der Auftrag verlangt den Filter. Ein Status „übergeben“ würde der Praxis etwas Falsches zusagen." },
         { id: "mitvorbehalt", label: "„Erfolgreich übergeben mit kleinem Hinweis“, damit der Status für die Praxis möglichst positiv klingt.", feedback: "Das Wort „erfolgreich“ passt nicht, solange ein Auftragsbestandteil fehlt. Der Status soll den Stand nüchtern benennen." },
@@ -52,23 +86,23 @@
         { id: "schuld", label: "„Der Lieferant hat wieder geschlampt, deshalb fehlt der Filter und die Übergabe verzögert sich, das ist nicht unser Fehler.“", feedback: "Eine Schuldzuweisung gehört nicht ins Protokoll. Es zählen überprüfbare Tatsachen, nicht Bewertungen." }
       ] },
     { id: "q4", correct: "ehrlich",
-      prompt: "Frau Keller von der Praxis am Park fragt, ob sie Platz 3 schon nutzen kann. Was antwortest du?",
+      prompt: "Gegenprobe: Der Filter ist angebracht, die technische Vorprüfung zeigt 6 von 6. Bei der Kundenprüfung ist ein erfundener Testname aus der Warteschlange lesbar. Frau Keller fragt, ob sie Platz 3 nutzen kann. Was antwortest du?",
       options: [
-        { id: "zusage", label: "„Ja, alles fertig, Sie können den Platz nutzen.“ Der Filter lässt sich ja später einfach nachrüsten. Das merkt kaum jemand.", feedback: "Das entscheidest nicht du, und es stimmt so nicht. Die Praxis würde einen Platz nutzen, ohne zu wissen, dass ein Teil fehlt." },
-        { id: "ehrlich", label: "Du sagst sachlich: Geprüfte Punkte laufen, der Filter fehlt, die Übergabe ist zurückgestellt. Weiteres klärt die Teamleitung.", feedback: "Richtig. Du sagst, was geprüft wurde und was fehlt, ohne etwas zuzusagen, das du nicht entscheiden darfst." },
-        { id: "schweigen", label: "Du sagst nichts zum Filter und hoffst, dass es nicht auffällt, bis er geliefert und angebracht wird.", feedback: "Verschweigen ist keine Lösung. Gerade bei Blickschutz kann das für die Praxis wichtig sein, und das Vertrauen leidet, wenn es später herauskommt." }
+        { id: "zusage", label: "„Ja, alle Punkte der Checkliste sind bestanden und der Filter ist angebracht. Sie können den Platz ab sofort nutzen.“", feedback: "Sechs bestandene Punkte belegen die technische Vorprüfung, nicht den Auftrag. Der Filter schränkt die seitliche Sicht ein, schützt aber nicht zuverlässig gegen einen Blick von vorn. Der Testname ist lesbar, also ist der Auftrag nicht erfüllt." },
+        { id: "ehrlich", label: "Du sagst sachlich: Die Vorprüfung ist bestanden, die Kundenprüfung zum Sichtschutz nicht. Die Übergabe ist zurückgestellt.", feedback: "Richtig. Ein vollständiger Sechs-Punkte-Check gibt die Übergabe nicht frei, solange der Testname vom Warteplatz lesbar ist. Die Teamleitung koordiniert die Abhilfe. Du sagst, was geprüft wurde und was fehlt, ohne etwas zuzusagen, das du nicht entscheiden darfst." },
+        { id: "schweigen", label: "Du sagst nichts zum lesbaren Testnamen, weil alle Punkte der Checkliste bestanden sind und der Filter angebracht ist.", feedback: "Verschweigen ist keine Lösung. Beim Sichtschutz geht es um vertrauliche Angaben der Praxis, und das Vertrauen leidet, wenn es später herauskommt." }
       ] },
     { id: "q5", correct: "nachpruefen",
-      prompt: "Der Filter wird nachgeliefert und angebracht (simuliert). Wie geht es weiter?",
+      prompt: "Gegenprobe: Die technische Vorprüfung zeigt 6 von 6. Den erfundenen Testtermin kann nur das Administratorkonto speichern, das Empfangskonto meldet „Zugriff verweigert“. Wie geht es weiter?",
       options: [
-        { id: "haken", label: "Den alten Eintrag löschen und alles auf „bestanden“ setzen, ohne Angaben zu Datum, Nachprüfung oder Vorgeschichte.", feedback: "Damit verschwindet die Spur. Später ist nicht mehr zu erkennen, dass etwas fehlte und wann es behoben wurde." },
-        { id: "neu", label: "Das ganze Protokoll verwerfen und von vorn beginnen, ohne die Vorgeschichte des Mangels zu nennen.", feedback: "Zu aufwendig und intransparent. Es reicht, den betroffenen Punkt neu zu prüfen und die Änderung nachvollziehbar zu ergänzen." },
-        { id: "nachpruefen", label: "Punkt erneut prüfen, Ergebnis mit Datum ergänzen (früherer Eintrag bleibt erkennbar), Status aktualisieren.", feedback: "Richtig. Nachprüfung, Datum und sichtbare Vorgeschichte machen die Änderung nachvollziehbar. Erst jetzt ist die Übergabe möglich." }
+        { id: "haken", label: "Dem Empfangskonto dauerhaft Administratorrechte geben, den Testtermin speichern und den Punkt ohne Vermerk auf „bestanden“ setzen.", feedback: "Dauerhafte Administratorrechte sind keine Korrektur, sondern ein neues Risiko. Außerdem verschwindet die Spur des Befunds." },
+        { id: "neu", label: "Die Übergabe gilt als möglich, weil alle sechs technischen Punkte bestanden sind. Das Speicherrecht klärt sich im Betrieb.", feedback: "Die sechs Punkte sind nur die technische Vorprüfung. Kann die Empfangsrolle keine Termine speichern, ist der Auftrag nicht erfüllt. Die Übergabe bleibt zurückgestellt." },
+        { id: "nachpruefen", label: "Zurückstellen. Nach freigegebener Rollenkorrektur meldet sich dasselbe Standardkonto neu an, speichert und ruft den Testtermin ab.", feedback: "Richtig. Gespeichert wird mit der Standardrolle, nicht mit dauerhaften Administratorrechten. Ergebnis und Datum ergänzt du, der frühere Befund bleibt erkennbar." }
       ] },
     { id: "q6", correct: "einweisung",
-      prompt: "Alle Punkte sind bestanden. Was gehört zur eigentlichen Übergabe an die Praxis dazu?",
+      prompt: "Die Vorprüfung zeigt 6 von 6. Nach erneutem Anmelden ruft das Standardkonto den Testtermin ab, und die Sichtprüfung ist an allen vereinbarten Positionen bestanden. Was gehört jetzt zur Übergabe?",
       options: [
-        { id: "einweisung", label: "Eine kurze Einweisung, ein Hinweis auf die Ansprechperson und die Bestätigung des Protokolls durch beide Seiten.", feedback: "Richtig. Die Kundschaft soll wissen, wie sie den Platz nutzt, wen sie bei Fragen erreicht, und den Stand mit bestätigen." },
+        { id: "einweisung", label: "Eine kurze Einweisung, die Ansprechperson nennen, beides mit Datum dokumentieren und das Protokoll von beiden Seiten bestätigen lassen.", feedback: "Richtig. Jetzt ist die Übergabe möglich. Die Kundschaft weiß, wie sie den Platz nutzt und wen sie erreicht. Frühere Befunde und ihre Zeitpunkte bleiben im Protokoll stehen." },
         { id: "schluessel", label: "Nur den Platz stehen lassen und kurz Bescheid geben. Wer ihn braucht, findet sich schon zurecht.", feedback: "Eine Übergabe ist mehr als Abstellen. Ohne Hinweise und Bestätigung bleibt offen, ob der Platz wirklich angenommen wurde." },
         { id: "daten", label: "Persönliche Zugangsdaten der Mitarbeitenden im Protokoll auflisten, damit alles an einer Stelle steht und niemand sucht.", feedback: "Zugangsdaten gehören nie in ein Protokoll. Sie werden getrennt und geschützt weitergegeben, und hier nutzt du ohnehin nur Übungsdaten." }
       ] }
@@ -100,7 +134,7 @@
     return "Fortschritt: " + done + " von " + (Q.length + 1) + " Schritten \u00b7 Abschluss " + (s.finish ? "ge\u00f6ffnet" : "noch nicht ge\u00f6ffnet");
   }
 
-  var api = { ID: ID, KEY: KEY, STEPS: STEPS, RESULTS: RESULTS, QUESTIONS: Q, status: status, evaluate: evaluate, progress: progress, progressText: progressText };
+  var api = { ID: ID, KEY: KEY, STEPS: STEPS, RESULTS: RESULTS, KUNDENPRUEFUNG: KUNDENPRUEFUNG, ABGRENZUNG: ABGRENZUNG, QUESTIONS: Q, status: status, evaluate: evaluate, progress: progress, progressText: progressText };
   g.LF2_UEBERGABE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!g.document) return;
@@ -174,7 +208,7 @@
       fb.hidden = false;
     });
     var p = d.createElement("p");
-    p.textContent = ev.empty ? ev.empty + " Aufgabe(n) sind unbeantwortet." : ev.allCorrect ? "Du hast das Übergabeprotokoll ehrlich geführt: Der offene Punkt bleibt sichtbar, bis er behoben und nachgeprüft ist." : "Lies die Erklärungen und versuche es erneut. Kein Zeitdruck.";
+    p.textContent = ev.empty ? ev.empty + " Aufgabe(n) sind unbeantwortet." : ev.allCorrect ? "Du hast das Übergabeprotokoll ehrlich geführt: Technische Vorprüfung und Kundenprüfung stehen getrennt, und offene Punkte bleiben sichtbar, bis sie behoben und nachgeprüft sind." : "Lies die Erklärungen und versuche es erneut. Kein Zeitdruck.";
     box.appendChild(p);
     box.hidden = false;
   }

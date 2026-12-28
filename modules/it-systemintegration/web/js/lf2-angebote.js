@@ -22,6 +22,7 @@
       items: { rechner: 610, bildschirm: 140, filter: 30, tastatur: 35, versand: 25, einrichtung: 120 }, estimates: {},
       points: { kosten: 3, lieferzeit: 3, service: 5, vollstaendigkeit: 5 } },
     { id: "klarwerk", name: "Klarwerk Onlinehandel", days: 2,
+      daysScope: "nur angebotene Lieferung, ohne Zukauf und Einrichtung",
       items: { rechner: 590, bildschirm: 130, filter: null, tastatur: 30, versand: 15, einrichtung: null }, estimates: { filter: 30, einrichtung: 100 },
       points: { kosten: 5, lieferzeit: 5, service: 2, vollstaendigkeit: 2 } }
   ];
@@ -41,10 +42,15 @@
     if (!o) return NaN;
     return ITEMS.reduce(function (s, it) { return s + (o.items[it.id] || 0); }, 0);
   }
-  function adjustedSum(id) {
+  /* Möglicher Zukauf: geschätzte Kosten für Bestandteile, die das Angebot nicht enthält. Getrennt von der angebotenen Leistung. */
+  function zukaufSum(id) {
     var o = find(id);
     if (!o) return NaN;
-    return ITEMS.reduce(function (s, it) { return s + (o.items[it.id] === null ? (o.estimates[it.id] || 0) : o.items[it.id]); }, 0);
+    return ITEMS.reduce(function (s, it) { return s + (o.items[it.id] === null ? (o.estimates[it.id] || 0) : 0); }, 0);
+  }
+  /* Gesamtleistung für den Vergleich = angebotene Leistung + möglicher Zukauf (Schätzung). */
+  function adjustedSum(id) {
+    return offerSum(id) + zukaufSum(id);
   }
   function total(id, weights) {
     var o = find(id);
@@ -117,7 +123,7 @@
     return "Fortschritt: " + done + " von " + (Q.length + 1) + " Schritten \u00b7 Abschluss " + (s.finish ? "ge\u00f6ffnet" : "noch nicht ge\u00f6ffnet");
   }
 
-  var api = { ID: ID, KEY: KEY, STEPS: STEPS, ITEMS: ITEMS, BUDGET: BUDGET, OFFERS: OFFERS, CRITERIA: CRITERIA, WEIGHTS: WEIGHTS, ALT_WEIGHTS: ALT_WEIGHTS, QUESTIONS: Q, offerSum: offerSum, adjustedSum: adjustedSum, total: total, evaluate: evaluate, progress: progress, progressText: progressText };
+  var api = { ID: ID, KEY: KEY, STEPS: STEPS, ITEMS: ITEMS, BUDGET: BUDGET, OFFERS: OFFERS, CRITERIA: CRITERIA, WEIGHTS: WEIGHTS, ALT_WEIGHTS: ALT_WEIGHTS, QUESTIONS: Q, offerSum: offerSum, zukaufSum: zukaufSum, adjustedSum: adjustedSum, total: total, evaluate: evaluate, progress: progress, progressText: progressText };
   g.LF2_ANGEBOTE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!g.document) return;

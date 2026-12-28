@@ -330,8 +330,8 @@
     },
     {
       "path": "web/js/lf2-angebote.js",
-      "sha256": "0011c394b9656137d2c49a90276e9af28d32bcf5a8a4137b0933a03b48e3bc90",
-      "size": 13942
+      "sha256": "7ad756c799b912f6c1e5ca67c57c3e8bbd3e73595cd61ed61cf3e3d3f5c02cb4",
+      "size": 14331
     },
     {
       "path": "web/js/lf2-auswertung.js",
@@ -345,8 +345,8 @@
     },
     {
       "path": "web/js/lf2-einrichten.js",
-      "sha256": "52f5ee598584f0544283d035d9056daa0d61df30eaa20209ff802e49e7d9b014",
-      "size": 14256
+      "sha256": "2cd705ef8a36c9f846a4e21a216c6527f8bea4689f232662f6b0f1fc4ff3398c",
+      "size": 14345
     },
     {
       "path": "web/js/lf2-energie.js",
@@ -365,13 +365,13 @@
     },
     {
       "path": "web/js/lf2-lernziel-rest.js",
-      "sha256": "8e822a13a9f7ab40cef96ec1d602b0bd0062f2680d756cf39c4a4873199c5969",
-      "size": 7303
+      "sha256": "e40cb0d28929e36a39bfbb616c0ee6d3c5ace91b0908bf687e93d8c9380b579a",
+      "size": 7306
     },
     {
       "path": "web/js/lf2-lernziel.js",
-      "sha256": "c1b4fcef8d6403bf46caa36f89a7a31b9c1736e68f26bdd4d4651f2ece30ac6d",
-      "size": 12492
+      "sha256": "46a51cd02fe4028b594a9c2b089c33f77abfd499e164e1683a041cbb7a593d32",
+      "size": 12276
     },
     {
       "path": "web/js/lf2-sichere-auswahl.js",
@@ -385,8 +385,8 @@
     },
     {
       "path": "web/js/lf2-uebergabe.js",
-      "sha256": "3edea4e50c41fd22d4213023a92dc3a8e7c4a8c38644e7ccce454cd3f4de9a9c",
-      "size": 14451
+      "sha256": "0e82cdbe114f3e7b06ec143643a21c8f09d40ad02943e650c577ca53af41516a",
+      "size": 18130
     },
     {
       "path": "web/js/lf2-varianten.js",
@@ -1085,8 +1085,8 @@
     },
     {
       "path": "web/module/lf2-angebote.html",
-      "sha256": "32308e2326e8c70341ecfb519406063d199392a818494d12ba292423cc4f0825",
-      "size": 18613
+      "sha256": "14ef88dd09250ad194510d87558a93453895c040477e9f2c24f7238b888e1062",
+      "size": 19207
     },
     {
       "path": "web/module/lf2-auswertung.html",
@@ -1110,8 +1110,8 @@
     },
     {
       "path": "web/module/lf2-einrichten.html",
-      "sha256": "ad1ba89c7828ba467bc4a0efcd7f1fd641511699438d625656ef4c29b40c844a",
-      "size": 14593
+      "sha256": "8ce0ce4075fd81b2b90472384f081a3098c8b78cfda12f19cc1df1cc7b780b61",
+      "size": 14695
     },
     {
       "path": "web/module/lf2-energie.html",
@@ -1165,18 +1165,18 @@
     },
     {
       "path": "web/module/lf2-technische-daten.html",
-      "sha256": "ecd7c4069b88e10405b53fc27f60e3e517a73c16b863e9f1aee95a0ded730567",
-      "size": 9926
+      "sha256": "b0e9a57605abcf453265904d8f3fab3a55f62e647cbf4f8e6c2eff67de81a993",
+      "size": 10138
     },
     {
       "path": "web/module/lf2-uebergabe.html",
-      "sha256": "84bc883160d59212cf678672447851cc2ec9199ef34eded76a9b378eb91e5a33",
-      "size": 13196
+      "sha256": "10a7f7e65698f1dd35e14baafff784c460e0fa1be38791ec3825cb9090eb9c2e",
+      "size": 18014
     },
     {
       "path": "web/module/lf2-varianten.html",
-      "sha256": "29c32efc98e84ac15816c7ffe4d4af37ae4a1ef8e034f9a5f64b104eb79347d9",
-      "size": 15066
+      "sha256": "4774686533e99e3a3e905480e78fd34fda87007e24575496f00cad010c6a4cee",
+      "size": 15356
     },
     {
       "path": "web/module/lf2-wirtschaftlichkeit.html",
