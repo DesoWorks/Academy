@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Einen Verzeichnisdienst einordnen: zentrale Anmeldung, Organisationseinheiten, Richtlinien und Gruppen unterscheiden.">
+  <title>Konten zentral verwalten: der Verzeichnisdienst</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+  </style>
+</head>
+<body data-page="lf10b-verzeichnis" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Konten zentral verwalten: der Verzeichnisdienst</h1>
+      <p class="kopf-dauer">Fiktive Firmenstruktur · läuft nur in deinem Browser · keine echten Konten</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="theorie">2 · Theorie</button></li>
+      <li><button class="schritt-knopf" data-step="case">3 · Praxisbeispiel</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">4 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">5 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Ein Verzeichnisdienst hält Konten, Gruppen und Rechner an einer zentralen Stelle.</li>
+        <li>Eine Person meldet sich mit einem Konto an jedem angeschlossenen Rechner an.</li>
+        <li>Organisationseinheiten ordnen Objekte. Gruppen vergeben Rechte. Beides wird nicht vermischt.</li>
+        <li>Richtlinien legen Einstellungen für ganze Bereiche fest und werden nach unten vererbt.</li>
+        <li>Ohne funktionierende Namensauflösung und gleiche Uhrzeit gelingt keine Anmeldung.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Weserkontor, Nordlicht IT-Service und alle Namen sind erfunden. Es wird kein Verzeichnis eingerichtet und kein Konto angelegt.</aside>
+      <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
+    </section>
+    <section id="theorie" class="abschnitt" hidden>
+      <h2>Von lokalen Konten zum zentralen Verzeichnis</h2>
+      <p>Ohne Verzeichnisdienst hat jeder Rechner seine eigenen Konten. Wer an fünf Rechnern arbeitet, braucht fünf Konten. Verlässt jemand die Firma, müssen alle fünf gefunden und gesperrt werden. Ein Verzeichnisdienst löst das: Konten liegen zentral auf einem oder mehreren Verzeichnisservern. Angeschlossene Rechner fragen bei der Anmeldung dort nach.</p>
+      <div class="steps">
+        <article class="step"><h3>Objekt</h3><p>Alles, was das Verzeichnis kennt: Benutzerkonten, Gruppen, Rechner, Drucker.</p></article>
+        <article class="step"><h3>Organisationseinheit</h3><p>Ein Ordner im Verzeichnis. Sie bildet die Struktur der Firma ab, zum Beispiel Standort oder Abteilung, und dient als Ziel für Richtlinien und Verwaltungsaufgaben.</p></article>
+        <article class="step"><h3>Gruppe</h3><p>Bündelt Konten mit derselben Aufgabe. Über Gruppen werden Rechte an Ordnern und Diensten vergeben.</p></article>
+        <article class="step"><h3>Richtlinie</h3><p>Eine Sammlung von Einstellungen, etwa Bildschirmsperre oder Kennwortlänge. Sie wird mit einer Organisationseinheit verknüpft und gilt für alles darunter.</p></article>
+      </div>
+      <h3>Organisationseinheit oder Gruppe?</h3>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Frage</th><th scope="col">Werkzeug</th></tr></thead>
+        <tbody>
+          <tr><td>Wo steht das Objekt in der Firmenstruktur?</td><td>Organisationseinheit</td></tr>
+          <tr><td>Welche Einstellungen gelten für diese Rechner oder Konten?</td><td>Richtlinie an der Organisationseinheit</td></tr>
+          <tr><td>Wer darf den Ordner „Lager“ ändern?</td><td>Gruppe mit dem Recht am Ordner</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Vererbung:</strong> Eine Richtlinie an einer übergeordneten Einheit wirkt auch in allen untergeordneten Einheiten. Wer eine Einstellung nur für einen Teil braucht, verknüpft sie dort und nicht ganz oben.</p>
+      <p><strong>Voraussetzungen:</strong> Rechner finden den Verzeichnisserver über die interne Namensauflösung. Tragen sie einen fremden Namensserver ein, finden sie das Verzeichnis nicht. Außerdem vergleicht die Anmeldung Zeitstempel. Weichen die Uhren um mehr als wenige Minuten ab, schlägt sie fehl. Das ist ein Grund für den Zeitabgleich aus der Lektion zu den Anforderungen.</p>
+      <p><strong>Lebenszyklus eines Kontos:</strong> anlegen, einer Organisationseinheit zuordnen, in Gruppen aufnehmen, bei Aufgabenwechsel Gruppen wechseln, beim Austritt sofort deaktivieren. Gelöscht wird erst, wenn geklärt ist, was mit den Daten der Person geschieht.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Praxisbeispiel: Die Struktur bei Weserkontor</h2>
+      <p>Weserkontor hat bisher an jedem Rechner lokale Konten. Samira entwirft mit ihrer Ausbilderin die Struktur für ein zentrales Verzeichnis. Sie hält sich an die Firma, nicht an die Technik:</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Organisationseinheit</th><th scope="col">Enthält</th><th scope="col">Verknüpfte Richtlinie</th></tr></thead>
+        <tbody>
+          <tr><td>Weserkontor / Lager / Rechner</td><td>Die vier Lagerrechner</td><td>Bildschirmsperre nach 5 Minuten</td></tr>
+          <tr><td>Weserkontor / Lager / Personen</td><td>Konten der Lagerkräfte</td><td>Laufwerk „Lager“ verbinden</td></tr>
+          <tr><td>Weserkontor / Verwaltung / Rechner</td><td>Die Büro-Rechner</td><td>Bildschirmsperre nach 10 Minuten</td></tr>
+          <tr><td>Weserkontor / Verwaltung / Personen</td><td>Konten aus Einkauf und Leitung</td><td>–</td></tr>
+        </tbody>
+      </table></div>
+      <p>Die Ordnerrechte aus der Lektion zu Benutzern und Rechten bleiben an den Gruppen „Lager“, „Einkauf“ und „Leitung“. Die Organisationseinheiten ändern daran nichts.</p>
+      <p>Beim Probeaufbau im Schulungsraum meldet ein Testrechner: „Domäne nicht gefunden.“ Samira sieht nach: Der Rechner hat einen öffentlichen Namensserver eingetragen statt des internen. Nach der Korrektur findet er das Verzeichnis.</p>
+      <p>Am Freitag verlässt ein Fahrer die Firma. Samira deaktiviert sein Konto noch am selben Tag. Ob seine Dateien übernommen oder gelöscht werden, entscheidet die Leitung. Erst danach wird das Konto gelöscht.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Das Verzeichnis planen</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Die Reihenfolge der Antworten wechselt bei jedem Besuch.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3 id="result-titel">Ergebnis</h3>
+        <ol id="feedback"></ol>
+      </section>
+      <p id="speicher-hinweis" role="alert"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Praxisbeispiel</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li>Ein Konto, zentral verwaltet, gilt an allen angeschlossenen Rechnern.</li><li>Organisationseinheiten ordnen und tragen Richtlinien, Gruppen tragen Rechte.</li><li>Richtlinien wirken nach unten in alle Untereinheiten.</li><li>Interne Namensauflösung und gleiche Uhrzeit sind Voraussetzung.</li><li>Austritt: sofort deaktivieren, löschen erst nach Klärung der Daten.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-fernwartung.html">Weiter: Server aus der Ferne verwalten</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-lektionen.js"></script>
+  <script src="../js/lf10b-lektion.js"></script>
+</body>
+</html>

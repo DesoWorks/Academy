@@ -1,6 +1,7 @@
 "use strict";
 
-/* Lernfeld 10b als Paket: fünf neue Lektionen, Serverwerkstatt, Lernzielkontrolle.
+/* Lernfeld 10b als Paket: zehn Lektionen mit Übungsdaten (fünf aus dem ersten Paket, fünf aus dem Lückenpaket),
+ * Serverwerkstatt, Lernzielkontrolle.
  * Prüft Daten, Ablauf, Fortschrittsregeln, Katalog, Seiten und die Abwesenheit von Netz- und Zugangsdaten. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -14,7 +15,8 @@ const engine = require("../modules/it-systemintegration/web/js/lf10b-lektion.js"
 const kontrolle = require("../modules/it-systemintegration/web/js/lf10b-kontrolle.js");
 const werkstatt = require("../modules/it-systemintegration/web/js/lf10b-werkstatt.js");
 
-const NEU = ["lf10b-anforderung", "lf10b-rechte", "lf10b-skript", "lf10b-ueberwachung", "lf10b-sicherung"];
+const NEU = ["lf10b-anforderung", "lf10b-rechte", "lf10b-skript", "lf10b-ueberwachung", "lf10b-sicherung",
+  "lf10b-verzeichnis", "lf10b-fernwartung", "lf10b-haertung", "lf10b-virtualisierung", "lf10b-shell"];
 const ALLE_LEKTIONEN = ["lf10b-dienst", ...NEU];
 
 function richtigeAntworten(l) {
@@ -33,7 +35,7 @@ function katalog() {
   return sandbox;
 }
 
-test("Fünf neue Lektionen mit eindeutigen Options-IDs und genau einer richtigen Option", () => {
+test("Zehn Lektionen mit eindeutigen Options-IDs und genau einer richtigen Option", () => {
   assert.deepEqual(Object.keys(LEKTIONEN).sort(), [...NEU].sort());
   for (const id of NEU) {
     const l = LEKTIONEN[id];
@@ -104,16 +106,16 @@ test("Fortschritt.js kennt alle Schlüssel und spiegelt die richtigen Options-ID
   }
 });
 
-test("Lernzielkontrolle: 18 Fragen, drei je Lektion, bestanden nur nach Abgabe mit allen richtigen IDs", () => {
+test("Lernzielkontrolle: 33 Fragen, drei je Lektion, bestanden nur nach Abgabe mit allen richtigen IDs", () => {
   assert.equal(kontrolle.KEY, "it-ausbildung.lf10b-kontrolle.v1");
-  assert.equal(kontrolle.FRAGEN.length, 18);
+  assert.equal(kontrolle.FRAGEN.length, 33);
   for (const id of ALLE_LEKTIONEN) assert.equal(kontrolle.FRAGEN.filter((q) => q.quelle === id).length, 3, id);
   for (const q of kontrolle.FRAGEN) {
     const ids = q.optionen.map((o) => o.id);
     assert.equal(new Set(ids).size, ids.length, q.id);
     assert.ok(ids.includes(q.richtig), q.id);
   }
-  assert.equal(new Set(kontrolle.FRAGEN.map((q) => q.id)).size, 18);
+  assert.equal(new Set(kontrolle.FRAGEN.map((q) => q.id)).size, 33);
   const lektionsTexte = new Set(Object.values(LEKTIONEN).flatMap((l) => l.fragen.map((f) => f.text)));
   for (const q of kontrolle.FRAGEN) assert.equal(lektionsTexte.has(q.text), false, q.id + " darf keine Lektionsfrage wiederholen");
 

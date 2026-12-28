@@ -72,7 +72,7 @@
       <ul>
         <li><strong>Probelauf:</strong> Das Skript gibt aus, was es tun würde, ohne es zu tun. Erst nach Kontrolle der Ausgabe folgt der echte Lauf.</li>
         <li><strong>Wiederholbar:</strong> Ein zweiter Lauf mit derselben Liste führt zum selben Ergebnis. Vorhandene Konten werden erkannt und übersprungen, nicht gelöscht oder verdoppelt.</li>
-        <li><strong>Protokoll:</strong> Jede bearbeitete und jede übersprungene Zeile wird mit Grund festgehalten.</li>
+        <li><strong>Protokoll:</strong> Jede bearbeitete und jede übersprungene Zeile wird mit Grund festgehalten. Probelauf („würde angelegt“), bestätigte Ausführung („angelegt“) und Fehler stehen getrennt.</li>
         <li><strong>Keine Geheimnisse in der Datei:</strong> Wer die Skriptdatei lesen kann, könnte darin stehende Kennwörter lesen. Startkennwörter werden je Konto zufällig erzeugt, getrennt übergeben und bei der ersten Anmeldung geändert.</li>
       </ul>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
@@ -100,7 +100,7 @@ foreach ($zeile in $liste) {
     Protokoll "$name: würde angelegt"
   }
 }</pre>
-      <p>Der Probelauf meldet: eine Zeile ohne Namen übersprungen, j.krause übersprungen, m.oezdemir würde angelegt. Samira klärt die leere Zeile mit der Personalabteilung. Erst dann entfernt sie <code>-Probelauf</code> und startet den echten Lauf. Ein späterer zweiter Lauf würde nichts doppelt anlegen.</p>
+      <p>Der Probelauf meldet: eine Zeile ohne Namen übersprungen, j.krause übersprungen, m.oezdemir würde angelegt. „Würde angelegt“ ist nur eine Vorschau, noch ist nichts geschehen. Samira klärt die leere Zeile mit der Personalabteilung. Die Liste ändert sich dadurch, also prüft sie die neue Liste zuerst wieder im Probelauf. Erst wenn dieser zweite Probelauf stimmt, entfernt sie <code>-Probelauf</code> und startet den echten Lauf. Danach trennt das Protokoll drei Fälle: „angelegt“ nur, wenn das Anlegen bestätigt zurückgemeldet wurde; „übersprungen“ mit Grund; „Fehler“, wenn das Anlegen scheiterte. Ein Fehler wird nie als angelegt gezählt. Ein späterer zweiter Lauf würde nichts doppelt anlegen.</p>
       <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>

@@ -108,6 +108,11 @@
     "lf10b-skript": "it-ausbildung.lf10b-skript.v1",
     "lf10b-ueberwachung": "it-ausbildung.lf10b-ueberwachung.v1",
     "lf10b-sicherung": "it-ausbildung.lf10b-sicherung.v1",
+    "lf10b-verzeichnis": "it-ausbildung.lf10b-verzeichnis.v1",
+    "lf10b-fernwartung": "it-ausbildung.lf10b-fernwartung.v1",
+    "lf10b-haertung": "it-ausbildung.lf10b-haertung.v1",
+    "lf10b-virtualisierung": "it-ausbildung.lf10b-virtualisierung.v1",
+    "lf10b-shell": "it-ausbildung.lf10b-shell.v1",
     "lf10b-kontrolle": "it-ausbildung.lf10b-kontrolle.v1",
     "lf11b-stoerung": "it-ausbildung.lf11b-stoerung.v1",
     "lf12b-reihenfolge": "it-ausbildung.lf12b-reihenfolge.v1"
@@ -530,7 +535,12 @@
         "lf10b-rechte": { q1: "gruppe", q2: "lesen", q3: "alltag", q4: "wechseln" },
         "lf10b-skript": { q1: "schleife", q2: "vorschau", q3: "melden", q4: "klartext" },
         "lf10b-ueberwachung": { q1: "warnung", q2: "zwei", q3: "muede", q4: "melden" },
-        "lf10b-sicherung": { q1: "kette", q2: "morgen", q3: "regel", q4: "test" }
+        "lf10b-sicherung": { q1: "kette", q2: "morgen", q3: "regel", q4: "test" },
+        "lf10b-verzeichnis": { q1: "zentral", q2: "ou", q3: "dns", q4: "deaktivieren" },
+        "lf10b-fernwartung": { q1: "ssh", q2: "oeffentlich", q3: "vergleichen", q4: "vpn" },
+        "lf10b-haertung": { q1: "abschalten", q2: "testen", q3: "flaeche", q4: "neustart" },
+        "lf10b-virtualisierung": { q1: "typ1", q2: "nein", q3: "keinesicherung", q4: "host" },
+        "lf10b-shell": { q1: "anhaengen", q2: "fehler", q3: "befehl", q4: "interpreter" }
       };
       if (Object.prototype.hasOwnProperty.call(lf10bSoll, id)) {
         var lf10b_antworten = state.answers || {}, lf10b_ziel = lf10bSoll[id];
@@ -539,7 +549,9 @@
       if (id === "lf10b-kontrolle") {
         var lf10b_k = state.answers || {};
         var lf10b_kSoll = { k1: "unauffaellig", k2: "meldet", k3: "gewollt", k4: "dns", k5: "funktion", k6: "offen", k7: "lesen", k8: "minimal", k9: "pflege",
-          k10: "bedingung", k11: "gleich", k12: "nachweis", k13: "ok", k14: "vorlauf", k15: "angaben", k16: "seitvoll", k17: "ort", k18: "probe" };
+          k10: "bedingung", k11: "gleich", k12: "nachweis", k13: "ok", k14: "vorlauf", k15: "angaben", k16: "seitvoll", k17: "ort", k18: "probe",
+          k19: "struktur", k20: "dns", k21: "einmal", k22: "geraet", k23: "klartext", k24: "abmelden", k25: "angriff", k26: "deaktivieren", k27: "vertraeglich",
+          k28: "aufbs", k29: "vier", k30: "kern", k31: "erfolg", k32: "ueberschreibt", k33: "dollar" };
         return state.finish === true && Object.keys(lf10b_kSoll).every(function (q) { return lf10b_k[q] === lf10b_kSoll[q]; });
       }
       if (id === "lf11b-stoerung") {

@@ -84,13 +84,98 @@
           [["kette", "Die Vollsicherung vom Sonntag und die inkrementellen Sicherungen von Montag, Dienstag und Mittwoch."], ["letzte", "Nur die inkrementelle Sicherung aus der Nacht zum Donnerstag."], ["voll", "Nur die Vollsicherung vom Sonntag, weil sie alle Dateien enthält."]]),
         frage("q2", "Welche Änderungen sind trotz der Sicherungen verloren?", "morgen",
           "Gesichert ist nur, was vor dem letzten Sicherungslauf entstanden ist.",
-          [["woche", "Alle Änderungen seit der Vollsicherung am Sonntag."], ["morgen", "Die Änderungen vom Donnerstagmorgen bis zum Ausfall."], ["keine", "Keine, weil jede Nacht eine Sicherung läuft."]]),
+          [["woche", "Alle Änderungen seit der Vollsicherung am Sonntag."], ["morgen", "Die Änderungen seit dem letzten Sicherungslauf in der Nacht zum Donnerstag bis zum Ausfall."], ["keine", "Keine, weil jede Nacht eine Sicherung läuft."]]),
         frage("q3", "Was verlangt die 3-2-1-Regel?", "regel",
           "Die Regel schützt vor einem Ausfall, der Original und Sicherung zugleich trifft.",
           [["drei", "Drei Sicherungen am Tag, zwei Prüfungen, eine verantwortliche Person."], ["tage", "Drei Tage aufbewahren, zwei Tage prüfen, am dritten Tag löschen."], ["regel", "Drei Kopien der Daten, zwei Medienarten, eine Kopie an einem anderen Ort."]]),
         frage("q4", "Wann ist eine Sicherung als brauchbar belegt?", "test",
           "Brauchbar ist eine Sicherung erst, wenn aus ihr tatsächlich wiederhergestellt werden konnte.",
           [["test", "Wenn eine Wiederherstellung probeweise gelungen und dokumentiert ist."], ["gruen", "Wenn das Sicherungsprogramm nach dem Lauf einen grünen Haken zeigt."], ["gross", "Wenn die Sicherungsdatei ungefähr so groß ist wie die Quelldaten."]])
+      ]
+    },
+    "lf10b-verzeichnis": {
+      id: "lf10b-verzeichnis", key: "it-ausbildung.lf10b-verzeichnis.v1",
+      fragen: [
+        frage("q1", "Jonas arbeitet abwechselnd an drei Lagerrechnern, die am Verzeichnis angeschlossen sind. Wie meldet er sich an?", "zentral",
+          "Ein Verzeichnisdienst hält das Konto an einer Stelle. Angeschlossene Rechner fragen dort nach.",
+          [["zentral", "Mit seinem einen Konto aus dem Verzeichnis an jedem der drei Rechner."], ["lokal", "Mit drei lokalen Konten, je eines pro Rechner."], ["geteilt", "Mit dem gemeinsamen Lagerkonto, das alle Lagerkräfte nutzen."]]),
+        frage("q2", "Alle Lagerrechner sollen nach 5 Minuten den Bildschirm sperren. Wo setzt Samira das an?", "ou",
+          "Einstellungen für einen Bereich gehören als Richtlinie an die Organisationseinheit, Rechte an Ordnern an Gruppen.",
+          [["ou", "Als Richtlinie an der Organisationseinheit „Lager / Rechner“."], ["gruppe", "Als Recht der Gruppe „Lager“ am Ordner „Lager“."], ["einzeln", "Von Hand an jedem Lagerrechner in den lokalen Einstellungen."]]),
+        frage("q3", "Ein Testrechner meldet „Domäne nicht gefunden“. Er nutzt einen öffentlichen Namensserver. Was ist die wahrscheinliche Ursache?", "dns",
+          "Rechner finden den Verzeichnisserver über die interne Namensauflösung.",
+          [["dns", "Der öffentliche Namensserver kennt den internen Verzeichnisserver nicht."], ["kennwort", "Das Kennwort von Jonas ist abgelaufen."], ["richtlinie", "Die Bildschirmsperre verhindert die Verbindung zum Verzeichnis."]]),
+        frage("q4", "Ein Fahrer verlässt Weserkontor am Freitag. Was tut Samira zuerst?", "deaktivieren",
+          "Ein Zugang endet mit dem Austritt. Über die Daten der Person entscheidet danach die Leitung.",
+          [["loeschen", "Sie löscht das Konto sofort samt allen Dateien."], ["deaktivieren", "Sie deaktiviert das Konto noch am selben Tag und klärt die Daten mit der Leitung."], ["warten", "Sie lässt das Konto aktiv, bis der Nachfolger eingearbeitet ist."]])
+      ]
+    },
+    "lf10b-fernwartung": {
+      id: "lf10b-fernwartung", key: "it-ausbildung.lf10b-fernwartung.v1",
+      fragen: [
+        frage("q1", "Mit welchem Protokoll verwaltet Samira einen Linux-Server über die Befehlszeile aus der Ferne?", "ssh",
+          "Für die Verwaltung kommen nur Protokolle in Frage, die Anmeldung und Befehle verschlüsseln.",
+          [["ssh", "SSH, weil es die Verbindung verschlüsselt."], ["telnet", "Telnet, weil es auf fast jedem System vorhanden ist."], ["ftp", "FTP, weil damit auch Dateien übertragen werden können."]]),
+        frage("q2", "Welcher Teil des Schlüsselpaars wird auf dem Server hinterlegt?", "oeffentlich",
+          "Der private Teil verlässt das Gerät der Administratorin nie.",
+          [["privat", "Der private Schlüssel, damit der Server die Anmeldung prüfen kann."], ["oeffentlich", "Der öffentliche Schlüssel, der den privaten Schlüssel nicht verrät."], ["beide", "Beide Teile, damit nichts verloren geht."]]),
+        frage("q3", "Bei der ersten Verbindung meldet das Programm einen unbekannten Fingerabdruck. Was ist richtig?", "vergleichen",
+          "Ein Fingerabdruck belegt erst etwas, wenn er mit einem auf anderem Weg bekannten Wert übereinstimmt.",
+          [["bestaetigen", "Sofort bestätigen, denn beim ersten Kontakt ist jeder Fingerabdruck unbekannt."], ["vergleichen", "Abbrechen und den Wert mit dem vergleichen, den jemand vor Ort am Server abliest."], ["abschalten", "Die Prüfung des Fingerabdrucks in den Einstellungen abschalten."]]),
+        frage("q4", "Wie wird der Verwaltungszugang des Lagerservers für Nordlicht erreichbar?", "vpn",
+          "Ein Verwaltungszugang gehört nicht offen ins Internet.",
+          [["offen", "Direkt aus dem Internet, damit Nordlicht von überall arbeiten kann."], ["vpn", "Nur über einen VPN-Tunnel in das Verwaltungsnetz von Weserkontor."], ["kennwort", "Aus dem Internet, aber mit einem besonders langen gemeinsamen Kennwort."]])
+      ]
+    },
+    "lf10b-haertung": {
+      id: "lf10b-haertung", key: "it-ausbildung.lf10b-haertung.v1",
+      fragen: [
+        frage("q1", "Auf dem Lagerserver läuft die Druckwarteschlange, aber kein Drucker ist angeschlossen. Was tut Samira?", "abschalten",
+          "Ein Dienst, den die Aufgabe nicht verlangt, vergrößert nur die Angriffsfläche.",
+          [["abschalten", "Den Dienst deaktivieren und die Begründung notieren."], ["lassen", "Den Dienst laufen lassen, falls später ein Drucker kommt."], ["neustart", "Den Dienst neu starten, damit er fehlerfrei läuft."]]),
+        frage("q2", "Fünf Sicherheitsupdates stehen aus. Welche Reihenfolge ist richtig?", "testen",
+          "Ein Update kann selbst Fehler bringen. Darum wird es vor dem Produktivsystem geprüft.",
+          [["sofort", "Sofort auf dem Produktivserver einspielen, weil Lücken offen sind."], ["testen", "Auf dem Testsystem prüfen, Sicherung prüfen, dann im Wartungsfenster einspielen."], ["warten", "Abwarten, bis ein größeres Funktionsupdate erscheint, und dann alles zusammen einspielen."]]),
+        frage("q3", "Was bedeutet es, einen Server zu härten?", "flaeche",
+          "Jeder laufende Dienst, jedes offene Netztor und jedes aktive Konto ist eine mögliche Angriffsstelle.",
+          [["flaeche", "Seine Angriffsfläche verkleinern: nur Nötiges läuft, ist offen und aktiv."], ["hardware", "Ihn in ein besonders robustes Gehäuse einbauen."], ["leistung", "Ihn mit zusätzlicher Hardware schneller machen."]]),
+        frage("q4", "Nach dem Einspielen meldet das System „Neustart ausstehend“. Wann ist das Update erledigt?", "neustart",
+          "Erledigt ist ein Update erst, wenn es wirksam ist und der Dienst danach geprüft wurde.",
+          [["jetzt", "Jetzt, denn die Dateien sind eingespielt."], ["neustart", "Nach dem Neustart und einer erfolgreichen Prüfung des Dienstes."], ["morgen", "Am nächsten Morgen, wenn sich niemand beschwert hat."]])
+      ]
+    },
+    "lf10b-virtualisierung": {
+      id: "lf10b-virtualisierung", key: "it-ausbildung.lf10b-virtualisierung.v1",
+      fragen: [
+        frage("q1", "Welche Hypervisor-Art läuft direkt auf der Hardware des Hosts?", "typ1",
+          "Ein Typ-2-Hypervisor braucht ein Betriebssystem unter sich.",
+          [["typ1", "Ein Typ-1-Hypervisor."], ["typ2", "Ein Typ-2-Hypervisor."], ["container", "Eine Containerlaufzeit."]]),
+        frage("q2", "Der Host hat 64 GB, 8 GB sind Reserve, 48 GB sind zugewiesen. Passt eine neue VM mit 12 GB ohne Überbuchung?", "nein",
+          "Verfügbar ist Host minus Reserve. Davon wird die Summe der Zuweisungen abgezogen.",
+          [["ja", "Ja, denn 64 GB minus 48 GB lassen 16 GB frei."], ["nein", "Nein, denn 56 GB minus 48 GB lassen nur 8 GB frei."], ["knapp", "Ja, genau, denn danach sind 0 GB frei."]]),
+        frage("q3", "Samira legt vor einem Update einen Snapshot an. Kann die nächtliche Sicherung dafür entfallen?", "keinesicherung",
+          "Ein Snapshot liegt auf demselben Speicher wie die VM.",
+          [["keinesicherung", "Nein, ein Snapshot ist nur ein kurzer Rückkehrpunkt und ersetzt keine Sicherung."], ["ersetzt", "Ja, der Snapshot enthält denselben Stand wie die Sicherung."], ["besser", "Ja, ein Snapshot ist sogar sicherer, weil er schneller ist."]]),
+        frage("q4", "Welches Risiko entsteht, wenn alle Server von Weserkontor auf einem Host laufen?", "host",
+          "Alle VMs teilen sich die Hardware des Hosts.",
+          [["host", "Fällt der Host aus, stehen alle Dienste zugleich."], ["trennung", "Die VMs können die Dateien der anderen VMs ohne Weiteres lesen."], ["keins", "Kein besonderes Risiko, weil VMs nicht ausfallen können."]])
+      ]
+    },
+    "lf10b-shell": {
+      id: "lf10b-shell", key: "it-ausbildung.lf10b-shell.v1",
+      fragen: [
+        frage("q1", "Was bewirkt in der Schleife des Skripts das Zeichen >> vor dem Berichtsnamen?", "anhaengen",
+          "Ein einfaches > überschreibt, ein doppeltes hängt an.",
+          [["anhaengen", "Jede Zeile wird an den Bericht angehängt."], ["ueberschreiben", "Jede Zeile überschreibt den gesamten Bericht."], ["vergleich", "Es vergleicht, ob ein Name größer ist als der Bericht."]]),
+        frage("q2", "Die Kontenliste fehlt. Wozu dient dann exit 1?", "fehler",
+          "Ein Rückgabewert ungleich 0 teilt dem aufrufenden Programm einen Fehler mit.",
+          [["fehler", "Das Skript endet und meldet einen Fehler an das aufrufende Programm."], ["zeile", "Das Skript springt zurück in Zeile 1."], ["erfolg", "Das Skript meldet einen Erfolg mit einer Warnung."]]),
+        frage("q3", "Jemand schreibt LISTE = \"lager-konten.txt\" mit Leerzeichen. Was passiert?", "befehl",
+          "Bei einer Zuweisung in der Shell stehen keine Leerzeichen um das Gleichheitszeichen.",
+          [["befehl", "Die Shell sucht einen Befehl namens LISTE und meldet einen Fehler."], ["gleich", "Nichts Besonderes, die Variable erhält den Wert."], ["vergleich", "Die Shell vergleicht LISTE mit dem Text und gibt wahr oder falsch aus."]]),
+        frage("q4", "Wozu dient die erste Zeile #!/bin/bash?", "interpreter",
+          "Die erste Zeile mit #! ist kein gewöhnlicher Kommentar.",
+          [["interpreter", "Sie legt fest, welches Programm das Skript ausführt."], ["kommentar", "Sie ist ein Kommentar mit dem Namen der Autorin."], ["rechte", "Sie gibt dem Skript Administratorrechte."]])
       ]
     }
   };

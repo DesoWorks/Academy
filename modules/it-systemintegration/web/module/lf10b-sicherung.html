@@ -73,8 +73,8 @@
       <p>Inkrementelle Sicherungen sind klein und schnell, die Wiederherstellung braucht aber eine vollständige Kette. Differenzielle Sicherungen wachsen bis zur nächsten Vollsicherung, die Wiederherstellung braucht nur zwei Teile.</p>
       <div class="steps">
         <article class="step"><h3>3 Kopien</h3><p>Das Original und zwei Sicherungen.</p></article>
-        <article class="step"><h3>2 Medienarten</h3><p>Zum Beispiel Festplatte im Sicherungsgerät und Band oder Wechselplatte.</p></article>
-        <article class="step"><h3>1 Kopie woanders</h3><p>Eine Kopie liegt an einem anderen Ort, damit Brand, Diebstahl oder Schadsoftware nicht alles zugleich treffen.</p></article>
+        <article class="step"><h3>2 Medienarten</h3><p>Zum Beispiel Festplatte im Sicherungsgerät und Band. Eine zweite Festplatte, auch als Wechselplatte, ist dieselbe Medienart.</p></article>
+        <article class="step"><h3>1 Kopie woanders</h3><p>Eine Kopie liegt an einem anderen Ort. Das schützt vor gemeinsamem Brand oder Diebstahl, nicht automatisch vor Schadsoftware mit Zugriff auf beide Standorte. Davor schützt eine vom Netz getrennte Kopie.</p></article>
       </div>
       <p><strong>Beweis:</strong> Ein grüner Haken im Sicherungsprogramm zeigt nur, dass der Lauf endete. Brauchbar ist eine Sicherung erst, wenn eine Probewiederherstellung gelungen und dokumentiert ist.</p>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
@@ -91,7 +91,7 @@
           <tr><td>4</td><td>Inkrementell, Änderungen vom Mittwoch</td></tr>
         </tbody>
       </table></div>
-      <p>Samira braucht alle vier Teile in dieser Reihenfolge. Fehlt die Sicherung vom Dienstag, sind auch die Änderungen vom Mittwoch nicht sauber wiederherstellbar. Verloren sind die Änderungen vom Donnerstagmorgen bis zum Ausfall. Im Anschluss prüft sie im Sicherungsprotokoll, wann zuletzt eine Probewiederherstellung dokumentiert wurde.</p>
+      <p>Samira braucht alle vier Teile in dieser Reihenfolge. Fehlt die Sicherung vom Dienstag, ist der Zielstand vom Mittwochabend nicht mehr vollständig rekonstruierbar, obwohl die Sicherung vom Mittwoch vorhanden ist. Verloren sind die Änderungen seit dem letzten gesicherten Stand, also seit dem Sicherungslauf in der Nacht zum Donnerstag, bis zum Ausfall um 10 Uhr. Im Anschluss prüft sie im Sicherungsprotokoll, wann zuletzt eine Probewiederherstellung dokumentiert wurde.</p>
       <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -110,7 +110,7 @@
       <h2>Das nimmst du mit</h2>
       <ul><li>Inkrementell braucht die ganze Kette, differenziell nur Voll plus jüngste.</li><li>Gesichert ist nur, was vor dem letzten Lauf entstand.</li><li>Drei Kopien, zwei Medienarten, eine Kopie woanders.</li><li>Erst die Probewiederherstellung belegt die Sicherung.</li></ul>
       <p id="done" aria-live="polite"></p>
-      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-werkstatt.html">Zur Serverwerkstatt</a><a class="knopf" href="lf10b-kontrolle.html">Zur Lernzielkontrolle</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-verzeichnis.html">Weiter: Der Verzeichnisdienst</a><a class="knopf" href="lf10b-werkstatt.html">Zur Serverwerkstatt</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
     </section>
   </main>
   <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>

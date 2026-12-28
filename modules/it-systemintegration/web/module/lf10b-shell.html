@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ein Linux-Shellskript lesen: Interpreterzeile, Variablen, Bedingung, Schleife, Umleitung und Rückgabewert. Nur Leseschreibweise, nichts wird ausgeführt.">
+  <title>Ein Linux-Shellskript lesen</title>
+  <link rel="icon" href="../assets/desoworks/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/desoworks/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/netzwerk.css">
+  <style>
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+    .step{border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;padding:1rem;background:var(--flaeche,#fff)}
+    .opts{display:grid;gap:.65rem}
+    .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
+    .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
+    .opt input{margin-top:.3rem}
+    .question{margin:0 0 1rem}
+    .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    .result[hidden]{display:none}
+    .tabelle-rahmen{overflow-x:auto}
+    .tabelle-rahmen table{border-collapse:collapse;min-width:100%}
+    .tabelle-rahmen th,.tabelle-rahmen td{border:1px solid var(--rahmen,#bdcde3);padding:.35rem .6rem;text-align:left}
+    .lesecode{overflow-x:auto;padding:1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5}
+  </style>
+</head>
+<body data-page="lf10b-shell" data-base="../">
+  <a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+  <header class="kopf">
+    <a class="kopf-logo" href="../index.html" aria-label="DesoWorks – zur Themenübersicht"><img src="../assets/desoworks/logo-orbital-werkstatt.svg" alt=""></a>
+    <div class="kopf-inhalt">
+      <p class="kopf-marke">IT-Ausbildung · Lernfeld 10b</p>
+      <h1>Ein Linux-Shellskript lesen</h1>
+      <p class="kopf-dauer">Nur Leseschreibweise · nichts wird ausgeführt · keine Shell im Browser</p>
+    </div>
+  </header>
+  <nav class="schritte" aria-label="Lernschritte">
+    <ol>
+      <li><button class="schritt-knopf" data-step="start" aria-current="step">1 · Überblick</button></li>
+      <li><button class="schritt-knopf" data-step="theorie">2 · Theorie</button></li>
+      <li><button class="schritt-knopf" data-step="case">3 · Praxisbeispiel</button></li>
+      <li><button class="schritt-knopf" data-step="exercise">4 · Übung</button></li>
+      <li><button class="schritt-knopf" data-step="finish">5 · Abschluss</button></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="fortschritt-leiste"><div id="bar" class="fortschritt-balken" style="width:0%"></div></div>
+      <p id="pct" class="fortschritt-text" aria-live="polite">Fortschritt: 0 von 5 Schritten · Abschluss noch nicht geöffnet</p>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section id="start" class="abschnitt">
+      <h2>Was du lernst</h2>
+      <ul>
+        <li>Die erste Zeile eines Shellskripts legt fest, welches Programm es ausführt.</li>
+        <li>Variablen werden ohne Leerzeichen zugewiesen und mit <code>$</code> gelesen.</li>
+        <li>Bedingungen und Schleifen haben eigene Schlusswörter: <code>fi</code> und <code>done</code>.</li>
+        <li><code>&gt;</code> überschreibt eine Datei, <code>&gt;&gt;</code> hängt an.</li>
+        <li>Der Rückgabewert 0 bedeutet Erfolg, jeder andere Wert einen Fehler.</li>
+      </ul>
+      <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Das Skript in dieser Lektion ist nur zum Lesen da. Es gibt keine Shell, keinen Server und keine Datei, auf die es wirken könnte. Kopiere es nicht auf ein echtes System.</aside>
+      <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
+    </section>
+    <section id="theorie" class="abschnitt" hidden>
+      <h2>Bausteine eines Shellskripts</h2>
+      <p>In der Lektion zur Kontenanlage hast du Variable, Schleife und Bedingung in einem Verwaltungsskript gelesen. Auf Linux-Servern übernimmt meist ein Shellskript dieselbe Aufgabe. Die Bausteine sind gleich, die Schreibweise ist anders.</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Baustein</th><th scope="col">Schreibweise in der Shell</th><th scope="col">Bedeutung</th></tr></thead>
+        <tbody>
+          <tr><td>Interpreterzeile</td><td><code>#!/bin/bash</code></td><td>Erste Zeile: Dieses Programm führt das Skript aus.</td></tr>
+          <tr><td>Kommentar</td><td><code># Text</code></td><td>Wird nicht ausgeführt, erklärt für Menschen.</td></tr>
+          <tr><td>Variable setzen</td><td><code>LISTE="lager.txt"</code></td><td>Ohne Leerzeichen um das Gleichheitszeichen.</td></tr>
+          <tr><td>Variable lesen</td><td><code>"$LISTE"</code></td><td>Setzt den Wert ein. Anführungszeichen schützen Leerzeichen im Wert.</td></tr>
+          <tr><td>Bedingung</td><td><code>if [ -f "$LISTE" ]; then … fi</code></td><td><code>-f</code> prüft, ob die Datei existiert.</td></tr>
+          <tr><td>Schleife über Zeilen</td><td><code>while read -r name; do … done &lt; "$LISTE"</code></td><td>Liest die Datei Zeile für Zeile.</td></tr>
+          <tr><td>Ausgabe umleiten</td><td><code>&gt; datei</code> / <code>&gt;&gt; datei</code></td><td>Überschreiben / anhängen.</td></tr>
+          <tr><td>Weiterreichen</td><td><code>befehl1 | befehl2</code></td><td>Die Ausgabe des ersten wird Eingabe des zweiten.</td></tr>
+          <tr><td>Rückgabewert</td><td><code>exit 0</code> / <code>exit 1</code></td><td>0 heißt Erfolg, alles andere Fehler.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Leerzeichen zählen:</strong> <code>LISTE = "lager.txt"</code> ist keine Zuweisung. Die Shell sucht dann einen Befehl namens <code>LISTE</code> und meldet einen Fehler. In eckigen Klammern dagegen sind Leerzeichen Pflicht: <code>[ -f "$LISTE" ]</code>.</p>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
+    </section>
+    <section id="case" class="abschnitt" hidden>
+      <h2>Praxisbeispiel: Der Probelauf für die Lagerkonten</h2>
+      <p>Auf einem Linux-Testsystem von Nordlicht IT-Service liegt ein Skript, das eine Kontenliste für Weserkontor im Probelauf prüft. Samira soll es lesen und erklären, bevor es jemand benutzt. Es ändert nichts, es schreibt nur einen Bericht.</p>
+      <pre class="lesecode" aria-label="Shellskript zum Lesen, erfunden"><code>#!/bin/bash
+# Probelauf: prüft die Kontenliste, legt nichts an
+LISTE="lager-konten.txt"
+BERICHT="probelauf-bericht.txt"
+
+if [ ! -f "$LISTE" ]; then
+  echo "Liste fehlt: $LISTE"
+  exit 1
+fi
+
+echo "Probelauf gestartet" &gt; "$BERICHT"
+while read -r name; do
+  echo "würde prüfen: $name" &gt;&gt; "$BERICHT"
+done &lt; "$LISTE"
+
+echo "Probelauf beendet"
+exit 0</code></pre>
+      <p>Samiras Erklärung:</p>
+      <ol>
+        <li>Die erste Zeile legt die Bash als ausführendes Programm fest.</li>
+        <li>Zwei Variablen nennen die Eingabedatei und den Bericht.</li>
+        <li>Fehlt die Liste (<code>!</code> kehrt die Prüfung um), endet das Skript mit dem Rückgabewert 1. Ein aufrufendes Programm erkennt daran den Fehler.</li>
+        <li>Die erste Berichtszeile wird mit <code>&gt;</code> geschrieben. Ein alter Bericht wird dadurch überschrieben.</li>
+        <li>In der Schleife wird jede Zeile mit <code>&gt;&gt;</code> angehängt. So bleiben alle Zeilen erhalten.</li>
+        <li>Am Ende meldet <code>exit 0</code> Erfolg.</li>
+      </ol>
+      <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+    </section>
+    <section id="exercise" class="abschnitt" hidden>
+      <h2>Übung: Das Skript lesen</h2>
+      <p>Beantworte die vier Fragen und werte sie aus. Die Reihenfolge der Antworten wechselt bei jedem Besuch.</p>
+      <div id="questions"></div>
+      <button type="button" id="check" class="knopf knopf-haupt">Antworten auswerten</button>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden>
+        <h3 id="result-titel">Ergebnis</h3>
+        <ol id="feedback"></ol>
+      </section>
+      <p id="speicher-hinweis" role="alert"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Praxisbeispiel</button><button class="knopf" id="reset">Übung zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+    </section>
+    <section id="finish" class="abschnitt" hidden>
+      <h2>Das nimmst du mit</h2>
+      <ul><li><code>#!/bin/bash</code> wählt das ausführende Programm.</li><li>Zuweisen ohne Leerzeichen, lesen mit <code>"$NAME"</code>.</li><li><code>if … fi</code>, <code>while … done</code>.</li><li><code>&gt;</code> überschreibt, <code>&gt;&gt;</code> hängt an.</li><li><code>exit 0</code> Erfolg, alles andere Fehler.</li></ul>
+      <p id="done" aria-live="polite"></p>
+      <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-werkstatt.html">Zur Serverwerkstatt</a><a class="knopf" href="lf10b-kontrolle.html">Zur Lernzielkontrolle</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
+    </section>
+  </main>
+  <footer class="fuss"><p>Lernfeld 10b · Serveradministration und Automatisierung · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
+  <script src="../js/module-daten.js"></script>
+  <script src="../js/fortschritt.js"></script>
+  <script src="../js/katalog-hilfe.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/glossar-daten.js"></script>
+  <script src="../js/anzeige-glossar.js"></script>
+  <script src="../js/version.js"></script>
+  <script src="../js/lf10b-lektionen.js"></script>
+  <script src="../js/lf10b-lektion.js"></script>
+</body>
+</html>

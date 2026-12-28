@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "a852ab4e3881a34c6a5bb7ea9c2b3b29369c8eaef4156b2df0b01f737baa94b4",
-      "size": 36699
+      "sha256": "c5f383e1affd665a78dfc04dc597f1609bb44eaa3a9dc1c9beafd11244e8568d",
+      "size": 37728
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -280,8 +280,8 @@
     },
     {
       "path": "web/js/lf10b-kontrolle.js",
-      "sha256": "125b858bae66b437389dabdd362662e2fdeb3a5a736e8ebc809e0ae737965c8f",
-      "size": 14926
+      "sha256": "d62cc29003078aa47a3aa8d9e2a1078b3864862129aebaddd2e625fd73118c68",
+      "size": 20647
     },
     {
       "path": "web/js/lf10b-lektion.js",
@@ -290,13 +290,13 @@
     },
     {
       "path": "web/js/lf10b-lektionen.js",
-      "sha256": "a38ed20282907a3544739826b82de641c99be3d17b0804a52e78124a3f3176c4",
-      "size": 10791
+      "sha256": "399fa2c90fcd1c31bcaee8d36265e262d80636c0ca04be9f0e68f8941d135a6d",
+      "size": 20303
     },
     {
       "path": "web/js/lf10b-werkstatt.js",
-      "sha256": "f7835790f609764785ff2620c0f8cdaaf74746a0aed2edf303dbd6490d4d0e9c",
-      "size": 6043
+      "sha256": "75364d0df073be1f5d0a8bdbb816dc0b7552bbd3999596defda04b369d9732cc",
+      "size": 8138
     },
     {
       "path": "web/js/lf11b-stoerung.js",
@@ -775,8 +775,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "255a2df4df1e927dad2475d7a26de62da15ff268308cf67c0084123008473ad3",
-      "size": 47555
+      "sha256": "552e66bc6102341801c02f53f997edc24bc0a5f1c6392968bb596f24dc362f0e",
+      "size": 49209
     },
     {
       "path": "web/js/navigation.js",
@@ -954,9 +954,19 @@
       "size": 7486
     },
     {
+      "path": "web/module/lf10b-fernwartung.html",
+      "sha256": "91466f1e8bbf84f5ad1fcbfe8159ad4f8480430e385250720b2b9b7a1acfb296",
+      "size": 10076
+    },
+    {
+      "path": "web/module/lf10b-haertung.html",
+      "sha256": "bba5ce28fb259efec48aca274aeba00ccde4b38ea30175ae33d010854651bcc6",
+      "size": 9888
+    },
+    {
       "path": "web/module/lf10b-kontrolle.html",
-      "sha256": "8b234eb7c26df3640f63165c03eb2f6451bcd3a88f4179dc4ff84e762ad773cc",
-      "size": 4654
+      "sha256": "d9e3d1ad9f2bcbc91209aea8117e4839c24cba7187afc4e6d3b08bb26ea73878",
+      "size": 4729
     },
     {
       "path": "web/module/lf10b-rechte.html",
@@ -964,19 +974,34 @@
       "size": 9359
     },
     {
+      "path": "web/module/lf10b-shell.html",
+      "sha256": "2a26aabba629c3e9cd60d8a4f7815c3f2513c3fdad724b6ad4cb56257972082c",
+      "size": 10466
+    },
+    {
       "path": "web/module/lf10b-sicherung.html",
-      "sha256": "2773551e95745e7609fa08146f434ec4bc7afac3fddb0aef43ec8df0eba391c9",
-      "size": 9367
+      "sha256": "ddfed4c90a2ebc61e8c379ba477c527e1c2d476ed349a549247c1365f754f3cc",
+      "size": 9568
     },
     {
       "path": "web/module/lf10b-skript.html",
-      "sha256": "fb3014bc9e22690e54a156e88330ccf6d18c7b37b56186f5536b720aaeb86807",
-      "size": 9462
+      "sha256": "583f11af5c902e6b6d6d4b48b78d870f60adfa11bb015f1a9cd827c3ec7fc6aa",
+      "size": 9990
     },
     {
       "path": "web/module/lf10b-ueberwachung.html",
       "sha256": "5a5685802d152ea8e17b4e506e7a1610ed70a7624b56cdc396b662124cce9648",
       "size": 9356
+    },
+    {
+      "path": "web/module/lf10b-verzeichnis.html",
+      "sha256": "c8847133b2c6cf45303d22eea0e13ab4257686bec5aef61d24f7abad01035799",
+      "size": 11164
+    },
+    {
+      "path": "web/module/lf10b-virtualisierung.html",
+      "sha256": "05a18a1222993d47a3356309138da98ea2b0e731d47482f5cc9f3bf7c1dffa3c",
+      "size": 10221
     },
     {
       "path": "web/module/lf10b-werkstatt.html",
