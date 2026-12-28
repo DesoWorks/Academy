@@ -93,6 +93,7 @@
           if (state.finish) return;
           state.answers[index] = input.value;
           speichern();
+          statusSetzen();
         });
         label.className = "quiz-option";
         label.appendChild(input);
@@ -110,9 +111,12 @@
     var abgeben = $("lernziel-abgeben");
     if (abgeben) abgeben.hidden = !!state.finish;
     form.querySelectorAll("input").forEach(function (input) { input.disabled = !!state.finish; });
+    statusSetzen();
+  }
+  function statusSetzen() {
+    if (!status) return;
     var richtig = FRAGEN.filter(function (frage, index) { return state.answers[index] === frage.richtig; }).length;
     var offen = FRAGEN.filter(function (_, index) { return !state.answers[index]; }).length;
-    if (!status) return;
     if (!state.finish) status.textContent = offen ? "Noch " + offen + " von 24 Antworten offen." : "Alle 24 Antworten sind gewählt. Die Kontrolle ist noch nicht abgegeben.";
     else if (richtig === 24) status.textContent = "Bestanden. Alle 24 Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird.";
     else status.textContent = richtig + " von 24 richtig. Die Kontrolle ist nicht bestanden und bleibt gesperrt. Ein neuer Versuch braucht das Passwort.";
