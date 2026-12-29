@@ -61,5 +61,6 @@ Geschlossen heißt: der genannte Nachweis liegt im Baum und ein Test oder eine P
 3. LF7 bis LF9 nicht im Katalog öffnen.
 4. LF10b-Plattformbrücke ist in `3d966e1`, LF12b-Praxisauftrag Kettenblatt in `b489fbd`. Beide Ergänzungen von GLaDOS bestanden. Das ist keine Feldfreigabe. Katalog nicht öffnen.
 5. Feinschliff bleibt einem späteren Lauf.
+6. LF1-Transferauftrag Fensterbau ist lokal in `3e8ffe7`, Nutzlastindex in `631ceef`, Paketgröße in `f71dcde`. Kein GLaDOS-Urteil. Das Feld ist nicht fertig. LF2-Vertrag und Quellenwahl liegen unintegriert in `Academy-athena-lf2-vertrag`. Feldtests dort 14 von 14. Nicht in Harmony.
 
 Ein bestandener Test ist kein Missionsende und keine Produktfreigabe.
