@@ -1,10 +1,15 @@
 /* Aufbau nach LF7-Lernzielkontrolle: 24 Fragen, Abgabe sperrt den Versuch.
- * Zurücksetzen nur mit dem Passwort der Lernzielkontrolle. Hier steht nur der SHA-256-Hash. */
+ * Zurücksetzen nur mit dem Passwort der Lernzielkontrolle. Hier steht nur der SHA-256-Hash.
+ * Fassungen: Fassung 2 ersetzt Frage 18 und 23 durch zwei Fallfragen zu Lasttest und Mindestkapazität.
+ * Die Lösungsbuchstaben bleiben an jeder Position gleich (Schlüssel in fortschritt.js unverändert).
+ * Ein gespeicherter Stand ohne fassung, der abgegeben ist oder Antworten enthält, bleibt Fassung 1
+ * und wird nach seinen eigenen Fragen bewertet: keine Neubewertung, kein Verlust eines Abschlusses. */
 (function (g) {
   "use strict";
   var KEY = "it-ausbildung.lf9-kontrolle.v1";
   var HASH = "15fb2a9581621437953d399ad3e4eb44e51c9df2d10c19b9754dba7d432fcd84";
-  var FRAGEN = [
+  var FASSUNG = 2;
+  var FRAGEN_V1 = [
     { quelle: "lf9-anforderung", text: "Was beschreibt hier eine Kundenanforderung?", optionen: ["Gästezugang ermöglichen und den Zugriff zur Kasse verhindern.", "Den Gästezugang mit einem zusätzlichen Access Point lösen.", "Einen Router mit separatem Gästeanschluss beschaffen."], richtig: "a", hinweis: "Nutzen und Grenze bilden die Anforderung. Access Point und Routerkauf sind bereits Lösungsentscheidungen." },
     { quelle: "lf9-anforderung", text: "Welche Gerätekapazität ist vereinbart?", optionen: ["Zehn Gäste am Tag, unabhängig von ihren Endgeräten.", "Mindestens zehn Endgeräte sollen gleichzeitig nutzbar sein.", "Genau zehn Leases mit einer verbindlichen Sperre für das elfte Gerät."], richtig: "b", hinweis: "Gleichzeitige Gerätekapazität ist weder Tagesbesucherzahl noch harte Zulassungsobergrenze." },
     { quelle: "lf9-anforderung", text: "Darf die Kasse vom Gästenetz aus erreichbar sein?", optionen: ["Lesender Zugriff ist erlaubt, wenn nichts geändert wird.", "Zugriff ist nach erfolgreicher Gästeanmeldung erlaubt.", "Nein, die Kasse bleibt vom Gästenetz aus unerreichbar."], richtig: "c", hinweis: "Die Grenze gilt auch für angemeldete Gäste und für ausschließlich lesende Zugriffe." },
@@ -30,17 +35,34 @@
     { quelle: "lf9-zukunft", text: "Was unterstützt spätere begründete Änderungen?", optionen: ["Unbestätigte Reserven für hundert Endgeräte sofort und vorsorglich beschaffen.", "Kapazität und Schutzgrenze für einen erneuten Anforderungsabgleich dokumentieren.", "Die Zugriffssperre bei jeder Kapazitätserweiterung ohne neue Prüfung aufheben."], richtig: "b", hinweis: "Nachvollziehbare Annahmen ermöglichen spätere Prüfungen. Mehr Kapazität hebt den Schutzbedarf nicht auf." },
     { quelle: "lf9-zukunft", text: "Was ist diese Planungsbeurteilung nicht?", optionen: ["Ein Abgleich mit Schutzgrenze und Mindestkapazität.", "Eine Reflexion des fiktiven Auftrags ohne reale Kundenabnahme.", "Eine Freigabeentscheidung für die gesperrten Lernfeldseiten."], richtig: "c", hinweis: "Die Beurteilung ist eine Übung. Dennis' ausdrückliche Freigabe des Lernfelds wird dadurch nicht ersetzt." },
   ];
+  /* Fassung 2: Position 18 (frühere Doppelung zur Schutzfrage 21) und Position 23 werden Fallfragen.
+   * Jede Frage bringt ihre Testwerte selbst mit und bezieht sich auf keine frühere Eingabe im Netzlabor. */
+  var ERSATZ = {
+    17: { quelle: "lf9-standard", text: "Ein fiktiver Modelltest für ein anderes Café meldet: Pool .40 bis .48, neun Geräte gewählt, 9/9 versorgt, Kasse gesperrt. Gefordert sind mindestens zehn gleichzeitige Geräte. Was ist belegt?", optionen: ["Die Kundenanforderung ist erfüllt, weil alle gewählten Geräte eine Lease erhalten haben.", "Die Mindestkapazität ist verfehlt, nur weil weniger als zehn Geräte getestet wurden.", "Der gewählte Lasttest ist bestanden, der Pool erlaubt aber nur neun Leases: Kapazitätslücke."], richtig: "c", hinweis: "Der Lasttest sagt nur etwas über neun Geräte. Die Lücke folgt aus der Konfiguration: .40 bis .48 sind neun Adressen, gefordert sind zehn." },
+    22: { quelle: "lf9-zukunft", text: "Ein weiterer fiktiver Modelltest: Pool mit zwölf Adressen, 15 Geräte gewählt, 12/15 versorgt, Kasse für alle versorgten Geräte gesperrt. Welche Bewertung trifft zu?", optionen: ["Die Mindestkapazität von zehn Geräten ist verfehlt, weil der gewählte Lasttest scheitert.", "Die Mindestkapazität ist erreicht; für die gewählte Last von 15 fehlen drei Adressen.", "Die Zugriffsgrenze ist nicht prüfbar, weil drei Geräte ohne Lease bleiben."], richtig: "b", hinweis: "Zwölf versorgte Geräte belegen die Mindestkapazität. Der gescheiterte Lasttest zeigt Erweiterungsbedarf, kein Verfehlen der Mindestanforderung. Die Grenze ist an den versorgten Geräten beobachtet." }
+  };
+  var FRAGEN = FRAGEN_V1.map(function (q, index) { return ERSATZ[index] || q; });
+  function fragenFuer(fassung) { return fassung === 1 ? FRAGEN_V1 : FRAGEN; }
+  function gueltig(wert) { return ["a", "b", "c"].indexOf(wert) !== -1; }
+  /* Ohne gültige Kennung: Fassung 1, wenn abgegeben oder mindestens eine gültige Antwort vorhanden. Sonst neuer Versuch. */
+  function fassungVon(raw) {
+    if (!raw || typeof raw !== "object") return FASSUNG;
+    if (raw.fassung === 1 || raw.fassung === 2) return raw.fassung;
+    var antworten = raw.answers && typeof raw.answers === "object" ? raw.answers : {};
+    if (raw.finish === true) return 1;
+    return FRAGEN_V1.some(function (_, index) { return gueltig(antworten[index]); }) ? 1 : FASSUNG;
+  }
   function normalize(raw) {
-    var s = { answers: {}, finish: false };
+    var s = { answers: {}, finish: false, fassung: fassungVon(raw) };
     if (!raw || typeof raw !== "object") return s;
-    FRAGEN.forEach(function (_, index) { if (raw.answers && ["a", "b", "c"].indexOf(raw.answers[index]) !== -1) s.answers[index] = raw.answers[index]; });
+    fragenFuer(s.fassung).forEach(function (_, index) { if (raw.answers && gueltig(raw.answers[index])) s.answers[index] = raw.answers[index]; });
     s.finish = raw.finish === true; return s;
   }
-  function evaluate(answers) {
+  function evaluate(answers, fassung) {
     answers = answers || {};
-    var correct = 0, empty = 0;
-    FRAGEN.forEach(function (q, index) { if (["a", "b", "c"].indexOf(answers[index]) === -1) empty++; else if (answers[index] === q.richtig) correct++; });
-    return { correct: correct, empty: empty, wrong: FRAGEN.length - correct - empty, allCorrect: correct === FRAGEN.length };
+    var liste = fragenFuer(fassung === 1 ? 1 : FASSUNG), correct = 0, empty = 0;
+    liste.forEach(function (q, index) { if (!gueltig(answers[index])) empty++; else if (answers[index] === q.richtig) correct++; });
+    return { correct: correct, empty: empty, wrong: liste.length - correct - empty, allCorrect: correct === liste.length };
   }
   /* Nur die sichtbare Reihenfolge wird gemischt (Fisher-Yates, einmal je Seitenbesuch).
    * Werte, IDs, Speicher und Arrayreihenfolge bleiben unverändert. */
@@ -50,7 +72,7 @@
     for (i = n - 1; i > 0; i--) { j = Math.min(i, Math.floor(r() * (i + 1))); t = order[i]; order[i] = order[j]; order[j] = t; }
     return order;
   }
-  var api = { mischen: mischen, ID: "lf9-kontrolle", KEY: KEY, FRAGEN: FRAGEN, evaluate: evaluate, normalize: normalize };
+  var api = { mischen: mischen, ID: "lf9-kontrolle", KEY: KEY, FASSUNG: FASSUNG, FRAGEN: FRAGEN, FRAGEN_V1: FRAGEN_V1, fragenFuer: fragenFuer, fassungVon: fassungVon, evaluate: evaluate, normalize: normalize };
   g.LF9_KONTROLLE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!g.document) return;
@@ -69,7 +91,8 @@
   }
   function render() {
     var host = $("lernziel-fragen"); host.textContent = "";
-    FRAGEN.forEach(function (q, index) {
+    var form = $("lernziel-form"); if (form) form.setAttribute("data-fassung", String(state.fassung));
+    fragenFuer(state.fassung).forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"); field.className = "frage";
       legend.textContent = (index + 1) + ". " + q.text; field.appendChild(legend);
       anordnung[index].forEach(function (pos) {
@@ -86,12 +109,13 @@
     $("lernziel-abgeben").hidden = state.finish; statusText();
   }
   function statusText() {
-    var ev = evaluate(state.answers);
-    $("lernziel-status").textContent = !state.finish ? ev.empty ? "Noch " + ev.empty + " von 24 Antworten offen." : "Alle 24 Antworten sind gewählt. Noch nicht abgegeben." : ev.allCorrect ? "Bestanden. Alle 24 Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird." : ev.correct + " von 24 richtig. Die Kontrolle ist nicht bestanden und bleibt gesperrt. Ein neuer Versuch braucht das Passwort.";
+    var ev = evaluate(state.answers, state.fassung);
+    var alt = state.fassung === 1 ? " Dieser Versuch gehört zur früheren Fragenfassung und wird nach ihr bewertet. Ein neuer Versuch nach dem Zurücksetzen nutzt die überarbeitete Fassung mit zwei Fallfragen zum Lasttest." : "";
+    $("lernziel-status").textContent = (!state.finish ? ev.empty ? "Noch " + ev.empty + " von 24 Antworten offen." : "Alle 24 Antworten sind gewählt. Noch nicht abgegeben." : ev.allCorrect ? "Bestanden. Alle 24 Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird." : ev.correct + " von 24 richtig. Die Kontrolle ist nicht bestanden und bleibt gesperrt. Ein neuer Versuch braucht das Passwort.") + alt;
   }
   $("lernziel-form").addEventListener("submit", function (event) {
     event.preventDefault(); if (state.finish) return;
-    var missing = FRAGEN.map(function (_, index) { return state.answers[index] ? null : index + 1; }).filter(Boolean);
+    var missing = fragenFuer(state.fassung).map(function (_, index) { return state.answers[index] ? null : index + 1; }).filter(Boolean);
     if (missing.length) { $("lernziel-status").textContent = "Noch offen: Frage " + missing.join(", ") + "."; $("lernziel-status").focus(); return; }
     state.finish = true; save(); render(); $("lernziel-status").focus();
   });
