@@ -249,3 +249,51 @@ test("Sprache: keine Gendersprache und keine KMK-Passage in den geänderten LF9-
     assert.doesNotMatch(inhalt, /KMK/);
   }
 });
+
+const standard = read("module", "lf9-standard.html");
+const blatt = standard.match(/<section id="lf9-pruefauftrag"[\s\S]*?<\/section>/)?.[0] || "";
+
+test("LF9: fünf beschriftete Notizen außerhalb der gewerteten Fragen, Altstand bleibt bei 100 Prozent", () => {
+  assert.ok(blatt && standard.indexOf(blatt) > standard.indexOf('id="case"'));
+  assert.ok(standard.indexOf(blatt) < standard.indexOf('id="exercise"'));
+  assert.doesNotMatch(blatt, /<script|<form|<input|\bname=|data-step|data-next|[*:_]innen\b|Innen\b|KMK/);
+  for (const id of ["quelle", "geraet", "plan", "urteil", "rueckblick"]) {
+    assert.ok(blatt.includes(`<label for="auftrag-${id}">`));
+    assert.ok(blatt.includes(`<textarea id="auftrag-${id}"`));
+  }
+  const lektion = require(path.join(WEB, "js", "lf9-standard.js"));
+  const alt = lektion.normalize({ answers: { q1: "regel", q2: "kasse", q3: "weg", q4: "mess" }, checked: true, finish: true });
+  assert.equal(lektion.KEY, "it-ausbildung.lf9-standard.v1");
+  assert.equal(lektion.progress(alt), 5);
+  assert.equal(lektion.barWidth(alt), 100);
+});
+
+test("LF9: Offline-Treffer, englische Fachabschnitte, Ressourcenvergleich und begründeter Rückblick", () => {
+  const [aufgabe, muster] = blatt.split("<summary>Nach der Bearbeitung:");
+  assert.equal((aufgabe.match(/Treffer:/g) || []).length, 3);
+  assert.match(aufgabe, /RFC 2131[\s\S]*?<summary lang="en">4\.1[^<]*<\/summary>\s*<p lang="en">[^<]*port 67[^<]*port 68/);
+  assert.match(aufgabe, /16 connected devices[^<]*Client isolation/);
+  assert.match(aufgabe, /90 Euro[^<]*180 Euro[^<]*120 Euro/);
+  assert.match(muster, /zweite Prüfer am Termin/);
+  assert.match(aufgabe, /Annahme[^<]*Messzeile[^<]*nächsten Durchlauf[^<]*Begründe/);
+});
+
+test("LF9: Paketdaten ergeben gegenläufige Urteile zu Portregel und Kundenlimit", () => {
+  const [aufgabe, muster] = blatt.split("<summary>Nach der Bearbeitung:");
+  const limit = Number(aufgabe.match(/binnen (\d+) ms/)[1]);
+  const pakete = [...aufgabe.matchAll(/([AB][12])\s+(\d+) ms\s+Kennung (\d+)\s+(\w+)\s+(\w+:\d+) → (\w+:\d+)/g)];
+  assert.equal(pakete.length, 4);
+  for (const i of [0, 2]) {
+    const anfrage = pakete[i], angebot = pakete[i + 1];
+    assert.equal(anfrage[3], angebot[3]);
+    assert.deepEqual(anfrage.slice(4), ["DHCPDISCOVER", "Client:68", "Server:67"]);
+    assert.deepEqual(angebot.slice(4, 6), ["DHCPOFFER", "Server:67"]);
+    const zeit = Number(angebot[2]) - Number(anfrage[2]);
+    assert.equal(angebot[6], i === 0 ? "Client:68" : "Client:67");
+    assert.equal(zeit <= limit, i !== 0);
+    assert.ok(muster.includes(`${zeit} ms`));
+    if (zeit > limit) assert.ok(muster.includes(`um ${zeit - limit} ms`));
+  }
+  assert.match(muster, /B2: Ziel 67 statt 68, Portregel verletzt/);
+  assert.match(muster, /weder den Empfang am Client noch die vollständige Standardkonformität/);
+});

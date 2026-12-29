@@ -10,6 +10,7 @@
   <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf89-praxis.css">
   <style>
     .opts{display:grid;grid-template-columns:1fr;gap:.65rem}
     .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
@@ -40,12 +41,78 @@
     <noscript><p>Für die Lerninhalte und die Übung muss JavaScript aktiviert sein.</p></noscript>
     <section id="start" class="abschnitt" tabindex="-1">
       <h2>Was du lernst</h2><ul id="goals"></ul>
+      <p>Im Beispiel untersuchst du zwei DHCP-Angebote. Du suchst die passende Regel, planst den Prüfauftrag und hältst dein Urteil fest.</p>
       <p>Praktischer Anschluss: Im <a href="lf9-infrastruktur.html">Netz- und Dienstlabor</a> wendest du eine Modellkonfiguration an und erzeugst ein Prüfprotokoll. Vergleiche DHCP, Kapazität und Sperrregel mit deinen Abnahmekriterien. Die folgenden Wissensfragen behandeln den vorherigen Papierplan; reale Installation und Messung bleiben offen.</p>
       <aside class="hinweis-box"><strong>Fiktives Beispiel:</strong> Samira und Nordlicht IT-Service sind erfunden. Das Büro, der Besprechungsraum und die Theke des Hafenblick Cafés sind ein Lernmodell. Nichts wird installiert, nichts konfiguriert, kein echtes Gerät, keine Zugangsdaten, kein Produktivnetz.</aside>
       <button class="knopf knopf-haupt" data-next="case">Weiter zum Beispiel</button>
     </section>
     <section id="case" class="abschnitt" tabindex="-1" hidden>
       <h2>Regel und drei Prüffragen</h2><div id="theory"></div>
+      <section id="lf9-pruefauftrag" class="praxis" aria-labelledby="auftrag-titel">
+        <h3 id="auftrag-titel">Prüfauftrag: Was fällt am zweiten DHCP-Angebot auf?</h3>
+        <p>Im Testnetz des Cafés meldet ein Gastgerät beim zweiten Versuch kein nutzbares DHCP-Angebot. Prüfe zuerst, an welchen UDP-Port der Server sein Angebot direkt an den Client schicken muss. Ein Relay ist nicht beteiligt.</p>
+        <p>Arbeitsblatt · Fassung 1 · ohne Punkte und unabhängig von der Lernzielkontrolle. Verwende nur die erfundenen Falldaten. Kopiere deine Notizen vor dem Verlassen der Seite. Das Arbeitsblatt speichert sie nicht.</p>
+
+        <h4>1. Die passende Stelle finden</h4>
+        <p>Wähle eine Suchanfrage und öffne den Treffer. Die Suche ist offline nachgestellt. Wenn der Treffer die Frage nicht beantwortet, ändere die Suche. Finde im Dokument den passenden Abschnitt. Die englischen Kurzfassungen sind frei formuliert.</p>
+        <details>
+          <summary>„Gäste-WLAN Access Point Kapazität Trennung“</summary>
+          <p>Treffer: Datenblatt des fiktiven Access Points Kai 2, Version 1.3, Abschnitt „Gastbetrieb“.</p>
+          <p lang="en">The guest radio supports up to 16 connected devices. Client isolation blocks traffic between wireless guests. The gateway controls access to the wired network.</p>
+        </details>
+        <details>
+          <summary lang="en">“DHCP server to client UDP destination port RFC”</summary>
+          <p>Treffer: R. Droms, RFC 2131, <span lang="en">Dynamic Host Configuration Protocol</span>, März 1997. Durchsuche die Abschnitte:</p>
+          <details>
+            <summary lang="en">3.1 · Client-server interaction: allocating a network address</summary>
+            <p lang="en">A client broadcasts DHCPDISCOVER. A server can reply with a DHCPOFFER that proposes an address.</p>
+          </details>
+          <details>
+            <summary lang="en">4.1 · Constructing and sending DHCP messages</summary>
+            <p lang="en">A client sends messages to UDP port 67 on the server. A server sends messages to UDP port 68 on the client.</p>
+          </details>
+          <details>
+            <summary lang="en">7 · Security Considerations</summary>
+            <p lang="en">An unauthorized server can supply false configuration information to clients.</p>
+          </details>
+        </details>
+        <details>
+          <summary>„DHCP Pool zehn Geräte Adressbereich“</summary>
+          <p>Treffer: Planungsnotiz des Cafés. Die Adressen .20 bis .29 sind für Gäste vorgesehen. Die Notiz enthält keine Paketdaten.</p>
+        </details>
+        <label for="auftrag-quelle">Notiere Suchanfrage, Dokument und Abschnitt. Erkläre auf Deutsch, welcher Zielport für welche Richtung gilt. Warum reicht ein anderer Treffer nicht?</label>
+        <textarea id="auftrag-quelle" maxlength="1500"></textarea>
+        <label for="auftrag-geraet">Lies auch das Datenblatt. Reicht die angegebene Gerätezahl für zehn Gäste mit je einem Gerät? Was belegt die Isolation, was bleibt für die kabelgebundene Kasse zu prüfen?</label>
+        <textarea id="auftrag-geraet" maxlength="1000"></textarea>
+
+        <h4>2. Wer übernimmt die Prüfung?</h4>
+        <p>Bis Donnerstag braucht das Café eine Auswertung und einen unabhängigen Gegencheck. Intern stehen am Mittwoch zwei Stunden und ein Auswertungsplatz bereit. Die Auswertung dauert eine Stunde. Der zweite interne Prüfer ist erst Freitag verfügbar.</p>
+        <p>Ein externer Dienst bietet bis Donnerstag den Gegencheck für 90 Euro oder beide Arbeiten mit zwei Prüfern für 180 Euro an. Das Café erlaubt bis zu 120 Euro und gibt nur anonymisierte Auszüge weiter.</p>
+        <label for="auftrag-plan">Vergleiche interne und externe Arbeit nach Zeit, Kosten und Zuständigkeit. Wer macht was bis wann, welche Daten übergibst du und warum scheidet eine Alternative aus?</label>
+        <textarea id="auftrag-plan" maxlength="1200"></textarea>
+
+        <h4>3. Paketdaten auswerten</h4>
+        <p>Diese fiktiven Mitschnitte stammen nicht aus dem Netz- und Dienstlabor. Du siehst den Verkehr am Serveranschluss. Die Kennung verbindet Anfrage und Angebot. Die Zeit läuft ab der jeweiligen Anfrage. Die Zahl nach dem Doppelpunkt ist der UDP-Port.</p>
+        <pre>A1   0 ms   Kennung 41   DHCPDISCOVER   Client:68 → Server:67
+A2  64 ms   Kennung 41   DHCPOFFER      Server:67 → Client:68
+B1   0 ms   Kennung 52   DHCPDISCOVER   Client:68 → Server:67
+B2  35 ms   Kennung 52   DHCPOFFER      Server:67 → Client:67</pre>
+        <p>Das Café erwartet ein ausgehendes Angebot binnen 50 ms nach Eingang der Anfrage. Das ist eine eigene Zeitvorgabe. Beurteile sie getrennt von der Portregel.</p>
+        <label for="auftrag-urteil">Schreibe je Versuch einen Prüfvermerk: Zeilen, Soll laut Quelle, Ist am Zielport, Urteil zur Portregel. Vergleiche die Zeit mit dem Kundenlimit. Was bleibt über den Empfang offen?</label>
+        <textarea id="auftrag-urteil" maxlength="1800"></textarea>
+
+        <h4>4. Den eigenen Ablauf verbessern</h4>
+        <label for="auftrag-rueckblick">Welche Annahme hast du zuerst getroffen? Nenne die Fundstelle oder Messzeile, die sie bestätigt oder widerlegt. Welchen Schritt änderst du beim nächsten Durchlauf? Begründe, welchen Fehler das verhindert und woran du die Verbesserung erkennst.</label>
+        <textarea id="auftrag-rueckblick" maxlength="1200"></textarea>
+        <details>
+          <summary>Nach der Bearbeitung: mit einer möglichen Auswertung vergleichen</summary>
+          <p>Die englische Suche nach Richtung, UDP-Zielport und RFC führt zu RFC 2131, Abschnitt 4.1. Abschnitt 3.1 erklärt den Ablauf. Die Poolnotiz sagt nichts über Ports.</p>
+          <p>Der Access Point unterstützt laut Datenblatt 16 Geräte. Das reicht für zehn Verbindungen, garantiert aber keine zehn Leases. Die Isolation betrifft nur den Verkehr zwischen Funkgästen. Prüfe für die Kasse die Regel am Gateway und den Zugriff aus einem funktionierenden Gästenetz.</p>
+          <p>Mittwoch: intern eine Stunde am vorhandenen Platz auswerten. Bis Donnerstag: extern die anonymisierten Auszüge für 90 Euro gegenprüfen lassen. Rein intern fehlt der zweite Prüfer am Termin. Die vollständige Vergabe überschreitet das Budget um 60 Euro.</p>
+          <p>A1 und B1 gehen wie gefordert an UDP 67. A2: Ziel 68 wie gefordert, aber 64 ms überschreiten das Kundenlimit um 14 ms. B2: Ziel 67 statt 68, Portregel verletzt. Die 35 ms liegen im Limit. Der falsche Zielport kann das fehlende Angebot erklären. Der Mitschnitt am Server beweist weder den Empfang am Client noch die vollständige Standardkonformität.</p>
+          <p>Beispiel für den Rückblick: „Ich hatte in B2 nur die 67 am Server gelesen. Künftig beschrifte ich vor dem Vergleich die Zielspalte. So verwechsle ich Quelle und Ziel nicht. Beim Gegencheck muss der zweite Prüfer aus jeder Zeile denselben Zielport ablesen können.“ Vergleiche damit deine eigene Begründung, nicht den Wortlaut.</p>
+        </details>
+      </section>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" tabindex="-1" hidden>
