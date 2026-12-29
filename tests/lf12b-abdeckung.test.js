@@ -35,3 +35,16 @@ test("LF12b: T3b bleibt als Fehlversuch nachvollziehbar, erst der Nachtest zähl
   assert.match(abnahme.tabellen[0].zeilen.find(z => z[0] === "Ergebnis Tests")[1], /T3b.*18 Minuten bestanden/);
   assert.match(abnahme.hinweis, /Sicherungsplan.*Wiederherstellung.*Datum.*Unterschriften/);
 });
+
+test("LF12b: Freigabe und Sicherung bei Kettenblatt getrennt prüfen", () => {
+  const plan = { ablage: "nas", team: "schreiben", gast: "kein", kopie: "wechsel" };
+  assert.deepEqual(W.pruefeEinrichtung(plan).map(p => p.ok), [true, true, true, true]);
+  for (const [i, feld] of Object.keys(plan).entries()) {
+    for (const wert of ["", ["cloud", "lesen", "lesen", "nas"][i]]) {
+      const lauf = W.pruefeEinrichtung({ ...plan, [feld]: wert });
+      assert.deepEqual(lauf.map(p => p.ok), [0, 1, 2, 3].map(n => n !== i), feld);
+      assert.ok(lauf[i].text, feld);
+    }
+  }
+  assert.equal(W.pruefeEinrichtung({ ...plan, kopie: "cloud" })[3].ok, false);
+});

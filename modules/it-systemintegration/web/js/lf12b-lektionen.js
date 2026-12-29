@@ -603,6 +603,11 @@
     pr.appendChild(el("p", L.praxis.einleitung));
     L.praxis.tabellen.forEach(function (t) { pr.appendChild(tabelle(t.titel, t.spalten, t.zeilen)); });
     var hin = el("aside"); hin.className = "hinweis-box"; hin.textContent = L.praxis.hinweis; pr.appendChild(hin);
+    if (ID === "lf12b-uebergabe") {
+      var auftrag = el("a", "Praxisauftrag in der Projektwerkstatt: Entwirf eine Alternative, richte die Ablage ein, weise das Team ein und ziehe mit dem Inhaber Bilanz.");
+      auftrag.href = "lf12b-projektwerkstatt.html#kettenblatt";
+      pr.appendChild(el("p")).appendChild(auftrag);
+    }
     liste($("merke"), L.merke);
   }
 

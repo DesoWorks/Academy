@@ -325,13 +325,13 @@
     },
     {
       "path": "web/js/lf12b-lektionen.js",
-      "sha256": "426d38445d8b13b9a3fd2b860bafe73d32ff83b648b5f01130365a5824821eb6",
-      "size": 48308
+      "sha256": "bc289b2a1909c41c189f80027013512fb3a2c5e6a9fc64db800bda065eb49ccb",
+      "size": 48639
     },
     {
       "path": "web/js/lf12b-projektwerkstatt.js",
-      "sha256": "f9e0d40978816449217fbdd5d793b025dbda46c0fcb864e6fb539df57c5fadd6",
-      "size": 15926
+      "sha256": "893de4d6262addbe05dbfc07362e691f5c35f5d12c97d0520f7a5e12223a142c",
+      "size": 17503
     },
     {
       "path": "web/js/lf12b-reihenfolge.js",
@@ -1150,8 +1150,8 @@
     },
     {
       "path": "web/module/lf12b-projektwerkstatt.html",
-      "sha256": "9724ab96f33b32ecb5808a0e987cce14331b460c7baf693d8a120bb4f9865164",
-      "size": 5897
+      "sha256": "ed86360188de428a9fdd231d0e1ff2c3eff57a9179e1b642baf161780534917d",
+      "size": 11483
     },
     {
       "path": "web/module/lf12b-reihenfolge.html",

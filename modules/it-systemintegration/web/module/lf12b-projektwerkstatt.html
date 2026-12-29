@@ -20,6 +20,8 @@
     .werkstatt-ausgabe{margin-top:.8rem;min-height:1.5rem}
     .werkstatt-ergebnis{font-weight:700}
     .werkstatt-format{font-size:.92rem}
+    #kettenblatt select{color:var(--farbe-kontroll-text);background:var(--farbe-kontroll-flaeche)}
+    #kettenblatt input[type=checkbox]{width:auto;margin-right:.5rem}
   </style>
 </head>
 <body data-page="lf12b-projektwerkstatt" data-base="../">
@@ -69,6 +71,48 @@
       </form>
     </section>
     <aside class="abschnitt hinweis-box"><strong>Hinweis:</strong> Die Ergebnisse folgen den vereinfachten Lernregeln aus Lernfeld 12b. Betriebe kalkulieren und planen oft feiner. Eine Empfehlung ersetzt nicht die Entscheidung der Kundschaft.</aside>
+    <section class="abschnitt werkstatt-karte" id="kettenblatt">
+      <h2>Praxisauftrag: Die Auftragsablage von Kettenblatt</h2>
+      <p>Halte deine Entscheidungen und Prüfergebnisse auf einem Blatt fest. Die Werkstatt speichert sie nicht.</p>
+      <h3>1. Eine dritte Variante entwickeln</h3>
+      <p>Entwirf neben NAS und Tower-Server eine dritte Lösung für die Werkstatt. Skizziere Speicherort, Zugriffsrechte und Sicherung. Vergleiche deinen Entwurf mit dem NAS aus Schritt 2: Wer braucht die Kundendaten für seine Arbeit und wer darf sie nicht sehen (Datenschutz)? Wie kommst du nach einem Geräteausfall wieder an die Aufträge (Datensicherheit)? Begründe mit je einem konkreten Argument, ob dein Vorschlag im Rennen bleibt. Prüfe die Muss-Kriterien vor der Punktewertung.</p>
+
+      <h3>2. Die vereinbarte Freigabe einrichten</h3>
+      <p>Der Inhaber hat das NAS gewählt. Das Team muss an allen acht Plätzen Aufträge öffnen und speichern können. Gäste dürfen sie nicht lesen. Die Dateien bleiben im Betrieb. Nur die Sicherung nimmt der Inhaber mit nach Hause. Stelle das im Modell ein und prüfe auch einmal absichtlich zu weit gefasste Gastrechte.</p>
+      <form id="kb-form" autocomplete="off">
+        <div class="werkstatt-raster">
+          <div><label for="kb-ablage">Ordner „Aufträge“</label>
+            <select id="kb-ablage"><option value="">Ort wählen</option><option value="cloud">Cloudlaufwerk</option><option value="nas">NAS in der Werkstatt</option></select></div>
+          <div><label for="kb-team">Werkstattteam</label>
+            <select id="kb-team"><option value="">Rechte wählen</option><option value="lesen">Nur lesen</option><option value="schreiben">Lesen und schreiben</option></select></div>
+          <div><label for="kb-gast">Gast</label>
+            <select id="kb-gast"><option value="">Rechte wählen</option><option value="kein">Kein Zugriff</option><option value="lesen">Nur lesen</option></select></div>
+          <div><label for="kb-kopie">Nächtliche Sicherung</label>
+            <select id="kb-kopie"><option value="">Ziel wählen</option><option value="nas">Zweiter Ordner auf dem NAS</option><option value="wechsel">Wechselplatte für den Inhaber</option><option value="cloud">Cloudspeicher</option></select></div>
+        </div>
+        <button type="submit" class="knopf">Einstellungen im Modell prüfen</button>
+        <div id="kb-ergebnis" aria-live="polite" class="werkstatt-ausgabe"></div>
+      </form>
+
+      <h3>3. Das Team einweisen</h3>
+      <p>Zwei neue Mitarbeiter speichern bisher nur lokal. Der Inhaber weiß nicht, was er tun soll, wenn bis 06:00 Uhr die Erfolgsmeldung der Sicherung fehlt. Leite aus M1 und M5 je ein Schulungsziel ab: Wer soll was ohne Hilfe tun können?</p>
+      <p>Stelle dem Inhaber am Prüfprotokoll den Nutzen der Freigabe und die Grenzen des Gastzugriffs vor. Spiele dann die Einweisung mit einem Partner oder in beiden Rollen auf Papier durch. Zeichne zwei Ordner, „Lokal“ und „Aufträge“. Zeige mit einer Dateikarte, wo du einen Probeauftrag ablegst und wie du ihn am zweiten Platz wiederfindest.</p>
+      <label><input id="kb-einweisung" type="checkbox">Ich habe den Ablauf gezeigt. In der Mitarbeiterrolle gelang das Ablegen und Wiederfinden eines zweiten Auftrags ohne Hilfe.</label>
+
+      <h3>4. Mit dem Inhaber Bilanz ziehen</h3>
+      <p>Schreibe zu jedem Punkt ein kurzes Urteil mit Beleg. Für die Nachkalkulation gelten die folgenden Übungswerte:</p>
+      <ul>
+        <li><strong>Zielerreichung:</strong> Alle acht Plätze funktionieren. Die Wiederherstellung dauerte erst 55, nach der Korrektur 18 Minuten. Was heißt das bei einer Grenze von 30 Minuten?</li>
+        <li><strong>Wirtschaftlichkeit:</strong> Nordlicht erhält fest 3 333 € netto. Material: 1 980 €. Statt 14 Stunden waren es 16 zu je 75 € internen Kosten. Wie viel bleibt vom geplanten Überschuss von 303 €?</li>
+        <li><strong>Skalierbarkeit:</strong> Von vier Einschüben sind zwei frei. Zwei weitere Arbeitsplätze sind geplant. Was lässt sich erweitern, was musst du unter Last noch prüfen?</li>
+        <li><strong>Verlässlichkeit:</strong> Die Erfolgsmeldung kam um 02:14 Uhr. Was belegen diese Meldung und der Nachtest? Welchen Test würdest du regelmäßig wiederholen?</li>
+      </ul>
+      <p>Der Inhaber kritisiert: „Wenn die Meldung ausbleibt, merkt das in meiner Urlaubswoche niemand.“ Ändere den Sicherungsplan. Notiere den Ablauf vorher und nachher, wer wann handelt und wie du mit dem Inhaber prüfst, ob die Änderung hilft.</p>
+      <details><summary>Die eigenen Urteile prüfen</summary>
+        <p>M1 ist erfüllt, M3 erst im Nachtest. Zwei zusätzliche Stunden kosten 150 € und lassen 153 € Überschuss. Freie Einschübe bieten Platz für weitere Platten, garantieren aber keine kurzen Ladezeiten. Miss bei zehn gleichzeitigen Zugriffen, ob sich eine 50-MB-Datei noch in höchstens fünf Sekunden öffnet.</p>
+        <p>Die Meldung kam rechtzeitig. Erst der Nachtest zeigt, dass sich die Datei rechtzeitig zurückholen ließ. Wiederhole die Rücksicherung regelmäßig und prüfe Inhalt und Zeit. Bisher prüfte nur der Inhaber die Meldung. Im Urlaub übernimmt das um 06:00 Uhr eine benannte Vertretung. Fehlt die Meldung, informiert sie Nordlicht. Spiele diesen Fall durch und lasse den Inhaber den Meldeweg bestätigen.</p>
+      </details>
+    </section>
   </main>
   <footer class="fuss"><p>Lernfeld 12b · Projektwerkstatt · Version <span data-version></span> · Läuft lokal in deinem Browser.</p></footer>
   <script src="../js/module-daten.js"></script>

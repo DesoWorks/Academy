@@ -194,7 +194,21 @@
     ]) })
   });
 
-  var api = { zahl: zahl, euro: euro, kalkulation: kalkulation, nutzwert: nutzwert, netzplan: netzplan,
+  function pruefeEinrichtung(plan) {
+    function probe(wert, soll, titel, erfolg, fehler) {
+      var ok = wert === soll;
+      return { ok: ok, text: titel + ": " + (!wert ? "Auswahl fehlt." : ok ? erfolg : fehler) };
+    }
+    return [
+      probe(plan.ablage, "nas", "Aufträge", "Freigabe auf dem NAS in der Werkstatt.", "Die aktive Ablage verlässt die Werkstatt (M4)."),
+      probe(plan.team, "schreiben", "Werkstattteam", "Probeauftrag gespeichert und wieder geöffnet.", "Speichern verweigert. Lesen allein reicht für M1 nicht."),
+      probe(plan.gast, "kein", "Gast", "Öffnen wie gefordert abgewiesen.", "Kundendaten sind für Gäste lesbar. Entziehe das Leserecht."),
+      probe(plan.kopie, "wechsel", "Sicherung", "Der Inhaber bewahrt die verschlüsselte Wechselplatte nach dem Tausch außer Haus auf.",
+        plan.kopie === "nas" ? "Beim Ausfall des NAS fehlt auch die Kopie." : "M4 schließt eine Cloudkopie aus.")
+    ];
+  }
+
+  var api = { pruefeEinrichtung: pruefeEinrichtung, zahl: zahl, euro: euro, kalkulation: kalkulation, nutzwert: nutzwert, netzplan: netzplan,
     leseMaterial: leseMaterial, leseVarianten: leseVarianten, leseVorgaenge: leseVorgaenge, BEISPIELE: BEISPIELE };
   g.LF12B_WERKSTATT = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -226,6 +240,14 @@
     zeige("np-ergebnis", "Projektdauer: " + r.dauer, r.weg);
   }); });
 
+  $("kb-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var proben = pruefeEinrichtung({ ablage: wert("kb-ablage"), team: wert("kb-team"), gast: wert("kb-gast"), kopie: wert("kb-kopie") });
+    zeige("kb-ergebnis", proben.every(function (p) { return p.ok; }) ? "Modellprüfung bestanden" : "Einstellungen nacharbeiten",
+      proben.map(function (p) { return (p.ok ? "Erfüllt: " : "Offen: ") + p.text; }));
+  });
+  $("kb-form").addEventListener("change", function () { $("kb-ergebnis").textContent = ""; });
+
   $("ws-beispiel").addEventListener("click", function () {
     var b = BEISPIELE;
     $("ka-material").value = b.kalkulation.material.map(function (p) { return p.menge + ";" + p.preis; }).join("\n");
@@ -237,7 +259,8 @@
     ["ka-form", "nw-form", "np-form"].forEach(function (f) { $(f).requestSubmit ? $(f).requestSubmit() : $(f).dispatchEvent(new g.Event("submit", { cancelable: true })); });
   });
   $("ws-leeren").addEventListener("click", function () {
-    d.querySelectorAll("#main input, #main textarea").forEach(function (i) { i.value = ""; });
-    ["ka-ergebnis", "nw-ergebnis", "np-ergebnis"].forEach(function (z) { $(z).textContent = ""; });
+    ["ka-form", "nw-form", "np-form", "kb-form"].forEach(function (f) { $(f).reset(); });
+    $("kb-einweisung").checked = false;
+    ["ka-ergebnis", "nw-ergebnis", "np-ergebnis", "kb-ergebnis"].forEach(function (z) { $(z).textContent = ""; });
   });
 })(typeof window !== "undefined" ? window : globalThis);
