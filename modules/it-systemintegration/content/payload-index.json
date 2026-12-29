@@ -795,8 +795,8 @@
     },
     {
       "path": "web/js/lf9-kontrolle.js",
-      "sha256": "509e74b6b0c6cef69175e1621b422ddc80d7f2e58383f27454a00d8909d61c3d",
-      "size": 17332
+      "sha256": "b9901e5f595074a42d297eb054b4f5c172a5f25fdaf27c9ced4a9a252cc27191",
+      "size": 20704
     },
     {
       "path": "web/js/lf9-lektion.js",
@@ -805,8 +805,8 @@
     },
     {
       "path": "web/js/lf9-praxis.js",
-      "sha256": "1d8931e6806b6958dc01f0cef03bef10db4673aed0900ae405f5d7a581bd5b41",
-      "size": 8944
+      "sha256": "579b46c47dc85946814950f74dcc53973b25f17edb96d34bbbbd02f2111c2e02",
+      "size": 14230
     },
     {
       "path": "web/js/lf9-schutz.js",
@@ -1625,8 +1625,8 @@
     },
     {
       "path": "web/module/lf9-infrastruktur.html",
-      "sha256": "e12ee0eccda84f447b81f22cdbdf11833b5635b95c1c56f080e562af3f05f771",
-      "size": 12108
+      "sha256": "345096e1b6719ba41acd16e3d434bcb0fe33b4fe9a6771cd3965298d0b6550c2",
+      "size": 12752
     },
     {
       "path": "web/module/lf9-ist.html",
