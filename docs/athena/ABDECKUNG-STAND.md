@@ -1,6 +1,6 @@
 # Abdeckung IT-Systemintegration
 
-Stand 29.12.2026, Harmony `feature/athena` `691f6dc`. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe.
+Stand 29.12.2026, Harmony `feature/athena` `27a0d36`. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe.
 
 KMK bleibt nur bibliografisch genannt. Keine Lehrplanpassage wird übernommen. Bereits abgenommene Werkstätten (Subnetting, RAID, PC-Explorer, DHCP) werden nicht neu gebaut.
 
@@ -11,7 +11,7 @@ Kein Lernfeld ist inhaltlich fertig. Fertig hieße: alle vorgesehenen Lernziele 
 | Feld | status | abdeckung | Inhalt im Harmony-Baum |
 | --- | --- | --- | --- |
 | LF1 | verfuegbar | im-aufbau | 10 Inhalte, Kontrolle vorhanden. Praxis nachgezogen, nicht freigegeben |
-| LF2 | verfuegbar | im-aufbau | 20 Inhalte, Kontrolle vorhanden. J3 als Fassung 2 uncommittet in `Academy-athena-lf2-j3`, Prüfung läuft |
+| LF2 | verfuegbar | im-aufbau | 20 Inhalte, Kontrolle als Fassung 2 integriert. Altstände ohne Fassung 2 gelten nicht als bestanden. Frage 19 hat eine nicht blockierende Auflage |
 | LF3 | verfuegbar | im-aufbau | 17 Inhalte, Kontrolle vorhanden. K4 in `691f6dc`: Client, DHCP, IPv4, DNS |
 | LF4 | verfuegbar | im-aufbau | 7 Inhalte, Kontrolle vorhanden. Paket `c8002fe` lokal in `a5e13cc` |
 | LF5 | verfuegbar | im-aufbau | 11 kurze Lesekarten, Kontrolle vorhanden. Vertiefung läuft in `Academy-athena-lf5-inhalt` |
@@ -38,7 +38,7 @@ LF1 bis LF4 und LF10b bis LF12b haben Kontrollen. Bekannte Sperre nur noch J3, b
 ## Warteschlange
 
 1. `691f6dc` enthält LF4 aus `a5e13cc` und K4. `npm test` auf diesem Stand: 683 bestanden, 0 fehlgeschlagen. Kein Push.
-2. LF2 J3 liegt uncommittet zur Prüfung. Erst nach bestandenem Urteil integrieren. Altstände ohne Fassung 2 gelten dann nicht mehr als bestanden.
+2. LF2 J3 ist als `27a0d36` integriert. Altstände ohne Fassung 2 gelten nicht als bestanden. Frage 19 bleibt eine Auflage, keine Sperre.
 3. LF5 und LF6 werden in getrennten Worktrees vertieft. Gemeinsame Dateien bleiben bei der Integration.
 4. LF7 bis LF9 nicht im Katalog öffnen.
 5. Feinschliff und neue Werkstätten bleiben einem späteren Lauf.
