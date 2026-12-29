@@ -288,6 +288,8 @@
           if (state.fassung !== 2) return false;
           soll = ["a", "c", "b", "b", "a", "c", "a", "b", "c", "c", "a", "b", "b", "c", "a", "a", "c", "b", "c", "a", "b", "a", "c", "b"];
         }
+        /* LF5 Fassung 2. Die Buchstabenfolge ist gleich, deshalb zählt nur ein Stand mit fassung === 2. */
+        if (id === "lf5-lernziel" && state.fassung !== 2) return false;
         return !!state.finish && soll.every(function (wert, index) { return kontrolle[index] === wert; });
       }
       if (id === "lf3-client-anbindung") {

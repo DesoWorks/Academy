@@ -62,6 +62,15 @@
         <article class="step"><h3>Zeile 2</h3><p>Zeige die Zahl.</p></article>
       </div>
       <p>Die Kundenzahl ist ein Wert. „Zeige die Zahl.“ sagt, was mit dem Wert geschehen soll. Beides ist nicht dasselbe. Wenn Samira unsicher ist, fragt sie nach.</p>
+      <h3>Leihpool: Ein Etikett vorbereiten</h3>
+      <p>Samira erfasst Leihgeräte. Ein Feldname beschreibt, wofür ein Wert steht. Eine Anweisung kann denselben Feldnamen für viele Geräte verwenden. Dann ändert sich nur der Wert, nicht der Auftrag.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Die Handlung bleibt gleich. Mit dem neuen Wert erscheint 008 statt 007 auf dem Etikett.">
+        <p>Auf der Karte steht <code>Kennung: 007</code>. Der Auftrag lautet <em>Drucke die Kennung</em>. Für das nächste Gerät gilt <code>Kennung: 008</code>. Übernimm die Angaben genau, einschließlich der Nullen.</p>
+        <p><label>Verb der Anweisung <input size="12" data-soll="Drucke" data-tipp="Welches Wort fordert dich zu einer Handlung auf?"></label></p>
+        <p><label>Wert auf dem ersten Etikett <input size="8" data-soll="007" data-tipp="Lies die drei Zeichen hinter dem Doppelpunkt der ersten Karte."></label></p>
+        <p><label>Wert auf dem nächsten Etikett <input size="8" data-soll="008" data-tipp="Tausche den Wert aus, nicht den Feldnamen."></label></p>
+        <button class="knopf" type="submit">Etiketten prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -88,6 +97,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-anweisung.js"></script>
 </body>
 </html>

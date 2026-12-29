@@ -65,6 +65,15 @@
         <article class="step"><h3>Nicht nötig</h3><p>Eine Datenbank für diese eine Karte.</p></article>
       </div>
       <p>Der Name und die Zahl bleiben getrennt, wenn jedes Feld einen eigenen Namen hat. In einem langen Satz lassen sie sich nicht sicher auseinanderhalten.</p>
+      <h3>Leihpool: Die Felder für den Import festlegen</h3>
+      <p>In einer Tabelle beschreibt jede Zeile ein Gerät. Jede Spalte enthält eine bestimmte Art von Angabe. Auch wenn ein Text nur aus Ziffern besteht, muss das Importprogramm ihn als Text einlesen, wenn führende Nullen erhalten bleiben sollen. Ein Trennzeichen allein legt keinen Typ fest.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Die erste Spalte erhält die Kennung 008. Die zweite Spalte enthält die ganze Zahl 2. Die Überschrift ist kein Gerät.">
+        <p>Die Kopfzeile lautet <code>Kennung;Kabelanzahl</code>. Darunter stehen <code>008;2</code> und <code>010;1</code> in je einer Zeile. Verwende für die Typen <strong>Text</strong> oder <strong>Zahl</strong>.</p>
+        <p><label>Typ der ersten Spalte <input size="8" data-soll="Text" data-tipp="Kennungen müssen alle drei Zeichen behalten."></label></p>
+        <p><label>Typ der zweiten Spalte <input size="8" data-soll="Zahl" data-tipp="Die Kabelmengen sollen sich addieren lassen."></label></p>
+        <p><label>Anzahl der Geräte als Ziffer <input size="6" data-soll="2" data-tipp="Zähle Datenzeilen, nicht Spalten oder Überschriften."></label></p>
+        <button class="knopf" type="submit">Tabellenaufbau prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -98,6 +107,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-format.js"></script>
 </body>
 </html>

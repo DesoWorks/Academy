@@ -64,6 +64,16 @@
         <article class="step"><h3>Offen</h3><p>Die Freigabe durch die ausbildende Person.</p></article>
       </div>
       <p>Eine ehrliche Bewertung nennt alle drei Zeilen. Was geprüft ist, bleibt geprüft. Was fehlt, bleibt offen.</p>
+      <h3>Leihpool: Reicht der Nachtest?</h3>
+      <p>Ein bestandener Einzelfall belegt nicht, dass die ganze Liste stimmt. Vergleiche den vereinbarten Umfang mit den protokollierten Prüfungen. Nenne in der Übergabe den nächsten konkreten Schritt.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Nur 008 wurde nach der Korrektur geprüft. Vergleiche noch 010 mit dem Etikett und lege beide Ergebnisse der Teamleitung vor.">
+        <p>Der Plan verlangt einen Nachtest für 008 und 010 sowie eine Freigabe der Teamleitung. Im Protokoll steht nur: „008 entspricht jetzt dem Etikett.“ Die Teamleitung wartet noch auf beide Befunde.</p>
+        <p><label>Geplante Nachtests als Ziffer <input size="6" data-soll="2" data-tipp="Zähle die beiden Kennungen im Plan. Die Freigabe ist kein Test."></label></p>
+        <p><label>Geprüfte Kennung (dreistellig) <input size="6" data-soll="008" data-tipp="Nur ein Vergleich ist protokolliert."></label></p>
+        <p><label>Noch zu prüfende Kennung (dreistellig) <input size="6" data-soll="010" data-tipp="Für welches Gerät fehlt die Beobachtung?"></label></p>
+        <p><label>Freigabe erteilt (ja oder nein) <input size="6" data-soll="nein" data-tipp="Die Teamleitung wartet auf den vollständigen Nachweis."></label></p>
+        <button class="knopf" type="submit">Übergabe prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -97,6 +107,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-prozess.js"></script>
 </body>
 </html>

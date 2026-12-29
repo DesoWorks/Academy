@@ -62,9 +62,18 @@
         <article class="step"><h3>Ausgangslage</h3><p>Womit der Test beginnt.</p></article>
         <article class="step"><h3>Handlung</h3><p>Was Samira tut.</p></article>
         <article class="step"><h3>Erwartetes Ergebnis</h3><p>Was danach zu sehen sein soll.</p></article>
-        <article class="step"><h3>Abweichung</h3><p>Was sie tut, wenn es anders aussieht.</p></article>
+        <article class="step"><h3>Abweichung</h3><p>Worin sich die Beobachtung von der Erwartung unterscheidet.</p></article>
       </div>
-      <p>Samira schreibt das Ergebnis auf, bevor sie testet. Sieht es anders aus, ändert sie nichts selbst.</p>
+      <p>Vor dem Test hält Samira das erwartete Ergebnis (Soll) fest. Erst nach der Handlung notiert sie die Beobachtung (Ist). Eine Abweichung ist der Unterschied zwischen beiden. Sie dokumentiert ihn, ohne das Soll nachträglich zu ändern.</p>
+      <h3>Leihpool: Einen Anzeigefehler belegen</h3>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Das Soll enthält beide Nullen. Die Anzeige lässt sie weg. Der Test schlägt fehl, auch wenn beide Schreibweisen als Zahl gleich wären. Die Ursache ist noch ungeklärt.">
+        <p>Die Leihkarte soll die Kennung unverändert anzeigen. Samira notiert vier Bausteine: 1: Anzeige zeigt 8. 2: Karte ist leer. 3: Anzeige soll 008 zeigen. 4: 008 eingeben und anzeigen lassen. Ordne jedem Feld die passende Nummer zu.</p>
+        <p><label>Ausgangslage <input size="5" data-soll="2" data-tipp="Wie sieht die Karte vor dem ersten Handgriff aus?"></label></p>
+        <p><label>Handlung <input size="5" data-soll="4" data-tipp="Suche den Eintrag mit den zwei Arbeitsschritten."></label></p>
+        <p><label>Soll <input size="5" data-soll="3" data-tipp="Was fordert die Vorgabe vor dem Versuch?"></label></p>
+        <p><label>Ist mit Abweichung <input size="5" data-soll="1" data-tipp="Welche Anzeige wurde tatsächlich beobachtet?"></label></p>
+        <button class="knopf" type="submit">Testprotokoll prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -98,6 +107,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-testfall.js"></script>
 </body>
 </html>

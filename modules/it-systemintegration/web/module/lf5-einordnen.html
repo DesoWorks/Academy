@@ -65,7 +65,17 @@
         <article class="step"><h3>Weitergabe</h3><p>Die Angabe darf nicht an Fremde gehen.</p></article>
         <article class="step"><h3>Länge</h3><p>Der Name ist sehr kurz.</p></article>
       </div>
-      <p>Samira legt nichts ab, bevor sie die Angabe eingeordnet hat. Fehlt eine Information, fragt sie nach.</p>
+      <p>Ein Gerätename kann über eine Zuordnungsliste doch auf eine Person verweisen. Prüfe deshalb auch den Zusammenhang. Bei unklarer Herkunft oder Berechtigung fragt Samira vor dem Speichern nach.</p>
+      <h3>Leihpool: Herkunft und Platzbedarf klären</h3>
+      <p>Die Quelle liefert den Wert. Der Empfänger darf ihn nur im vereinbarten Rahmen nutzen. Für die Größe zählt die Kodierung: Ein einfacher lateinischer Buchstabe, eine Ziffer oder ein Bindestrich belegt in UTF-8 jeweils ein Byte. Andere Zeichen können mehr Platz brauchen.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Das Inventar liefert den Text LP-008. Sechs einfache Zeichen benötigen sechs Nutzbytes. Die interne Vorgabe schließt eine öffentliche Liste aus.">
+        <p>Samira liest <code>LP-008</code> aus dem <strong>Inventar</strong> ab. Nur das <strong>Poolteam</strong> darf diese Liste sehen. Betrachte nur den Namen in UTF-8, ohne Zeilenumbruch oder Zusatzdaten.</p>
+        <p><label>Quelle (Inventar oder Poolteam) <input size="12" data-soll="Inventar" data-tipp="Wo hat Samira die Angabe nachgelesen?"></label></p>
+        <p><label>Art (Text oder Zahl) <input size="8" data-soll="Text" data-tipp="Zum Namen gehören auch Buchstaben und Bindestrich."></label></p>
+        <p><label>Öffentlich aushängen (ja oder nein) <input size="8" data-soll="nein" data-tipp="Wer könnte den Aushang außer dem Team noch sehen?"></label></p>
+        <p><label>Nutzbytes als Ziffer <input size="6" data-soll="6" data-tipp="Zähle auch den Bindestrich und beide Nullen mit."></label></p>
+        <button class="knopf" type="submit">Einordnung prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -99,6 +109,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-einordnen.js"></script>
 </body>
 </html>

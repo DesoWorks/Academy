@@ -63,6 +63,15 @@
         <article class="step"><h3>Bildschirm</h3><p>Gesperrt: ja</p></article>
       </div>
       <p>Samira liest nur ab, was auf der Karte steht. Fehlt etwas, fragt sie nach.</p>
+      <h3>Leihpool: Die Kennung verliert ihre Nullen</h3>
+      <p>Eine Kennung identifiziert das Gerät. Beim Umwandeln in eine Zahl wird aus 007 die 7. Für eine Stückzahl ist das egal, für den Aufdruck nicht. Ein Ja/Nein-Feld kennt nur zwei Zustände. Ein fehlender Eintrag ist kein belegtes Nein.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Die Kennung bleibt dreistellig. Nur die Zahl der Kabel lässt sich sinnvoll erhöhen. Die Verfügbarkeit beantwortet eine Ja/Nein-Frage.">
+        <p>Ordne jedem Feld der Leihkarte einen Typ zu. Schreibe jeweils <strong>Text</strong>, <strong>Zahl</strong> (ganze Zahl) oder <strong>Ja/Nein</strong>.</p>
+        <p><label>Ausleihbar: nein <input size="10" data-soll="Ja/Nein" data-tipp="Welche zwei Antworten sind für die Ausleihe vorgesehen?"></label></p>
+        <p><label>Kennung: 007 <input size="10" data-soll="Text" data-tipp="Auch die Zeichen vor der 7 gehören zum Aufdruck."></label></p>
+        <p><label>Anzahl der Kabel: 2 <input size="10" data-soll="Zahl" data-tipp="Mit einem weiteren Kabel steigt die Menge um eins."></label></p>
+        <button class="knopf" type="submit">Typen prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -89,6 +98,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-werte.js"></script>
 </body>
 </html>

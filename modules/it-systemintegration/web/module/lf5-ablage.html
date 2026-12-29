@@ -63,6 +63,14 @@
         <article class="step"><h3>Inhalt</h3><p>Nur der Gerätename Mira-01</p></article>
       </div>
       <p>Samira nutzt den vereinbarten Namen. Bleibt er unklar, fragt sie nach.</p>
+      <h3>Leihpool: Die aktuelle Karte wiederfinden</h3>
+      <p>Der Pfad setzt sich aus Ordner und Dateiname zusammen. Eine gleichnamige Datei im Archiv kann einen älteren Stand enthalten. Prüfe deshalb erst den Pfad und dann den Inhalt. Diese Übung legt keine Datei an.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Nur Pool/008.txt erfüllt beide Vorgaben. Die Archivkopie hat denselben Namen, aber einen anderen Pfad.">
+        <p>Samira braucht Karte 008 aus dem Ordner <code>Pool</code>. Schema: Kennung mit allen drei Stellen und Endung <code>.txt</code>. Zur Wahl stehen 1: <code>Archiv/008.txt</code>, 2: <code>Pool/8.txt</code>, 3: <code>Pool/008.txt</code>.</p>
+        <p><label>Dateiname ohne Ordner <input size="12" data-exakt data-soll="008.txt" data-tipp="Setze die dreistellige Kennung und die Endung mit Punkt zusammen."></label></p>
+        <p><label>Nummer des richtigen Pfads <input size="5" data-soll="3" data-tipp="Stimmen Ordner und vollständiger Dateiname gleichzeitig?"></label></p>
+        <button class="knopf" type="submit">Ablage prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -89,6 +97,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-ablage.js"></script>
 </body>
 </html>

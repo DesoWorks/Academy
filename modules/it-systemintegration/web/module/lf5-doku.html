@@ -65,6 +65,16 @@
         <article class="step"><h3>Offen</h3><p>Die Freigabe durch die ausbildende Person.</p></article>
       </div>
       <p>Eine gute Notiz ist kurz. Wer sie liest, sollte danach wissen, wozu sie da ist, was eingegeben wurde, was geprüft wurde und was noch fehlt.</p>
+      <h3>Leihpool: Die nächste Schicht informieren</h3>
+      <p>Eine brauchbare Notiz nennt neben dem Prüfschritt auch dessen Ergebnis. So kann die nächste Schicht den Fall nachvollziehen. Eine Vermutung über die Ursache gehört nicht als festgestellter Fehler ins Protokoll.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Die Eingabe 008 ist nicht die beobachtete 8. Der Vergleich belegt den Fehler. Ob die Korrektur hilft, zeigt erst der Nachtest.">
+        <p>Samiras Notiz ist durcheinandergeraten. 1: Nachtest nach Korrektur steht aus. 2: Eingegeben wurde 008. 3: Leihgeräte eindeutig zuordnen. 4: Anzeige mit Etikett verglichen, 8 statt 008 gesehen. Trage die Satznummern ein.</p>
+        <p><label>Zweck <input size="5" data-soll="3" data-tipp="Wozu dient die Kennung im Betrieb?"></label></p>
+        <p><label>Eingabe <input size="5" data-soll="2" data-tipp="Was tippte Samira vor dem Vergleich ein?"></label></p>
+        <p><label>Prüfung mit Befund <input size="5" data-soll="4" data-tipp="Suche Vergleich und beobachtete Abweichung."></label></p>
+        <p><label>Offener Punkt <input size="5" data-soll="1" data-tipp="Welche Prüfung ist noch nicht erfolgt?"></label></p>
+        <button class="knopf" type="submit">Notiz prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -98,6 +108,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-doku.js"></script>
 </body>
 </html>

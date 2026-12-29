@@ -63,6 +63,16 @@
         <article class="step"><h3>Karte 3</h3><p>Gerätename: Mira-03</p></article>
       </div>
       <p>Samira führt auf jeder Karte dieselbe Prüfung aus. Bleibt etwas unklar, fragt sie nach.</p>
+      <h3>Leihpool: Prüfungen und Treffer zählen</h3>
+      <p>Eine Schleife kann für jede Karte denselben Schritt ausführen. In der Schleife entscheidet eine Bedingung, ob der Trefferzähler steigt. Auch eine abgelehnte Karte hat einen Durchlauf gebraucht. Bei einer leeren Liste beginnt gar kein Durchlauf.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Vier Karten ergeben vier Prüfungen. Nur 008 und 010 erhöhen den Zähler. Bei einer leeren Liste bleibt er auf seinem Startwert null.">
+        <p>Starte bei null. Prüfe jede Karte einmal und zähle nur ausleihbare Geräte: <strong>007 nein, 008 ja, 009 nein, 010 ja</strong>. Gib die Ergebnisse als Ziffern ein.</p>
+        <p><label>Anzahl der Prüfungen <input size="6" data-soll="4" data-tipp="Prüfe auch jede Karte mit nein."></label></p>
+        <p><label>Treffer nach Karte 009 <input size="6" data-soll="1" data-tipp="Betrachte nur die ersten drei Karten und zähle ja."></label></p>
+        <p><label>Treffer am Ende <input size="6" data-soll="2" data-tipp="Die letzte Karte liefert einen weiteren Treffer."></label></p>
+        <p><label>Prüfungen bei einer leeren Liste <input size="6" data-soll="0" data-tipp="Es gibt keine erste Karte."></label></p>
+        <button class="knopf" type="submit">Zählung prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -89,6 +99,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-wiederholung.js"></script>
 </body>
 </html>

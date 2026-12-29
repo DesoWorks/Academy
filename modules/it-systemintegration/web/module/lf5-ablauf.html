@@ -63,6 +63,15 @@
         <article class="step"><h3>Zeile 3</h3><p>Ja: stoppen. Nein: die ausbildende Person fragen.</p></article>
       </div>
       <p>Samira liest nur den Zettel. Bleibt etwas unklar, fragt sie nach.</p>
+      <h3>Leihpool: Zwei Wege durch den Ablauf</h3>
+      <p>Bei einer Verzweigung bestimmt eine Bedingung, welcher Schritt als Nächstes folgt. Notiere für jeden Durchlauf nur die besuchten Schritte. Ein Stopp beendet diesen Durchlauf.</p>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Beide Wege beginnen mit Lesen und Prüfen. Danach führt genau ein Zweig zum Ende. Die Vormerkung ist noch keine Ausgabe.">
+        <ol><li>Kennung lesen.</li><li>Ausleihbar? Bei ja zu Schritt 4, sonst zu Schritt 3.</li><li>Absage notieren und stoppen.</li><li>Vormerkung notieren und stoppen.</li></ol>
+        <p>Schreibe die Schrittnummern ohne Trennzeichen in der Reihenfolge des Durchlaufs.</p>
+        <p><label>Gerät 007, ausleihbar: nein <input size="8" data-soll="123" data-tipp="Folge dem Sonst-Zweig und beachte den Stopp."></label></p>
+        <p><label>Gerät 008, ausleihbar: ja <input size="8" data-soll="124" data-tipp="Nach der Entscheidung überspringst du die Absage."></label></p>
+        <button class="knopf" type="submit">Wege prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -89,6 +98,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-ablauf.js"></script>
 </body>
 </html>

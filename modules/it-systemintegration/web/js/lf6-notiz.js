@@ -20,10 +20,10 @@
       { id: "informiert", label: "Wer informiert wurde.", feedback: "Richtig. Herr Berger wurde informiert. Das gehört in die Notiz, zusammen mit Stand und nächstem Schritt." },
       { id: "loeschen", label: "Die bisherige Notiz löschen, weil die Information an Herrn Berger den alten Verlauf ersetzt.", feedback: "Die Information ergänzt die Notiz. Sie löscht nicht, was vorher beobachtet und notiert wurde." }
     ] },
-    { id: "q4", prompt: "Was tut eine brauchbare Notiz in diesem Fall nicht?", correct: "keine-ursache", options: [
-      { id: "keine-ursache", label: "Keine Ursache erfinden.", feedback: "Richtig. Die Notiz bleibt beim beobachteten Stand, beim nächsten Schritt und bei der Information. Eine Ursache erfindet sie nicht." },
-      { id: "stand", label: "Den beobachteten Stand, den nächsten Schritt und die informierte Person nachvollziehbar festhalten.", feedback: "Genau das gehört in die Notiz. Sie lässt diese drei Punkte nicht weg und löscht den Verlauf nicht." },
-      { id: "verlauf", label: "Den bisherigen Verlauf behalten, damit später erkennbar bleibt, was gesehen und gesagt wurde.", feedback: "Der Verlauf bleibt. Eine brauchbare Notiz löscht ihn nicht, nur weil ein neuer Satz hinzukommt." }
+    { id: "q4", prompt: "Die Ursache ist noch unbekannt. Wie hält eine brauchbare Notiz das fest?", correct: "keine-ursache", options: [
+      { id: "keine-ursache", label: "Sie nennt die Ursache als offen und hält Stand und nächsten Schritt fest.", feedback: "Richtig. Die Notiz bleibt beim beobachteten Stand, beim nächsten Schritt und bei der Information. Was offen ist, steht als offen da." },
+      { id: "stand", label: "Sie trägt das Kabel als wahrscheinliche Ursache ein, damit die Notiz vollständig wirkt.", feedback: "Eine Vermutung als Ursache einzutragen wäre erfunden. Vollständig heißt hier: Stand, nächster Schritt, Information." },
+      { id: "verlauf", label: "Sie ersetzt die ältere Beobachtung durch den neuesten Satz, damit sie kurz bleibt.", feedback: "Der bisherige Verlauf bleibt erhalten. Ein neuer Satz ergänzt die Notiz, statt die ältere Beobachtung zu löschen." }
     ] }
   ];
   function evaluate(a) {

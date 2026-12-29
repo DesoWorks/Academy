@@ -20,10 +20,10 @@
       { id: "passwort", label: "Das Passwort vom Empfang, damit Samira sich sofort anmelden und selbst im System nachsehen kann.", feedback: "Für diese Notiz braucht Samira kein Passwort. Sie hält fest, wer fragt, was nicht geht, seit wann und ob es dringend ist." },
       { id: "bestellen", label: "Die Bestellnummer eines neuen Monitors, weil die Anfrage erst gilt, wenn das Ersatzgerät schon ausgesucht ist.", feedback: "Eine Bestellung legt die Ursache schon fest. Die Notiz hält die Störung fest, ohne etwas zu bestellen." }
     ] },
-    { id: "q4", prompt: "Was tut Samira in dieser Lektion nicht?", correct: "keinursache", options: [
-      { id: "notiz", label: "Die Anfrage von Herrn Berger notieren, weil eine Notiz die Störung schon als behoben markieren würde.", feedback: "Die Notiz ist genau der erste Schritt. Sie markiert die Störung nicht als behoben und legt keine Ursache fest." },
-      { id: "einordnung", label: "Die Anfrage als Störung am Arbeitsplatz einordnen, weil eine Einordnung immer schon die technische Ursache nennt.", feedback: "Die Einordnung nennt hier nur den Ort und die Störung. Die Ursache bleibt offen." },
-      { id: "keinursache", label: "Die Ursache festlegen oder ein echtes System öffnen.", feedback: "Richtig. Samira notiert und ordnet ein. Die Ursache bleibt offen, und sie öffnet kein echtes System." }
+    { id: "q4", prompt: "Welcher Satz beschreibt Samiras Vorgehen bei der Aufnahme richtig?", correct: "keinursache", options: [
+      { id: "notiz", label: "Mit der ersten Notiz markiert sie die Störung bereits als behoben.", feedback: "Die erste Notiz hält die Störung fest. Behoben ist noch nichts, und die Ursache ist noch offen." },
+      { id: "einordnung", label: "Bei der Einordnung nennt sie gleich die technische Ursache der Störung.", feedback: "Die Einordnung nennt den Ort und die Art der Störung. Die Ursache kennt Samira hier noch nicht." },
+      { id: "keinursache", label: "Sie notiert und ordnet ein, lässt die Ursache offen und arbeitet ohne echtes System.", feedback: "Richtig. Samira notiert und ordnet ein. Die Ursache bleibt offen, und sie öffnet kein echtes System." }
     ] }
   ];
   function evaluate(a) {

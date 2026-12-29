@@ -68,9 +68,17 @@
         <article class="step"><h3>Vergleich</h3><p>Wie geprüft wird, zum Beispiel <code>=</code> oder <code>&gt;=</code>.</p></article>
         <article class="step"><h3>Wert</h3><p>Womit verglichen wird, zum Beispiel <code>aktiv</code> oder <code>16</code>.</p></article>
       </div>
-      <p>Bei Text sind nur gleich und ungleich sinnvoll. Größer und kleiner gelten hier nur für Zahlen wie Arbeitsspeicher oder Baujahr.</p>
+      <p>Bei Text erlaubt diese Übung nur gleich und ungleich. Zahlen lassen sich auch mit Grenzen vergleichen: <code>&gt;=</code> schließt die Grenze ein, <code>&gt;</code> nicht. Sortieren ändert die Reihenfolge der Treffer, nicht ihre Anzahl.</p>
       <h3>Alle Übungszeilen</h3>
       <div id="basis" class="tabelle-rahmen"></div>
+      <h3>Leihpool: Ersatzgeräte aus der Technik suchen</h3>
+      <form class="lf5-praxis" autocomplete="off" data-erklaerung="Die Technik hat die Zeilen 5, 6 und 8. Zeile 6 ist in Wartung. Die übrigen beiden erfüllen beide Bedingungen. Die Auswahl ist noch keine Freigabe zur Ausleihe.">
+        <p>Suche in der Tabelle alle Geräte mit <code>abteilung = Technik</code> und <code>status = aktiv</code>. Notiere die kleinste und größte passende ID. Prüfe die Treffer hier. Im nächsten Schritt stellst du selbst Abfragen zu drei anderen Aufträgen zusammen.</p>
+        <p><label>Kleinste passende ID <input size="6" data-soll="5" data-tipp="Gehe nach aufsteigender ID vor. Aktive Geräte aus anderen Abteilungen zählen nicht."></label></p>
+        <p><label>Größte passende ID <input size="6" data-soll="8" data-tipp="Prüfe auch das letzte Notebook in der Tabelle."></label></p>
+        <p><label>Anzahl der Treffer als Ziffer <input size="6" data-soll="2" data-tipp="Geräte in Wartung erfüllen die zweite Bedingung nicht."></label></p>
+        <button class="knopf" type="submit">Treffer prüfen</button> <button class="knopf" type="reset">Eingaben leeren</button>
+      </form>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -129,6 +137,7 @@
   <script src="../js/glossar-daten.js"></script>
   <script src="../js/anzeige-glossar.js"></script>
   <script src="../js/version.js"></script>
+  <script src="../js/lf5-praxis.js"></script>
   <script src="../js/lf5-abfrage.js"></script>
 </body>
 </html>

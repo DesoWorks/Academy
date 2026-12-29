@@ -20,10 +20,10 @@
       { id: "second", label: "Second-Level.", feedback: "Richtig. Second-Level bearbeitet den Fall, wenn First-Level ihn nicht lösen kann. Die Weitergabe ist der normale nächste Schritt." },
       { id: "vorort", label: "Heimlich einen Vor-Ort-Einsatz ansetzen, ohne die Weitergabe und den offenen Stand zu notieren.", feedback: "Ein höheres Level ist kein heimlicher Vor-Ort-Einsatz. Second-Level übernimmt den offenen Fall nachvollziehbar." }
     ] },
-    { id: "q4", prompt: "Was bedeutet ein höheres Support-Level in diesem Fall nicht?", correct: "keine-strafe", options: [
-      { id: "keine-strafe", label: "Keine Strafe.", feedback: "Richtig. Ein höheres Level ist keine Strafe. Es beschreibt nur, welche Stufe den Fall weiterbearbeitet." },
-      { id: "weitergabe", label: "Eine nachvollziehbare Weitergabe, weil First-Level den Fall mit den vorhandenen Angaben nicht lösen konnte.", feedback: "Die Weitergabe ist genau die Bedeutung der nächsten Stufe. Sie ist keine verdeckte Maßnahme und keine Strafe." },
-      { id: "offen", label: "Dass der Fall offen bleibt, bis die zuständige Stufe ihn bearbeitet und den Stand nachvollziehbar notiert.", feedback: "Offen bleiben ist richtig. Ein höheres Level schließt den Fall nicht und macht ihn nicht unsichtbar." }
+    { id: "q4", prompt: "Samira gibt den Fall an das Second-Level weiter. Wie ist diese Weitergabe zu verstehen?", correct: "keine-strafe", options: [
+      { id: "keine-strafe", label: "Als normalen nächsten Schritt, der zeigt, welche Stufe jetzt weiterarbeitet.", feedback: "Richtig. Ein höheres Level ist keine Strafe. Es beschreibt nur, welche Stufe den Fall weiterbearbeitet." },
+      { id: "weitergabe", label: "Als Zeichen, dass Samira versagt hat und dafür eine Rüge bekommt.", feedback: "Eine Weitergabe ist der vorgesehene Weg, wenn First-Level nicht lösen kann. Mit Versagen oder Strafe hat sie nichts zu tun." },
+      { id: "offen", label: "Als Abschluss: Der Fall verschwindet damit aus Samiras Liste und gilt als erledigt.", feedback: "Der Fall bleibt offen, bis die zuständige Stufe ihn bearbeitet hat. Weitergeben heißt nicht schließen." }
     ] }
   ];
   function evaluate(a) {

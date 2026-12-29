@@ -41,7 +41,7 @@
     if (ZAHLFELDER[b.feld]) {
       if (String(wert).trim() === "") throw new Error("Das Feld " + b.feld + " erwartet eine ganze Zahl.");
       wert = Number(wert);
-      if (!isFinite(wert)) throw new Error("Das Feld " + b.feld + " erwartet eine ganze Zahl.");
+      if (!Number.isSafeInteger(wert)) throw new Error("Das Feld " + b.feld + " erwartet eine ganze Zahl.");
     } else {
       if (b.op !== "=" && b.op !== "!=") throw new Error("Bei Text sind nur = und != erlaubt.");
       wert = String(wert).trim();
@@ -174,7 +174,8 @@
     var bedingungen = [];
     [1, 2].forEach(function (n) {
       var feld = $("bed" + n + "-feld").value, wert = $("bed" + n + "-wert").value;
-      if (!feld || String(wert).trim() === "") return;
+      if (!feld && !wert.trim()) return;
+      if (!feld || !wert.trim()) throw new Error("Bedingung " + n + ": Feld und Wert gemeinsam angeben oder beide leer lassen.");
       bedingungen.push({ feld: feld, op: $("bed" + n + "-op").value, wert: wert });
     });
     var sortFeld = $("sort-feld").value;
