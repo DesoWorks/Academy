@@ -355,8 +355,8 @@
     },
     {
       "path": "web/js/lf2-beschaffung.js",
-      "sha256": "13096daecb29e5604ac6d50dfddaccf3e21cf78c71d2db17c5a55f5cf88fba24",
-      "size": 14477
+      "sha256": "4540f6bfa8f0de54b7043282ea7029874bd17eef1532bde35e72837f212e5d43",
+      "size": 20514
     },
     {
       "path": "web/js/lf2-einrichten.js",
@@ -395,8 +395,8 @@
     },
     {
       "path": "web/js/lf2-technische-daten.js",
-      "sha256": "e8760c0caa8e8052681f4b3e712762fca9fc628640f017bb90c26ebad38dd04a",
-      "size": 10226
+      "sha256": "9eb0cb8b4b6c1341e20a6ae5c20705123415e17ad29d4e7e25af3a609285fc76",
+      "size": 17711
     },
     {
       "path": "web/js/lf2-uebergabe.js",
@@ -1195,8 +1195,8 @@
     },
     {
       "path": "web/module/lf2-beschaffung.html",
-      "sha256": "b878367979f02e1df0595da7bf7364a5fa2b977cc7ab8a72b6ee3934dc858c15",
-      "size": 17297
+      "sha256": "79b281f52c6448b29ae28c1f2ac5c715c7a7a19130f741458a81bc20c659bb03",
+      "size": 18771
     },
     {
       "path": "web/module/lf2-betriebssystem.html",
@@ -1265,8 +1265,8 @@
     },
     {
       "path": "web/module/lf2-technische-daten.html",
-      "sha256": "b0e9a57605abcf453265904d8f3fab3a55f62e647cbf4f8e6c2eff67de81a993",
-      "size": 10138
+      "sha256": "979488c045e6ccd7258a47688830d8490384ae6a21b980319e54e707b45da411",
+      "size": 11706
     },
     {
       "path": "web/module/lf2-uebergabe.html",
