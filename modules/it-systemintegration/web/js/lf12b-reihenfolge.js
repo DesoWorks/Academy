@@ -98,7 +98,7 @@
     { id: "q1", text: "Womit beginnt das Projekt bei der Fahrradwerkstatt?", richtig: "anforderung",
       optionen: [
         { id: "bestellen", text: "Gleich einen Server bestellen, damit keine Zeit verloren geht." },
-        { id: "anforderung", text: "Mit der Kundschaft Ziel, Umfang und Anforderungen klären." },
+        { id: "anforderung", text: "Mit der Kundschaft das Projektziel, den Umfang und die Anforderungen klären." },
         { id: "konzept", text: "Sofort ein Konzept schreiben, die Wünsche ergeben sich später." }
       ] },
     { id: "q2", text: "Warum steht die Aufnahme des Ist-Zustands vor dem Konzept?", richtig: "grundlage",

@@ -38,19 +38,19 @@
         ] }
       ],
       praxis: {
-        einleitung: "Mira begleitet das Erstgespräch mit dem Inhaber der Fahrradwerkstatt Kettenblatt. Sie schreibt seine Wünsche mit und ordnet sie danach.",
+        einleitung: "Mira begleitet das Erstgespräch bei Kettenblatt. Der Inhaber sagt: „Die Ablage brauche ich unbedingt. Schnelles Öffnen wäre wichtig, aber notfalls verschiebbar.“ Er nennt als Ziel fünf Sekunden für eine 50-MB-Datei. Schreibe zwei getrennte Anforderungen ins Lastenheft. Bestimme jeweils Art und Stufe. Ergänze im Pflichtenheft, wie Nordlicht den Zugriff einrichtet und die Zeit prüft.",
         tabellen: [
           { titel: "Notizen aus dem Erstgespräch", spalten: ["ID", "Aussage des Inhabers", "Art", "Stufe", "Prüfbar formuliert"], zeilen: [
             ["M1", "„Alle acht Plätze sollen auf eine gemeinsame Ablage zugreifen.“", "funktional", "Muss", "Alle 8 Arbeitsplätze öffnen und speichern Dateien in der gemeinsamen Ablage."],
             ["M2", "„Wenn mal was gelöscht wird, muss das schnell wieder da sein.“", "funktional", "Muss", "Funktion: Eine gelöschte Datei lässt sich aus der Sicherung zurückholen."],
             ["M3", "„Wenn mal was gelöscht wird, muss das schnell wieder da sein.“", "nicht-funktional", "Muss", "Ziel: Die Wiederherstellung dauert höchstens 30 Minuten."],
-            ["M4", "„Die Daten sollen bei uns im Haus bleiben.“", "nicht-funktional", "Muss", "Nur Geräte in der Werkstatt. Die Sicherungskopie liegt außer Haus beim Inhaber, nicht in einer Cloud."],
+            ["M4", "„Die Ablage bleibt im Haus. Nur die Sicherung nehme ich mit.“", "nicht-funktional", "Muss", "Aktive Ablage nur in der Werkstatt. Die Sicherungskopie liegt außer Haus beim Inhaber, nicht in einer Cloud."],
             ["M5", "Im Pflichtenheft vereinbart, nicht nur nebenbei erwähnt.", "funktional", "Muss", "Die nächtliche Sicherung meldet den Erfolg bis 06:00 Uhr."],
             ["S1", "„Das soll nicht ewig laden.“", "nicht-funktional", "Soll", "Eine Datei mit 50 MB öffnet sich am Arbeitsplatz in höchstens 5 Sekunden."],
             ["K1", "„Gern auch mal von zu Hause drauf.“", "funktional", "Kann", "Beobachtbar: Die Ablage lässt sich von außerhalb öffnen. Umgesetzt nur bei Zeit und Budget."]
           ] }
         ],
-        hinweis: "Mira trennt die Funktion von der Zeit. Zurückholen lässt sich mit Ja oder Nein prüfen. Die halbe Stunde ist ein eigenes Ziel mit Grenzwert."
+        hinweis: "Vergleiche mit M1 und S1: Zugriff ist eine Funktion und hier ein Muss. Die Öffnungszeit ist ein Qualitätsziel und hier ein Soll. Beispiel für das Pflichtenheft: Nordlicht bindet die NAS-Freigabe an allen acht Plätzen ein und misst vom Öffnungsbefehl bis zur vollständigen Anzeige der Testdatei (50 MB, höchstens 5 Sekunden). Auch M2 und M3 trennen Funktion und Zeit."
       },
       fragen: [
         { id: "q1", text: "Welche Anforderung ist prüfbar formuliert?", richtig: "messbar", optionen: [
@@ -100,12 +100,12 @@
           "Die Gewichte spiegeln, was der Kundschaft wichtig ist. Sie werden vor der Bewertung festgelegt, damit das Ergebnis nicht nachträglich passend gemacht wird."
         ] },
         { titel: "Bewerten und rechnen", absaetze: [
-          "Jede Variante erhält je Kriterium Punkte, in dieser Lektion von 1 bis 10. Gewicht mal Punkte ergibt den Teilnutzen, die Summe der Teilnutzen den Nutzwert.",
+          "Lege vorab für alle Varianten denselben Maßstab fest: 1 Punkt ist die schlechteste, 10 Punkte die beste Bewertung. Bei Kosten geben niedrigere Beträge mehr Punkte. Gewicht als Dezimalzahl mal Punkte ergibt den Teilnutzen, die Summe der Teilnutzen den Nutzwert.",
           "Die Variante mit dem höchsten Nutzwert wird empfohlen. Die Entscheidung trifft die Kundschaft, denn sie trägt die Kosten und arbeitet mit dem Ergebnis."
         ] }
       ],
       praxis: {
-        einleitung: "Mira vergleicht drei Varianten für die gemeinsame Ablage. Muss-Anforderung: Die Daten bleiben im Haus.",
+        einleitung: "Mira vergleicht drei Varianten für die gemeinsame Ablage. Die aktive Ablage muss im Haus bleiben (M4). Bewerte danach zwei weitere zulässige Angebote A und B. Kosten zählen 60 %, der Rest entfällt auf Bedienbarkeit. Für Kosten erhält A acht Punkte, B sechs. Für jeden von zehn ohne Hilfe erledigten Arbeitsschritten gibt es einen Bedienpunkt. A schafft fünf, B neun. Berechne beide Nutzwerte und formuliere eine Empfehlung für den Inhaber.",
         tabellen: [
           { titel: "Bewertung, Punkte 1 bis 10", spalten: ["Kriterium", "Gewicht", "NAS-Gerät", "Tower-Server", "Cloudspeicher"], zeilen: [
             ["Kosten", "40 %", "8", "5", "7"],
@@ -120,7 +120,7 @@
             ["Cloudspeicher", "0,40 × 7 + 0,25 × 9 + 0,15 × 9 + 0,20 × 4", "7,20", "scheidet aus"]
           ] }
         ],
-        hinweis: "Der Cloudspeicher hätte mehr Punkte als der Tower-Server. Er scheidet trotzdem aus, weil er die Muss-Anforderung nicht erfüllt. Die Projektwerkstatt rechnet die Tabelle nach."
+        hinweis: "Der Cloudspeicher scheidet trotz seiner Punktzahl wegen M4 aus. Prüfe deinen Vergleich in der Projektwerkstatt mit 60;40 und den Zeilen A;ja;8;5 und B;ja;6;9. A erreicht 4,8 + 2,0 = 6,8. B erreicht 3,6 + 3,6 = 7,2. Der Vorteil bei der Bedienung überwiegt. Empfiehl B, die Entscheidung bleibt beim Inhaber."
       },
       fragen: [
         { id: "q1", text: "Warum scheidet der Cloudspeicher aus, obwohl er mehr Punkte als der Tower-Server hat?", richtig: "muss", optionen: [
@@ -176,7 +176,7 @@
         ] }
       ],
       praxis: {
-        einleitung: "Die Kundschaft hat sich für das NAS-Gerät entschieden. Mira bereitet mit ihrem Ausbilder das Angebot vor. Der Stundensatz beträgt 75 €, der Gewinnzuschlag 10 %.",
+        einleitung: "Die Kundschaft hat sich für das NAS-Gerät entschieden. Mira bereitet mit ihrem Ausbilder das Angebot vor. Der Stundensatz beträgt 75 €, der Gewinnzuschlag 10 %. Prüfe die Positionen und Summen mit der Projektwerkstatt. Was fehlt dem Kunden noch? Formuliere den Schlussteil mit dem vereinbarten Wartungsfenster am Samstagvormittag, zwei Wochen Zahlungsziel ab Rechnungseingang und 30 Tagen Bindefrist ab Angebotsdatum.",
         tabellen: [
           { titel: "Positionen", spalten: ["Position", "Menge", "Einzelpreis", "Gesamt"], zeilen: [
             ["NAS-Gerät mit vier Einschüben", "1", "1 400,00 €", "1 400,00 €"],
@@ -194,7 +194,7 @@
             ["Bruttobetrag", "3 333 + 633,27", "3 966,27 €"]
           ] }
         ],
-        hinweis: "Das Angebot gilt 30 Tage. Die Projektwerkstatt rechnet die Kalkulation mit eigenen Werten nach."
+        hinweis: "Beispiel: Einrichtung am vereinbarten Samstag, 08:00 bis 12:00 Uhr. Zahlung ohne Abzug innerhalb von 14 Tagen nach Rechnungseingang. Das Angebot gilt 30 Tage ab Angebotsdatum. Die Bindefrist betrifft die Annahme des Angebots, nicht die Zahlung."
       },
       fragen: [
         { id: "q1", text: "Wie hoch sind die Arbeitskosten bei 14 Stunden zu je 75 €?", richtig: "a1050", optionen: [
@@ -242,7 +242,7 @@
         ] },
         { titel: "Vorwärts und rückwärts rechnen", absaetze: [
           "Vorwärts: Ein Vorgang beginnt frühestens, wenn sein spätester Vorgänger fertig ist. Frühester Anfang plus Dauer ergibt das früheste Ende. Das größte früheste Ende ist die Projektdauer.",
-          "Rückwärts: Vom Projektende aus ergibt sich, wann ein Vorgang spätestens enden und beginnen darf, ohne das Ende zu verschieben."
+          "Rückwärts: Der letzte Vorgang endet spätestens am Projektende. Ziehe seine Dauer ab, um den spätesten Anfang zu erhalten. Für jeden Vorgänger ist der kleinste späteste Anfang seiner direkten Nachfolger das späteste Ende. Ziehe wieder die Dauer ab."
         ] },
         { titel: "Puffer und kritischer Pfad", absaetze: [
           "Puffer ist die Zeit, um die ein Vorgang sich verschieben darf, ohne das Projektende zu verschieben: spätester Anfang minus frühester Anfang.",
@@ -250,7 +250,7 @@
         ] }
       ],
       praxis: {
-        einleitung: "Mira plant die Vorgänge in Arbeitstagen. Die Hardware wird erst nach der Freigabe bestellt, die Lieferung dauert fünf Tage.",
+        einleitung: "Mira plant in Arbeitstagen ab Tag 0. Die Lieferung dauert nach der Freigabe fünf Tage. Lade den Beispielplan in der Projektwerkstatt. Ergänze eine zweitägige Prüfung der fertigen Einweisungsunterlagen als Vorgang J. Die Übergabe erfordert jetzt die geprüften Unterlagen und den abgeschlossenen Systemtest. Notiere vor dem Rechnen die neuen Vorgänger, Start und Puffer von J sowie das Projektende. Wie wirkt sich ein vier Tage längerer Prüflauf aus?",
         tabellen: [
           { titel: "Vorgangsliste", spalten: ["ID", "Vorgang", "Dauer", "Vorgänger", "Frühester Anfang", "Puffer"], zeilen: [
             ["A", "Anforderungen klären", "2", "–", "0", "0"],
@@ -264,7 +264,7 @@
             ["I", "Übergeben und einweisen", "1", "H, F", "13", "0"]
           ] }
         ],
-        hinweis: "Das Projekt dauert 14 Arbeitstage. Der kritische Pfad ist A → B → C → D → E → G → H → I. Nur die Einweisungsunterlagen haben 5 Tage Puffer. Die Projektwerkstatt rechnet den Plan nach."
+        hinweis: "Grundplan: 14 Arbeitstage, kritischer Pfad A → B → C → D → E → G → H → I. F hat 5 Tage Puffer. Ergänze J;2;F und ersetze die Zeile für I durch I;1;H,J. J beginnt frühestens an Tag 8 und spätestens an Tag 11, hat also 3 Tage Puffer. Der Plan bleibt bei 14 Tagen. Dauert J sechs statt zwei Tage, endet J an Tag 14 und das Projekt an Tag 15."
       },
       fragen: [
         { id: "q1", text: "Wie lange dauert das Projekt mindestens?", richtig: "t14", optionen: [
@@ -320,7 +320,7 @@
         ] }
       ],
       praxis: {
-        einleitung: "Am Tag 7 ruft der Inhaber an: Zwei Notebooks für die Auslieferung sollen zusätzlich auf die Ablage zugreifen. Mira nimmt den Wunsch auf und bewertet ihn mit ihrem Ausbilder.",
+        einleitung: "Am Tag 7 bittet der Inhaber um Zugriff für zwei Notebooks der Auslieferung (Ä-01). Bearbeite danach einen unabhängigen Fall Ä-02: Der Inhaber will für neue Mitarbeiter eine zweite Einweisung. Zwei Zusatzstunden zu je 75 € passen nur in den Plan, wenn der Schulungsraum heute reserviert wird. Notiere Antragsteller, Zweck, Leistung, Zeit, Nettopreis mit 10 % Zuschlag und Risiko. Schreibe eine Statuszeile mit Ampel und nächstem Schritt. Darf Mira die Einweisung schon verbindlich zusagen?",
         tabellen: [
           { titel: "Änderungsanfrage Ä-01", spalten: ["Größe", "Bewertung"], zeilen: [
             ["Leistung", "Zwei weitere Geräte erhalten Zugriff auf die Ablage"],
@@ -335,7 +335,7 @@
             ["Kosten", "im Angebot, Ä-01 noch nicht enthalten", "grün"]
           ] }
         ],
-        hinweis: "Mira richtet die Notebooks nicht „schnell mit“ ein. Ohne Freigabe stimmen danach weder Angebot noch Zeitplan noch Pflichtenheft."
+        hinweis: "Mira richtet die Notebooks nicht nebenbei ein. Für Ä-02: Der Inhaber beantragt eine weitere Einweisung für neue Mitarbeiter. Zwei Stunden kosten intern 150 €, im Angebot 165,00 € netto. Termin gelb: Ohne Raum droht Verzug. Heute die Freigabe des Inhabers einholen, dann den Raum buchen, Angebot, Zeitplan und Pflichtenheft anpassen. Bis dahin bleibt die Zusage offen."
       },
       fragen: [
         { id: "q1", text: "Der Inhaber bittet am Telefon, zusätzlich zwei Notebooks einzubinden. Was macht Mira zuerst?", richtig: "aufnehmen", optionen: [
@@ -391,7 +391,7 @@
         ] }
       ],
       praxis: {
-        einleitung: "Nach der Einrichtung am Samstag testet Mira mit ihrem Ausbilder die Muss-Anforderungen. Ein Testfall fällt durch.",
+        einleitung: "Nach der Einrichtung am Samstag prüft Mira die Wiederherstellung. Entwirf auf Papier zu M2 (Datei zurückholen) und M3 (höchstens 30 Minuten) einen gemeinsamen Test mit zwei getrennten Urteilen. Notiere Ausgangslage, Schritte, Messbeginn, Messende und Soll. Werte danach die Messung im Protokoll aus und schreibe einen Fehlerbericht. Was musst du beim zweiten Lauf beibehalten?",
         tabellen: [
           { titel: "Testprotokoll", spalten: ["Nr.", "Anforderung", "Erwartet", "Tatsächlich", "Urteil"], zeilen: [
             ["T1", "M1, Zugriff der 8 Arbeitsplätze", "8 von 8 erfolgreich", "8 von 8 erfolgreich", "bestanden"],
@@ -402,7 +402,7 @@
             ["T5", "M4, Speicherorte", "nur Werkstatt und Sicherung außer Haus beim Inhaber, keine Cloud", "so vorgefunden", "bestanden"]
           ] }
         ],
-        hinweis: "Bei T3b lag die Sicherung auf einem langsamen Datenträger. Mira trägt die Beobachtung ein. T2 prüft nur ein Soll. T5 prüft die erlaubten Speicherorte. Was keinen Testfall hat, bleibt ungeprüft."
+        hinweis: "Beispiel: Die gesicherte Übungsdatei fehlt im Testordner, ein Vergleichsexemplar liegt bereit. Starte die Uhr mit dem Wiederherstellungsauftrag. Stoppe sie, sobald die Datei wieder lesbar ist. Vergleiche den Inhalt mit dem Original. T3: Inhalt identisch, bestanden. T3b: Soll höchstens 30 Minuten, Ist 55 Minuten, um 25 Minuten überschritten, nicht bestanden. Langsamen Datenträger prüfen, Ursache beheben und den Nachtest mit derselben Datei und Messregel getrennt protokollieren. Beide Läufe mit Datum und Prüfer festhalten. T2 prüft nur ein Soll, T5 die Speicherorte."
       },
       fragen: [
         { id: "q1", text: "Woraus werden die Testfälle abgeleitet?", richtig: "anforderungen", optionen: [
@@ -457,7 +457,7 @@
         ] }
       ],
       praxis: {
-        einleitung: "Eine Woche nach dem Nachtest von T3b findet die Übergabe statt. Mira hat die Unterlagen vorbereitet und weist zwei Mitarbeitende ein.",
+        einleitung: "Eine Woche nach dem Nachtest von T3b findet die Übergabe statt. Mira weist zwei Mitarbeiter ein. Ein Kollege findet in der Betriebsmappe nur Netzplan, Konfiguration und Hotline. Was fehlt für den nächsten Datenverlust? Ergänze die Checkliste und notiere, wem du den versiegelten Umschlag mit den Zugangsdaten aushändigst. Prüfe dann, was im Protokollauszug vor der Unterzeichnung noch fehlt.",
         tabellen: [
           { titel: "Abnahmeprotokoll, Auszug", spalten: ["Punkt", "Eintrag"], zeilen: [
             ["Beteiligte", "Inhaber Kettenblatt, Ausbilder und Mira von Nordlicht IT-Service"],
@@ -468,7 +468,7 @@
             ["Ergebnis", "abgenommen mit Mängelliste"]
           ] }
         ],
-        hinweis: "Wäre M5 ausgefallen, hätte der Inhaber die Abnahme verweigern dürfen. M5 steht im Pflichtenheft und hat mit T4 einen eigenen Testfall."
+        hinweis: "Ergänze den Sicherungsplan mit Zeiten und Speicherorten und die Anleitung zur Wiederherstellung mit Erfolgskontrolle. Übergib den Umschlag nach Prüfung der Berechtigung persönlich an den Inhaber und weise auf den Passwortwechsel hin. Ergänze Datum und Unterschriften beider Seiten im Protokoll. Wäre M5 ausgefallen, hätte der Inhaber die Abnahme verweigern dürfen."
       },
       fragen: [
         { id: "q1", text: "Bei der Abnahme fehlt die Kabelbeschriftung im Serverschrank. Alles andere funktioniert. Wie geht es weiter?", richtig: "liste", optionen: [

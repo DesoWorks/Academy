@@ -46,7 +46,7 @@
       ["punkte", "Die Punkte der besten Variante erhöhen."]
     ], "Die Gewichte ergeben zusammen 100 % und stehen vor der Bewertung fest."),
     f("k08", "lf12b-varianten", "Variante X: Gewicht 50 % mit 6 Punkten, Gewicht 50 % mit 8 Punkten. Welcher Nutzwert ergibt sich?", "n7", [
-      ["n7", "7"],
+      ["n7", "7,0"],
       ["n14", "14"],
       ["n48", "48"]
     ], "0,5 × 6 + 0,5 × 8 = 3 + 4 = 7."),
@@ -93,7 +93,7 @@
     f("k17", "lf12b-aenderung", "Ein Termin lässt sich auch mit Maßnahmen nicht mehr halten. Welche Ampel zeigt der Statusbericht?", "rot", [
       ["gruen", "Grün"],
       ["gelb", "Gelb"],
-      ["rot", "Rot"]
+      ["rot", "Rot – Entscheidung nötig"]
     ], "Rot heißt: nicht mehr haltbar, eine Entscheidung ist nötig."),
     f("k18", "lf12b-aenderung", "Auf welche vier Größen wird ein Änderungswunsch geprüft?", "vier", [
       ["vier", "Leistung, Zeit, Kosten und Risiko."],
