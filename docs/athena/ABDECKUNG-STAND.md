@@ -1,6 +1,6 @@
 # Abdeckung IT-Systemintegration
 
-Stand 29.12.2026, Harmony `feature/athena`, nach LF7 `8c40748` und LF9 `157e879`. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe. Ein Feld ist erst inhaltlich fertig, wenn jede Zeile der Restanforderungen belegt geschlossen ist. Optik allein hält nichts offen und schließt auch nichts.
+Stand 29.12.2026, Harmony `feature/athena`, nach LF12b `dda3013`. LF10b ist noch nicht im Baum. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe. Ein Feld ist erst inhaltlich fertig, wenn jede Zeile der Restanforderungen belegt geschlossen ist. Optik allein hält nichts offen und schließt auch nichts.
 
 KMK bleibt nur bibliografisch genannt. Keine Lehrplanpassage wird übernommen. Bereits abgenommene Werkstätten (Subnetting, RAID, PC-Explorer, DHCP) werden nicht neu gebaut.
 
@@ -52,14 +52,14 @@ Geschlossen heißt: der genannte Nachweis liegt im Baum und ein Test oder eine P
 | LF9 | Acht Ziele im Kurs. Ziel-gegen-Übung für das ganze Feld steht noch aus | Mindestkapazität zehn ist im Standard genannt. Lasttest und Mindestkapazität sind im Modell getrennte Befunde, `157e879` | 10/15: gewählte Last nicht bestanden, Mindestlast erreicht, fünf Adressen fehlen. Eine fehlende Adresse bleibt im Singular. Ohne Lease kein Zugriffstest, auch wenn die Sperrregel fehlt | Zwei Fallfragen, Schlüssel unverändert. Altstand ohne Fassung bleibt bestanden. Belegt durch `node --test tests/lf9-inhalt.test.js`, 19 bestanden | Katalog bleibt zu. Das ist keine Inhaltslücke | Keine offene Sprachauflage aus der Paketprüfung. K8 bleibt: TEST-NET nur für die Voreinstellung |
 | LF10b | Ziele im Kurs, Kontrolle vorhanden | Nicht in diesem Lauf neu gelesen | Nicht in diesem Lauf neu gelesen | Vorhanden, nicht freigegeben | Keine neue Sperre belegt | Nicht als fertig führen, bevor eine Ziel-gegen-Übung-Prüfung das Feld gelesen hat |
 | LF11b | Ziele im Kurs | Seiten im Kurs nachgezogen | Nachprüfung vom 28.12. bestanden für drei Nachbesserungen | Fassung gebunden. Kopf sagt bei Altversuchen noch 36 Fragen | Keine Integrationssperre in dieser Nachprüfung. Feld bleibt im Aufbau, weil die Zielabdeckung nicht als vollständig belegt ist | Statischer Kopf „36 Fragen“ bei Altversuchen |
-| LF12b | Ziele im Kurs, Kontrolle vorhanden | Nicht in diesem Lauf neu gelesen | Nicht in diesem Lauf neu gelesen | Vorhanden, nicht freigegeben | Keine neue Sperre belegt | Nicht als fertig führen, bevor eine Ziel-gegen-Übung-Prüfung das Feld gelesen hat |
+| LF12b | Acht Lektionen im Kurs. Ziel-gegen-Übung für das ganze Feld steht noch aus | Lektionen in `dda3013` mit getrennten Praxisaufgaben | Projektwerkstatt rechnet Nutzwert, Kalkulation und Netzplan. k08, k17 und Reihenfolge q1 sind nicht mehr die kürzeste richtige Antwort | 24 Fragen, IDs unverändert. GLaDOS-Nachprüfung der drei Längen bestanden. `node --test tests/lf12b-abdeckung.test.js tests/lf12b-paket.test.js tests/lf12b-reihenfolge.test.js`: 27 bestanden | Katalog bleibt zu. Das ist keine Inhaltslücke | Nicht fertig. Fünf Teilziele liegen nur in der Lektion, nicht in der Abschlusskontrolle |
 
 ## Warteschlange
 
 1. LF2 Frage 19 und LF8 K6/K7 sind lokal committet. `node --test tests/lf2-lernziel-fassung.test.js tests/lf8-auflage.test.js`: 12 bestanden, 0 fehlgeschlagen. Schlüssel und Katalogstatus bleiben. Kein Push.
 2. LF7 ist lokal in `8c40748`, LF9 in `157e879`. Beide Felder bleiben im Aufbau, weil die Ziel-gegen-Übung für das ganze Feld noch fehlt. Katalog bleibt zu. Nur Geprüftes übernehmen.
 3. LF7 bis LF9 nicht im Katalog öffnen.
-4. LF10b und LF12b brauchen als Nächstes eine Ziel-gegen-Übung-Prüfung, keine neue Werkstatt aus dem Bauch.
+4. LF12b ist lokal in `dda3013`, Feld bleibt im Aufbau. LF10b bleibt draußen, bis die Nachprüfung von k34, k47 und k51 vorliegt.
 5. Feinschliff bleibt einem späteren Lauf.
 
 Ein bestandener Test ist kein Missionsende und keine Produktfreigabe.
