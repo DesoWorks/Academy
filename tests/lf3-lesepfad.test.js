@@ -8,6 +8,7 @@ const root = path.join(__dirname, "..", "modules", "it-systemintegration", "web"
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const ids = ["lf3-osi", "lf3-ethernet-mac-arp", "lf3-switching-routing", "lf3-tcp-udp", "lf3-ports-dienste", "lf3-ipv6"];
 const client = "lf3-client-anbindung";
+const reihe = [...ids, client, "lf3-dhcp", "lf3-ipv4-konfiguration", "lf3-dns"];
 
 function katalog(letzte) {
   const context = vm.createContext({ localStorage: { getItem: () => letzte } });
@@ -17,14 +18,19 @@ function katalog(letzte) {
   return context.KATALOG_HILFE;
 }
 
-test("LF3: Lernfeld, Fachwissen und Weiter-Links führen durch denselben Lesepfad", () => {
+test("LF3: Der Kurs führt bis DNS über DHCP vor der IPv4-Konfiguration", () => {
+  const kurs = JSON.parse(read("../content/course.json"));
+  const lf3 = kurs.sections.flatMap(s => s.lessons).find(l => l.id === "lf3");
+  assert.deepEqual(lf3.blocks.slice(0, reihe.length).map(b => b.id), reihe);
+});
+
+test("LF3: Lernfeld und Weiter-Links führen vom Einstieg bis DNS", () => {
   const k = katalog();
   const field = k.findeId(client).field;
-  const reihe = [...ids, client];
   assert.deepEqual(Array.from(field.unterthemen, x => x.id).slice(0, reihe.length), reihe);
   const netz = k.themen.find(t => t.id === "netzwerke");
   assert.deepEqual(Array.from(netz.lektionen).filter(x => ids.includes(x)), ids);
-  for (const [i, id] of ids.entries()) {
+  for (const [i, id] of reihe.entries()) {
     const { lesson } = k.findeId(id);
     assert.equal(k.lektionen().filter(x => x.lesson.id === id).length, 1);
     assert.equal(k.offen(lesson, field), true);
@@ -33,6 +39,7 @@ test("LF3: Lernfeld, Fachwissen und Weiter-Links führen durch denselben Lesepfa
     const html = read(lesson.datei);
     assert.equal(k.findeSeite(html.match(/<body data-page="([^"]+)"/)[1]).lesson.id, id);
     assert.ok(html.includes('src="../js/navigation.js"'));
+    if (i === reihe.length - 1) break;
     assert.deepEqual([...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>Weiter:/g)].map(m => m[1]), [k.findeId(reihe[i+1]).lesson.datei.slice(7)], id);
   }
 });

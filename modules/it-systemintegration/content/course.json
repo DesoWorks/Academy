@@ -356,19 +356,19 @@
             },
             {
               "type": "lerninhalt",
-              "id": "lf3-ipv4-konfiguration",
-              "page": "module/lf3-ipv4-konfiguration.html",
-              "text": "IPv4-Konfiguration eines Clients lesen",
-              "available": true,
-              "objective": "Adresse, Präfix/Netzmaske und Gateway einer fiktiven Client-Anzeige lesen und mit einer Testnetz-Karte vergleichen."
-            },
-            {
-              "type": "lerninhalt",
               "id": "lf3-dhcp",
               "page": "module/lf3-dhcp.html",
               "text": "DHCP: automatische Konfiguration nachvollziehen",
               "available": true,
               "objective": "Zweck von DHCP und eine vereinfachte fiktive Adressvergabe in einem Ablaufbild lesen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf3-ipv4-konfiguration",
+              "page": "module/lf3-ipv4-konfiguration.html",
+              "text": "IPv4-Konfiguration eines Clients lesen",
+              "available": true,
+              "objective": "Adresse, Präfix/Netzmaske und Gateway einer fiktiven Client-Anzeige lesen und mit einer Testnetz-Karte vergleichen."
             },
             {
               "type": "lerninhalt",
