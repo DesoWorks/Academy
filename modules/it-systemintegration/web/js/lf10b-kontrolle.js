@@ -1,10 +1,16 @@
 /* Aufbau nach LF9-Lernzielkontrolle: Abgabe sperrt den Versuch, Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.
  * Hier steht nur der SHA-256-Hash. Abweichung zum LF9-Muster: Antworten werden über Frage-ID und Options-ID
- * gespeichert, nicht über Position oder Buchstabe. Die Fragen sind von den Lektionsübungen getrennt formuliert. */
+ * gespeichert, nicht über Position oder Buchstabe. Die Fragen sind von den Lektionsübungen getrennt formuliert.
+ * Fassungen nach LF11b-Muster: Fassung 1 hatte 33 Fragen (k1 bis k33), Fassung 2 hat 51 Fragen (k1 bis k51).
+ * k34 bis k51 schließen Lernziele ohne eigene Transferfrage (Nachweis: LF10b-FERTIG.md der Crew).
+ * Ein gespeicherter Stand ohne state.fassung, der abgegeben ist oder Antworten enthält, bleibt Fassung 1:
+ * Er wird weiter mit dem 33er-Schlüssel bewertet und behält bestanden oder gesperrt. Kein stilles Entsperren,
+ * keine Neubewertung alter Antworten. Neue Versuche (leerer Stand, Zurücksetzen mit Passwort) nutzen Fassung 2. */
 (function (g) {
   "use strict";
   var KEY = "it-ausbildung.lf10b-kontrolle.v1";
   var HASH = "15fb2a9581621437953d399ad3e4eb44e51c9df2d10c19b9754dba7d432fcd84";
+  var FASSUNG = 2, FASSUNG_1_ANZAHL = 33;
   function f(id, quelle, text, richtig, hinweis, optionen) {
     return Object.freeze({ id: id, quelle: quelle, text: text, richtig: richtig, hinweis: hinweis,
       optionen: Object.freeze(optionen.map(function (o) { return Object.freeze({ id: o[0], text: o[1] }); })) });
@@ -108,34 +114,101 @@
       [["ueberschreibt", "Der alte Inhalt wird durch die neue Zeile ersetzt."], ["haengt", "Die neue Zeile wird am Ende angehängt."], ["fragt", "Die Shell fragt nach, ob der Bericht ersetzt werden soll."]]),
     f("k33", "lf10b-shell", "Wie wird in einem Shellskript der Wert der Variablen NAME eingesetzt?", "dollar",
       "Gesetzt wird ohne Zeichen davor, gelesen mit einem Dollarzeichen.",
-      [["dollar", "Mit \"$NAME\"."], ["prozent", "Mit %NAME%."], ["klammer", "Mit [NAME]."]])
+      [["dollar", "Mit \"$NAME\"."], ["prozent", "Mit %NAME%."], ["klammer", "Mit [NAME]."]]),
+    /* Fassung 2: je ein Transfer für Lernziele, die bisher keine Kontrollfrage hatten. */
+    f("k34", "lf10b-dienst", "Morgenprüfung an SRV-LAGER-02: Der Druckdienst hat die Startart automatisch, ist aber gestoppt. Im Protokoll steht ein Fehlereintrag des Dienstes um 03:12 Uhr. In der Nacht lief ein Update. Welche Notiz hält den Befund richtig fest?", "notieren",
+      "Der Befund beschreibt, was zu sehen ist. Ein Eingriff oder eine vermutete Ursache gehört nicht hinein, sondern kommt erst danach.",
+      [["neustart", "Druckdienst neu gestartet, läuft wieder. Protokolleintrag von 03:12 Uhr gelesen."], ["notieren", "Druckdienst: Startart automatisch, gestoppt, Fehlereintrag 03:12 Uhr. Noch nichts geändert."], ["ursache", "Druckdienst: durch das nächtliche Update beschädigt, deshalb gestoppt. Noch nichts geändert."]]),
+    f("k35", "lf10b-anforderung", "Welche Aussage aus einem Vorgespräch ist eine Anforderung und noch keine Lösung?", "was",
+      "Eine Anforderung sagt, was das System leisten soll. Wie es gebaut wird, entscheidet man danach.",
+      [["kauf", "Für das Lager wird ein Server eines bestimmten Herstellers gekauft."], ["was", "Die Scanner im Lager sollen ihre Adresse ohne Einrichtung erhalten."], ["programm", "Auf dem Server wird ein bestimmtes Programm für die Adressvergabe installiert."]]),
+    f("k36", "lf10b-rechte", "Samira soll am Lagerserver die Rechte eines Ordners ändern. Mit welchem Konto arbeitet sie?", "admin",
+      "Verwaltungsarbeit läuft über das Administratorkonto, Alltagsarbeit über das normale Konto.",
+      [["admin", "Mit ihrem Administratorkonto, nur für diese Verwaltungsaufgabe."], ["alltag", "Mit ihrem normalen Konto, das dafür dauerhaft Vollzugriff erhält."], ["gemeinsam", "Mit einem gemeinsamen Konto, das auch die Lagerkräfte nutzen."]]),
+    f("k37", "lf10b-skript", "Wann lohnt sich ein Skript statt der Arbeit von Hand?", "viele",
+      "Ein Skript wiederholt dieselben Schritte zuverlässig für viele Einträge.",
+      [["einmal", "Wenn ein einzelner Eintrag einmal ohne feste Regel geändert wird."], ["viele", "Wenn dieselben Schritte für viele Einträge gleich ablaufen sollen."], ["anders", "Wenn die Schritte bei jedem Eintrag anders und nicht festgelegt sind."]]),
+    f("k38", "lf10b-skript", "Der Probelauf meldet „m.oezdemir: würde angelegt“. Was ist damit geschehen?", "nichts",
+      "Ein Probelauf zeigt nur, was geschehen würde. Angelegt wird erst im bestätigten Echtlauf.",
+      [["nichts", "Noch nichts, das Konto entsteht erst im bestätigten Echtlauf."], ["gruppe", "Das Konto ist angelegt und muss nur noch einer Gruppe zugeordnet werden."], ["kennwort", "Das Konto ist angelegt, wartet aber auf ein Startkennwort."]]),
+    f("k39", "lf10b-ueberwachung", "Laufwerk D: ist vollgelaufen, die Überwachung hat nichts gemeldet. Welcher Messwert fehlt im Plan?", "platz",
+      "Zu den wichtigen Messwerten gehören Prozessorlast, Arbeitsspeicher, freier Speicherplatz und Dienstzustand.",
+      [["last", "Die Prozessorlast im Mittel über den Tag."], ["platz", "Der freie Speicherplatz der Laufwerke."], ["speicher", "Die Belegung des Arbeitsspeichers."]]),
+    f("k40", "lf10b-ueberwachung", "Ein Laufwerk hat 30 % frei und verliert 5 Prozentpunkte pro Tag. Kritisch gilt unter 10 %. Wann ist es kritisch?", "fuenf",
+      "Nach vier Tagen sind es genau 10 %, das ist noch nicht unter der Grenze.",
+      [["vier", "Nach vier Tagen, denn dann ist die Grenze erreicht."], ["fuenf", "Nach fünf Tagen, denn nach vier Tagen sind es genau 10 %."], ["sechs", "Nach sechs Tagen, denn erst dann ist das Laufwerk ganz voll."]]),
+    f("k41", "lf10b-sicherung", "Sonntag läuft eine Vollsicherung, in den Nächten zu Montag bis Donnerstag je eine differenzielle. Ausfall Donnerstag 10 Uhr. Was braucht Samira?", "zwei",
+      "Differenziell enthält alle Änderungen seit der Vollsicherung. Nötig sind Voll und die jüngste differenzielle.",
+      [["alle", "Die Vollsicherung vom Sonntag und alle vier differenziellen Sicherungen danach."], ["zwei", "Die Vollsicherung vom Sonntag und die differenzielle Sicherung der Nacht zum Donnerstag."], ["eine", "Nur die differenzielle Sicherung der Nacht zum Donnerstag, ohne die Vollsicherung."]]),
+    f("k42", "lf10b-verzeichnis", "Eine Richtlinie zur Bildschirmsperre ist an der Einheit „Weserkontor“ verknüpft. Für welche Rechner gilt sie?", "vererbt",
+      "Richtlinien wirken nach unten in alle untergeordneten Einheiten.",
+      [["vererbt", "Für alle Rechner in „Weserkontor“ und in allen Einheiten darunter."], ["direkt", "Nur für Rechner direkt in „Weserkontor“, nicht in den Einheiten darunter."], ["gruppe", "Nur für Rechner von Konten in einer Gruppe mit Ordnerrechten."]]),
+    f("k43", "lf10b-verzeichnis", "Ein Lagerrechner findet den Verzeichnisserver, die Anmeldung scheitert aber. Seine Uhr geht 20 Minuten nach. Was ist die wahrscheinliche Ursache?", "zeit",
+      "Die Anmeldung vergleicht Zeitstempel. Weichen die Uhren zu stark ab, schlägt sie fehl.",
+      [["zeit", "Die Anmeldung vergleicht Zeitstempel, die Abweichung ist zu groß."], ["dns", "Die Namensauflösung ist gestört, obwohl der Server gefunden wird."], ["sperre", "Das Konto wird gesperrt, sobald eine Uhr am Rechner nachgeht."]]),
+    f("k44", "lf10b-fernwartung", "Beim ersten Kontakt zu einem zweiten Server erscheint ein unbekannter Fingerabdruck. Vor Ort ist gerade niemand erreichbar. Was ist richtig?", "warten",
+      "Der Fingerabdruck wird erst bestätigt, wenn er über einen zweiten Weg verglichen ist.",
+      [["name", "Bestätigen, weil der Name des Servers in der Verbindung stimmt."], ["warten", "Nicht bestätigen und warten, bis der Wert auf zweitem Weg vorliegt."], ["spaeter", "Bestätigen und den Wert später mit dem gespeicherten Eintrag vergleichen."]]),
+    f("k45", "lf10b-fernwartung", "Die Leitung möchte den Verwaltungszugang direkt aus dem Internet erreichbar machen. Was empfiehlt Samira?", "intern",
+      "Der Verwaltungszugang gehört nicht offen ins Internet, auch nicht mit verschlüsseltem Protokoll.",
+      [["offen", "Offen freigeben, weil SSH die Verbindung ohnehin verschlüsselt."], ["intern", "Nur über VPN oder das interne Verwaltungsnetz erreichbar halten."], ["geheim", "Offen freigeben und nur den Namen des Servers geheim halten."]]),
+    f("k46", "lf10b-haertung", "Ein Update ist eingespielt. Der verlangte Neustart ist noch nicht erfolgt. Was steht im Ticket?", "offen",
+      "Erledigt ist ein Update erst nach dem verlangten Neustart und der Prüfung von Wirksamkeit und Dienst.",
+      [["fehlerfrei", "Erledigt, weil die Installation ohne Fehlermeldung abgeschlossen ist."], ["offen", "Offen, bis Neustart und Prüfung von Wirksamkeit und Dienst erfolgt sind."], ["vonselbst", "Erledigt, weil der Neustart beim nächsten Ausfall ohnehin kommt."]]),
+    f("k47", "lf10b-virtualisierung", "Im Serverraum steht der Rechner SRV-HV-01. Darauf läuft direkt ein Hypervisor, der die VMs Ablage und Inventar betreibt. Die VM Ablage stellt Inventar zusätzlich einen Netzordner bereit. Welche Zuordnung stimmt?", "physisch",
+      "Der Host ist der physische Rechner. Der Hypervisor teilt ihn auf, die VMs sind seine Gäste. Ein Dienst, den eine VM einer anderen anbietet, macht sie nicht zum Host.",
+      [["physisch", "SRV-HV-01 ist der Host, der Hypervisor teilt ihn auf, Ablage und Inventar sind Gäste."], ["vm", "Ablage ist der Host, weil sie Inventar versorgt. SRV-HV-01 ist nur die Hardware darunter."], ["programm", "Der Hypervisor ist der Host. SRV-HV-01, Ablage und Inventar laufen als seine Gäste."]]),
+    f("k48", "lf10b-virtualisierung", "Das Update ist geprüft und läuft fehlerfrei. Was geschieht mit dem Snapshot von vorher?", "loeschen",
+      "Ein Snapshot ist ein kurzer Rückkehrpunkt. Er wächst mit jeder Änderung und ersetzt keine Sicherung.",
+      [["loeschen", "Er wird gelöscht, weil er nur ein kurzer Rückkehrpunkt ist."], ["sicherung", "Er bleibt dauerhaft, weil er die nächtliche Sicherung ersetzt."], ["auslagern", "Er bleibt dauerhaft als Kopie an einem anderen Ort."]]),
+    f("k49", "lf10b-virtualisierung", "Der Host von Weserkontor fällt wegen eines defekten Netzteils aus. Was ist betroffen?", "alle",
+      "Alle VMs hängen am Host. Fällt er aus, stehen alle Dienste darauf zugleich.",
+      [["alle", "Alle VMs auf diesem Host: Ablage, Inventar und Verzeichnisdienst."], ["groesste", "Nur die VM mit dem meisten Arbeitsspeicher, die anderen laufen weiter."], ["keine", "Keine, weil jede VM ein eigenes Betriebssystem mitbringt."]]),
+    f("k50", "lf10b-shell", "Ein Skript beginnt mit #!/bin/sh statt mit #!/bin/bash. Was ändert sich?", "programm",
+      "Die erste Zeile legt fest, welches Programm das Skript ausführt.",
+      [["programm", "Das Skript wird von der sh statt von der Bash ausgeführt."], ["kommentar", "Nichts, denn die erste Zeile ist nur ein Kommentar für Menschen."], ["rechte", "Das Skript läuft dann nur noch mit Administratorrechten."]]),
+    f("k51", "lf10b-shell", "Samiras Skript endet so: while read name; do · if [ -n \"$name\" ]; then · echo \"$name\" · fi · ???. Welches Wort fehlt in der letzten Zeile?", "done",
+      "Geschlossen wird von innen nach außen. fi hat die Bedingung schon beendet, offen ist nur noch die Schleife, und Schleifen enden mit done.",
+      [["done", "done, weil fi die Bedingung schon schließt und nur die Schleife offen ist."], ["fi", "fi, weil die Bedingung als letzter Block geöffnet wurde und zuerst endet."], ["end", "end, weil die Shell ein Skript immer mit diesem Wort abschließt."]])
   ]);
+  var FRAGEN_FASSUNG_1 = Object.freeze(FRAGEN.slice(0, FASSUNG_1_ANZAHL));
+  function fragenFuer(fassung) { return fassung === 1 ? FRAGEN_FASSUNG_1 : FRAGEN; }
   function gueltig(q, wert) { return q.optionen.some(function (o) { return o.id === wert; }); }
+  /* Fassung eines gespeicherten Stands. Ohne gültige Angabe: Fassung 1, wenn der Stand abgegeben ist
+   * oder mindestens eine gültige Antwort zu k1 bis k33 enthält. Sonst ist es ein neuer Versuch: Fassung 2. */
+  function fassungVon(raw) {
+    if (!raw || typeof raw !== "object") return FASSUNG;
+    if (raw.fassung === 1 || raw.fassung === 2) return raw.fassung;
+    if (raw.finish === true) return 1;
+    var antworten = raw.answers && typeof raw.answers === "object" ? raw.answers : {};
+    return FRAGEN_FASSUNG_1.some(function (q) { return gueltig(q, antworten[q.id]); }) ? 1 : FASSUNG;
+  }
   function normalize(raw) {
-    var s = { answers: {}, finish: false };
+    var s = { fassung: fassungVon(raw), answers: {}, finish: false };
     if (!raw || typeof raw !== "object") return s;
     var a = raw.answers && typeof raw.answers === "object" ? raw.answers : {};
-    FRAGEN.forEach(function (q) { if (gueltig(q, a[q.id])) s.answers[q.id] = a[q.id]; });
+    fragenFuer(s.fassung).forEach(function (q) { if (gueltig(q, a[q.id])) s.answers[q.id] = a[q.id]; });
     s.finish = raw.finish === true; return s;
   }
-  function evaluate(answers) {
+  function evaluate(answers, fassung) {
     answers = answers || {};
-    var correct = 0, empty = 0;
-    FRAGEN.forEach(function (q) { if (!gueltig(q, answers[q.id])) empty++; else if (answers[q.id] === q.richtig) correct++; });
-    return { correct: correct, empty: empty, wrong: FRAGEN.length - correct - empty, allCorrect: correct === FRAGEN.length };
+    var liste = fragenFuer(fassung === 1 ? 1 : FASSUNG), correct = 0, empty = 0;
+    liste.forEach(function (q) { if (!gueltig(q, answers[q.id])) empty++; else if (answers[q.id] === q.richtig) correct++; });
+    return { correct: correct, empty: empty, wrong: liste.length - correct - empty, allCorrect: correct === liste.length, anzahl: liste.length };
   }
-  function bestanden(raw) { var s = normalize(raw); return s.finish && evaluate(s.answers).allCorrect; }
+  function bestanden(raw) { var s = normalize(raw); return s.finish && evaluate(s.answers, s.fassung).allCorrect; }
   function mischen(n, rnd) {
     var order = [], i, j, t, r = rnd || (typeof g.LF10B_ZUFALL === "function" ? g.LF10B_ZUFALL : Math.random);
     for (i = 0; i < n; i++) order.push(i);
     for (i = n - 1; i > 0; i--) { j = Math.min(i, Math.floor(r() * (i + 1))); t = order[i]; order[i] = order[j]; order[j] = t; }
     return order;
   }
-  var api = { mischen: mischen, ID: "lf10b-kontrolle", KEY: KEY, FRAGEN: FRAGEN, evaluate: evaluate, normalize: normalize, bestanden: bestanden };
+  var api = { mischen: mischen, ID: "lf10b-kontrolle", KEY: KEY, FASSUNG: FASSUNG, FRAGEN: FRAGEN, FRAGEN_FASSUNG_1: FRAGEN_FASSUNG_1,
+    fragenFuer: fragenFuer, fassungVon: fassungVon, evaluate: evaluate, normalize: normalize, bestanden: bestanden };
   g.LF10B_KONTROLLE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!g.document) return;
-  var d = g.document, state = normalize(), ANZAHL = FRAGEN.length;
+  var d = g.document, state = normalize();
   var anordnung = FRAGEN.map(function (q) { return mischen(q.optionen.length); });
   function $(id) { return d.getElementById(id); }
   function notify() { if (g.LERNFORTSCHRITT && g.LERNFORTSCHRITT.benachrichtigen) g.LERNFORTSCHRITT.benachrichtigen(); }
@@ -150,7 +223,7 @@
   }
   function render() {
     var host = $("lernziel-fragen"); host.textContent = "";
-    FRAGEN.forEach(function (q, index) {
+    fragenFuer(state.fassung).forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"); field.className = "frage";
       legend.textContent = (index + 1) + ". " + q.text; field.appendChild(legend);
       anordnung[index].forEach(function (pos) {
@@ -165,17 +238,21 @@
       host.appendChild(field);
     });
     $("lernziel-abgeben").hidden = state.finish; statusText();
+    var kopf = $("kopf-dauer");
+    if (kopf) kopf.textContent = (state.fassung === 1 ? FASSUNG_1_ANZAHL + " Fragen, frühere Fassung" : FRAGEN.length + " Fragen") + " · ohne Zeitdruck";
   }
   function statusText() {
-    var ev = evaluate(state.answers);
+    var ev = evaluate(state.answers, state.fassung), ANZAHL = ev.anzahl;
+    var alt = state.fassung === 1 ? " Dieser Versuch gehört zur früheren Fassung mit " + FASSUNG_1_ANZAHL + " Fragen und wird nach ihr bewertet. Ein neuer Versuch nach dem Zurücksetzen hat " + FRAGEN.length + " Fragen." : "";
     $("lernziel-status").textContent = !state.finish
       ? (ev.empty ? "Noch " + ev.empty + " von " + ANZAHL + " Antworten offen." : "Alle " + ANZAHL + " Antworten sind gewählt. Noch nicht abgegeben.")
       : (ev.allCorrect ? "Bestanden. Alle " + ANZAHL + " Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird."
         : ev.correct + " von " + ANZAHL + " richtig. Die Kontrolle ist nicht bestanden und bleibt gesperrt. Ein neuer Versuch braucht das Passwort.");
+    $("lernziel-status").textContent += alt;
   }
   $("lernziel-form").addEventListener("submit", function (event) {
     event.preventDefault(); if (state.finish) return;
-    var missing = FRAGEN.map(function (q, index) { return state.answers[q.id] ? null : index + 1; }).filter(Boolean);
+    var missing = fragenFuer(state.fassung).map(function (q, index) { return state.answers[q.id] ? null : index + 1; }).filter(Boolean);
     if (missing.length) { $("lernziel-status").textContent = "Noch offen: Frage " + missing.join(", ") + "."; $("lernziel-status").focus(); return; }
     state.finish = true; save(); render(); $("lernziel-status").focus();
   });

@@ -29,7 +29,7 @@ test("Alte Kontrollfragen k1 bis k18 bleiben, neue k19 bis k33 stammen aus den L
   const ids = kontrolle.FRAGEN.map((q) => q.id);
   assert.deepEqual(ids.slice(0, 18), Array.from({ length: 18 }, (_, i) => "k" + (i + 1)));
   assert.equal(kontrolle.FRAGEN.find((q) => q.id === "k18").richtig, "probe");
-  for (const q of kontrolle.FRAGEN.slice(18)) assert.ok(LUECKEN.includes(q.quelle), q.id);
+  for (const q of kontrolle.FRAGEN_FASSUNG_1.slice(18)) assert.ok(LUECKEN.includes(q.quelle), q.id);
   for (const q of kontrolle.FRAGEN) assert.equal(q.optionen.length, 3, q.id);
 });
 

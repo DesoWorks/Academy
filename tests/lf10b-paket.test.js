@@ -106,16 +106,16 @@ test("Fortschritt.js kennt alle Schlüssel und spiegelt die richtigen Options-ID
   }
 });
 
-test("Lernzielkontrolle: 33 Fragen, drei je Lektion, bestanden nur nach Abgabe mit allen richtigen IDs", () => {
+test("Lernzielkontrolle: Fassung 1 mit 33 Fragen, drei je Lektion, bestanden nur nach Abgabe mit allen richtigen IDs", () => {
   assert.equal(kontrolle.KEY, "it-ausbildung.lf10b-kontrolle.v1");
-  assert.equal(kontrolle.FRAGEN.length, 33);
-  for (const id of ALLE_LEKTIONEN) assert.equal(kontrolle.FRAGEN.filter((q) => q.quelle === id).length, 3, id);
+  assert.equal(kontrolle.FRAGEN_FASSUNG_1.length, 33);
+  for (const id of ALLE_LEKTIONEN) assert.equal(kontrolle.FRAGEN_FASSUNG_1.filter((q) => q.quelle === id).length, 3, id);
   for (const q of kontrolle.FRAGEN) {
     const ids = q.optionen.map((o) => o.id);
     assert.equal(new Set(ids).size, ids.length, q.id);
     assert.ok(ids.includes(q.richtig), q.id);
   }
-  assert.equal(new Set(kontrolle.FRAGEN.map((q) => q.id)).size, 33);
+  assert.equal(new Set(kontrolle.FRAGEN.map((q) => q.id)).size, kontrolle.FRAGEN.length);
   const lektionsTexte = new Set(Object.values(LEKTIONEN).flatMap((l) => l.fragen.map((f) => f.text)));
   for (const q of kontrolle.FRAGEN) assert.equal(lektionsTexte.has(q.text), false, q.id + " darf keine Lektionsfrage wiederholen");
 

@@ -587,6 +587,12 @@
           k10: "bedingung", k11: "gleich", k12: "nachweis", k13: "ok", k14: "vorlauf", k15: "angaben", k16: "seitvoll", k17: "ort", k18: "probe",
           k19: "struktur", k20: "dns", k21: "einmal", k22: "geraet", k23: "klartext", k24: "abmelden", k25: "angriff", k26: "deaktivieren", k27: "vertraeglich",
           k28: "aufbs", k29: "vier", k30: "kern", k31: "erfolg", k32: "ueberschreibt", k33: "dollar" };
+        /* Fassung 2 (state.fassung === 2) ergänzt k34 bis k51. Stände ohne Fassung bleiben beim 33er-Schlüssel. */
+        if (state.fassung === 2) {
+          var lf10b_kFassung2 = { k34: "notieren", k35: "was", k36: "admin", k37: "viele", k38: "nichts", k39: "platz", k40: "fuenf", k41: "zwei", k42: "vererbt",
+            k43: "zeit", k44: "warten", k45: "intern", k46: "offen", k47: "physisch", k48: "loeschen", k49: "alle", k50: "programm", k51: "done" };
+          Object.keys(lf10b_kFassung2).forEach(function (q) { lf10b_kSoll[q] = lf10b_kFassung2[q]; });
+        }
         return state.finish === true && Object.keys(lf10b_kSoll).every(function (q) { return lf10b_k[q] === lf10b_kSoll[q]; });
       }
       if (id === "lf11b-stoerung") {
