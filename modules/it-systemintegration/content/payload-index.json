@@ -485,28 +485,28 @@
     },
     {
       "path": "web/js/lf4-lernziel-rest.js",
-      "sha256": "48a55591d83d2f2e6a345d7ee79c267cc0f6f1e5adc7eae6528cdb0defefd6f6",
-      "size": 7498
+      "sha256": "b026fdfdc8fb32723417f25b72cc8bc4a2b0d868d7cf5e16c016b3c9c2ce4cc0",
+      "size": 8450
     },
     {
       "path": "web/js/lf4-lernziel.js",
-      "sha256": "2b3e7cd135c0a83221d6dce4aeb3f201ca1582a0f738589b9409a9faab2c135b",
-      "size": 11654
+      "sha256": "80f45ae9b483c5b23060d75c19ac9703eda1a992ffa4c3e60c36695cafc512ad",
+      "size": 25813
     },
     {
       "path": "web/js/lf4-massnahmen.js",
-      "sha256": "366bb6a3f47167868c5f9cfaf94a0f66d3b867fdacf795e98eac7cf0c071a86f",
-      "size": 11481
+      "sha256": "62a107e0a410ef5cfbbc0184c4184a0950b202681434ca60c037da9e6a407c67",
+      "size": 11517
     },
     {
       "path": "web/js/lf4-risiken.js",
-      "sha256": "50ebed298da54b66221d9bc3d197cd7b585da65bb1cac1b6fc21c05a2ef3b47c",
-      "size": 10220
+      "sha256": "7908739209a9cdacfb4eb05d6c6d6cc7b705cd1b18fec33ae528d21782e9617d",
+      "size": 10240
     },
     {
       "path": "web/js/lf4-schutzbedarf.js",
-      "sha256": "4cc580f93ca4878f48015743d14b32ec0c9dcad0c2dd278d4ed0cabd66219b04",
-      "size": 10078
+      "sha256": "f3a4f8c54076f1e4367d839736c2713598b298df2fbcf6b76dd29549348e02b8",
+      "size": 10164
     },
     {
       "path": "web/js/lf4-schutzziele.js",
@@ -1355,23 +1355,23 @@
     },
     {
       "path": "web/module/lf4-lernziel.html",
-      "sha256": "4b556b9842a29cd0222e03c76ca9e5c8314fbc2191f1c25c98ef4b04cdaadf16",
-      "size": 3973
+      "sha256": "aaa6c6a05e4577a21ff679262fe8b7005a65457948acd50c3908e363aab54780",
+      "size": 4128
     },
     {
       "path": "web/module/lf4-massnahmen.html",
-      "sha256": "8d1d0a3c5a5af1a75ff9701c0d3f343754f6c3e0eb774a2c4cd9f5026fea128b",
-      "size": 7945
+      "sha256": "b2f8f148d6136e970f93a8c5076c323a37ef7e27dd6b20571263eefa770863de",
+      "size": 8061
     },
     {
       "path": "web/module/lf4-risiken.html",
-      "sha256": "a4765133a3fe47e6be515cf1ec2ba2050ceb78b2147715bde072878a1357359c",
-      "size": 7250
+      "sha256": "dd554f06cfa832b31218b05b5417c84f6f527a54ae1bd3bc9fa4abb378335788",
+      "size": 8332
     },
     {
       "path": "web/module/lf4-schutzbedarf.html",
-      "sha256": "7faf859463e8ed0ea53112df2b1d9756917e0ee98d0609e6ceadc3e12fb723d2",
-      "size": 6715
+      "sha256": "00321b525d762f060085a46f6411ad48cf183fc0e32212f9ded8572cac71bfce",
+      "size": 9151
     },
     {
       "path": "web/module/lf4-schutzziele.html",

@@ -5,19 +5,19 @@
   var KEY = "it-ausbildung.lf4-risiken.v1";
   var STEPS = ["start", "case", "exercise", "finish"];
   var Q = [
-    { id: "q1", prompt: "Was ist in diesem Übungsfall ein erkennbares Risiko?", correct: "offen", options: [
+    { id: "q1", prompt: "Bei welcher Beobachtung können Vorbeigehende die Kundenliste direkt lesen?", correct: "offen", options: [
       { id: "offen", label: "Ein unbeaufsichtigter Bildschirm mit einer offenen Kundenliste.", feedback: "Richtig. Jede vorbeikommende Person könnte die Kundenliste sehen. Das ist ein erkennbares Risiko." },
       { id: "gesperrt", label: "Ein bereits gesperrter Bildschirm im leeren Büro. Die Kundenliste ist verdeckt.", feedback: "Die Liste ist nur verdeckt, solange die Sperre aktiv ist. Das ist kein offener Blick auf die Kundenliste. Benachrichtigungen können sichtbar bleiben. Deshalb ist das hier kein erkennbares Risiko wie der unbeaufsichtigte offene Bildschirm." },
-      { id: "drucker", label: "Ein Drucker ohne Papier.", feedback: "Ein leerer Papierschacht ist lästig, gefährdet aber keine Informationen. Es ist kein Sicherheitsrisiko." }
+      { id: "drucker", label: "Ein Drucker ohne Papier.", feedback: "Fehlendes Papier kann einen wichtigen Ausdruck verzögern. Die Liste wird dadurch aber nicht sichtbar." }
     ] },
     { id: "q2", prompt: "Was tut Samira zuerst?", correct: "melden", options: [
       { id: "weiterlesen", label: "Sie liest die Liste weiter, um zu prüfen, ob etwas fehlt, und spricht später im Team darüber, wenn es passt.", feedback: "Weiterlesen ist nicht ihre Aufgabe. Sie hat keinen Auftrag für diese Liste und soll zuerst die Ansicht schützen und melden." },
       { id: "ausschalten", label: "Sie zieht den Stecker und geht ohne ein Wort weiter.", feedback: "Ohne Meldung erfährt niemand von dem Vorfall. Außerdem können dabei ungespeicherte Arbeiten verloren gehen." },
       { id: "melden", label: "Sie sperrt die Ansicht, soweit sie dazu befugt ist, und meldet die Beobachtung der ausbildenden Person.", feedback: "Richtig. Der unbeaufsichtigte Bildschirm ist die Beobachtung. Die Ansicht sperrt Samira nur, soweit sie dazu befugt ist, und sie meldet die Beobachtung. Dateien ändern darf sie damit nicht." }
     ] },
-    { id: "q3", prompt: "Welcher Fall hat hier das höhere Risiko?", correct: "zettel", options: [
-      { id: "raumplan", label: "Ein öffentlicher Raumplan im Eingangsbereich, der für alle Besucher gedacht ist.", feedback: "Der Raumplan ist für alle gedacht und enthält nichts Geheimes. Sein Risiko ist niedrig, nicht höher." },
-      { id: "zettel", label: "Ein Zettel mit einem Zugangswort auf dem Tisch.", feedback: "Richtig. Wer den Zettel liest, könnte sich Zugang verschaffen. Das wiegt hier schwerer als beim öffentlichen Raumplan, auch wenn der Zettel seltener offen liegt. Allein die Schadenshöhe entscheidet den Vergleich nicht." },
+    { id: "q3", prompt: "Im Büroalltag gilt: Punkte für Wahrscheinlichkeit mal Punkte für Schaden. Welcher Fall hat Vorrang?", correct: "zettel", options: [
+      { id: "raumplan", label: "Umweg durch den alten Raumplan: hohe Wahrscheinlichkeit (2), kleiner Schaden (1).", feedback: "Der Empfang hilft sofort. 2 × 1 ergibt 2 Punkte, weniger als beim möglichen Missbrauch mit 3 Punkten." },
+      { id: "zettel", label: "Missbrauch des Zugangs vom Zettel: geringe Wahrscheinlichkeit (1), schwerer Schaden (3).", feedback: "Richtig. 1 × 3 ergibt 3 Punkte. Der Umweg erreicht 2 × 1 = 2. Erst die vorgegebene Regel macht den Vergleich eindeutig." },
       { id: "block", label: "Ein leerer Notizblock ohne Inhalt neben dem Telefon.", feedback: "Ein leerer Block enthält keine Information, die jemand missbrauchen könnte. Das Risiko ist sehr gering." }
     ] },
     { id: "q4", prompt: "Samira entdeckt einen fremden Zugang. Was ist keine passende Handlung?", correct: "nichtprobieren", options: [

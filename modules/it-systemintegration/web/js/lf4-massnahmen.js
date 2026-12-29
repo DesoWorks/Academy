@@ -15,10 +15,10 @@
       { id: "intern", label: "Ablage im internen Teamordner, nicht in einem öffentlichen Bereich.", feedback: "Richtig. Der Terminplan bleibt im Team erreichbar, wird aber nicht öffentlich gezeigt. Das passt zu einem mittleren Schutzbedarf." },
       { id: "website", label: "Veröffentlichung auf der Website von Nordlicht IT-Service, damit alle Bescheid wissen.", feedback: "Der Terminplan ist nur für das Team gedacht. Eine Veröffentlichung ist zu schwach für einen mittleren Schutzbedarf." }
     ] },
-    { id: "q3", prompt: "Der Raumplan im Eingangsbereich hat einen niedrigen Schutzbedarf. Welcher Vorschlag passt dazu?", correct: "aktuell", options: [
+    { id: "q3", prompt: "Der öffentliche Raumplan dient der Orientierung im Alltag. Der Empfang hilft bei Rückfragen sofort. Welcher Vorschlag passt dazu?", correct: "aktuell", options: [
       { id: "verschluesseln", label: "Der Raumplan wird nur noch verschlüsselt gespeichert und auf Anfrage herausgegeben.", feedback: "Das ist übertrieben. Die ausschließliche Herausgabe auf Anfrage erschwert die Orientierung. Der Raumplan soll Besuchern unmittelbar zur Verfügung stehen. Diese Einordnung gilt nur für diesen Übungsfall." },
-      { id: "entfernen", label: "Der Raumplan wird abgehängt, weil jede Information ein Risiko sein kann.", feedback: "Ohne Raumplan findet Besuch den Weg nicht. Bei niedrigem Schutzbedarf ist Abhängen keine sinnvolle Maßnahme." },
-      { id: "aktuell", label: "Der Raumplan darf aushängen. Jemand ist dafür zuständig, ihn aktuell zu halten.", feedback: "Richtig. Bei niedrigem Schutzbedarf reicht eine einfache organisatorische Maßnahme: eine feste Zuständigkeit, damit der Plan stimmt." }
+      { id: "entfernen", label: "Der Raumplan wird abgehängt, weil jede Information ein Risiko sein kann.", feedback: "Ohne Aushang müssten Besucher beim Empfang nachfragen, obwohl sie die Raumangaben lesen dürfen." },
+      { id: "aktuell", label: "Der Raumplan darf aushängen. Jemand ist dafür zuständig, ihn aktuell zu halten.", feedback: "Richtig. Der Empfang gleicht den Plan nach Umzügen mit der freigegebenen Raumliste ab. So kann er falsche Angaben erkennen und berichtigen lassen." }
     ] },
     { id: "q4", prompt: "Welche dieser Maßnahmen ist organisatorisch?", correct: "regel", options: [
       { id: "sperre", label: "Der Bildschirm sperrt sich nach kurzer Zeit ohne Eingabe automatisch.", feedback: "Das ist eine technische Maßnahme. Eine Einstellung am Rechner sorgt für den Schutz, nicht eine Regel im Team." },

@@ -5,20 +5,20 @@
   var KEY = "it-ausbildung.lf4-schutzbedarf.v1";
   var STEPS = ["start", "case", "exercise", "finish"];
   var Q = [
-    { id: "q1", prompt: "Welche Angabe zeigt einen hohen Schutzbedarf?", correct: "hoch", options: [
-      { id: "niedrig", label: "Ein öffentlich ausgehängter Raumplan im Eingangsbereich von Nordlicht IT-Service.", feedback: "Ein öffentlich ausgehängter Raumplan enthält keine vertraulichen Angaben. Sein Schutzbedarf ist niedrig, nicht hoch." },
-      { id: "hoch", label: "Eine Kundenliste mit Namen und Telefonnummern.", feedback: "Richtig. Namen und Telefonnummern sind personenbezogene Daten. Bei Nordlicht IT-Service gilt dafür ein hoher Schutzbedarf." },
+    { id: "q1", prompt: "Bei welcher Karte wären die Folgen einer unbefugten Einsicht hier schwerwiegend?", correct: "hoch", options: [
+      { id: "niedrig", label: "Ein öffentlich ausgehängter Raumplan im Eingangsbereich von Nordlicht IT-Service.", feedback: "Besucher sollen den Plan lesen. Falsche Räume wären ein Problem der Integrität, nicht der Vertraulichkeit." },
+      { id: "hoch", label: "Eine Kundenliste mit Namen und Telefonnummern.", feedback: "Richtig. Wer die Kontaktdaten zum Auftrag kennt, kann sich glaubhaft als Service ausgeben. Wegen des möglichen finanziellen Schadens stuft der Betrieb die Vertraulichkeit hier hoch ein." },
       { id: "egal", label: "Die Farbe der Tastatur am Empfangsrechner im Übungsfall.", feedback: "Die Farbe einer Tastatur sagt nichts über schützenswerte Informationen aus. Sie hat keinen eigenen Schutzbedarf." }
     ] },
-    { id: "q2", prompt: "Was ist ein mittlerer Schutzbedarf in diesem Übungsfall?", correct: "mittel", options: [
-      { id: "mittel", label: "Ein interner Terminplan ohne Kundendaten.", feedback: "Richtig. Der Terminplan ist nur intern gedacht, enthält aber keine Kundendaten. Das ergibt einen mittleren Schutzbedarf." },
-      { id: "hoch2", label: "Die Kundenliste mit Namen und Telefonnummern aus dem Übungsfall.", feedback: "Die Kundenliste enthält personenbezogene Daten. Im Übungsfall gilt sie als hoher, nicht als mittlerer Schutzbedarf." },
+    { id: "q2", prompt: "Welche Karte hat hier einen mittleren Schutzbedarf bei der Vertraulichkeit?", correct: "mittel", options: [
+      { id: "mittel", label: "Ein interner Terminplan ohne Kundendaten.", feedback: "Richtig. Vermeintliche Zusagen zwingen das Team zur Umplanung. Diese Störung ist deutlich, aber behebbar." },
+      { id: "hoch2", label: "Die Kundenliste mit Namen und Telefonnummern aus dem Übungsfall.", feedback: "Bei der Kundenliste drohen hohe finanzielle Schäden durch Täuschung. Das geht über eine Umplanung hinaus." },
       { id: "keiner", label: "Ein leerer Notizzettel ohne jeden Inhalt auf dem Schreibtisch.", feedback: "Ein leerer Zettel enthält nichts, das geschützt werden müsste. Das ist kein Beispiel für einen mittleren Schutzbedarf." }
     ] },
-    { id: "q3", prompt: "Was hat hier einen niedrigen Schutzbedarf?", correct: "niedrig", options: [
-      { id: "geheim", label: "Ein Passwortzettel, der am Arbeitsplatz von Samira liegt.", feedback: "Ein Passwortzettel schützt den Zugang zu Systemen und hat einen hohen Schutzbedarf. Solche Zettel gehören nicht offen auf den Tisch." },
-      { id: "liste", label: "Die Kundenliste mit Namen und Telefonnummern von Nordlicht IT-Service.", feedback: "Die Kundenliste enthält personenbezogene Daten. Ihr Schutzbedarf ist hoch und nicht niedrig." },
-      { id: "niedrig", label: "Ein öffentlich aushängender Raumplan ohne personenbezogene Daten.", feedback: "Richtig. Der Raumplan hängt öffentlich aus und enthält keine personenbezogenen Daten. Sein Schutzbedarf ist niedrig." }
+    { id: "q3", prompt: "Bei welcher Information ist die Vertraulichkeit hier niedrig eingestuft?", correct: "niedrig", options: [
+      { id: "geheim", label: "Ein Passwortzettel, der am Arbeitsplatz von Samira liegt.", feedback: "Fremde könnten ein offengelegtes Passwort missbrauchen. Melde den Fund, ohne den Zugang auszuprobieren." },
+      { id: "liste", label: "Die Kundenliste mit Namen und Telefonnummern von Nordlicht IT-Service.", feedback: "Die Daten können zur Täuschung der Kunden dienen. Hier ist die Vertraulichkeit hoch eingestuft." },
+      { id: "niedrig", label: "Ein öffentlich aushängender Raumplan ohne personenbezogene Daten.", feedback: "Richtig. Alle dürfen ihn lesen. Am Prüfungstag müssen die Angaben trotzdem stimmen und rechtzeitig verfügbar sein." }
     ] },
     { id: "q4", prompt: "Was tut Samira, wenn sie den Schutzbedarf nicht sicher einordnen kann?", correct: "abstimmen", options: [
       { id: "abstimmen", label: "Sie fragt die ausbildende Person, bevor sie die Datei weitergibt.", feedback: "Richtig. Bei Unsicherheit fragt Samira nach, bevor die Datei weitergegeben wird. So entsteht kein vermeidbarer Schaden." },

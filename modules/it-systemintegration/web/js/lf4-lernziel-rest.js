@@ -1,8 +1,10 @@
 (function (global) {
   "use strict";
   var FRAGEN = global.__LF4_FRAGEN || [];
+  var ALTFRAGEN = global.__LF4_ALTFRAGEN || [];
   var HASH = global.__LF4_HASH;
   delete global.__LF4_FRAGEN;
+  delete global.__LF4_ALTFRAGEN;
   delete global.__LF4_HASH;
 
   function passwortPasst(wort) {
@@ -20,7 +22,8 @@
 
   var doc = global.document;
   var key = "it-ausbildung.lf4-lernziel.v1";
-  var state = { answers: {}, finish: false };
+  var state = { answers: {}, finish: false, fragensatz: "fallarbeit" };
+  var aktiv = FRAGEN;
   var lesefehler = false;
   var beschaeftigt = false;
   function $(id) { return doc.getElementById(id); }
@@ -31,7 +34,7 @@
   var dialog = $("reset-dialog");
   var passwort = $("reset-passwort");
   var resetHinweis = $("reset-hinweis");
-  if (!form || !host || !dialog || FRAGEN.length !== 24) return;
+  if (!form || !host || !dialog || FRAGEN.length !== 24 || ALTFRAGEN.length !== 24) return;
 
   function benachrichtigen() {
     if (global.LERNFORTSCHRITT && global.LERNFORTSCHRITT.benachrichtigen) global.LERNFORTSCHRITT.benachrichtigen();
@@ -41,7 +44,18 @@
     if (raw !== null) {
       var saved = JSON.parse(raw);
       if (!saved || typeof saved.answers !== "object" || saved.answers === null || Array.isArray(saved.answers) || typeof saved.finish !== "boolean") throw new Error("ungültig");
-      state = { answers: saved.answers, finish: saved.finish };
+      // Antworten sind positionsgebunden. Bestehende Versuche nicht auf neue Fälle übertragen.
+      if (saved.fragensatz === undefined && (saved.finish || Object.keys(saved.answers).length)) {
+        state = { answers: saved.answers, finish: saved.finish };
+        aktiv = ALTFRAGEN;
+      } else if (saved.fragensatz === "fallarbeit") {
+        state = { answers: saved.answers, finish: saved.finish, fragensatz: "fallarbeit" };
+      } else if (saved.fragensatz !== undefined) {
+        if (speicherhinweis) speicherhinweis.textContent = "Unbekannter Fragensatz. Der gespeicherte Versuch bleibt unverändert.";
+        form.hidden = true;
+        if ($("lernziel-reset")) $("lernziel-reset").hidden = true;
+        return;
+      }
     }
   } catch (e) { lesefehler = true; }
 
@@ -60,12 +74,13 @@
   function buchstabe(index) { return String.fromCharCode(97 + index); }
   function standSetzen() {
     if (!status || state.finish) return;
-    var offen = FRAGEN.filter(function (_, index) { return !state.answers[index]; }).length;
+    var offen = aktiv.filter(function (_, index) { return !state.answers[index]; }).length;
     status.textContent = offen ? "Noch " + offen + " von 24 Antworten offen." : "Alle 24 Antworten sind gewählt. Die Kontrolle ist noch nicht abgegeben.";
   }
   function zeichnen() {
+    if ($("alter-versuch")) $("alter-versuch").hidden = aktiv !== ALTFRAGEN;
     host.textContent = "";
-    FRAGEN.forEach(function (frage, index) {
+    aktiv.forEach(function (frage, index) {
       var feld = doc.createElement("fieldset");
       feld.className = "frage";
       var legende = doc.createElement("legend");
@@ -105,7 +120,7 @@
     var abgeben = $("lernziel-abgeben");
     if (abgeben) abgeben.hidden = !!state.finish;
     form.querySelectorAll("input").forEach(function (input) { input.disabled = !!state.finish; });
-    var richtig = FRAGEN.filter(function (frage, index) { return state.answers[index] === frage.richtig; }).length;
+    var richtig = aktiv.filter(function (frage, index) { return state.answers[index] === frage.richtig; }).length;
     if (!status) return;
     if (!state.finish) standSetzen();
     else if (richtig === 24) status.textContent = "Bestanden. Alle 24 Antworten sind richtig. Die Kontrolle bleibt gesperrt, bis sie mit dem Passwort zurückgesetzt wird.";
@@ -114,7 +129,7 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (state.finish || beschaeftigt) return;
-    var fehlend = FRAGEN.map(function (_, index) { return state.answers[index] ? null : index + 1; }).filter(Boolean);
+    var fehlend = aktiv.map(function (_, index) { return state.answers[index] ? null : index + 1; }).filter(Boolean);
     if (fehlend.length) {
       if (status) status.textContent = "Noch offen: Frage " + fehlend.join(", ") + ".";
       return;
@@ -150,7 +165,8 @@
         if (passwort) passwort.focus();
         return;
       }
-      state = { answers: {}, finish: false };
+      state = { answers: {}, finish: false, fragensatz: "fallarbeit" };
+      aktiv = FRAGEN;
       try { global.localStorage.removeItem(key); } catch (e) { speichern(); }
       dialog.close();
       benachrichtigen();

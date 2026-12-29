@@ -1082,9 +1082,9 @@
         },
         {
           "id": "lf11b",
-          "title": "LF11b: Sicherer Betrieb vernetzter IT-Systeme · Im Aufbau · Lernzielkontrolle offen",
+          "title": "LF11b: Sicherer Betrieb vernetzter IT-Systeme · Im Aufbau",
           "coverage": "im-aufbau",
-          "assessmentStatus": "offen",
+          "assessmentStatus": "vorhanden",
           "blocks": [
             {
               "type": "lerninhalt",
@@ -1093,6 +1093,101 @@
               "text": "Eine Störung einordnen, ohne etwas zu verändern",
               "available": true,
               "objective": "An einem fiktiven Buchungsportal Art, Auswirkung, Dringlichkeit und Priorität einer Störung bestimmen und Beobachtung von Vermutung trennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-ueberwachung",
+              "page": "module/lf11b-ueberwachung.html",
+              "text": "Systeme überwachen und Schwellwerte begründen",
+              "available": true,
+              "objective": "Kennzahlen eines fiktiven Buchungsservers mit Warn- und Kritischgrenzen einordnen und eine Alarmflut vermeiden."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-protokolle",
+              "page": "module/lf11b-protokolle.html",
+              "text": "Protokolle lesen und zeitlich auswerten",
+              "available": true,
+              "objective": "Fiktive Protokolleinträge nach Zeit ordnen, Hinweis von Ursache trennen und nur nötige Daten festhalten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-schutzziele",
+              "page": "module/lf11b-schutzziele.html",
+              "text": "Schutzziele, Bedrohungen und Schwachstellen unterscheiden",
+              "available": true,
+              "objective": "Vertraulichkeit, Integrität und Verfügbarkeit an einem fiktiven Betrieb zuordnen und Bedrohung von Schwachstelle trennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-risiko",
+              "page": "module/lf11b-risiko.html",
+              "text": "Risiken bewerten und Maßnahmen zuordnen",
+              "available": true,
+              "objective": "Mit einer einfachen Matrix Risikostufen bestimmen, Maßnahmen technisch oder organisatorisch zuordnen und Entscheidungen der Leitung erkennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-zugriff",
+              "page": "module/lf11b-zugriff.html",
+              "text": "Zugriffe regeln: Anmeldung, Rechte, Rollen",
+              "available": true,
+              "objective": "Anmeldung von Berechtigung trennen, Rechte nach Rollen und dem Prinzip der geringsten Rechte vergeben und bei Wechseln anpassen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-sicherung",
+              "page": "module/lf11b-sicherung.html",
+              "text": "Datensicherung planen und Wiederherstellung prüfen",
+              "available": true,
+              "objective": "Voll-, differenzielle und inkrementelle Sicherung unterscheiden, eine Wiederherstellungskette bestimmen und den Test begründen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-verfuegbarkeit",
+              "page": "module/lf11b-verfuegbarkeit.html",
+              "text": "Verfügbarkeit berechnen und Ausfallpunkte erkennen",
+              "available": true,
+              "objective": "Erlaubte Ausfallzeit aus einer fiktiven Vereinbarung berechnen, Bausteine in Reihe und parallel kombinieren und einzelne Ausfallpunkte benennen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-netzsicherheit",
+              "page": "module/lf11b-netzsicherheit.html",
+              "text": "Netze trennen: Segmente, Paketfilter und VPN",
+              "available": true,
+              "objective": "Ein fiktives Netz in Segmente teilen, einen Regelentwurf von oben nach unten lesen und einordnen, wofür ein VPN schützt und wofür nicht."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-patch",
+              "page": "module/lf11b-patch.html",
+              "text": "Schwachstellen behandeln: der Patchablauf",
+              "available": true,
+              "objective": "Von der Herstellermeldung über Test, Wartungsfenster und Rückfallweg bis zur Kontrolle ein Update geordnet planen."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-notfall",
+              "page": "module/lf11b-notfall.html",
+              "text": "Für den Notfall vorsorgen: Wiederanlauf, Eskalation, Übung",
+              "available": true,
+              "objective": "Störung von Notfall trennen, eine Wiederanlaufreihenfolge begründen, eine Eskalationskette lesen und Übungsbefunde auswerten."
+            },
+            {
+              "type": "lerninhalt",
+              "id": "lf11b-dokumentation",
+              "page": "module/lf11b-dokumentation.html",
+              "text": "Den Betrieb dokumentieren und übergeben",
+              "available": true,
+              "objective": "Bestandteile einer Betriebsdokumentation kennen, Zugangsdaten heraushalten und eine Übergabe mit offenen Punkten prüfen."
+            },
+            {
+              "type": "lernzielkontrolle",
+              "id": "lf11b-kontrolle",
+              "page": "module/lf11b-kontrolle.html",
+              "text": "LF11b Lernzielkontrolle",
+              "available": true
             }
           ]
         },
@@ -1307,6 +1402,13 @@
               "id": "lf12b-projektwerkstatt",
               "page": "module/lf12b-projektwerkstatt.html",
               "text": "Projektwerkstatt",
+              "available": true
+            },
+            {
+              "type": "werkzeug",
+              "id": "lf11b-betriebswerkstatt",
+              "page": "module/lf11b-betriebswerkstatt.html",
+              "text": "Betriebswerkstatt",
               "available": true
             }
           ]
