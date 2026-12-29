@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "d081397016e2c36359aecfecc527458051a17100efb787562f7b65957f707ffc",
-      "size": 44843
+      "sha256": "d9dca806d337721cd77b696797a848c84a6cbbff5f30105d5eaa1d69d24fbd10",
+      "size": 45421
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -280,8 +280,8 @@
     },
     {
       "path": "web/js/lf10b-kontrolle.js",
-      "sha256": "87b0c1b52bf3129b89e6291e3695e49e8ccb5a10331d54b4f673409bf50086bf",
-      "size": 20882
+      "sha256": "594f71321a4326be82898a1c03c07a732d8b8469e8519c72a0c0ff9f6ef3b182",
+      "size": 32606
     },
     {
       "path": "web/js/lf10b-lektion.js",
@@ -995,8 +995,8 @@
     },
     {
       "path": "web/module/lf10b-anforderung.html",
-      "sha256": "2e1cdbced7df521667172277e7a97f75767a77e380dc1c530fe39211fb460762",
-      "size": 10222
+      "sha256": "d082ea1fcf20749e96d11bb9c87ab55094139bf1d4043739dbe2fbb6e686f7be",
+      "size": 10528
     },
     {
       "path": "web/module/lf10b-dienst.html",
@@ -1015,8 +1015,8 @@
     },
     {
       "path": "web/module/lf10b-kontrolle.html",
-      "sha256": "d9e3d1ad9f2bcbc91209aea8117e4839c24cba7187afc4e6d3b08bb26ea73878",
-      "size": 4729
+      "sha256": "45b6644e2d621f52a3ff1112a94497aef62bcc96cbca89cb94f8ed9728130ca9",
+      "size": 4852
     },
     {
       "path": "web/module/lf10b-rechte.html",
