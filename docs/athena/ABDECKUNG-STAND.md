@@ -1,34 +1,46 @@
 # Abdeckung IT-Systemintegration
 
-Stand 29.12.2026, Harmony `feature/athena` `0d13459`. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe.
+Stand 29.12.2026, Harmony `feature/athena` `691f6dc`. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe.
 
 KMK bleibt nur bibliografisch genannt. Keine Lehrplanpassage wird übernommen. Bereits abgenommene Werkstätten (Subnetting, RAID, PC-Explorer, DHCP) werden nicht neu gebaut.
+
+Kein Lernfeld ist inhaltlich fertig. Fertig hieße: alle vorgesehenen Lernziele abgedeckt, Theorie und Praxis prüfbar, Kontrolle fachlich korrekt, Katalog, Fortschritt und Nutzlastindex konsistent, keine bekannte Sperre. Optischer Feinschliff bleibt draußen.
 
 ## Katalogstand
 
 | Feld | status | abdeckung | Inhalt im Harmony-Baum |
 | --- | --- | --- | --- |
-| LF1 | verfuegbar | im-aufbau | Lektionen und Kontrolle vorhanden, Praxis nachgezogen, nicht freigegeben |
-| LF2 | verfuegbar | im-aufbau | Lektionen und Kontrolle vorhanden, J3 offen |
-| LF3 | verfuegbar | im-aufbau | lokal integriert als `0d13459`, Feld im Aufbau, K4 Lesepfad offen |
-| LF4 | verfuegbar | im-aufbau | Paket lokal auf `feature/athena-lf4-inhalt` `c8002fe`, nicht im Harmony-Baum |
-| LF5 | verfuegbar | im-aufbau | Lektionen vorhanden, Paket noch nicht in diesem Lauf |
-| LF6 | verfuegbar | im-aufbau | Lektionen vorhanden, Paket noch nicht in diesem Lauf |
-| LF7 | kommt-bald | in-vorbereitung | Lektionsdateien da, Katalog nicht geöffnet |
-| LF8 | kommt-bald | in-vorbereitung | Lektionsdateien da, Katalog nicht geöffnet |
-| LF9 | kommt-bald | in-vorbereitung | Lektionsdateien da, Katalog nicht geöffnet |
-| LF10b | verfuegbar | im-aufbau | integriert, Feld im Aufbau |
-| LF11b | verfuegbar | im-aufbau | lokal integriert aus `831b8d4`: zwölf Lektionen, Kontrolle und Betriebswerkstatt, nicht freigegeben |
-| LF12b | verfuegbar | im-aufbau | integriert, Feld im Aufbau |
+| LF1 | verfuegbar | im-aufbau | 10 Inhalte, Kontrolle vorhanden. Praxis nachgezogen, nicht freigegeben |
+| LF2 | verfuegbar | im-aufbau | 20 Inhalte, Kontrolle vorhanden. J3 als Fassung 2 uncommittet in `Academy-athena-lf2-j3`, Prüfung läuft |
+| LF3 | verfuegbar | im-aufbau | 17 Inhalte, Kontrolle vorhanden. K4 in `691f6dc`: Client, DHCP, IPv4, DNS |
+| LF4 | verfuegbar | im-aufbau | 7 Inhalte, Kontrolle vorhanden. Paket `c8002fe` lokal in `a5e13cc` |
+| LF5 | verfuegbar | im-aufbau | 11 kurze Lesekarten, Kontrolle vorhanden. Vertiefung läuft in `Academy-athena-lf5-inhalt` |
+| LF6 | verfuegbar | im-aufbau | 11 kurze Lesekarten, Kontrolle vorhanden. Vertiefung läuft in `Academy-athena-lf6-inhalt` |
+| LF7 | kommt-bald | in-vorbereitung | 8 Inhalte, Katalog nicht geöffnet |
+| LF8 | kommt-bald | in-vorbereitung | 8 Inhalte, Katalog nicht geöffnet |
+| LF9 | kommt-bald | in-vorbereitung | 8 Inhalte, Katalog nicht geöffnet |
+| LF10b | verfuegbar | im-aufbau | 12 Inhalte, Kontrolle vorhanden, nicht freigegeben |
+| LF11b | verfuegbar | im-aufbau | 12 Inhalte im Kurs nachgezogen, Kontrolle vorhanden, nicht freigegeben |
+| LF12b | verfuegbar | im-aufbau | 8 Inhalte, Kontrolle vorhanden, nicht freigegeben |
+
+## Offene Lernziele, nicht nur Feldstatus
+
+Jedes Inhaltsstück hat einen Zielsatz. Offen ist die prüfbare Übung und die Transferkontrolle, nicht das Fehlen eines Satzes.
+
+LF5, noch kurze Karten: Anweisung von Daten trennen; Text, Zahl und Ja/Nein unterscheiden; Ablauf und Entscheidung lesen; Wiederholung erkennen; Datei ablegen und wiederfinden; Herkunft, Art, Schutz und Speicherbedarf unterscheiden; Testfall in Ausgang, Handlung, Erwartung und Abweichung trennen; Notiz mit Zweck, Eingabe, Prüfung und offenem Punkt; Text, Zahl und Tabelle unterscheiden; geplant, geprüft und offen trennen; Tabelle mit Feld, Vergleich und Wert abfragen.
+
+LF6, noch kurze Karten: Anfrage ohne festgelegte Ursache; sichere Rückfragen; First- und Second-Level; Notiz aus Beobachtung, nächstem Schritt und informierter Person; SLA auf Zeit, Umfang und Ausschluss prüfen; Status neu, in Bearbeitung, wartet, erledigt; direkten und indirekten Kontakt unterscheiden; Ursache erst nennen, wenn die Beobachtung reicht; Lösung im eigenen Level wählen; Gespräch deeskalieren; Qualität mit einer prüfbaren Maßnahme auswerten.
+
+LF7 bis LF9 haben Zielsätze und Seiten, bleiben aber in Vorbereitung. Katalog nicht öffnen.
+
+LF1 bis LF4 und LF10b bis LF12b haben Kontrollen. Bekannte Sperre nur noch J3, bis die Prüfung sie freigibt. Keine weitere benannte Sperre in diesem Stand.
 
 ## Warteschlange
 
-1. LF11b `831b8d4` ist lokal integriert. RoboCop: freigegeben, keine Auflage. Kein Push.
-2. LF2 J3: Transferfragen und Fassungsschlüssel. `fortschritt.js` ist jetzt frei für diese Fassung.
-3. LF3: Nachprüfung der drei Sperren bestanden, lokal als `0d13459` integriert. K4 Lesepfad bleibt offen. Keine Katalogöffnung.
-4. LF4: GLaDOS `mit_auflagen`. Index im LF4-Zweig nachgezogen, dort 7/7 plus Kursabgleich 1/1. Übernahme erst auf der Harmony-Basis neu prüfen, nicht aus `c8002fe` blind mergen.
-5. Danach LF5, dann LF6.
-6. LF7 bis LF9 nicht im Katalog öffnen, solange die Paketprüfung sie als in Vorbereitung hält.
-7. Feinschliff und neue Werkstätten bleiben einem späteren Lauf.
+1. `691f6dc` enthält LF4 aus `a5e13cc` und K4. `npm test` auf diesem Stand: 683 bestanden, 0 fehlgeschlagen. Kein Push.
+2. LF2 J3 liegt uncommittet zur Prüfung. Erst nach bestandenem Urteil integrieren. Altstände ohne Fassung 2 gelten dann nicht mehr als bestanden.
+3. LF5 und LF6 werden in getrennten Worktrees vertieft. Gemeinsame Dateien bleiben bei der Integration.
+4. LF7 bis LF9 nicht im Katalog öffnen.
+5. Feinschliff und neue Werkstätten bleiben einem späteren Lauf.
 
 Ein bestandener Test ist kein Missionsende und keine Produktfreigabe.
