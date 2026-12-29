@@ -1,6 +1,6 @@
 # Abdeckung IT-Systemintegration
 
-Stand 29.12.2026, Harmony `feature/athena`, nach LF5 und LF6 lokal integriert. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe.
+Stand 29.12.2026, Harmony `feature/athena`, nach LF5 und LF6. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe. Ein Feld ist erst inhaltlich fertig, wenn jede Zeile der Restanforderungen belegt geschlossen ist. Optik allein hält nichts offen und schließt auch nichts.
 
 KMK bleibt nur bibliografisch genannt. Keine Lehrplanpassage wird übernommen. Bereits abgenommene Werkstätten (Subnetting, RAID, PC-Explorer, DHCP) werden nicht neu gebaut.
 
@@ -35,12 +35,31 @@ LF7 bis LF9 haben Zielsätze und Seiten, bleiben aber in Vorbereitung. Katalog n
 
 LF1 bis LF6 und LF10b bis LF12b haben Kontrollen. Keine benannte Sperre in diesem Stand. LF2 und LF5 zählen Altstände ohne Fassung 2 nicht als bestanden.
 
+## Prüfbare Restanforderungen
+
+Geschlossen heißt: der genannte Nachweis liegt im Baum und ein Test oder eine Paketprüfung hat ihn gelesen. Offen heißt: der Nachweis fehlt noch. Keine Zeile wird durch Optik geschlossen.
+
+| Feld | Lernziele | Theorie | Praxis | Kontrolle | Bekannte Sperre | Feinschliff, nicht blockierend |
+| --- | --- | --- | --- | --- | --- | --- |
+| LF1 | Zielsätze im Kurs. Kein belegter fehlender Zielsatz in der Nachprüfung vom 28.12. | Vorhanden | Praxisauftrag zusammenhängend, Fassung 2 | Vorhanden. Altstände ohne Fassung 2 zählen nicht | Keine in der letzten Nachprüfung | Didaktische Frage 19 vom 28.12. ist im Text als falsche Wege a/b und richtiger Weg c belegt. Nicht erneut öffnen, solange dieser Wortlaut steht |
+| LF2 | Zwölf Ziele, je Übung und Transferfragen | Vorhanden | Zwölf Übungen | Fassung 2, 24 Fragen. Antwort C von Frage 19 bleibt. Der Stamm sagt geplanten Termin, nicht zugesagten. Belegt durch `node --test tests/lf2-lernziel-fassung.test.js`, 10 bestanden | Keine. Altstände ohne Fassung 2 gelten nicht als bestanden und dürfen nicht als neue Fragen gelesen werden. Ein gespeicherter Fassung-2-Stand mit demselben Schlüssel bleibt bestanden | Keine offene Formulierung an Frage 19 |
+| LF3 | Ziele im Kurs, K4 geschlossen | Vorhanden | Client, DHCP, IPv4, DNS | Fassung 2 | Keine in der Nachprüfung vom 29.12. | Katalogfreigabe ist keine Inhaltslücke |
+| LF4 | Ziele im Kurs | Vorhanden | Maßnahmenpaket in `a5e13cc` | 24 Transferfragen, 0/24 wortgleich mit Übungen | Keine fachliche Sperre nach der Indexbindung | Optik |
+| LF5 | Elf Ziele mit Übung und Transfer | Vorhanden | Je Ziel eine Übung | Fassung 2. Dieselbe Buchstabenfolge wie Fassung 1, deshalb zählt nur `fassung === 2` | Keine fachliche Sperre. Unmarkierte Altantworten dürfen nicht als neue Fragen gelten | Optik |
+| LF6 | Elf Ziele mit Übung und Transfer | Vorhanden | Je Seite ein Praxisfall | Fassung 2, gleiche Lösungsfolge, Anzeige trennt Altversuche | Keine. Die drei Auflagen Rückmeldung, Steckdose und Servicetagen sind eingearbeitet | Optik |
+| LF7 | Acht Ziele im Kurs | Grenztest und Energie sind erklärt, die Auswertung wird mitgeliefert | Prüfprotokoll fehlt noch: Soll vor Ist, 25/26/27 °C, fehlender Wert, 60-Sekunden-Takt, 1 W über 10 h = 10 Wh | 24 Fragen. Kürzeste Antwort und Folge a-b-c lösen die Kontrolle. Das ist die offene fachliche Lücke | Katalog bleibt zu. Das ist die bestehende Grenze, keine neue Totalsperre | K5: Zurücksetzen braucht das Passwort, nicht nur eine Bestätigung |
+| LF8 | Acht Ziele im Kurs | K6 geschlossen: Übersicht nennt tag, schicht, personen, ohne Namen und ohne automatisches Einlesen | Werkstatt vorhanden: zwei Quellen, 0 gegen fehlend, CSV | 24 Fragen, eigene Mischung. Ob 7/24 noch über die kürzeste Antwort lösbar sind, ist in diesem Lauf nicht neu gemessen | Katalog bleibt zu | K7 geschlossen: Kontrollwerte gelten ausdrücklich für unveränderte Beispieldaten. Belegt durch `tests/lf8-auflage.test.js`, 2 bestanden |
+| LF9 | Acht Ziele im Kurs | Mindestkapazität zehn ist im Standard genannt | Modell testet die gewählte Last mit einem einzigen `pass`. 10 von 15 ist nicht dasselbe wie Minimum verfehlt | Zwei Fallfragen zur Trennung von Last und Mindestkapazität fehlen, bis das Paket sie liefert | Katalog bleibt zu | K8: TEST-NET nur für die voreingestellten Beispieladressen sagen, freie Präfixe nicht abschneiden |
+| LF10b | Ziele im Kurs, Kontrolle vorhanden | Nicht in diesem Lauf neu gelesen | Nicht in diesem Lauf neu gelesen | Vorhanden, nicht freigegeben | Keine neue Sperre belegt | Nicht als fertig führen, bevor eine Ziel-gegen-Übung-Prüfung das Feld gelesen hat |
+| LF11b | Ziele im Kurs | Seiten im Kurs nachgezogen | Nachprüfung vom 28.12. bestanden für drei Nachbesserungen | Fassung gebunden. Kopf sagt bei Altversuchen noch 36 Fragen | Keine Integrationssperre in dieser Nachprüfung. Feld bleibt im Aufbau, weil die Zielabdeckung nicht als vollständig belegt ist | Statischer Kopf „36 Fragen“ bei Altversuchen |
+| LF12b | Ziele im Kurs, Kontrolle vorhanden | Nicht in diesem Lauf neu gelesen | Nicht in diesem Lauf neu gelesen | Vorhanden, nicht freigegeben | Keine neue Sperre belegt | Nicht als fertig führen, bevor eine Ziel-gegen-Übung-Prüfung das Feld gelesen hat |
+
 ## Warteschlange
 
-1. `691f6dc` enthält LF4 aus `a5e13cc` und K4. `npm test` auf diesem Stand: 683 bestanden, 0 fehlgeschlagen. Kein Push.
-2. LF2 J3 ist als `27a0d36` integriert. Altstände ohne Fassung 2 gelten nicht als bestanden. Frage 19 bleibt eine Auflage, keine Sperre.
-3. LF5 und LF6 sind geprüft und lokal integriert. LF7 bis LF9 bleiben der nächste Inhalt.
-4. LF7 bis LF9 nicht im Katalog öffnen.
-5. Feinschliff und neue Werkstätten bleiben einem späteren Lauf.
+1. LF2 Frage 19 und LF8 K6/K7 sind lokal committet. `node --test tests/lf2-lernziel-fassung.test.js tests/lf8-auflage.test.js`: 12 bestanden, 0 fehlgeschlagen. Schlüssel und Katalogstatus bleiben. Kein Push.
+2. LF7 und LF9 werden in getrennten Worktrees geschlossen. Danach unabhängig prüfen und nur Geprüftes nach `feature/athena` übernehmen.
+3. LF7 bis LF9 nicht im Katalog öffnen.
+4. LF10b und LF12b brauchen als Nächstes eine Ziel-gegen-Übung-Prüfung, keine neue Werkstatt aus dem Bauch.
+5. Feinschliff bleibt einem späteren Lauf.
 
 Ein bestandener Test ist kein Missionsende und keine Produktfreigabe.

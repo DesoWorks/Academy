@@ -72,6 +72,14 @@ test("Richtige Position verteilt, keine Serie gleicher Endpositionen", () => {
   assert.notEqual(new Set(folge.slice(-7)).size, 1);
 });
 
+test("Frage 19 unterscheidet geplanten Termin und verbindliche Zusage", () => {
+  const f = lernziel().FRAGEN[18];
+  assert.match(f.text, /geplanten Termin/);
+  assert.doesNotMatch(f.text, /zugesagten Termin/);
+  assert.equal(f.richtig, "c", "Antwort C bleibt die einzige sachgerechte Auswahl");
+  assert.match(f.optionen[2], /als offen nennen/);
+});
+
 test("Eigene Nachweise: Filter montiert, Rollenfehler, Laufzeitwechsel", () => {
   const F = lernziel().FRAGEN;
   const richtig = (i) => F[i - 1].optionen["abc".indexOf(F[i - 1].richtig)];

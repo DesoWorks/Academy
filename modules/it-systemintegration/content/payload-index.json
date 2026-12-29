@@ -380,8 +380,8 @@
     },
     {
       "path": "web/js/lf2-lernziel-rest.js",
-      "sha256": "d0777bf0bd2765d3e94bdbdf6fd7ba2b416140b194f99d607b0d1996b1cc0ab9",
-      "size": 27380
+      "sha256": "84dee4d70e7f89aad10e00a0cec720fec3bbc8529cb08c2845317dcc60b46157",
+      "size": 27379
     },
     {
       "path": "web/js/lf2-lernziel.js",
@@ -715,8 +715,8 @@
     },
     {
       "path": "web/js/lf8-aufbereiten.js",
-      "sha256": "b65507466d2da30e709f4b58e389b06e6bbf09f8302cd278ff6b596457d6b5f4",
-      "size": 5275
+      "sha256": "64c286cc977195cad3c209c617682254f9c6483803743a5d9e3be5f0d7171f6f",
+      "size": 5677
     },
     {
       "path": "web/js/lf8-auswahl.js",
@@ -1565,8 +1565,8 @@
     },
     {
       "path": "web/module/lf8-aufbereiten.html",
-      "sha256": "20cbf03f1281225fb4ccf3ef006bf75728244be5e79dda703299a48819cce4c1",
-      "size": 10950
+      "sha256": "4c89121076ee50f42ffe5d5a5bdfcc59d3cb6ad64f39c5df790bd7b29dfe70cd",
+      "size": 11100
     },
     {
       "path": "web/module/lf8-auswahl.html",
