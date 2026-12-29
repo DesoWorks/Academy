@@ -56,6 +56,7 @@
         <li>Funktionale Anforderungen sagen, was der Server tut. Nicht-funktionale sagen, wie gut, wie sicher oder wann.</li>
         <li>Jede bestätigte Anforderung lässt sich einem Dienst zuordnen. Manche Dienste braucht man, weil andere von ihnen abhängen.</li>
         <li>Unbestätigte Wünsche bleiben offene Fragen, bis die auftraggebende Stelle entscheidet.</li>
+        <li>Eine Plattform wird nach Kosten über die Laufzeit, Lizenzgrenzen und geplantem Wachstum gewählt. Danach wird der Dienst nach Betriebsvorgabe eingerichtet und mit einem erlaubten und einem abgewiesenen Zugriff geprüft.</li>
       </ul>
       <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Nordlicht IT-Service, Samira und die Spedition Weserkontor sind erfunden. Es wird nichts installiert und kein echtes Netz untersucht.</aside>
       <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
@@ -81,6 +82,14 @@
         </tbody>
       </table></div>
       <p><strong>Merke:</strong> Ein Wunsch einer einzelnen Person ist noch keine Anforderung. Er wird als offene Frage festgehalten und der Stelle vorgelegt, die den Auftrag erteilt.</p>
+      <h3>Von der Dienstliste zur Plattform</h3>
+      <p>Steht fest, welche Dienste gebraucht werden, folgt die Wahl der Plattform: Gerät, Betriebssystem und Lizenzmodell. Verglichen wird nicht nur der Kaufpreis von heute.</p>
+      <ul>
+        <li><strong>Gesamtkosten:</strong> Gerät, Lizenzen und Einrichtung zusammen müssen im Budget liegen.</li>
+        <li><strong>Lizenzgrenzen:</strong> Viele Lizenzen begrenzen die Zahl der Benutzerkonten, Zugriffe oder virtuellen Instanzen. Eine Grenze wird nie überschritten, auch nicht vorübergehend.</li>
+        <li><strong>Wachstum:</strong> Geplante zusätzliche Konten oder Dienste gehören in den Vergleich. Eine Variante, die nur den heutigen Stand trägt, ist nach kurzer Zeit wieder ein Kaufauftrag.</li>
+      </ul>
+      <p>Nach der Wahl wird der Dienst so eingerichtet, wie es die Betriebsvorgabe verlangt. Geprüft ist er erst, wenn ein erlaubter Zugriff gelingt und ein unzulässiger Zugriff abgewiesen wird.</p>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
     </section>
     <section id="case" class="abschnitt" hidden>
@@ -98,6 +107,47 @@
         </tbody>
       </table></div>
       <p>Samira ergänzt einen Zeitabgleich per NTP. Niemand hat ihn bestellt, aber ohne gleiche Uhrzeit lassen sich die Protokolle von Server, Scannern und Arbeitsplätzen nicht zuverlässig nebeneinanderlegen. Sie schreibt diese Ergänzung samt Begründung in die Planung, damit die Leitung sie nachvollziehen kann.</p>
+      <h3>Plattform wählen</h3>
+      <p>Heute arbeiten im Lager 22 Personen mit eigenem Konto. Die Leitung hat bestätigt, dass es in drei Jahren 30 Konten werden. Die Einrichtung kostet in beiden Fällen 600 Euro. Samira vergleicht zwei Angebote.</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Merkmal</th><th scope="col">Variante A „Kompakt“</th><th scope="col">Variante B „Standard“</th></tr></thead>
+        <tbody>
+          <tr><td>Gerät und Lizenz</td><td>2.900 Euro, Betriebssystem enthalten</td><td>2.200 Euro Gerät, 500 Euro Grundlizenz</td></tr>
+          <tr><td>Lizenzgrenze</td><td>höchstens 25 Benutzerkonten, keine weitere virtuelle Instanz</td><td>eine Zugriffslizenz je Benutzerkonto zu 20 Euro, bis zu zwei virtuelle Instanzen</td></tr>
+          <tr><td>Kosten heute mit 22 Konten</td><td>2.900 + 600 = 3.500 Euro</td><td>2.200 + 500 + 22 × 20 + 600 = 3.740 Euro</td></tr>
+          <tr><td>Kosten mit 30 Konten</td><td>nicht zulässig, Grenze 25 überschritten</td><td>3.740 + 8 × 20 = 3.900 Euro</td></tr>
+        </tbody>
+      </table></div>
+      <p>Variante A ist heute günstiger, trägt aber das bestätigte Wachstum nicht: Das 26. Konto wäre ein Lizenzverstoß. Variante B bleibt auch mit 30 Konten im Budget von 4.000 Euro. Samira wählt Variante B. Die zwei virtuellen Instanzen sind dabei kein Grund, denn niemand hat sie angefordert.</p>
+      <h3>Dienst nach Betriebsvorgabe einrichten</h3>
+      <p>Für die Abteilungsablage gibt Weserkontor eine Betriebsvorgabe vor. Samira setzt sie im Modell so um:</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Betriebsvorgabe</th><th scope="col">Einstellung am Dateidienst</th></tr></thead>
+        <tbody>
+          <tr><td>Den Ordner Lager nutzt nur die Abteilung Lager.</td><td>Freigabe Lager, Recht Ändern für die Gruppe Lager, keine Einzelkonten</td></tr>
+          <tr><td>Jedes Konto braucht eine zugewiesene Zugriffslizenz.</td><td>22 von 22 Lizenzen zugewiesen. Vor dem 23. Konto wird zuerst eine Lizenz gekauft.</td></tr>
+          <tr><td>Die Ablage ist nur im Firmennetz erreichbar.</td><td>Freigabe nur intern, keine Weiterleitung nach außen</td></tr>
+          <tr><td>Abgewiesene Zugriffe werden nachvollziehbar festgehalten.</td><td>Protokollierung abgewiesener Zugriffe eingeschaltet</td></tr>
+        </tbody>
+      </table></div>
+      <p>Zur Abnahme prüft Samira zwei Zugriffe und trägt beide in das Abnahmeprotokoll ein:</p>
+      <div class="tabelle-rahmen"><table>
+        <thead><tr><th scope="col">Zugriff</th><th scope="col">Erwartung</th><th scope="col">Ergebnis</th></tr></thead>
+        <tbody>
+          <tr><td>Jonas, Gruppe Lager, Lizenz zugewiesen, öffnet den Ordner Lager und speichert eine Inventarliste.</td><td>erlaubt</td><td>erlaubt, Datei gespeichert</td></tr>
+          <tr><td>Das Konto aushilfe-03 gehört nicht zur Gruppe Lager und öffnet den Ordner Lager.</td><td>abgewiesen</td><td>abgewiesen, Eintrag im Protokoll</td></tr>
+        </tbody>
+      </table></div>
+      <p>Erst beide Ergebnisse zusammen zeigen, dass die Vorgabe wirkt. Ein gelungener Zugriff allein beweist nur, dass der Ordner offen ist, nicht dass er geschützt ist.</p>
+      <h3>Selbst rechnen</h3>
+      <p>Anderer Fall, gleiche Preise und dasselbe Budget von 4.000 Euro. Heute sind 18 Konten nötig, bestätigt sind 28 in drei Jahren. Welche Variante ist zulässig?</p>
+      <fieldset>
+        <legend>Deine Wahl</legend>
+        <label><input type="radio" name="plattform-transfer" value="a"> Variante A, weil sie heute günstiger ist.</label>
+        <label><input type="radio" name="plattform-transfer" value="b"> Variante B, weil 28 Konten bei A die Lizenzgrenze sprengen und B im Budget bleibt.</label>
+      </fieldset>
+      <button type="button" id="plattform-pruefen" class="knopf">Wahl prüfen</button>
+      <p id="plattform-feedback" role="alert"></p>
       <div class="knopf-reihe"><button class="knopf" data-next="theorie">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" hidden>
@@ -114,7 +164,7 @@
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
-      <ul><li>Erst sammeln und einordnen, dann Dienste wählen.</li><li>Funktional heißt „was“, nicht-funktional heißt „wie gut“.</li><li>Abhängige Dienste werden begründet ergänzt.</li><li>Unbestätigte Wünsche bleiben offene Fragen.</li></ul>
+      <ul><li>Erst sammeln und einordnen, dann Dienste wählen.</li><li>Funktional heißt „was“, nicht-funktional heißt „wie gut“.</li><li>Abhängige Dienste werden begründet ergänzt.</li><li>Unbestätigte Wünsche bleiben offene Fragen.</li><li>Die Plattform muss Budget, Lizenzgrenze und bestätigtes Wachstum zugleich tragen.</li><li>Ein Dienst gilt erst als geprüft, wenn ein erlaubter Zugriff gelingt und ein unzulässiger abgewiesen wird.</li></ul>
       <p id="done" aria-live="polite"></p>
       <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-rechte.html">Weiter: Benutzer, Gruppen und Rechte</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
     </section>
@@ -129,5 +179,24 @@
   <script src="../js/version.js"></script>
   <script src="../js/lf10b-lektionen.js"></script>
   <script src="../js/lf10b-lektion.js"></script>
+  <script>
+    (function () {
+      var knopf = document.getElementById("plattform-pruefen");
+      if (!knopf) return;
+      knopf.addEventListener("click", function () {
+        var gewaehlt = document.querySelector("input[name='plattform-transfer']:checked");
+        var ziel = document.getElementById("plattform-feedback");
+        if (!gewaehlt) {
+          ziel.textContent = "Wähle zuerst eine Variante.";
+          return;
+        }
+        if (gewaehlt.value === "b") {
+          ziel.textContent = "Richtig. A scheidet aus, weil 28 Konten die Grenze von 25 überschreiten. B kostet mit 28 Konten 3.860 Euro und bleibt im Budget.";
+        } else {
+          ziel.textContent = "A trägt 28 Konten nicht. Die Grenze von 25 gilt auch dann, wenn A heute günstiger ist.";
+        }
+      });
+    }());
+  </script>
 </body>
 </html>
