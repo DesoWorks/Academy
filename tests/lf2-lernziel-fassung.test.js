@@ -53,7 +53,7 @@ test("Fassung 2: 24 Fragen mit drei Optionen und gültigem Schlüssel", () => {
 test("Keine Frage ist wortgleich mit einem Übungs-prompt oder enthält ihn", () => {
   const api = lernziel();
   const liste = prompts();
-  assert.equal(liste.length, 59, "alle LF2-Übungs-prompts gefunden");
+  assert.equal(liste.length, 65, "alle LF2-Übungs-prompts gefunden");
   const norm = (t) => t.toLowerCase().replace(/\s+/g, " ").trim();
   const set = new Set(liste.map(norm));
   api.FRAGEN.forEach((f, i) => {
