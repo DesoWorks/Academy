@@ -970,8 +970,8 @@
     },
     {
       "path": "web/module/lf1-praesentation.html",
-      "sha256": "14b4a34f6d95b409e22710eff87211173fe0936e7c9bb7b2310460ebea874b56",
-      "size": 9219
+      "sha256": "e7803011d68062ccf0e0d927d21da565a71e0a1a100b3207f6ead2907d1da08d",
+      "size": 16668
     },
     {
       "path": "web/module/lf1-qualitaet.html",
@@ -980,8 +980,8 @@
     },
     {
       "path": "web/module/lf1-reflexion.html",
-      "sha256": "1d398ccbb0d733584b367f0b72df08aca7b1be12e74b092229487f94e0b27c7c",
-      "size": 9395
+      "sha256": "ed0a9aa05970144d516a1ce9cfbba3ea7952b376c8fec1f83396884ad9134db2",
+      "size": 9628
     },
     {
       "path": "web/module/lf1-weiterbildung.html",
