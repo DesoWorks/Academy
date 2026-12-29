@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "829acd9b370f6cba9e20175f4ea180de9228ccb3848f77f37da21097f3c6f082",
-      "size": 44549
+      "sha256": "d081397016e2c36359aecfecc527458051a17100efb787562f7b65957f707ffc",
+      "size": 44843
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -675,8 +675,8 @@
     },
     {
       "path": "web/js/lf7-kontrolle.js",
-      "sha256": "2c1bea105027578fb854aa47772185f44820a077effa7094e5aadcd85a4d98ea",
-      "size": 18259
+      "sha256": "26c6276dbb055eead8807f1412ab1e1d4819dd1235fdadf0a9883c183409fe42",
+      "size": 28986
     },
     {
       "path": "web/js/lf7-lektion.js",
@@ -685,8 +685,8 @@
     },
     {
       "path": "web/js/lf7-pruefung.js",
-      "sha256": "2bd584ab7331d1ee6bf9b646d806899f64b5b70fd7fa9cc9cd742130d045d582",
-      "size": 5622
+      "sha256": "604ab3d4c9a34f13e285af94b2c5e1efa74c2d9d2414c0958ba9490c7116f5ba",
+      "size": 9941
     },
     {
       "path": "web/js/lf7-schnittstelle.js",
@@ -1530,13 +1530,13 @@
     },
     {
       "path": "web/module/lf7-kontrolle.html",
-      "sha256": "4a3e53032c63fb0cf21030e4a0c5eb2bc0439c04eb87404a5b08a3ca8cb3a87c",
-      "size": 4608
+      "sha256": "4620dd3a1ebf7ac2d57cc56dd1728167064a46eacab0acd5567450d6c1a2f9f7",
+      "size": 4824
     },
     {
       "path": "web/module/lf7-pruefung.html",
-      "sha256": "b79e99f7934988ef4f255493d675618e49762699ff337510ac14c26ac708f41b",
-      "size": 6354
+      "sha256": "1951bdf7d7cddda3dbca7c9c5f87ca39080106fa0ccb3e142a292194ecdbed11",
+      "size": 10639
     },
     {
       "path": "web/module/lf7-schnittstelle.html",

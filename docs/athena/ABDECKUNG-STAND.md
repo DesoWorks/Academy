@@ -1,6 +1,6 @@
 # Abdeckung IT-Systemintegration
 
-Stand 29.12.2026, Harmony `feature/athena`, nach LF9 `157e879`. LF7 ist noch nicht im Baum. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe. Ein Feld ist erst inhaltlich fertig, wenn jede Zeile der Restanforderungen belegt geschlossen ist. Optik allein hält nichts offen und schließt auch nichts.
+Stand 29.12.2026, Harmony `feature/athena`, nach LF7 `8c40748` und LF9 `157e879`. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe. Ein Feld ist erst inhaltlich fertig, wenn jede Zeile der Restanforderungen belegt geschlossen ist. Optik allein hält nichts offen und schließt auch nichts.
 
 KMK bleibt nur bibliografisch genannt. Keine Lehrplanpassage wird übernommen. Bereits abgenommene Werkstätten (Subnetting, RAID, PC-Explorer, DHCP) werden nicht neu gebaut.
 
@@ -47,7 +47,7 @@ Geschlossen heißt: der genannte Nachweis liegt im Baum und ein Test oder eine P
 | LF4 | Ziele im Kurs | Vorhanden | Maßnahmenpaket in `a5e13cc` | 24 Transferfragen, 0/24 wortgleich mit Übungen | Keine fachliche Sperre nach der Indexbindung | Optik |
 | LF5 | Elf Ziele mit Übung und Transfer | Vorhanden | Je Ziel eine Übung | Fassung 2. Dieselbe Buchstabenfolge wie Fassung 1, deshalb zählt nur `fassung === 2` | Keine fachliche Sperre. Unmarkierte Altantworten dürfen nicht als neue Fragen gelten | Optik |
 | LF6 | Elf Ziele mit Übung und Transfer | Vorhanden | Je Seite ein Praxisfall | Fassung 2, gleiche Lösungsfolge, Anzeige trennt Altversuche | Keine. Die drei Auflagen Rückmeldung, Steckdose und Servicetagen sind eingearbeitet | Optik |
-| LF7 | Acht Ziele im Kurs | Grenztest und Energie sind erklärt, die Auswertung wird mitgeliefert | Prüfprotokoll fehlt noch: Soll vor Ist, 25/26/27 °C, fehlender Wert, 60-Sekunden-Takt, 1 W über 10 h = 10 Wh | 24 Fragen. Kürzeste Antwort und Folge a-b-c lösen die Kontrolle. Das ist die offene fachliche Lücke | Katalog bleibt zu. Das ist die bestehende Grenze, keine neue Totalsperre | K5: Zurücksetzen braucht das Passwort, nicht nur eine Bestätigung |
+| LF7 | Acht Ziele im Kurs. Ziel-gegen-Übung für das ganze Feld steht noch aus | Grenztest, Energie und Auswertung liegen in `8c40748` | Prüfprotokoll: Soll vor Ist, 25/26/27 °C, fehlender Wert, 60-Sekunden-Takt, 1 W über 10 h = 10 Wh. Belegt durch `tests/lf7-inhalt.test.js` | 24 Fragen, Fassung 2, Schlüssel `baccabcabbacbcaacbcabcba`. 0/24 über die kürzeste Antwort. Altstand ohne Kennung bleibt beim alten Schlüssel. GLaDOS-Nachprüfung der drei Fälle bestanden | Katalog bleibt zu. Das ist keine Inhaltslücke | K5 ist im Seitentext: Zurücksetzen braucht das Passwort. Vier kurze Wissensfragen der Einzelübung sind nicht die 24er-Kontrolle |
 | LF8 | Acht Ziele im Kurs | K6 geschlossen: Übersicht nennt tag, schicht, personen, ohne Namen und ohne automatisches Einlesen | Werkstatt vorhanden: zwei Quellen, 0 gegen fehlend, CSV | 24 Fragen. Längenlücke geschlossen in `f45db66`: 0 von 24 eindeutig kürzeste richtige Antwort, Schlüssel unverändert. GLaDOS bestanden | Katalog bleibt zu | K7 geschlossen. Belegt durch `tests/lf8-auflage.test.js` und `tests/lf8-laenge.test.js` |
 | LF9 | Acht Ziele im Kurs. Ziel-gegen-Übung für das ganze Feld steht noch aus | Mindestkapazität zehn ist im Standard genannt. Lasttest und Mindestkapazität sind im Modell getrennte Befunde, `157e879` | 10/15: gewählte Last nicht bestanden, Mindestlast erreicht, fünf Adressen fehlen. Eine fehlende Adresse bleibt im Singular. Ohne Lease kein Zugriffstest, auch wenn die Sperrregel fehlt | Zwei Fallfragen, Schlüssel unverändert. Altstand ohne Fassung bleibt bestanden. Belegt durch `node --test tests/lf9-inhalt.test.js`, 19 bestanden | Katalog bleibt zu. Das ist keine Inhaltslücke | Keine offene Sprachauflage aus der Paketprüfung. K8 bleibt: TEST-NET nur für die Voreinstellung |
 | LF10b | Ziele im Kurs, Kontrolle vorhanden | Nicht in diesem Lauf neu gelesen | Nicht in diesem Lauf neu gelesen | Vorhanden, nicht freigegeben | Keine neue Sperre belegt | Nicht als fertig führen, bevor eine Ziel-gegen-Übung-Prüfung das Feld gelesen hat |
@@ -57,7 +57,7 @@ Geschlossen heißt: der genannte Nachweis liegt im Baum und ein Test oder eine P
 ## Warteschlange
 
 1. LF2 Frage 19 und LF8 K6/K7 sind lokal committet. `node --test tests/lf2-lernziel-fassung.test.js tests/lf8-auflage.test.js`: 12 bestanden, 0 fehlgeschlagen. Schlüssel und Katalogstatus bleiben. Kein Push.
-2. LF9 ist lokal in `157e879`. Lasttest und Mindestkapazität sind getrennt, die zwei Sprachstellen sind im selben Commit. `node --test tests/lf9-inhalt.test.js`: 19 bestanden. LF7 bleibt draußen, bis die Nachprüfung der drei zentralen Fälle vorliegt. Nur Geprüftes übernehmen.
+2. LF7 ist lokal in `8c40748`, LF9 in `157e879`. Beide Felder bleiben im Aufbau, weil die Ziel-gegen-Übung für das ganze Feld noch fehlt. Katalog bleibt zu. Nur Geprüftes übernehmen.
 3. LF7 bis LF9 nicht im Katalog öffnen.
 4. LF10b und LF12b brauchen als Nächstes eine Ziel-gegen-Übung-Prüfung, keine neue Werkstatt aus dem Bauch.
 5. Feinschliff bleibt einem späteren Lauf.
