@@ -53,7 +53,7 @@
       <section id="lf8-praxis" class="praxis" aria-labelledby="praxis-titel">
         <h3 id="praxis-titel">Datenwerkstatt: zwei Quellen selbst zusammenführen</h3>
         <p>Arbeite ausschließlich mit erfundenen Daten. Dieses lokale Lernprodukt ergänzt die vier Wissensfragen. Deren bisherige Abschlüsse bleiben erhalten; sie belegen nicht automatisch diese praktische Arbeit.</p>
-        <ol><li>Person A prüft CSV-Struktur, Währung und das Datumsfeld der JSON-Schichten. Person B prüft das Ergebnis und die Übergabe. Allein kannst du die Rollen nacheinander übernehmen.</li><li>Ordne das Datumsfeld zu und erzeuge ein Tagesergebnis. Ändere danach bewusst einen Wert und prüfe erneut.</li><li>Für die unveränderten Beispieldaten kontrolliert Person B: 13.10. enthält 0 EUR, 14.10. enthält keinen Umsatz und zwei Schichten. Nach einer bewussten Änderung nennst du den neuen erwarteten Wert vorher und vergleichst ihn mit dem Ergebnis. Zähle den Tagesumsatz nicht je Schicht erneut.</li></ol>
+        <ol><li>Person A prüft die Eingaben, B das Ergebnis. Allein kannst du die Rollen nacheinander übernehmen.</li><li>Ordne das Datumsfeld zu und erzeuge ein Tagesergebnis. Ändere danach bewusst einen Wert und prüfe erneut.</li><li>Für die unveränderten Beispieldaten kontrolliert Person B: 13.10. enthält 0 EUR, 14.10. enthält keinen Umsatz und zwei Schichten. Nach einer bewussten Änderung nennst du den neuen erwarteten Wert vorher und vergleichst ihn mit dem Ergebnis. Zähle den Tagesumsatz nicht je Schicht erneut.</li></ol>
         <p>Vereinbartes Mini-Format: CSV mit Kommas, ISO-Datum und Dezimalpunkt, EUR, keine Anführungszeichen in den Eingaben. Das ist ein bewusst begrenzter Importer, kein allgemeines CSV-Werkzeug. JSON benennt das Datum anders: <code>tag</code>. Fehlende Schichtdaten bleiben ebenfalls als Lücke sichtbar. Höchstens 100 Zeilen je Quelle.</p>
         <label for="praxis-kasse">Kassenquelle (CSV; datum,umsatz,waehrung)</label><textarea id="praxis-kasse" maxlength="50000" spellcheck="false"></textarea>
         <label for="praxis-schichten">Schichtquelle (JSON; tag, schicht, personen)</label><textarea id="praxis-schichten" maxlength="50000" spellcheck="false"></textarea>
@@ -71,6 +71,86 @@
         <blockquote lang="en">Each field may or may not be enclosed in double quotes.</blockquote><p>Quelle: <a href="https://www.rfc-editor.org/rfc/rfc4180.html">RFC 4180, Abschnitt 2 Nr. 5</a>, Informationsdokument, kein Internetstandard. Erkläre Person B auf Deutsch, warum der Export Felder in Anführungszeichen setzt. Der kurze Quellenauszug ist auch offline lesbar.</p>
         <label for="praxis-notiz">Übergabe und Reflexion (keine echten Namen): Wer übernimmt welche Rolle? Welche Regeln/Lücken und Kontrollwerte wurden geprüft? Warum reicht dieses Werkzeug? Was müsste ein Team für parallele Bearbeitung vereinbaren?</label><textarea id="praxis-notiz" maxlength="5000"></textarea>
         <p>Die Notiz wird lokal gespeichert, aber nicht automatisch fachlich benotet. Person B bzw. die Ausbildungsperson prüft Verständlichkeit und Vollständigkeit. Kopiere sie zusammen mit dem Endprodukt; ein CSV-Export allein enthält diese Notiz nicht.</p>
+      </section>
+      <section id="lf8-zwischenstand" class="praxis" aria-labelledby="zwischen-titel">
+        <h3 id="zwischen-titel">Praxisblock: bezeichneter Zwischenstand für die zweite Rolle</h3>
+        <p>Die lokale Rollenfolge A und B oben bleibt unverändert. Eigene Fassung 1. Ein Abschluss der vier Wissensfragen belegt diesen Block nicht.</p>
+        <p>Simulierte Übergabe ohne Onlinedienst: A übergibt die Schichtzeilen mit Versionskennung, Sollwert und Auftrag. B erstellt daraus eine Tageszeile und gibt sie zur Prüfung zurück. Ihr könnt das Paket auch zwischen zwei getrennten Arbeitsständen kopieren.</p>
+        <h4>Stand A</h4>
+        <p>Ausgang: 14.10.2026, Umsatzfeld leer, Schichten Früh 2 und Spät 2. Erfinde keinen Umsatz.</p>
+        <label for="zw-version">Versionskennung</label>
+        <select id="zw-version">
+          <option value="">Bitte wählen</option>
+          <option value="ZW-2026-10-14-1">ZW-2026-10-14-1</option>
+          <option value="ZW-2026-10-13-9">ZW-2026-10-13-9</option>
+          <option value="lokal">nur lokal, ohne Kennung</option>
+        </select>
+        <label for="zw-aenderung">Änderung</label>
+        <select id="zw-aenderung">
+          <option value="">Bitte wählen</option>
+          <option value="format-schichten">Schichtzeilen lesbar anordnen, Umsatzfeld leer lassen</option>
+          <option value="null-einsetzen">Fehlenden Umsatz als 0,00 EUR einsetzen</option>
+          <option value="lokal-verweis">Verweis auf den lokalen Speicher von Stand A</option>
+        </select>
+        <label for="zw-sollwert">Sollwert, vor der Übergabe festgelegt</label>
+        <select id="zw-sollwert">
+          <option value="">Bitte wählen</option>
+          <option value="2026-10-14: Umsatz fehlend, Früh 2, Spät 2">2026-10-14: Umsatz fehlend, Früh 2, Spät 2</option>
+          <option value="2026-10-14: 0,00 EUR">2026-10-14: 0,00 EUR</option>
+        </select>
+        <button id="zw-bauen" class="knopf knopf-haupt" type="button">Paket für Stand B erzeugen</button>
+        <label for="zw-paket-a">Übergabepaket von Stand A</label>
+        <textarea id="zw-paket-a" readonly></textarea>
+        <button id="zw-uebergeben" class="knopf" type="button">Paket an Stand B übergeben</button>
+        <h4>Stand B</h4>
+        <p>Nur das empfangene Paket gilt, nicht der Speicher von A. Prüfe, ob beide Schichten zum Arbeitstag gehören. Im Feld <code>umsatz</code> steht <code>null</code> für einen fehlenden Betrag, die Zahl <code>0</code> für einen belegten Nullumsatz.</p>
+        <label for="zw-paket-b">Empfangenes Paket</label>
+        <textarea id="zw-paket-b" maxlength="5000" spellcheck="false"></textarea>
+        <h5>Tageszeile erstellen</h5>
+        <p>Trage den Tag und den Umsatzstatus einmal ein. Ordne jeder Schicht ihre Personenzahl aus dem Paket zu. Vergleiche dann deine Zeile mit dem Sollwert.</p>
+        <label for="zw-tag">Arbeitstag</label>
+        <input id="zw-tag" type="date">
+        <label for="zw-umsatz">Tagesumsatz</label>
+        <select id="zw-umsatz">
+          <option value="">Bitte wählen</option>
+          <option value="fehlend">Fehlend – Betrag leer lassen</option>
+          <option value="0">0,00 EUR – belegter Nullumsatz</option>
+        </select>
+        <label for="zw-frueh">Frühschicht (Personen)</label>
+        <input id="zw-frueh" type="number" min="0" max="100" step="1">
+        <label for="zw-spaet">Spätschicht (Personen)</label>
+        <input id="zw-spaet" type="number" min="0" max="100" step="1">
+        <label for="zw-rueck-version">Versionskennung in der Rückmeldung</label>
+        <select id="zw-rueck-version">
+          <option value="">Bitte wählen</option>
+          <option value="ZW-2026-10-14-1">ZW-2026-10-14-1</option>
+          <option value="ZW-2026-10-13-9">ZW-2026-10-13-9</option>
+        </select>
+        <label for="zw-rueck-vergleich">Vergleich mit dem Sollwert</label>
+        <select id="zw-rueck-vergleich">
+          <option value="">Bitte wählen</option>
+          <option value="erreicht">Sollwert erreicht</option>
+          <option value="verfehlt">Sollwert verfehlt</option>
+          <option value="fehlt">Sollwert nicht genannt</option>
+        </select>
+        <label for="zw-rueck-aenderung">Bezeichnete Änderung</label>
+        <select id="zw-rueck-aenderung">
+          <option value="">Bitte wählen</option>
+          <option value="format-schichten">Schichtzeilen lesbar anordnen, Umsatzfeld leer lassen</option>
+          <option value="null-einsetzen">Fehlenden Umsatz als 0,00 EUR einsetzen</option>
+          <option value="lokal-verweis">Verweis auf den lokalen Speicher von Stand A</option>
+        </select>
+        <label for="zw-rueck-rueckgabe">Rückgabe</label>
+        <select id="zw-rueck-rueckgabe">
+          <option value="">Bitte wählen</option>
+          <option value="zur-pruefung">Zur Prüfung zurückgeben</option>
+          <option value="ohne-pruefung">Ohne Prüfung abschließen</option>
+        </select>
+        <button id="zw-pruefen" class="knopf knopf-haupt" type="button">Tageszeile prüfen und zurückgeben</button>
+        <p id="zw-status" class="praxis-status" role="status">Noch kein Paket übergeben.</p>
+        <label for="zw-ausgabe">Rückgabe an A zum Kopieren (Version, Auftrag, Sollwert und Tageszeile)</label>
+        <textarea id="zw-ausgabe" readonly></textarea>
+        <p id="zw-speicher" role="status"></p>
       </section>
       <div id="questions"></div><button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>

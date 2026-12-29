@@ -10,6 +10,7 @@
   <link rel="icon" href="../assets/desoworks/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/netzwerk.css">
+  <link rel="stylesheet" href="../css/lf89-praxis.css">
   <style>
     .opts{display:grid;grid-template-columns:1fr;gap:.65rem}
     .opt{display:flex;gap:.7rem;padding:.85rem 1rem;border:2px solid var(--rahmen,#bdcde3);border-radius:.75rem;background:var(--flaeche,#fff);line-height:1.5;overflow-wrap:anywhere;cursor:pointer}
@@ -45,10 +46,75 @@
     </section>
     <section id="case" class="abschnitt" tabindex="-1" hidden>
       <h2>Felder, Format, Zugriff</h2><div id="theory"></div>
+      <aside class="hinweis-box"><strong>Papierplan ist nicht der technische Weg.</strong> Der Text oben nennt den vorgesehenen Leserkreis. Er sagt nicht, auf welchem Weg eine Quelle erreichbar ist und welche Leserechte tatsächlich wirken. Das beurteilst du im Praxisblock an zwei fiktiven Quellen. Ein echter Dienst wird nicht angesprochen.</aside>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" tabindex="-1" hidden>
       <h2>Übung: Vier Fragen zum Beispiel</h2><p>Wähle je Frage eine Antwort. Alle Fragen beziehen sich nur auf diese Lektion. Du kannst die Übung frei wiederholen.</p>
+      <section id="lf8-zugriff" class="praxis" aria-labelledby="zugriff-titel">
+        <h3 id="zugriff-titel">Praxisblock: Zugriffsweg und wirksame Leserechte</h3>
+        <p>Eigene Fassung 1. Die vier Wissensfragen und ein bereits erworbener Abschluss dieser Lektion bleiben gültig. Ein bereits erworbener Abschluss belegt diesen Block nicht.</p>
+        <p>Fiktiver Fall. Kein echter Dienst, keine Zugangsdaten, kein Produktivnetz. Du beurteilst je Quelle den beobachteten technischen Weg, die tatsächlich wirksamen Leserechte und die Entscheidung. Sind die Rechte weiter gefasst als vorgesehen, setzt du die Nutzung aus.</p>
+        <fieldset>
+          <legend>Freigegebener Tagesexport</legend>
+          <p>Vorgesehen: Nur die Caféleitung liest den täglichen Export, und nur lesen. Die Kasse selbst ist nicht vorgesehen.</p>
+          <p>Beobachtet: Der Export liegt in der bezeichneten Lesefreigabe. Darüber ist die Kasse nicht erreichbar. Wirksam lesen darf nur die Gruppe Caféleitung. Schreiben ist nicht gesetzt.</p>
+          <label for="zugriff-export-weg">Technischer Weg</label>
+          <select id="zugriff-export-weg">
+            <option value="">Bitte wählen</option>
+            <option value="export-lesen">Bezeichnete Lesefreigabe des Tagesexports; die Kasse selbst ist nicht erreichbar.</option>
+            <option value="kasse-direkt">Direkter Lesezugriff auf die Kasse.</option>
+            <option value="ordner-jeder">Ordnerfreigabe, wirksam erreichbar für die Gruppe Jeder.</option>
+            <option value="ordner-gruppe">Ordnerfreigabe, wirksam nur für die vorgesehene Gruppe.</option>
+            <option value="kein-weg">Kein technischer Weg erkennbar, nur der Papierplan.</option>
+          </select>
+          <label for="zugriff-export-rechte">Wirksame Leserechte</label>
+          <select id="zugriff-export-rechte">
+            <option value="">Bitte wählen</option>
+            <option value="nur-vorgesehen">Wirksam lesen darf nur der vorgesehene Kreis, und nur lesen.</option>
+            <option value="zu-weit">Wirksames Lesen geht über den vorgesehenen Kreis hinaus.</option>
+            <option value="zu-eng">Der vorgesehene Kreis kann nicht lesen.</option>
+            <option value="schreiben">Zusätzlich ist Schreiben wirksam.</option>
+          </select>
+          <label for="zugriff-export-entscheidung">Entscheidung</label>
+          <select id="zugriff-export-entscheidung">
+            <option value="">Bitte wählen</option>
+            <option value="nutzen">Quelle für den Auftrag nutzen.</option>
+            <option value="aussetzen">Nutzung aussetzen, bis der Lesezugriff begrenzt ist.</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Geschützter Schichtordner</legend>
+          <p>Vorgesehen: Nur die Schichtleitung liest den Ordner, und nur lesen.</p>
+          <p>Beobachtet: Der Ordner ist über eine Freigabe erreichbar. Wirksam lesen darf die Gruppe Jeder, nicht nur die Schichtleitung. Schreiben ist nicht gesetzt.</p>
+          <label for="zugriff-schicht-weg">Technischer Weg</label>
+          <select id="zugriff-schicht-weg">
+            <option value="">Bitte wählen</option>
+            <option value="export-lesen">Bezeichnete Lesefreigabe des Tagesexports; die Kasse selbst ist nicht erreichbar.</option>
+            <option value="kasse-direkt">Direkter Lesezugriff auf die Kasse.</option>
+            <option value="ordner-jeder">Ordnerfreigabe, wirksam erreichbar für die Gruppe Jeder.</option>
+            <option value="ordner-gruppe">Ordnerfreigabe, wirksam nur für die vorgesehene Gruppe.</option>
+            <option value="kein-weg">Kein technischer Weg erkennbar, nur der Papierplan.</option>
+          </select>
+          <label for="zugriff-schicht-rechte">Wirksame Leserechte</label>
+          <select id="zugriff-schicht-rechte">
+            <option value="">Bitte wählen</option>
+            <option value="nur-vorgesehen">Wirksam lesen darf nur der vorgesehene Kreis, und nur lesen.</option>
+            <option value="zu-weit">Wirksames Lesen geht über den vorgesehenen Kreis hinaus.</option>
+            <option value="zu-eng">Der vorgesehene Kreis kann nicht lesen.</option>
+            <option value="schreiben">Zusätzlich ist Schreiben wirksam.</option>
+          </select>
+          <label for="zugriff-schicht-entscheidung">Entscheidung</label>
+          <select id="zugriff-schicht-entscheidung">
+            <option value="">Bitte wählen</option>
+            <option value="nutzen">Quelle für den Auftrag nutzen.</option>
+            <option value="aussetzen">Nutzung aussetzen, bis der Lesezugriff begrenzt ist.</option>
+          </select>
+        </fieldset>
+        <button id="zugriff-pruefen" class="knopf knopf-haupt" type="button">Beurteilung prüfen</button>
+        <p id="zugriff-status" class="praxis-status" role="status">Noch nicht geprüft.</p>
+        <p id="zugriff-speicher" role="status"></p>
+      </section>
       <div id="questions"></div><button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
       <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Beispiel</button><button class="knopf" id="reset">Antworten zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
@@ -80,5 +146,6 @@
   <script src="../js/version.js"></script>
   <script src="../js/lf8-lektion.js"></script>
   <script src="../js/lf8-struktur.js"></script>
+  <script src="../js/lf8-praxis.js"></script>
 </body>
 </html>
