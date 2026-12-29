@@ -283,6 +283,11 @@
         if (id === "lf1-lernziel" && state.fassung === 2) soll = ["b", "b", "a", "c", "a", "b", "a", "c", "c", "a", "b", "a", "c", "a", "b", "c", "a", "b", "c", "b", "b", "a", "b", "a"];
         /* LF3 Fassung 2 (lf3-lernziel-rest.js). Altstände ohne Kennung bleiben bei Fassung 1. */
         if (id === "lf3-lernziel" && state.fassung === 2) soll = ["a", "c", "b", "b", "c", "c", "b", "c", "c", "a", "c", "b", "b", "a", "a", "a", "a", "a", "c", "b", "c", "b", "a", "c"];
+        /* LF2 Fassung 2 (lf2-lernziel-rest.js, J3). Anders als LF1/LF3: Stände ohne fassung === 2 gelten nicht als bestanden. */
+        if (id === "lf2-lernziel") {
+          if (state.fassung !== 2) return false;
+          soll = ["a", "c", "b", "b", "a", "c", "a", "b", "c", "c", "a", "b", "b", "c", "a", "a", "c", "b", "c", "a", "b", "a", "c", "b"];
+        }
         return !!state.finish && soll.every(function (wert, index) { return kontrolle[index] === wert; });
       }
       if (id === "lf3-client-anbindung") {

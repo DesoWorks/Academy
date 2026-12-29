@@ -175,8 +175,8 @@
     },
     {
       "path": "web/js/fortschritt.js",
-      "sha256": "b539ad1bf3aa0a12dd6a93a8734e5d4213cb5d42c3fdd532c33a840a9514183c",
-      "size": 44002
+      "sha256": "d38bf9ccf4f39c7ab4dd5eed27f608e43c2f6d9c478321da31ab2f3351d13cad",
+      "size": 44368
     },
     {
       "path": "web/js/glossar-daten.js",
@@ -380,8 +380,8 @@
     },
     {
       "path": "web/js/lf2-lernziel-rest.js",
-      "sha256": "e40cb0d28929e36a39bfbb616c0ee6d3c5ace91b0908bf687e93d8c9380b579a",
-      "size": 7306
+      "sha256": "d0777bf0bd2765d3e94bdbdf6fd7ba2b416140b194f99d607b0d1996b1cc0ab9",
+      "size": 27380
     },
     {
       "path": "web/js/lf2-lernziel.js",
