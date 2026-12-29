@@ -459,6 +459,16 @@
       "size": 10278
     },
     {
+      "path": "web/js/lf3-integrationskonzept-kern.js",
+      "sha256": "f61bfd2237a139c3be0bbe5ab8605e9cb6d5458ec5497af6a70262f8d0cb75b3",
+      "size": 13861
+    },
+    {
+      "path": "web/js/lf3-integrationskonzept.js",
+      "sha256": "f5a6db37d5378c553b39f534e0c349a4f57f56be7b109d0dfb3fc53c7d5f41db",
+      "size": 8911
+    },
+    {
       "path": "web/js/lf3-ipv4-konfiguration.js",
       "sha256": "8c35af5087be5c29c98fc2d6300be278268115a77de956124a386e67dff697fd",
       "size": 10717
@@ -1365,8 +1375,8 @@
     },
     {
       "path": "web/module/lf3-verbindung-eingrenzen.html",
-      "sha256": "080b7ed6d4e04003d0745e217b753896d3d3b44e7371b1373ea6a795208301ca",
-      "size": 15431
+      "sha256": "b7451fa680bfc28c346790f8da910175051e929980e75dbe05e3053924259bcf",
+      "size": 16485
     },
     {
       "path": "web/module/lf4-handlungen.html",
