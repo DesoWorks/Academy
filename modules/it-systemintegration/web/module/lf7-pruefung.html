@@ -22,6 +22,9 @@
     #protokoll select:disabled{opacity:1}
     #protokoll :focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
     #messreihe li{padding-bottom:.5rem;border-bottom:1px solid var(--rahmen)}
+    #mw-form label{display:block;margin:.75rem 0}
+    #mw-form :is(select,input){display:block;font:inherit;color:inherit;background:var(--flaeche,#fff);border:2px solid var(--rahmen);border-radius:.4rem;padding:.5rem;max-width:100%;box-sizing:border-box}
+    #mw-form :focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -87,6 +90,32 @@
         <p id="protokoll-status" role="status"></p>
         <button type="reset" class="knopf" id="protokoll-neu">Nur das Protokoll neu beginnen</button>
       </form>
+      <form id="mw-form" autocomplete="off" aria-labelledby="mw-titel">
+        <h2 id="mw-titel">Messwerkstatt: Betriebswerte selbst erheben</h2>
+        <p>Ein eigener Auftrag neben dem Prüfprotokoll. Im Protokoll oben sind Spannung und Strom vorgegeben. Hier wählst du selbst, in welchem Betriebszustand und mit welchem Verfahren gemessen wird, liest die Anzeigen deiner Messung ab und rechnest mit deinen eigenen Werten. Die Messung läuft nur im Lernmodell, an keinem echten Gerät. Die Werkstatt zählt nicht zum Lernfortschritt und nicht zur Lernzielkontrolle.</p>
+        <p><strong>Auftrag:</strong> Prüfe den Planwert von 100 Wh für 10 Stunden Normalbetrieb der Station R1. Im Normalbetrieb ist die Leuchte aus und R1 sendet alle 60 Sekunden einen Wert. Beim Senden steigt der Strom für etwa 2 Sekunden deutlich an. R1 wird über ein Steckernetzteil mit 5 V Gleichspannung versorgt.</p>
+        <h3>1 · Messung planen</h3>
+        <label>Betriebszustand während der Messung<select id="mw-zustand"></select></label>
+        <label>Verfahren für die Spannung<select id="mw-spannung"></select></label>
+        <label>Verfahren für den Strom<select id="mw-strom"></select></label>
+        <label>Messdauer (nur beim Mittelwert)<select id="mw-dauer"></select></label>
+        <button type="button" class="knopf knopf-haupt" id="mw-messen">Messung durchführen</button>
+        <div class="result" id="mw-anzeige" tabindex="-1" aria-live="polite" hidden></div>
+        <div id="mw-protokoll" hidden>
+          <h3>2 · Eigene Messwerte erfassen und auswerten</h3>
+          <p>Trage nur Zahlen ein. Rechne mit deinen eigenen Werten.</p>
+          <label>Gemessene Spannung U in V<input id="mw-u" inputmode="decimal"></label>
+          <label>Gemessener Strom I in A<input id="mw-i" inputmode="decimal"></label>
+          <label>Leistung P = U × I in W<input id="mw-p" inputmode="decimal"></label>
+          <label>Energie für 10 h in Wh<input id="mw-e" inputmode="decimal"></label>
+          <label>Urteil zum Planwert 100 Wh<select id="mw-urteil"><option value="">Bitte wählen</option><option value="plausibel">Plausibel</option><option value="zu-hoch">Zu hoch angesetzt</option><option value="zu-niedrig">Zu niedrig angesetzt</option></select></label>
+          <button type="submit" class="knopf knopf-haupt">Messung auswerten</button>
+        </div>
+        <div class="result" id="mw-auswertung" tabindex="-1" aria-live="polite" hidden></div>
+        <p id="mw-hinweis" role="status"></p>
+        <p id="mw-speicher" role="status"></p>
+        <button type="button" class="knopf" id="mw-neu">Nur die Messwerkstatt neu beginnen</button>
+      </form>
       <h2>Übung: Vier Fragen zum Beispiel</h2><p>Wähle je Frage eine Antwort. Alle Fragen beziehen sich nur auf diese Lektion. Du kannst die Übung frei wiederholen.</p>
       <div id="questions"></div><button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
@@ -119,5 +148,6 @@
   <script src="../js/version.js"></script>
   <script src="../js/lf7-lektion.js"></script>
   <script src="../js/lf7-pruefung.js"></script>
+  <script src="../js/lf7-messung.js"></script>
 </body>
 </html>

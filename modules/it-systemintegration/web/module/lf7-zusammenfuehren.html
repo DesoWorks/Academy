@@ -16,6 +16,13 @@
     .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
     .opt input{margin-top:.3rem;flex-shrink:0}
     .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    #ib-form label{display:block;margin:.75rem 0}
+    #ib-form :is(select,input,textarea){display:block;font:inherit;color:inherit;background:var(--flaeche,#fff);border:2px solid var(--rahmen);border-radius:.4rem;padding:.5rem;max-width:100%;box-sizing:border-box}
+    #ib-form textarea{width:100%}
+    #ib-form :focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+    #ib-komponenten li{padding-bottom:.5rem;border-bottom:1px solid var(--rahmen)}
+    #ib-ergebnis table{border-collapse:collapse;width:100%}
+    #ib-ergebnis :is(th,td){border:1px solid var(--rahmen);padding:.35rem;text-align:left}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -48,6 +55,35 @@
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" tabindex="-1" hidden>
+      <form id="ib-form" autocomplete="off" aria-labelledby="ib-titel">
+        <h2 id="ib-titel">Werkstatt: Erweiterung selbst in Betrieb nehmen</h2>
+        <p>Ein neuer Auftrag, unabhängig vom Funktionsplan im Beispiel. Du ordnest die Komponenten selbst zu, richtest die Schnittstelle im Lernmodell ein und nimmst deine eigene Konfiguration in Betrieb. Das Modell zeigt nur, was aus deinen Einstellungen folgt. Es gibt keine Verbindung zu einer echten Anlage. Die Werkstatt zählt nicht zum Lernfortschritt und nicht zur Lernzielkontrolle.</p>
+        <p><strong>Auftrag Station R2, Papierlager:</strong> Die Station wird um eine Feuchtemessung erweitert. Liegt die relative Luftfeuchte über 60 %, soll die Hinweisleuchte angehen, sonst bleibt sie aus. Station, Wert, Einheit und Zeitpunkt gehen alle 60 Sekunden an die Übersichtsseite. Ein Wert gilt nur, solange er jünger als 60 Sekunden ist. Fehlt ein gültiger Wert, meldet die Station eine Störung und lässt die Leuchte aus.</p>
+        <h3>1 · Komponenten zuordnen</h3>
+        <ol id="ib-komponenten"></ol>
+        <h3>2 · Schnittstelle einrichten</h3>
+        <label>F2: Schnittstelle zu S2<select id="ib-bus"><option value="">Bitte wählen</option><option value="i2c">I²C</option><option value="uart">UART (seriell)</option><option value="analog">Analogeingang</option></select></label>
+        <label>F2: Adresse am Bus (Hexadezimal, Form 0x..)<input id="ib-adresse" spellcheck="false"></label>
+        <p>Busscan im Modell, nachdem F2 angeschlossen ist: Antwort unter 0x41.</p>
+        <label>F2: Versorgungsspannung von S2<select id="ib-versorgung"><option value="">Bitte wählen</option><option value="3.3">3,3 V</option><option value="5">5 V</option></select></label>
+        <label>L2: angeschlossen an Ausgang<select id="ib-anschlussPin"><option value="">Bitte wählen</option><option value="17">GPIO 17</option><option value="27">GPIO 27</option></select></label>
+        <h3>3 · Regel in S2 konfigurieren</h3>
+        <label>S2 schaltet den Ausgang<select id="ib-steuerPin"><option value="">Bitte wählen</option><option value="17">GPIO 17</option><option value="27">GPIO 27</option></select></label>
+        <label>Vergleich der Feuchte mit der Schwelle<select id="ib-operator"><option value="">Bitte wählen</option><option value="&gt;">größer als</option><option value="&gt;=">größer oder gleich</option></select></label>
+        <label>Schwelle in % relativer Feuchte<input id="ib-grenze" inputmode="decimal"></label>
+        <label>Sendetakt in Sekunden (zugleich Höchstalter eines gültigen Werts)<input id="ib-takt" inputmode="decimal"></label>
+        <button type="button" class="knopf knopf-haupt" id="ib-starten">In Betrieb nehmen</button>
+        <div class="result" id="ib-ergebnis" tabindex="-1" aria-live="polite" hidden></div>
+        <div id="ib-abnahme" hidden>
+          <h3>4 · Abnahme</h3>
+          <label>Abnahmeurteil für deine Konfiguration<select id="ib-urteil"><option value="">Bitte wählen</option><option value="bestanden">Bestanden</option><option value="nicht-bestanden">Nicht bestanden</option></select></label>
+          <label>Notiz: Beleg oder Abweichung und nächster Schritt<textarea rows="2" id="ib-notiz"></textarea></label>
+          <button type="submit" class="knopf knopf-haupt">Abnahme festhalten</button>
+        </div>
+        <p id="ib-rueckmeldung" role="status"></p>
+        <p id="ib-speicher" role="status"></p>
+        <button type="button" class="knopf" id="ib-neu">Nur die Werkstatt neu beginnen</button>
+      </form>
       <h2>Übung: Vier Fragen zum Beispiel</h2><p>Wähle je Frage eine Antwort. Alle Fragen beziehen sich nur auf diese Lektion. Du kannst die Übung frei wiederholen.</p>
       <div id="questions"></div><button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
@@ -80,5 +116,6 @@
   <script src="../js/version.js"></script>
   <script src="../js/lf7-lektion.js"></script>
   <script src="../js/lf7-zusammenfuehren.js"></script>
+  <script src="../js/lf7-inbetriebnahme.js"></script>
 </body>
 </html>

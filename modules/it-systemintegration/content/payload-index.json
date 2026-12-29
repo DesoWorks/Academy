@@ -674,6 +674,11 @@
       "size": 5030
     },
     {
+      "path": "web/js/lf7-inbetriebnahme.js",
+      "sha256": "7cbe329da9ea673159eea5dfcca85490dd35a05595eaa2d7a1b9ec174fa44516",
+      "size": 15042
+    },
+    {
       "path": "web/js/lf7-kontrolle.js",
       "sha256": "26c6276dbb055eead8807f1412ab1e1d4819dd1235fdadf0a9883c183409fe42",
       "size": 28986
@@ -682,6 +687,11 @@
       "path": "web/js/lf7-lektion.js",
       "sha256": "b05b34d47cb9aa13288404e4447f1ed7a80f21d71000d9abb70b5f7f2fd7548f",
       "size": 7293
+    },
+    {
+      "path": "web/js/lf7-messung.js",
+      "sha256": "46f250c124ba1fd2e919ea05bd551b9ea42e5675d39565fbf9013f4584b18d69",
+      "size": 13480
     },
     {
       "path": "web/js/lf7-pruefung.js",
@@ -1535,8 +1545,8 @@
     },
     {
       "path": "web/module/lf7-pruefung.html",
-      "sha256": "1951bdf7d7cddda3dbca7c9c5f87ca39080106fa0ccb3e142a292194ecdbed11",
-      "size": 10639
+      "sha256": "f247f728908877b3b73d3e8bc46f9b4f20b8ba7e6653d92fd4e65249b46b5555",
+      "size": 13692
     },
     {
       "path": "web/module/lf7-schnittstelle.html",
@@ -1560,8 +1570,8 @@
     },
     {
       "path": "web/module/lf7-zusammenfuehren.html",
-      "sha256": "617901e0d530c39ab5815f0ea171a7e436318e714ae5a9ad44071a34ba46c212",
-      "size": 6350
+      "sha256": "71c9f3e09464d6350f91eef6d327735cddc0f14f86e6d72b4433b134ee3849aa",
+      "size": 10578
     },
     {
       "path": "web/module/lf8-aufbereiten.html",
