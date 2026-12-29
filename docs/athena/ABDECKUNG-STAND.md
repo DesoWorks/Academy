@@ -1,6 +1,6 @@
 # Abdeckung IT-Systemintegration
 
-Stand 29.12.2026, Harmony `feature/athena` `1b05819`. Gesamtsuite `node --test tests/*.test.js`: 785 bestanden, 0 fehlgeschlagen. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe. Ein Feld ist erst inhaltlich fertig, wenn jede Zeile der Restanforderungen belegt geschlossen ist. Optik allein hält nichts offen und schließt auch nichts.
+Stand 29.12.2026, Harmony `feature/athena` `8b2eb9e`. Gesamtsuite `node --test tests/*.test.js`: 798 bestanden, 0 fehlgeschlagen. Katalogzeilen unverändert. Diese Datei ist die Aufgabenwarteschlange der Inhaltsoffensive, keine Produktfreigabe. Ein Feld ist erst inhaltlich fertig, wenn jede Zeile der Restanforderungen belegt geschlossen ist. Optik allein hält nichts offen und schließt auch nichts.
 
 KMK bleibt nur bibliografisch genannt. Keine Lehrplanpassage wird übernommen. Bereits abgenommene Werkstätten (Subnetting, RAID, PC-Explorer, DHCP) werden nicht neu gebaut.
 
@@ -12,7 +12,7 @@ LF10b und LF12b sind inhaltlich vollständig mit nicht blockierendem Feinschliff
 | --- | --- | --- | --- |
 | LF1 | verfuegbar | im-aufbau | 10 Inhalte, Kontrolle vorhanden. Praxis nachgezogen, nicht freigegeben |
 | LF2 | verfuegbar | im-aufbau | 20 Inhalte, Kontrolle Fassung 2. Vertrag und Quellenwahl in `a576d9f`, Index in `4feecca`. Frage 19 unangetastet. Feld nicht fertig |
-| LF3 | verfuegbar | im-aufbau | 17 Inhalte, Kontrolle vorhanden. K4 in `691f6dc`: Client, DHCP, IPv4, DNS |
+| LF3 | verfuegbar | im-aufbau | 17 Inhalte, Kontrolle vorhanden. Integrationskonzept vor den Praxisfällen in `8b2eb9e`. Feld nicht fertig |
 | LF4 | verfuegbar | im-aufbau | 7 Inhalte, Kontrolle vorhanden. Paket `c8002fe` lokal in `a5e13cc` |
 | LF5 | verfuegbar | im-aufbau | 11 Inhalte mit Praxis, Kontrolle Fassung 2. Altstände ohne Fassung 2 gelten nicht als bestanden |
 | LF6 | verfuegbar | im-aufbau | 11 Inhalte mit Praxis, Kontrolle Fassung 2. Dieselbe Lösungsfolge, Anzeige trennt Altversuche |
@@ -43,7 +43,7 @@ Geschlossen heißt: der genannte Nachweis liegt im Baum und ein Test oder eine P
 | --- | --- | --- | --- | --- | --- | --- |
 | LF1 | Zielsätze im Kurs. Kein belegter fehlender Zielsatz in der Nachprüfung vom 28.12. | Vorhanden | Praxisauftrag zusammenhängend, Fassung 2 | Vorhanden. Altstände ohne Fassung 2 zählen nicht | Keine in der letzten Nachprüfung | Didaktische Frage 19 vom 28.12. ist im Text als falsche Wege a/b und richtiger Weg c belegt. Nicht erneut öffnen, solange dieser Wortlaut steht |
 | LF2 | Zwölf Ziele, je Übung und Transferfragen. Vertrag und Quellenwahl sind ergänzt, das Feld ist nicht abgeschlossen | Vorhanden | Zwölf Übungen plus Vertrag und Quellenwahl in `a576d9f`. GLaDOS hat nur die Ergänzung bestanden | Fassung 2, 24 Fragen. Antwort C von Frage 19 bleibt. Belegt durch `node --test tests/lf2-lernziel-fassung.test.js tests/lf2-vertrag.test.js`, 14 bestanden, und die Gesamtsuite 753/753 auf `4feecca` | Keine aus dieser Ergänzung. Altstände ohne Fassung 2 gelten nicht als bestanden. Ein Feldurteil nach der Ergänzung fehlt noch | Keine offene Formulierung an Frage 19 |
-| LF3 | Ziele im Kurs, K4 geschlossen | Vorhanden | Client, DHCP, IPv4, DNS | Fassung 2 | Keine in der Nachprüfung vom 29.12. | Katalogfreigabe ist keine Inhaltslücke |
+| LF3 | Ziele im Kurs, K4 geschlossen. Planungsreihenfolge ergänzt, das Feld ist nicht abgeschlossen | Vorhanden | Client, DHCP, IPv4, DNS. Integrationskonzept in `8b2eb9e`, GLaDOS hat nur das Paket bestanden | Fassung 2 | Kein Feldurteil nach dem Paket. Belegt durch `node --test tests/lf3-integrationskonzept.test.js tests/lf3-anbindung-auftrag.test.js`, 31 bestanden, und die Gesamtsuite 798/798 auf `8b2eb9e` | Katalogfreigabe ist keine Inhaltslücke |
 | LF4 | Ziele im Kurs | Vorhanden | Maßnahmenpaket in `a5e13cc` | 24 Transferfragen, 0/24 wortgleich mit Übungen | Keine fachliche Sperre nach der Indexbindung | Optik |
 | LF5 | Elf Ziele mit Übung und Transfer | Vorhanden | Je Ziel eine Übung | Fassung 2. Dieselbe Buchstabenfolge wie Fassung 1, deshalb zählt nur `fassung === 2` | Keine fachliche Sperre. Unmarkierte Altantworten dürfen nicht als neue Fragen gelten | Optik |
 | LF6 | Elf Ziele mit Übung und Transfer | Vorhanden | Je Seite ein Praxisfall | Fassung 2, gleiche Lösungsfolge, Anzeige trennt Altversuche | Keine. Die drei Auflagen Rückmeldung, Steckdose und Servicetagen sind eingearbeitet | Optik |
@@ -61,6 +61,6 @@ Geschlossen heißt: der genannte Nachweis liegt im Baum und ein Test oder eine P
 3. LF7 bis LF9 nicht im Katalog öffnen.
 4. LF10b-Plattformbrücke ist in `3d966e1`, LF12b-Praxisauftrag Kettenblatt in `b489fbd`. Beide Ergänzungen von GLaDOS bestanden. Das ist keine Feldfreigabe. Katalog nicht öffnen.
 5. Feinschliff bleibt einem späteren Lauf.
-6. LF7-Inbetriebnahme und Messung sind lokal in `1b05819`. GLaDOS hat das Paket bestanden, das Feld nicht. Katalog bleibt zu. Gesamtsuite auf `1b05819`: 785/785. Kein Push. LF8 bleibt in `e17529b`, Feld nicht fertig. LF3 ist nicht bestanden und nicht im Baum.
+6. LF3-Integrationskonzept ist lokal in `8b2eb9e`. GLaDOS hat das Paket bestanden, das Feld nicht. Anbindung bytegleich. Katalog bleibt zu. Gesamtsuite auf `8b2eb9e`: 798/798. Kein Push. LF7 bleibt in `1b05819`, LF8 in `e17529b`, beide Felder nicht fertig.
 
 Ein bestandener Test ist kein Missionsende und keine Produktfreigabe.
