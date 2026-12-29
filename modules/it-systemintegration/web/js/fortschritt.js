@@ -290,6 +290,10 @@
         }
         /* LF5 Fassung 2. Die Buchstabenfolge ist gleich, deshalb zählt nur ein Stand mit fassung === 2. */
         if (id === "lf5-lernziel" && state.fassung !== 2) return false;
+        /* LF7 Fassung 2. Altstände ohne Kennung bleiben beim alten Schlüssel. */
+        if (id === "lf7-kontrolle" && state.fassung === 2) {
+          soll = ["b", "a", "c", "c", "a", "b", "c", "a", "b", "b", "a", "c", "b", "c", "a", "a", "c", "b", "c", "a", "b", "c", "b", "a"];
+        }
         return !!state.finish && soll.every(function (wert, index) { return kontrolle[index] === wert; });
       }
       if (id === "lf3-client-anbindung") {

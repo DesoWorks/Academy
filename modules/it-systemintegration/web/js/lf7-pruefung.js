@@ -6,7 +6,7 @@
     goals: ["Erwartung und Beobachtung in einem fiktiven Prüfprotokoll vergleichen.", "Physikalische Betriebswerte einordnen und Energiebedarf mit P mal t plausibilisieren."],
     theory: [
       ["Prüfen mit Erwartung", "Samira bei Nordlicht IT-Service verwendet nur vorgegebene fiktive Werte der Raumklima-Station. Regel: oberhalb von 26 °C Leuchte an. Test 1: 25 °C, erwartet aus, beobachtet aus. Test 2: 26 °C, erwartet aus, beobachtet aus. Test 3: 27 °C, erwartet an, beobachtet aus: Abweichung, nicht bestanden. Test 4: kein gültiger Messwert, erwartet Störungsmeldung und veraltete Anzeige. Eine erwartete Wirkung ist noch kein beobachtetes Ergebnis."],
-      ["Physikalische Betriebswerte", "Das fiktive Messprotokoll nennt 5 V und 0,2 A als konstante Mittelwerte für die gesamte Station im betrachteten Betrieb. Daraus folgt P = U × I = 1 W. Samira liest und bewertet diese Werte; sie misst nicht an einem echten Gerät. Für reale Messungen wären ein geeignetes Verfahren, passende Messmittel und fachliche Zuständigkeit nötig."],
+      ["Physikalische Betriebswerte", "Das fiktive Messprotokoll nennt 5 V Gleichspannung und konstant 0,2 A für die gesamte Station im betrachteten Betrieb. Daraus folgt P = U × I = 1 W. Samira liest und bewertet diese Werte; sie misst nicht an einem echten Gerät. Für reale Messungen wären ein geeignetes Verfahren, passende Messmittel und fachliche Zuständigkeit nötig."],
       ["Energie plausibilisieren", "Bei konstant 1 W über 10 Stunden gilt E = P × t = 10 Wh = 0,01 kWh. W beschreibt Leistung, Wh Energie. Ein Plan mit 100 Wh für denselben Betrieb liegt um den Faktor zehn höher und muss überprüft werden. Das ist nur eine Plausibilitätsprüfung der angenommenen Werte, kein Nachweis für alle Betriebszustände oder Versorgungsverluste."],
       ["Protokoll und Verbesserung", "Samira notiert Quelle und Zeitpunkt, Ausgangslage, Eingabe, Erwartung, Beobachtung, Betriebswerte, Rechnung und Abweichung. Bei Test 3 bleibt die Abweichung offen: Im Funktionsplan sind Grenzvergleich und Steuernachricht zu prüfen; eine Ursache ist noch nicht bewiesen. Reflexion heißt hier: Was war geplant, was wurde beobachtet und welchen klaren Schritt prüfe ich als Nächstes? Erst ein erneuter Test kann die Korrektur belegen."]
     ],
@@ -33,5 +33,84 @@
       ] }
     ]
   });
+  // Eigener Prüfauftrag: keine Änderung der vier Wissensfragen oder ihres Speichers.
+  var reihe = [
+    { zeit: "10:00", temperatur: 25, alter: 0 },
+    { zeit: "10:01", temperatur: 26, alter: 0 },
+    { zeit: "10:02", temperatur: 27, alter: 0 },
+    { zeit: "10:03", temperatur: null, alter: null },
+    { zeit: "10:04", temperatur: 27, alter: 120 }
+  ];
+  function soll(t, alter) {
+    if (!Number.isFinite(t) || !Number.isFinite(alter) || alter < 0 || alter >= 60) return "stoerung";
+    return t > 26 ? "an" : "aus";
+  }
+  function ist(fall, korrigiert) {
+    if (fall.temperatur === null || fall.alter >= 60) return "stoerung";
+    var schalten = korrigiert ? fall.temperatur > 26 : fall.temperatur >= 26;
+    return schalten ? "an" : "aus";
+  }
+  function energie(volt, ampere, stunden) {
+    var watt = volt * ampere, wh = watt * stunden;
+    return { W: watt, Wh: wh, kWh: wh / 1000 };
+  }
+  api.protokoll = { reihe: reihe, soll: soll, ist: ist, energie: energie };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (!g.document || !$("protokoll")) return;
+  function $(id) { return g.document.getElementById(id); }
+  var namen = { aus: "Leuchte aus", an: "Leuchte an", stoerung: "Störung, Leuchte aus" };
+  var zeilen = reihe.map(function (fall) {
+    var li = g.document.createElement("li"), label = g.document.createElement("label");
+    var wahl = g.document.createElement("select"), ausgabe = g.document.createElement("p");
+    var messung = fall.temperatur === null ? "Wert fehlt" : fall.temperatur + " °C, " + fall.alter + " s alt";
+    label.textContent = "R1 um " + fall.zeit + " Uhr: " + messung + ". Soll:";
+    wahl.add(new Option("Bitte wählen", ""));
+    Object.keys(namen).forEach(function (id) { wahl.add(new Option(namen[id], id)); });
+    label.appendChild(wahl); li.appendChild(label); li.appendChild(ausgabe); $("messreihe").appendChild(li);
+    return { wahl: wahl, ausgabe: ausgabe, fall: fall };
+  });
+  function lauf(zweiter) {
+    zeilen.forEach(function (z) {
+      z.wahl.disabled = true;
+      z.ausgabe.textContent = "Ist 1: " + namen[ist(z.fall, false)] + (zweiter ?
+        ". Ist 2: " + namen[ist(z.fall, true)] + ". Soll laut Auftrag: " + namen[soll(z.fall.temperatur, z.fall.alter)] : "") + ".";
+    });
+    $("protokoll-status").textContent = "";
+  }
+  $("ist-zeigen").addEventListener("click", function () {
+    var offen = zeilen.find(function (z) { return !z.wahl.value; });
+    if (offen) {
+      $("protokoll-status").textContent = "Lege zuerst das Soll für alle fünf Termine fest.";
+      offen.wahl.focus(); return;
+    }
+    lauf(false); this.hidden = true; $("befund").hidden = false; $("befund-titel").focus();
+  });
+  $("nachtest").addEventListener("click", function () {
+    var offen = [$("beobachtung"), $("hypothese")].find(function (feld) { return !feld.value.trim(); });
+    if (offen) {
+      $("protokoll-status").textContent = "Halte Beobachtung und Hypothese getrennt fest.";
+      offen.focus(); return;
+    }
+    lauf(true); this.hidden = true; $("wiederholung").hidden = false; $("nachtest-titel").focus();
+  });
+  $("protokoll").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if ($("wiederholung").hidden) return;
+    var werte = energie(5, 0.2, 10);
+    var pruefen = [["leistung", "W"], ["energie-wh", "Wh"], ["energie-kwh", "kWh"]];
+    var falsch = pruefen.filter(function (paar) {
+      var eingabe = $(paar[0]).value.trim().replace(",", ".");
+      return !/^\d+(\.\d+)?$/.test(eingabe) || Number(eingabe) !== werte[paar[1]];
+    }).map(function (paar) { return paar[1]; });
+    $("rechenvergleich").textContent = falsch.length ? "Prüfe deine Rechnung für: " + falsch.join(", ") + "." : "Deine drei Zahlen stimmen mit der Rechnung überein.";
+    $("muster").hidden = false; $("muster").focus();
+  });
+  $("protokoll").addEventListener("input", function () { $("muster").hidden = true; $("protokoll-status").textContent = ""; });
+  $("protokoll").addEventListener("reset", function () {
+    zeilen.forEach(function (z) { z.wahl.disabled = false; z.ausgabe.textContent = ""; });
+    $("ist-zeigen").hidden = $("nachtest").hidden = false;
+    $("befund").hidden = $("wiederholung").hidden = $("muster").hidden = true;
+    $("protokoll-status").textContent = "Protokoll geleert. Die vier Fragen bleiben unverändert.";
+    zeilen[0].wahl.focus();
+  });
 })(typeof window !== "undefined" ? window : globalThis);

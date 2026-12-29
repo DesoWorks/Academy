@@ -16,6 +16,12 @@
     .opt:focus-within{outline:3px solid var(--fokus,#0754a6)}
     .opt input{margin-top:.3rem;flex-shrink:0}
     .result{margin-top:1rem;padding:1rem;border:2px solid var(--primaer,#0754a6);border-radius:.75rem}
+    #protokoll label{display:block;margin:.75rem 0}
+    #protokoll :is(select,input,textarea){display:block;font:inherit;color:inherit;background:var(--flaeche,#fff);border:2px solid var(--rahmen);border-radius:.4rem;padding:.5rem;max-width:100%;box-sizing:border-box}
+    #protokoll textarea{width:100%}
+    #protokoll select:disabled{opacity:1}
+    #protokoll :focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+    #messreihe li{padding-bottom:.5rem;border-bottom:1px solid var(--rahmen)}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -48,6 +54,39 @@
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" tabindex="-1" hidden>
+      <form id="protokoll" autocomplete="off" aria-labelledby="protokoll-titel">
+        <h2 id="protokoll-titel">Prüfprotokoll für Station R1</h2>
+        <p>Samira prüft einen anderen Entwurf als im Beispiel. Trage für jeden Prüftermin zuerst das Soll ein. Danach zeigt das Modell den Istzustand. Die Übung läuft nur auf dieser Seite, ohne Verbindung zu einer Anlage. Sie zählt nicht zum Lernfortschritt. Beim Neuladen gehen die Notizen verloren.</p>
+        <p>R1 soll alle 60 Sekunden einen neuen Wert liefern. Ab einem Alter von 60 Sekunden ist ein Wert hier veraltet. Fehlt der Wert oder ist er zu alt, zeigt R1 eine Störung, markiert den letzten Wert als veraltet und lässt die Leuchte aus. Die Temperatur ist dann unbekannt. Nur bei einem gültigen Wert über 26 °C soll die Leuchte angehen.</p>
+        <ol id="messreihe"></ol>
+        <button type="button" class="knopf knopf-haupt" id="ist-zeigen">Soll festhalten und Ist anzeigen</button>
+        <div id="befund" hidden>
+          <h3 tabindex="-1" id="befund-titel">Erster Lauf: Wo weicht das Modell vom Auftrag ab?</h3>
+          <label>Beobachtung: Notiere Zeitpunkt, Eingabe, Soll und Ist.<textarea rows="2" id="beobachtung" required></textarea></label>
+          <label>Hypothese: Was könnte den Unterschied erklären? Was würdest du prüfen?<textarea rows="2" id="hypothese" required></textarea></label>
+          <button type="button" class="knopf" id="nachtest">Modelländerung prüfen und Messreihe wiederholen</button>
+        </div>
+        <div id="wiederholung" hidden>
+          <h3 tabindex="-1" id="nachtest-titel">Zweiter Lauf mit denselben Eingaben</h3>
+          <p>Das Änderungsprotokoll nennt genau eine Änderung: Bei gültigem Wert prüfte das erste Modell „Temperatur ≥ 26 °C“. Jetzt prüft es „Temperatur &gt; 26 °C“. Vergleiche beide Läufe oben.</p>
+          <label>Belegte Ursache: Welche Zeile stützt deine Erklärung? Was bleibt offen?<textarea rows="2" id="ursache" required></textarea></label>
+          <h3>Energie für zehn Stunden</h3>
+          <p>Die Station läuft mit 5 V Gleichspannung und konstant 0,2 A. Prüfe den Planwert von 100 Wh für 10 h. Trage nur Zahlen ein.</p>
+          <label>Leistung in W<input id="leistung" inputmode="decimal" required></label>
+          <label>Energie in Wh<input id="energie-wh" inputmode="decimal" required></label>
+          <label>Energie in kWh<input id="energie-kwh" inputmode="decimal" required></label>
+          <button type="submit" class="knopf knopf-haupt">Mit Musterprotokoll vergleichen</button>
+          <div class="result" id="muster" tabindex="-1" hidden>
+            <h3>Musterprotokoll zum Selbstvergleich</h3>
+            <p>R1, 10:01 Uhr: Bei 26 °C sollte die Leuchte aus bleiben, sie war aber an. Eine falsche Vergleichsregel war zunächst eine Hypothese. Erst der dokumentierte Vergleichsoperator belegt den Fehler im Modell. Nach der einzigen Änderung bleibt die Leuchte bei 26 °C aus. Bei 25 °C bleibt sie aus und bei 27 °C geht sie an. Beide Datenlücken führen weiter zur Störungsmeldung.</p>
+            <p id="rechenvergleich"></p>
+            <p>Leistung: 5 V × 0,2 A = 1 W. Energie: 1 W × 10 h = 10 Wh = 0,01 kWh. Für kWh teilst du Wh durch 1 000. 100 Wh würden bei 10 h eine mittlere Leistung von 10 W erfordern. W allein ist keine Energieangabe.</p>
+            <p>Die Genauigkeit fehlt in der Unterlage R1, Stand A. Die Auflösung von 0,1 °C ersetzt sie nicht. Frage die Genauigkeit nach. Vergleiche deine Notizen selbst: Sie werden nicht automatisch bewertet.</p>
+          </div>
+        </div>
+        <p id="protokoll-status" role="status"></p>
+        <button type="reset" class="knopf" id="protokoll-neu">Nur das Protokoll neu beginnen</button>
+      </form>
       <h2>Übung: Vier Fragen zum Beispiel</h2><p>Wähle je Frage eine Antwort. Alle Fragen beziehen sich nur auf diese Lektion. Du kannst die Übung frei wiederholen.</p>
       <div id="questions"></div><button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
       <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
