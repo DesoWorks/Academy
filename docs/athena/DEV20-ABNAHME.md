@@ -6,9 +6,9 @@ Lokaler Entwicklungskandidat. Keine öffentliche Produktfreigabe. Nichts ist gep
 
 - Academy Desktop `0.3.1-dev.20`
 - FISI-Modul `1.0.20`
-- Commit `adf5395` auf `feature/athena`
+- Commit `d1e3b29` auf `feature/athena`, Liveweg in `adf5395`
 - Installer: `dist/DesoWorks-Academy-Setup-0.3.1-dev.20.exe`
-- SHA-256: `a22e813a6721f3983cd8ab2aba756ae31fb3290ef682ca2745f6a3e7515534b1`
+- SHA-256: `d151793ffad6aca74fdce1bd94e4d9427e2eb99ff329e01d76bb1a84f2d84725`
 - Prüfdatei liegt daneben
 - Gesamtsuite: 854 bestanden, 0 fehlgeschlagen, Exit 0
 
@@ -21,7 +21,7 @@ Der Lernassistent einer DEV-Fassung hing am Testadapter, weil jede Version mit `
 Im paketierten Kandidaten gilt:
 
 - Nach verknüpftem Konto und bestätigtem aktuellem Datenschutzhinweis geht die Lernfrage an das gewählte Konto, Modell und Reasoning. `store` bleibt false.
-- Ohne Konto bleibt der lokale Testadapter. Es gibt keinen stillen Wechsel auf eine simulierte Antwort.
+- Ohne Konto sendet der Assistent keine Lernfrage. Der Testadapter erscheint nur in einer ausdrücklich gekennzeichneten internen Vorschau. Es gibt keinen stillen Wechsel auf eine simulierte Antwort.
 - „Verbindung testen“ sendet weiter nur „Antworte nur mit OK.“
 - Fehler unterscheiden Nutzung, ausgeschöpftes Kontingent, Anfragelimit, Berechtigung, Modell und Verbindung. Der Satz nennt den begrenzten Rohcode.
 - Die 85 Prozent in der ChatGPT-Oberfläche sind nicht das Token-Sharing-Kontingent. `subscription_sharing_usage_unavailable` belegt keine Erschöpfung. Der gemeldete Vorfall bleibt ohne die Originalantwort ungeklärt.
