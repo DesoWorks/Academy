@@ -309,6 +309,11 @@
       "size": 25630
     },
     {
+      "path": "web/js/lf11b-kundenauftrag.js",
+      "sha256": "008a7935a142bad5e25dd30a5f9d90532f0fcd98cc0a45508dd1a8f520631c18",
+      "size": 12412
+    },
+    {
       "path": "web/js/lf11b-lektionen.js",
       "sha256": "a6017c08aca7174b66636361b7bf4e31b24a9a8289a00ac0d7094ed81776d48b",
       "size": 65261
@@ -494,6 +499,16 @@
       "size": 10395
     },
     {
+      "path": "web/js/lf4-leitlinie-kern.js",
+      "sha256": "d179e8adbb6ca378ed0c07dfe9ebaa80f922575314de2c1383d6f075ae015e07",
+      "size": 23579
+    },
+    {
+      "path": "web/js/lf4-leitlinie.js",
+      "sha256": "a631491dceb1206a785baa79ab5f9835153a7cc8a6d0b17224f3771308c4c1fb",
+      "size": 7674
+    },
+    {
       "path": "web/js/lf4-lernziel-rest.js",
       "sha256": "b026fdfdc8fb32723417f25b72cc8bc4a2b0d868d7cf5e16c016b3c9c2ce4cc0",
       "size": 8450
@@ -594,6 +609,11 @@
       "size": 10497
     },
     {
+      "path": "web/js/lf5-werkstatt.js",
+      "sha256": "418d18ec357b9f4484c792cb4f348e40d6d3bcf858bd9f56a4c28cefd09346b5",
+      "size": 12368
+    },
+    {
       "path": "web/js/lf5-werte.js",
       "sha256": "1f32c3fdd74727b3f537f3ad37797807ef34ce29560c5bc65e722e60368c010d",
       "size": 10260
@@ -657,6 +677,11 @@
       "path": "web/js/lf6-qualitaet.js",
       "sha256": "b7aba28642111ebdc612ac94aaa149afdb5473ef5855dd56d0e7fa2fc5bc1fb6",
       "size": 11013
+    },
+    {
+      "path": "web/js/lf6-servicefall.js",
+      "sha256": "fef299512c013a57e56ef1e4e697905dcc9d7677e8538268c8ffc9a51ee5f96c",
+      "size": 43068
     },
     {
       "path": "web/js/lf6-sla.js",
@@ -965,8 +990,8 @@
     },
     {
       "path": "web/module/lf1-handlungsspielraum.html",
-      "sha256": "4e9ac05e00583f8fe9355cfac79795292c3a77ce66cb6338c4fe9f83175ccbe7",
-      "size": 6517
+      "sha256": "10b1023dba39467c9e4e3ed330fc77df83de4013134cb6619cc31dbd1b9fa660",
+      "size": 8046
     },
     {
       "path": "web/module/lf1-leitbild.html",
@@ -990,23 +1015,23 @@
     },
     {
       "path": "web/module/lf1-praesentation.html",
-      "sha256": "e7803011d68062ccf0e0d927d21da565a71e0a1a100b3207f6ead2907d1da08d",
-      "size": 16668
+      "sha256": "8ef6d41d2368402a5d97296ea0f7e357e53e6b46b4f024e1e8410c184e640fe5",
+      "size": 17392
     },
     {
       "path": "web/module/lf1-qualitaet.html",
-      "sha256": "ea463909cbf24dd35cabfbc2d984f7c6a47e02b9c56600f847d5d805d3c0573f",
-      "size": 11502
+      "sha256": "1b65b4e9ee19d86060c2c95792c6869d60f4e6e1b61a860371210b40a4c1325b",
+      "size": 12426
     },
     {
       "path": "web/module/lf1-reflexion.html",
-      "sha256": "ed0a9aa05970144d516a1ce9cfbba3ea7952b376c8fec1f83396884ad9134db2",
-      "size": 9628
+      "sha256": "0477a889ed9423f6293f4777dffee005a44d04e8659ece791ed698b28392ead8",
+      "size": 10048
     },
     {
       "path": "web/module/lf1-weiterbildung.html",
-      "sha256": "4feaac9267cabeccb6efc9bea82cf661bf18086ef41cf67551f1bcf9b35e4a9f",
-      "size": 7006
+      "sha256": "2fdada7b16fbd4a71303d9b4c7f7554ee687ed7b28cb9e64200ea352dbe2174b",
+      "size": 8717
     },
     {
       "path": "web/module/lf1-wertschoepfung.html",
@@ -1085,8 +1110,8 @@
     },
     {
       "path": "web/module/lf11b-dokumentation.html",
-      "sha256": "7eadb2a03aa553183fa319022792bc8a61f29486986be93a7c519a2e4b4fa86e",
-      "size": 6631
+      "sha256": "7253af503ad747ba096d0128b07fd50ef79cd508d166b7148fe38d9487f43e07",
+      "size": 7396
     },
     {
       "path": "web/module/lf11b-kontrolle.html",
@@ -1390,8 +1415,8 @@
     },
     {
       "path": "web/module/lf4-massnahmen.html",
-      "sha256": "b2f8f148d6136e970f93a8c5076c323a37ef7e27dd6b20571263eefa770863de",
-      "size": 8061
+      "sha256": "aae082be78913bd76b1e7dc919db42b372831c52e6cf64954c825a3b46696d40",
+      "size": 9242
     },
     {
       "path": "web/module/lf4-risiken.html",
@@ -1430,8 +1455,8 @@
     },
     {
       "path": "web/module/lf5-ablauf.html",
-      "sha256": "554fa04bcea41a440caa4f5b2d9d9be5f1d2201b25a90fee4091179bd673fc0e",
-      "size": 7164
+      "sha256": "fffb811105a720c250cdc0fab71ae025adbf6205bf9a002e85743f6285ba2514",
+      "size": 7617
     },
     {
       "path": "web/module/lf5-anweisung.html",
@@ -1440,13 +1465,13 @@
     },
     {
       "path": "web/module/lf5-doku.html",
-      "sha256": "ad90232ccb040a72c1f489ec802df48441ca4084c8729755790fd27feff87377",
-      "size": 7706
+      "sha256": "cd223a0f6ed3fa3dc277165bc73e00b16536b0efcc27d3e40138351e440a1101",
+      "size": 7975
     },
     {
       "path": "web/module/lf5-einordnen.html",
-      "sha256": "c308e13df3bd664308d9307779d2783b053f6417b3a7aaaa9e80fd19698c32f4",
-      "size": 8219
+      "sha256": "db1dada4523e425365ca5ea2b90b5a2a65801f675e89ef26605a0e2ba91ef28d",
+      "size": 8488
     },
     {
       "path": "web/module/lf5-format.html",
@@ -1460,13 +1485,13 @@
     },
     {
       "path": "web/module/lf5-prozess.html",
-      "sha256": "4a866c9985ac36d5cf7016f754438d60081bb33fc19f8222339235e383bbfa1c",
-      "size": 7680
+      "sha256": "496bad1e11d22ba96f161d0c29339215961432ad2aca6c85b7507d16615243c8",
+      "size": 7946
     },
     {
       "path": "web/module/lf5-testfall.html",
-      "sha256": "bc0fdcc120b27d5a27b80413bbca131febba30214ab5a4c4b39ac11ee89c8204",
-      "size": 8208
+      "sha256": "f036b3190b5d9b178055f7d20ea18043808a74e12c8c1a401d1d00658f9b383d",
+      "size": 8466
     },
     {
       "path": "web/module/lf5-werte.html",
@@ -1490,8 +1515,8 @@
     },
     {
       "path": "web/module/lf6-gespraech.html",
-      "sha256": "f407393664e5f61a47bccc2b720e5ec7f6dcb68cf097cfb76080627cea6fb6e7",
-      "size": 6785
+      "sha256": "13d29ca9d3760de25563615411f6207333d90d2a0b5adfc481532e7c5981badf",
+      "size": 7187
     },
     {
       "path": "web/module/lf6-kontakt.html",
@@ -1520,8 +1545,8 @@
     },
     {
       "path": "web/module/lf6-qualitaet.html",
-      "sha256": "b5965897954f7781bfd5b8fc34b71c8de33187d1309b39f0474441162afac1b9",
-      "size": 6571
+      "sha256": "535f2d00fa14cf1883d28358e144487451fb26033aa3ec78c9b60c7a0ee5fea5",
+      "size": 6964
     },
     {
       "path": "web/module/lf6-sla.html",
@@ -1530,8 +1555,8 @@
     },
     {
       "path": "web/module/lf6-status.html",
-      "sha256": "7b95a1d375fdf58d64e69f278d2d1128949a84fe16b27028b15fde0c6a9052a0",
-      "size": 6566
+      "sha256": "d657482f7adb1461fe1778e8548a59577cad487295f94870de87a45c1c7dc5be",
+      "size": 6959
     },
     {
       "path": "web/module/lf6-ursache.html",

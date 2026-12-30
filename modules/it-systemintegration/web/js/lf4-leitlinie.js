@@ -24,17 +24,22 @@
   }
   function radioGruppe(behaelter, name, optionen) {
     return optionen.map(function (opt) {
+      var option = { id: opt.id || opt.wert, text: opt.text };
       var label = el("label", "quiz-option");
       var input = el("input");
-      input.type = "radio"; input.name = name; input.value = opt.wert; input.id = name + "-" + opt.wert.replace(/[^a-z0-9]/gi, "-");
+      input.type = "radio"; input.name = name; input.value = option.id; input.id = name + "-" + option.id.replace(/[^a-z0-9]/gi, "-");
       label.setAttribute("for", input.id);
       label.appendChild(input);
-      label.appendChild(d.createTextNode(" " + opt.text));
+      label.appendChild(d.createTextNode(" " + option.text));
       behaelter.appendChild(label);
       return input;
     });
   }
-  function gewaehlt(inputs) {
+  function gewaehlt(inputs, name) {
+    if (typeof d.querySelector === "function") {
+      var input = d.querySelector('input[name="' + name + '"]:checked');
+      if (input) return input.value;
+    }
     var treffer = inputs.filter(function (i) { return i.checked; })[0];
     return treffer ? treffer.value : null;
   }
@@ -68,16 +73,17 @@
     var gruppen = aktuell.felder.map(function (feld) {
       var gruppe = el("fieldset", "auftrag-feld");
       gruppe.appendChild(el("legend", null, feld.label));
-      var inputs = radioGruppe(gruppe, "leitlinie-" + aktuell.id + "-" + feld.id, feld.optionen);
+      var name = "leitlinie-" + aktuell.id + "-" + feld.id;
+      var inputs = radioGruppe(gruppe, name, feld.optionen);
       fs.appendChild(gruppe);
-      return { id: feld.id, inputs: inputs };
+      return { id: feld.id, name: name, inputs: inputs };
     });
     host.appendChild(fs);
     var rueck = rueckmeldung();
     var pruefen = knopf(aktuell.id === "umsetzung" ? "Einstellung übernehmen" : "Auswahl prüfen");
     pruefen.addEventListener("click", function () {
       var werte = {};
-      gruppen.forEach(function (gr) { var v = gewaehlt(gr.inputs); if (v !== null) werte[gr.id] = v; });
+      gruppen.forEach(function (gr) { var v = gewaehlt(gr.inputs, gr.name); if (v !== null) werte[gr.id] = v; });
       var r = K.pruefeFelder(aktuell.id, werte);
       rueck.textContent = r.text;
       if (!r.gueltig) return; /* Auswahl bleibt stehen, Wiederholung möglich. */
@@ -106,13 +112,13 @@
         fs.appendChild(dbox);
       }
     }
-    var inputs = radioGruppe(fs, "leitlinie-" + aktuell.id,
-      aktuell.optionen.map(function (opt) { return { wert: opt.id, text: opt.text }; }));
+    var name = "leitlinie-" + aktuell.id;
+    var inputs = radioGruppe(fs, name, aktuell.optionen.map(function (opt) { return { id: opt.id, text: opt.text }; }));
     host.appendChild(fs);
     var rueck = rueckmeldung();
     var pruefen = knopf("Entscheidung prüfen");
     pruefen.addEventListener("click", function () {
-      var wert = gewaehlt(inputs);
+      var wert = gewaehlt(inputs, name);
       var r = K.bewerte(aktuell.id, wert, zustand);
       rueck.textContent = r.text;
       if (!r.richtig) return;
