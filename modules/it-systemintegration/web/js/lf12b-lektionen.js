@@ -637,7 +637,9 @@
     var e = pruefeAntworten(ID, s.answers), fb = $("feedback");
     fb.textContent = "";
     L.fragen.forEach(function (f, i) {
-      fb.appendChild(el("li", (i + 1) + ". " + (e[f.id] ? "✓ Richtig." : (s.answers[f.id] ? "✗ Noch nicht richtig. Lies Theorie und Praxisbeispiel noch einmal." : "Noch nicht beantwortet."))));
+      var gewaehlt = f.optionen.find(function (o) { return o.id === s.answers[f.id]; });
+      var fach = f.hinweis || (gewaehlt ? gewaehlt.text : "Wähle eine Antwort.");
+      fb.appendChild(el("li", (!s.answers[f.id] ? "○ Nicht beantwortet: " : (e[f.id] ? "✓ Richtig: " : "✗ Noch nicht richtig: ")) + fach));
     });
     $("result").hidden = false;
     save(); update();

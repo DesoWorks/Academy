@@ -20,6 +20,9 @@
   function allLessons(field) { return (field.unterthemen || []).filter(function (x) { return x.typ !== "werkzeug"; }); }
   function fieldAvailable(field) { return !!field && field.status === "verfuegbar"; }
   function isAvailable(lesson, field) {
+    if (window.UEBERSICHT_STATUS && window.UEBERSICHT_STATUS.lektionAbnahme) {
+      return window.UEBERSICHT_STATUS.lektionAbnahme(lesson, field);
+    }
     return window.UEBERSICHT_STATUS
       ? window.UEBERSICHT_STATUS.lektionOffen(lesson, field)
       : fieldAvailable(field) && lesson.status === "verfuegbar" && !!lesson.datei;
@@ -154,6 +157,23 @@
     if (!target) return;
     target.textContent = "";
     var state = readState();
+    if (window.UEBERSICHT_STATUS && window.UEBERSICHT_STATUS.abnahmeSetzen) {
+      var abnahme = erzeuge("section", "interne-abnahme");
+      abnahme.setAttribute("aria-labelledby", "abnahme-titel");
+      var an = window.UEBERSICHT_STATUS.abnahmeAktiv();
+      var abnahmeTitel = erzeuge("h2", null, an ? "Interne Abnahme ist an" : "Interne Abnahme");
+      abnahmeTitel.id = "abnahme-titel";
+      abnahme.appendChild(abnahmeTitel);
+      abnahme.appendChild(erzeuge("p", null, "Keine Produktfreigabe. Der Katalogstatus bleibt unverändert. Lernfortschritt und die Sperre nach einer Lernzielkontrolle bleiben. Das ATHENA-Live-Tor bleibt zu."));
+      var schalter = erzeuge("button", "knopf", an ? "Interne Abnahme schließen" : "Interne Abnahme öffnen");
+      schalter.type = "button";
+      schalter.addEventListener("click", function () {
+        window.UEBERSICHT_STATUS.abnahmeSetzen(!an);
+        window.location.reload();
+      });
+      abnahme.appendChild(schalter);
+      target.appendChild(abnahme);
+    }
     var returningField = "";
     try { returningField = sessionStorage.getItem(RETURN_KEY) || ""; } catch (_) {}
     var entry = window.MODULE_EINSTIEG || [];
@@ -176,6 +196,7 @@
       var legendTitle = erzeuge("summary", null, "Was die Status bedeuten");
       legend.appendChild(legendTitle);
       legend.appendChild(erzeuge("p", null, "Noch nicht freigegebene Felder bleiben in der Reihe sichtbar. Starten kannst du sie noch nicht."));
+      legend.appendChild(erzeuge("p", null, "Die interne Abnahme öffnet vorhandene Lektionen nur auf diesem Gerät. Das ist keine öffentliche Freigabe."));
       var definition = erzeuge("dl");
       Object.keys(window.UEBERSICHT_STATUS.abdeckung).forEach(function (key) {
         var item = window.UEBERSICHT_STATUS.abdeckung[key];

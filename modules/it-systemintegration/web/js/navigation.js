@@ -701,6 +701,91 @@
     zeige(knopf, frage, dann);
   };
 
+  function ergebnisZeile(frage, antwortId, richtig) {
+    var optionen = (frage && (frage.optionen || frage.options)) || [];
+    var gewaehlt = optionen.find(function (option) {
+      return option.id === antwortId || option.value === antwortId;
+    });
+    var fach = (frage && frage.hinweis) || (gewaehlt && (gewaehlt.feedback || gewaehlt.hinweis || gewaehlt.text || gewaehlt.label)) || "";
+    if (!antwortId) return "○ Nicht beantwortet: " + (fach || "Wähle eine Antwort.");
+    return (richtig ? "✓ Richtig: " : "✗ Noch nicht richtig: ") + fach;
+  }
+  window.ACADEMY_ERGEBNIS = { zeile: ergebnisZeile };
+
+  function fragenBanken() {
+    var out = [], gesehen = [];
+    function nehmen(liste) {
+      if (!Array.isArray(liste) || !liste.length || !liste[0] || !liste[0].id) return;
+      if (liste[0].correct == null && liste[0].richtig == null) return;
+      if (gesehen.indexOf(liste) >= 0) return;
+      gesehen.push(liste);
+      out.push(liste);
+    }
+    function betrachten(wert, tiefe) {
+      if (!wert || typeof wert !== "object" || tiefe > 2) return;
+      nehmen(wert.QUESTIONS); nehmen(wert.FRAGEN); nehmen(wert.Q); nehmen(wert.fragen);
+      Object.keys(wert).forEach(function (schluessel) {
+        var eintrag;
+        try { eintrag = wert[schluessel]; } catch (e) { return; }
+        if (eintrag && typeof eintrag === "object") {
+          nehmen(eintrag.QUESTIONS); nehmen(eintrag.FRAGEN); nehmen(eintrag.Q); nehmen(eintrag.fragen);
+          if (tiefe < 2) betrachten(eintrag, tiefe + 1);
+        }
+      });
+    }
+    Object.keys(window).forEach(function (schluessel) {
+      if (schluessel === "window" || schluessel === "document" || schluessel === "parent" || schluessel === "frames") return;
+      try { betrachten(window[schluessel], 0); } catch (e) {}
+    });
+    return out;
+  }
+  function frageZu(name) {
+    var banken = fragenBanken();
+    for (var i = 0; i < banken.length; i++) {
+      var treffer = banken[i].find(function (frage) { return frage.id === name; });
+      if (treffer) return treffer;
+    }
+    return null;
+  }
+  function istRichtig(frage, wert) {
+    if (!frage) return null;
+    var sol = frage.richtig != null ? frage.richtig : frage.correct;
+    if (sol == null) return null;
+    return Array.isArray(sol) ? sol.indexOf(wert) >= 0 : String(sol) === String(wert);
+  }
+  function kennzeichne() {
+    var result = document.getElementById("result");
+    var questions = document.getElementById("questions");
+    if (!result || !questions) return;
+    if (result.hidden) {
+      questions.querySelectorAll("[data-feedback-state]").forEach(function (label) {
+        label.removeAttribute("data-feedback-state");
+      });
+      return;
+    }
+    questions.querySelectorAll(".opt input:checked").forEach(function (input) {
+      var label = input.closest(".opt");
+      var frage = frageZu(input.name);
+      var richtig = istRichtig(frage, input.value);
+      if (!label || richtig === null) return;
+      questions.querySelectorAll(".opt input").forEach(function (other) {
+        if (other.name !== input.name) return;
+        var andere = other.closest(".opt");
+        if (andere) andere.removeAttribute("data-feedback-state");
+      });
+      label.dataset.feedbackState = richtig ? "richtig" : "falsch";
+    });
+  }
+  function beobachteErgebnis() {
+    var result = document.getElementById("result");
+    if (!result || result.dataset.harmonyWatch === "1") return;
+    result.dataset.harmonyWatch = "1";
+    new MutationObserver(kennzeichne).observe(result, { attributes: true, attributeFilter: ["hidden"] });
+    kennzeichne();
+  }
+  beobachteErgebnis();
+  if (document.body) new MutationObserver(beobachteErgebnis).observe(document.body, { childList: true, subtree: true });
+
   document.addEventListener("click", function (event) {
     var knopf = event.target && event.target.closest ? event.target.closest("#reset-all, #reset-alles, #subnet-reset-progress, #raid-reset, #raid-reset-all, #raid-preset, [id^='remove-']") : null;
     if (!knopf || knopf.dataset.resetBestaetigt === "1") return;

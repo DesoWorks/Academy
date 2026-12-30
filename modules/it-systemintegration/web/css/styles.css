@@ -653,3 +653,6 @@ input:focus-visible,
 #questions .opt[data-feedback-state="falsch"]::after { content: " Nicht richtig"; font-weight: 700; color: var(--farbe-fehler); }
 .reset-bestaetigung { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.75rem 0; padding: 0.75rem; border: 2px solid var(--farbe-rahmen); border-radius: 10px; }
 .reset-bestaetigung p { flex: 1 1 16rem; margin: 0; }
+.interne-abnahme { margin: 0 0 1rem; padding: 1rem; border: 3px solid var(--farbe-akzent, #0754a6); border-radius: 10px; background: var(--farbe-hinweis-flaeche, #eef4fc); }
+.interne-abnahme h2 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.interne-abnahme p { margin: 0 0 .75rem; }

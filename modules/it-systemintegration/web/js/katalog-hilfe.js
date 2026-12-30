@@ -26,6 +26,9 @@
   }
 
   function offen(lesson, field) {
+    if (global.UEBERSICHT_STATUS && global.UEBERSICHT_STATUS.lektionAbnahme) {
+      return global.UEBERSICHT_STATUS.lektionAbnahme(lesson, field);
+    }
     return global.UEBERSICHT_STATUS
       ? global.UEBERSICHT_STATUS.lektionOffen(lesson, field)
       : !!(field && field.status === "verfuegbar" && lesson && lesson.status === "verfuegbar" && lesson.datei);

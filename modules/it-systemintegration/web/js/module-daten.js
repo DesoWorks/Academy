@@ -264,6 +264,26 @@
   function lektionOffen(lesson, field) {
     return !!(field && field.status === "verfuegbar" && lesson && lesson.status === "verfuegbar" && lesson.datei);
   }
+  var ABNAHME_KEY = "it-ausbildung.interne-abnahme.v1";
+  function abnahmeAktiv() {
+    try { return !!(global.localStorage && global.localStorage.getItem(ABNAHME_KEY) === "1"); }
+    catch (e) { return false; }
+  }
+  function abnahmeSetzen(an) {
+    try {
+      if (!global.localStorage) return false;
+      if (an) global.localStorage.setItem(ABNAHME_KEY, "1");
+      else global.localStorage.removeItem(ABNAHME_KEY);
+      return abnahmeAktiv() === !!an;
+    } catch (e) { return false; }
+  }
+  /* Öffnet vorhandene Lektionen nur für die persönliche DEV-Abnahme.
+     Katalogstatus, Abdeckung und lektionOffen bleiben die Produktgrenze. */
+  function lektionAbnahme(lesson, field) {
+    if (lektionOffen(lesson, field)) return true;
+    if (!abnahmeAktiv()) return false;
+    return !!(field && lesson && lesson.status === "verfuegbar" && lesson.datei);
+  }
   function feldzeile(field, abgeschlossen) {
     var info = statusInfo(field);
     if (info.offen) return info.label + " · " + abgeschlossen + " abgeschlossen";
@@ -275,6 +295,10 @@
     abdeckungVon: abdeckungVon,
     statusInfo: statusInfo,
     lektionOffen: lektionOffen,
+    abnahmeKey: ABNAHME_KEY,
+    abnahmeAktiv: abnahmeAktiv,
+    abnahmeSetzen: abnahmeSetzen,
+    lektionAbnahme: lektionAbnahme,
     feldzeile: feldzeile
   };
 

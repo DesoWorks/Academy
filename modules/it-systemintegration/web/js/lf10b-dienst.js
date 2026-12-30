@@ -167,7 +167,9 @@
     liste.textContent = "";
     FRAGEN.forEach(function (f, i) {
       var li = d.createElement("li");
-      li.textContent = (i + 1) + ". " + (e[f.id] ? "✓ Richtig." : (s.answers[f.id] ? "✗ Noch nicht richtig. Lies die Regel im Fall noch einmal." : "Noch nicht beantwortet."));
+      var gewaehlt = f.optionen.find(function (o) { return o.id === s.answers[f.id]; });
+      var fach = f.hinweis || (gewaehlt ? gewaehlt.text : "Wähle eine Antwort.");
+      li.textContent = (!s.answers[f.id] ? "○ Nicht beantwortet: " : (e[f.id] ? "✓ Richtig: " : "✗ Noch nicht richtig: ")) + fach;
       liste.appendChild(li);
     });
     $("result").hidden = false;

@@ -119,7 +119,9 @@
     liste.textContent = "";
     L.fragen.forEach(function (f, i) {
       var li = d.createElement("li");
-      li.textContent = (i + 1) + ". " + (e[f.id] ? "Richtig. " : (s.answers[f.id] ? "Noch nicht richtig. " : "Noch nicht beantwortet. ")) + f.hinweis;
+      var gewaehlt = f.optionen.find(function (o) { return o.id === s.answers[f.id]; });
+      var fach = f.hinweis || (gewaehlt ? gewaehlt.text : "Wähle eine Antwort.");
+      li.textContent = (!s.answers[f.id] ? "○ Nicht beantwortet: " : (e[f.id] ? "✓ Richtig: " : "✗ Noch nicht richtig: ")) + fach;
       liste.appendChild(li);
     });
     $("result-titel").textContent = offen.length ? "Noch nicht alle Fragen beantwortet" : richtige(L, s) === L.fragen.length ? "Alle Antworten richtig" : richtige(L, s) + " von " + L.fragen.length + " richtig";
