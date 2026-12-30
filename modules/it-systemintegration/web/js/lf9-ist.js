@@ -6,7 +6,7 @@
     id: "lf9-ist", title: "Den vorhandenen Zustand beschreiben, ohne ihn zu verändern",
     goals: ["Den Ist-Zustand beschreiben, ohne ihn zu ändern.", "Eine unbekannte Angabe als Lücke stehen lassen."],
     theory: [
-      ["Was sichtbar ist", "Im fiktiven Café gibt es eine Kasse an der Theke und einen Besprechungsraum ohne eigenen Anschluss. Ob dazwischen schon eine Leitung liegt, ist nicht belegt. Samira schreibt unbekannt, statt eine Leitung zu erfinden."],
+      ["Was sichtbar ist", "Im fiktiven Café gibt es eine Kasse an der Theke und einen Besprechungsraum. Ein eigener Anschluss im Besprechungsraum ist in der Beschreibung nicht dokumentiert. Das heißt nicht, dass dort sicher keiner existiert; der Anschluss bleibt ungeklärt. Ob zwischen Raum und Theke schon eine Leitung liegt, ist ebenfalls nicht belegt. Samira schreibt bei beidem unbekannt, statt einen Anschluss oder eine Leitung zu erfinden."],
       ["Nicht messen", "Sie öffnet keinen Schrank, scannt kein Netz und liest keine echten Adressen ab. Der Ist-Zustand dieser Übung ist die Beschreibung aus dem Auftrag, nicht eine Untersuchung echter Geräte."],
       ["Soll ist nicht Ist", "Die gewünschte Trennung ist der Soll-Zustand. Sie steht nicht schon deshalb im Ist, weil sie gewünscht ist. Samira hält beide Spalten getrennt."],
     ],

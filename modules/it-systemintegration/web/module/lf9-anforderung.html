@@ -40,18 +40,56 @@
     <noscript><p>Für die Lerninhalte und die Übung muss JavaScript aktiviert sein.</p></noscript>
     <section id="start" class="abschnitt" tabindex="-1">
       <h2>Was du lernst</h2><ul id="goals"></ul>
-      <aside class="hinweis-box"><strong>Fiktives Beispiel:</strong> Samira und Nordlicht IT-Service sind erfunden. Das Büro, der Besprechungsraum und die Theke des Hafenblick Cafés sind ein Lernmodell. Nichts wird installiert, nichts konfiguriert, kein echtes Gerät, keine Zugangsdaten, kein Produktivnetz.</aside>
-      <button class="knopf knopf-haupt" data-next="case">Weiter zum Beispiel</button>
+      <aside class="hinweis-box"><strong>Fiktives Beispiel:</strong> Samira, Nordlicht IT-Service und das Hafenblick Café sind erfunden. Nichts wird installiert, nichts konfiguriert, kein echtes Gerät, keine Zugangsdaten, kein Produktivnetz.</aside>
+      <button class="knopf knopf-haupt" data-next="case">Zum Kundengespräch</button>
     </section>
     <section id="case" class="abschnitt" tabindex="-1" hidden>
-      <h2>Anforderungen, noch keine Lösung</h2><div id="theory"></div>
-      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="exercise">Weiter zur Übung</button></div>
+      <h2>Kundenkarte: Hafenblick Café</h2>
+      <p class="hinweis-box"><strong>Caféleitung:</strong> „Unsere Gäste fragen immer öfter nach Internet. Können Sie uns dabei helfen?“</p>
+      <div id="gespraech-start">
+        <p>Du führst das Gespräch. Wähle vier Rückfragen, mit denen du den Bedarf klärst, bevor du eine Lösung vorschlägst.</p>
+        <fieldset class="frage"><legend>Was fragst du die Caféleitung?</legend>
+          <div class="opts" id="rueckfragen">
+            <label class="opt"><input type="checkbox" value="ort">Wo möchten Ihre Gäste den Zugang nutzen?</label>
+            <label class="opt"><input type="checkbox" value="kauf">Welchen Router sollen wir gleich bestellen?</label>
+            <label class="opt"><input type="checkbox" value="tageszahl">Wie viele Gäste besuchen das Café pro Tag?</label>
+            <label class="opt"><input type="checkbox" value="last">Wie viele Geräte sollen zur selben Zeit online sein können?</label>
+            <label class="opt"><input type="checkbox" value="grenze">Was bedeutet diese Zahl für Sie: Muss das Netz so viele Geräte schaffen oder weitere abweisen?</label>
+            <label class="opt"><input type="checkbox" value="kabel">Welches Kabel sollen wir verlegen?</label>
+            <label class="opt"><input type="checkbox" value="zugriff">Welche internen Geräte dürfen Gäste erreichen und welche nicht?</label>
+            <label class="opt"><input type="checkbox" value="passwort">Welches Passwort sollen wir für die Gäste festlegen?</label>
+          </div>
+        </fieldset>
+        <button id="fragen-stellen" class="knopf knopf-haupt">Rückfragen stellen</button>
+        <p id="fragen-hinweis" role="status"></p>
+      </div>
+      <div id="gespraech-notiz" hidden>
+        <h3 id="gespraech-antwort" tabindex="-1">Die Caféleitung antwortet</h3>
+        <ul id="aussagen"></ul>
+        <h3>Dein Gesprächsprotokoll</h3>
+        <p>Halte für jeden Punkt fest, was du später prüfen willst. Vergleiche deine vier Einträge mit dem Auftrag.</p>
+        <div id="kriterien" class="opts"></div>
+        <div class="knopf-reihe">
+          <button id="soll-pruefen" class="knopf knopf-haupt">Mit dem Soll vergleichen</button>
+          <button id="gespraech-neu" class="knopf">Gespräch neu beginnen</button>
+        </div>
+        <div id="soll-ergebnis" role="status"></div>
+      </div>
+      <div id="theory" hidden></div>
+      <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button id="zur-uebung" class="knopf knopf-haupt" data-next="exercise" hidden>Weiter zur Übung</button></div>
     </section>
     <section id="exercise" class="abschnitt" tabindex="-1" hidden>
-      <h2>Übung: Vier Fragen zum Beispiel</h2><p>Wähle je Frage eine Antwort. Alle Fragen beziehen sich nur auf diese Lektion. Du kannst die Übung frei wiederholen.</p>
-      <div id="questions"></div><button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
-      <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
-      <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Beispiel</button><button class="knopf" id="reset">Antworten zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+      <h2>Übung: Vier Fragen zum Beispiel</h2>
+      <div id="gespraech-offen">
+        <p>Kläre zuerst den Auftrag und vergleiche dein Gesprächsprotokoll mit dem Soll.</p>
+        <button class="knopf knopf-haupt" data-next="case">Zum Kundengespräch</button>
+      </div>
+      <div id="uebungsfragen" hidden>
+        <p>Wähle je Frage eine Antwort. Alle Fragen beziehen sich nur auf diese Lektion. Du kannst die Übung frei wiederholen.</p>
+        <div id="questions"></div><button id="check" class="knopf knopf-haupt">Antworten prüfen</button>
+        <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
+        <div class="knopf-reihe"><button class="knopf" data-next="case">Zum Beispiel</button><button class="knopf" id="reset">Antworten zurücksetzen</button><button class="knopf knopf-haupt" data-next="finish">Zum Abschluss</button></div>
+      </div>
     </section>
     <section id="finish" class="abschnitt" tabindex="-1" hidden>
       <h2>Das nimmst du mit</h2><ul id="takeaways"></ul><p id="done" aria-live="polite"></p>

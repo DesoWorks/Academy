@@ -815,8 +815,13 @@
     },
     {
       "path": "web/js/lf9-anforderung.js",
-      "sha256": "4a46d35fa2f8627938105ac660723f6f0916ad7bcbe0de29355a2811d1b9f491",
-      "size": 4509
+      "sha256": "d8a44088547fa1770d8d94c49666b6dcf99b4aa9b85f4adfc0f3f4828d90c517",
+      "size": 10276
+    },
+    {
+      "path": "web/js/lf9-anschluss.js",
+      "sha256": "9fd5bc323b4d8b231c7180a2631a104a63539772f053c9ee26161a4f613050b1",
+      "size": 11017
     },
     {
       "path": "web/js/lf9-dienste.js",
@@ -835,8 +840,8 @@
     },
     {
       "path": "web/js/lf9-ist.js",
-      "sha256": "a89c9cba893197d3339476004e1fa2a91dcb437ae80f4d8cfcb4518b05c618ab",
-      "size": 4248
+      "sha256": "8a03ddb6c02f429c82f31fc861362a3ed95b74898aad1edecc1ca4f0ea94ae43",
+      "size": 4452
     },
     {
       "path": "web/js/lf9-kontrolle.js",
@@ -1655,8 +1660,8 @@
     },
     {
       "path": "web/module/lf9-anforderung.html",
-      "sha256": "d319c9a9a319c34e7b353844bab5c07a20eece894526cbb3290fe4aeff04588e",
-      "size": 6413
+      "sha256": "4861922ed5a66439910ca50f3167c493bfc7edd25ac5b88f49c2deecb55c843e",
+      "size": 9032
     },
     {
       "path": "web/module/lf9-dienste.html",
@@ -1670,8 +1675,8 @@
     },
     {
       "path": "web/module/lf9-infrastruktur.html",
-      "sha256": "345096e1b6719ba41acd16e3d434bcb0fe33b4fe9a6771cd3965298d0b6550c2",
-      "size": 12752
+      "sha256": "96bb43fe86eb286008d9a7a766c05f6dae26f23a5d0f557c581b09d637db40a6",
+      "size": 16120
     },
     {
       "path": "web/module/lf9-ist.html",

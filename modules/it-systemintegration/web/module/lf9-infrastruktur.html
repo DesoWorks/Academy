@@ -50,6 +50,34 @@
     </section>
     <section id="exercise" class="abschnitt" tabindex="-1" hidden>
       <h2>Übung: Vier Fragen zum Beispiel</h2><p>Wähle je Frage eine Antwort. Alle Fragen beziehen sich nur auf diese Lektion. Du kannst die Übung frei wiederholen.</p>
+      <section id="lf9-anschluss" class="praxis" aria-labelledby="anschluss-titel">
+        <h3 id="anschluss-titel">Modellauftrag: Zugangspunkt der Anschlussbelegung zuordnen</h3>
+        <p>Schriftlicher Modellauftrag, kein Simulator und kein echter Patch. Das Netz- und Dienstlabor weiter unten setzt voraus, dass der fiktive Zugangspunkt AP-Gast bereits im Gästesegment hängt. Diese Voraussetzung klärst du hier zuerst: An welchem Anschluss soll AP-Gast hängen, und welches Gateway nutzt sein Segment?</p>
+        <table><caption>Soll-Anschlussbelegung des Modells (Planung, kein festgestellter Bestand)</caption>
+          <thead><tr><th>Port</th><th>Raum und Dose</th><th>Segment</th><th>Gateway des Segments</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td>Theke, Dose T-1</td><td>Kassennetz 198.51.100.0/24</td><td>198.51.100.1</td></tr>
+            <tr><td>P2</td><td>Besprechungsraum, Dose B-1</td><td>Gästenetz 192.0.2.0/24</td><td>192.0.2.1</td></tr>
+            <tr><td>P3</td><td>Lager, Dose L-1</td><td>nicht belegt (Reserve)</td><td>–</td></tr>
+          </tbody></table>
+        <p>Sollweg: AP-Gast → Dose B-1 → Port P2 → Gästenetz → Gateway 192.0.2.1 → Sperrregel Gast → Kasse.</p>
+        <p><strong>Fehlerbild, vorgefundene Modellnotiz:</strong> „AP-Gast an Port P1, Gateway 198.51.100.1.“</p>
+        <fieldset class="frage"><legend>Schritt 1 · Was ist an dieser Notiz falsch?</legend><div id="anschluss-fehleroptionen" class="opts"></div></fieldset>
+        <fieldset class="frage"><legend>Schritt 2 · Zuordnung korrigieren</legend>
+          <label for="anschluss-port">Anschluss für AP-Gast</label><select id="anschluss-port"><option value="">bitte wählen</option><option value="P1">P1 · Theke, Dose T-1</option><option value="P2">P2 · Besprechungsraum, Dose B-1</option><option value="P3">P3 · Lager, Dose L-1</option></select>
+          <label for="anschluss-gateway">Gateway für AP-Gast</label><select id="anschluss-gateway"><option value="">bitte wählen</option><option value="192.0.2.1">192.0.2.1</option><option value="192.0.2.20">192.0.2.20</option><option value="198.51.100.1">198.51.100.1</option></select>
+          <button id="anschluss-pruefen" type="button" class="knopf knopf-haupt">Zuordnung prüfen</button>
+        </fieldset>
+        <p id="anschluss-status" class="praxis-status" role="status">Noch keine Zuordnung geprüft.</p>
+        <fieldset id="anschluss-schritt3" class="frage" hidden><legend>Schritt 3 · Warum gelten die Dienst- und Sperrtests des Labors erst jetzt?</legend>
+          <div id="anschluss-grundoptionen" class="opts"></div>
+          <label for="anschluss-begruendung">Eigene Begründung in ganzen Sätzen, ohne echte Daten</label><textarea id="anschluss-begruendung" maxlength="3000"></textarea>
+          <button id="anschluss-begruenden" type="button" class="knopf knopf-haupt">Begründung auswerten</button>
+        </fieldset>
+        <section id="anschluss-ergebnis" class="result" aria-live="polite" hidden></section>
+        <button id="anschluss-reset" type="button" class="knopf">Modellauftrag zurücksetzen</button>
+        <p>Eine falsche Zuordnung gilt nie als richtig. Die eigene Begründung bewertet eine Ausbildungsperson; das Modell ersetzt keine reale Abnahme.</p>
+      </section>
       <section id="lf9-praxis" class="praxis" aria-labelledby="netz-titel">
         <h3 id="netz-titel">Netz- und Dienstlabor: konfigurieren, anwenden, Modelltests ausführen</h3>
         <p>Du implementierst eine vereinfachte Gästekonfiguration im Browsermodell. Ein Dienst ist nicht dasselbe wie eine Zugriffsregel. Das Modell braucht getrennte /24-Netze und eine Sperrregel zur Kasse. Fehlende DHCP-Leases beweisen keine sichere Trennung. Keine echte Installation, kein Scan, keine WLAN-, Durchsatz- oder Internetmessung und kein vollständiger RFC-DHCP-Stack. Die voreingestellten Beispieladressen stammen aus TEST-NET (<a href="https://www.rfc-editor.org/rfc/rfc5737.html">RFC 5737</a>). Eigene Präfixe kannst du frei wählen; das Modell prüft nur Format und Modellregeln. Beispieladressen niemals unverändert in einem echten Netz verwenden.</p>
@@ -111,5 +139,6 @@
   <script src="../js/lf9-lektion.js"></script>
   <script src="../js/lf9-infrastruktur.js"></script>
   <script src="../js/lf9-praxis.js"></script>
+  <script src="../js/lf9-anschluss.js"></script>
 </body>
 </html>
