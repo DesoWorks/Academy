@@ -1,29 +1,27 @@
 # Feinschliff IT-Systemintegration
 
-Stand 30.12.2026, Harmony `feature/athena` `31055af`. Inhaltlich fertig: 12/12. Diese Liste ist kein Abschlussblocker und keine Produktfreigabe. Katalog und ATHENA-Dev-Tor bleiben geschlossen. Kein Push.
+Stand 30.12.2026, Harmony `feature/athena`. Feinschliff in `dfee34f` und `efb464b`, Versionsanhebung `0.3.1-dev.17` / Modul `1.0.17` im selben Arbeitsstand. Inhaltlich fertig: 12/12. Katalog und ATHENA-Dev-Tor bleiben geschlossen. Kein Push. Keine Produktfreigabe.
 
-Vollständig ohne offenen Feinschliff: LF1, LF5, LF7, LF11b. LF1 Frage 19 bleibt geschlossen. LF11b trägt noch den statischen Kopf „36 Fragen“ bei Altversuchen; das ist Anzeige, keine Sperre.
+Umgesetzt in `dfee34f` und nachgezogen in `efb464b`:
 
-## Offen, nicht blockierend
+- LF2: Lieferzeit von C nur für die angebotenen Teile. Technische Mindestvorgaben der Vorauswahl statt Kundenpflichten, auch in der Lernzielkontrolle, Schlüssel bleibt `c` bzw. `brisa`. Wechsel von vier auf fünf Werktage als neue Planannahme. Bestandene Kundenprüfung neben dem Sechs-Punkte-Check. Testtitel der Quellenwahl ist Fassung 2.
+- LF3: Unerwünschter Bürozugang der Besucher und ausdrücklicher Vergleich mit dem eigenen Prüfablauf.
+- LF4: Messpunkt bei Minute fünf im sichtbaren Protokoll. Richtige Antwort-ID unverändert.
+- LF6: Signalwortprüfung und einfaches Kommunikationsmodell benannt.
+- LF9: Laborbericht und Kopierprotokoll gelten für AP-Gast nur bei bestätigter Anschlusszuordnung P2 / 192.0.2.1. Ein eigenes Gästepräfix ist eine getrennte Laborvariante und wird nicht als diese Zuordnung ausgegeben. Erfolgsmeldung des Modellauftrags verschwindet, wenn der Begründungstext geändert wird.
+- LF10b: Online-Authentifizierung, zwischengespeicherte lokale Anmeldung und zulässige Zeitabweichung.
+- LF12b: Distraktoren k18 und k22 sind unvollständig, aber fachlich plausibel. IDs und richtige Antworten unverändert. Anzeigepositionen der Reihenfolge variiert, Speicherung bleibt die Options-ID.
 
-| Feld | Feinschliff | Quelle |
+## Bewusst offen, nicht blockierend
+
+| Feld | Rest | Grund |
 | --- | --- | --- |
-| LF2 | Kürzeste Lieferzeit von Angebot C auf die angebotenen Teile begrenzen (`lf2-angebote.js:95`). | `GLaDOS/LF2-FELDURTEIL.md` |
-| LF2 | Technische Mindestvorgaben der Vorauswahl von den Kundenpflichten unterscheiden (`lf2-technische-daten.js:16`). | dasselbe Urteil |
-| LF2 | Wechsel von vier auf fünf Werktage als neue Planannahme kennzeichnen (`lf2-angebote.html:34`, `lf2-angebot.html:84`). | dasselbe Urteil |
-| LF2 | Neben dem Sechs-Punkte-Check die bestandene Kundenprüfung nennen (`lf2-auswertung.html:4`). | dasselbe Urteil |
-| LF2 | Testtitel der Quellenwahl auf Fassung 2 setzen. Die Assertion stimmt schon (`tests/lf2-vertrag.test.js`). | dasselbe Urteil |
-| LF3 | Zwei sprachliche Nachschärfungen: unerwünschter Bürozugang der Besucher und ausdrücklicher Vergleich mit dem eigenen Prüfablauf. | `GLaDOS/LF3-FELDURTEIL.md` |
-| LF4 | Messpunkt bei Minute fünf im sichtbaren Protokoll. | `GLaDOS/LF4-FELDURTEIL.md` |
-| LF5 | Optik. | `GLaDOS/LF5-FELDURTEIL.md` |
-| LF6 | Signalwortprüfung und Benennung des Kommunikationsmodells. | `GLaDOS/LF6-FELDURTEIL.md` |
-| LF7 | K5 im Seitentext. | `GLaDOS/LF7-FELDURTEIL.md` |
-| LF8 | Frage 24 könnte eine unklare Übergabenotiz prüfen. | `GLaDOS/LF8-FELDURTEIL.md` |
-| LF9 | Laborbericht und Kopierprotokoll: Ergebnisse gelten für AP-Gast nur bei bestätigter Anschlusszuordnung. Kein neuer Simulator. | `GLaDOS/LF9-FELDURTEIL-31055af.md` |
-| LF9 | Erfolgsmeldung des Modellauftrags ausblenden, wenn der Begründungstext danach geändert wird (`lf9-anschluss.js`). | dasselbe Urteil |
-| LF10b | Domänenanmeldung in der Verzeichnislektion. | Matrix nach Feldurteil 2 |
-| LF12b | Distraktoren k18 und k22, Antwortposition der Reihenfolge. | Matrix nach Feldurteil 2 |
+| LF5 | Optik | Kein konkreter fachlicher Befund. Sichtprüfung bleibt beim Commander. |
+| LF7 | K5 | Im Ausgangsstand bereits im Seitentext. Kein neuer Eingriff. |
+| LF8 | Frage 24 | Ein Austausch würde bestehende Abschlüsse gefährden. Praxisreflexion ist vorhanden. |
+| LF11b | Kopf „36 Fragen“ bei Altversuchen | Anzeige, keine Sperre. Bewertung bleibt an der Fassung. |
+| LF1 | Frage 19, Antwort C | Geschlossen. Nicht anfassen. |
 
-K8 bei LF9 ist erledigt. TEST-NET gilt nur für die Voreinstellung. Das ist kein Feinschliff mehr.
+Hell- und Dunkelmodus, Fenstergrößen und Skalierung sind nicht als Gesamtabnahme belegt. Sie stehen im persönlichen Abnahmeplan.
 
-Persönliche Sichtprüfung, Katalogöffnung und Produktfreigabe bleiben getrennt. Diese Liste öffnet kein bereits abgeschlossenes Feld erneut.
+Persönliche Sichtprüfung, Katalogöffnung und Produktfreigabe bleiben getrennt.
