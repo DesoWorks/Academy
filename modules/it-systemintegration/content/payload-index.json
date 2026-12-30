@@ -194,6 +194,11 @@
       "size": 1796
     },
     {
+      "path": "web/js/interne-abnahme.js",
+      "sha256": "d045e1a11a4e8e5ba38bce3a12f0d17aa40fafb3c3058d3ac35c3d9957c468e6",
+      "size": 1174
+    },
+    {
       "path": "web/js/ipv4-rechner.js",
       "sha256": "32c73ccf40792af6aadde101c81063e932ab78eb55183e0605bf3f542189c4a0",
       "size": 66925
