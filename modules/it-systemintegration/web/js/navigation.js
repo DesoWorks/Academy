@@ -5,7 +5,25 @@
   var page = body.getAttribute("data-page") || "overview";
   var base = body.getAttribute("data-base") || "";
   if (window.UEBERSICHT_STATUS && !window.UEBERSICHT_STATUS.lektionAbnahme) {
-    document.write('<script src="' + base + 'js/interne-abnahme.js"></script>');
+    var abnahmeStatus = window.UEBERSICHT_STATUS;
+    var abnahmeKey = "it-ausbildung.interne-abnahme.v1";
+    abnahmeStatus.abnahmeKey = abnahmeKey;
+    abnahmeStatus.abnahmeAktiv = function () {
+      try { return localStorage.getItem(abnahmeKey) === "1"; }
+      catch (e) { return false; }
+    };
+    abnahmeStatus.abnahmeSetzen = function (an) {
+      try {
+        if (an) localStorage.setItem(abnahmeKey, "1");
+        else localStorage.removeItem(abnahmeKey);
+        return abnahmeStatus.abnahmeAktiv() === !!an;
+      } catch (e) { return false; }
+    };
+    abnahmeStatus.lektionAbnahme = function (lesson, field) {
+      if (abnahmeStatus.lektionOffen(lesson, field)) return true;
+      if (!abnahmeStatus.abnahmeAktiv()) return false;
+      return !!(field && lesson && lesson.status === "verfuegbar" && lesson.datei);
+    };
   }
   var hilfe = window.KATALOG_HILFE;
   var aktuelle = hilfe ? hilfe.findeSeite(page) : null;
