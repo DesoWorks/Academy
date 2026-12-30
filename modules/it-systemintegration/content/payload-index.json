@@ -855,8 +855,8 @@
     },
     {
       "path": "web/js/lf9-praxis.js",
-      "sha256": "d266d6f0988a90a1dbdd5d8407a9592fa9e3f7e20c6f204f4dd932089d5cf299",
-      "size": 14383
+      "sha256": "b55e9eceb025d7b0db07fa36ce7c2176cb6cf6f020399f64d5cecadd0f764f60",
+      "size": 14602
     },
     {
       "path": "web/js/lf9-schutz.js",

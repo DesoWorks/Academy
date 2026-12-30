@@ -68,7 +68,9 @@
     bericht.push("Erweiterungsbedarf: " + b.erweiterung);
     bericht.push("Kundenanforderung: " + b.kunde + ".");
     bericht.push("Konfiguration: Pool " + available + " Adressen; DHCP " + (c.dhcp ? "an" : "aus") + "; Netze " + (separated ? "getrennt" : "gleich") + "; Regel Gast→Kasse " + (c.block ? "sperren" : "erlauben") + ".");
-    bericht.push("Vorbehalt: Bericht und Kopierprotokoll gelten für AP-Gast nur bei bestätigter Anschlusszuordnung (P2, Gateway " + c.guest + ".1).");
+    bericht.push(c.guest === "192.0.2"
+      ? "Vorbehalt: Bericht und Kopierprotokoll gelten für AP-Gast nur bei bestätigter Anschlusszuordnung (P2, Gateway 192.0.2.1)."
+      : "Vorbehalt: Eigenes Gästepräfix " + c.guest + " ist eine getrennte Laborvariante, nicht die Anschlusszuordnung des Modellauftrags. Für AP-Gast gilt weiter nur P2 mit Gateway 192.0.2.1.");
     return { count: count, clients: clients, leases: leases, available: available, separated: separated, isolated: isolated, pass: pass,
       kapazitaet: b.kapazitaet, fehlend: b.fehlend, mindestErreicht: b.mindestErreicht, kapazitaetsluecke: b.kapazitaetsluecke,
       zugriffBeobachtet: b.zugriffBeobachtet, trennungGescheitert: b.trennungGescheitert, kundeErfuellt: b.kundeErfuellt,

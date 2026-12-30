@@ -160,6 +160,14 @@ test("K8: TEST-NET-Aussage nur für Voreinstellung, frei wählbare Präfixe blei
   assert.match(html, /Die voreingestellten Beispieladressen stammen aus TEST-NET/);
   assert.doesNotMatch(html, /Die angezeigten Adressen sind reine Dokumentationsdaten/);
   assert.doesNotThrow(() => P.configure(cfg({ guest: "10.20.30", cash: "10.20.31", gateway: "10.20.30.1" })), "kein neuer Präfixfilter");
+  const voreinstellung = P.simulate(cfg(), 10);
+  assert.match(voreinstellung.summary, /P2, Gateway 192\.0\.2\.1/);
+  assert.doesNotMatch(voreinstellung.summary, /getrennte Laborvariante/);
+  const eigene = P.simulate(cfg({ guest: "10.44.0", cash: "10.44.1", gateway: "10.44.0.1" }), 10);
+  assert.match(eigene.summary, /getrennte Laborvariante/);
+  assert.match(eigene.summary, /Für AP-Gast gilt weiter nur P2 mit Gateway 192\.0\.2\.1/);
+  assert.doesNotMatch(eigene.summary, /Anschlusszuordnung \(P2, Gateway 10\.44\.0\.1\)/);
+  assert.equal(P.protokoll(cfg({ guest: "10.44.0", cash: "10.44.1", gateway: "10.44.0.1" }), eigene).split("\n")[0], eigene.bericht[0]);
   assert.match(html, /<ul id="netz-bericht"><\/ul>/);
   for (const id of ["netz-anwenden", "netz-beispiel", "netz-testen", "netz-protokoll", "netz-kopieren", "netz-rechnen", "netz-notiz", "netz-zeilen"]) assert.match(html, new RegExp('id="' + id + '"'));
   assert.match(html, /Person A konfiguriert das Modell\. Person B prüft/);
