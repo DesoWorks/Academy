@@ -103,15 +103,15 @@
       ] },
     { id: "q2", text: "Warum steht die Aufnahme des Ist-Zustands vor dem Konzept?", richtig: "grundlage",
       optionen: [
-        { id: "gewohnheit", text: "Weil man das in Projekten eben so macht." },
         { id: "grundlage", text: "Weil das Konzept auf dem Vorhandenen aufbaut: Geräte, Ablagen und bisherige Sicherung." },
+        { id: "gewohnheit", text: "Weil man das in Projekten eben so macht." },
         { id: "schneller", text: "Damit die Umsetzung ohne weitere Planung beginnen kann." }
       ] },
     { id: "q3", text: "Das Konzept ist fertig, die Freigabe der Kundschaft kommt erst am Montag. Ein Kollege möchte schon am Samstag umsetzen. Was ist richtig?", richtig: "warten",
       optionen: [
         { id: "vorziehen", text: "Umsetzen, die Freigabe kommt ja bestimmt." },
-        { id: "warten", text: "Mit der Umsetzung warten, bis die Freigabe vorliegt, und ein neues Wartungsfenster abstimmen." },
-        { id: "teilweise", text: "Nur die Hälfte umsetzen, das ist ein guter Kompromiss." }
+        { id: "teilweise", text: "Nur die Hälfte umsetzen, das ist ein guter Kompromiss." },
+        { id: "warten", text: "Mit der Umsetzung warten, bis die Freigabe vorliegt, und ein neues Wartungsfenster abstimmen." }
       ] },
     { id: "q4", text: "Wann wird die Abnahme protokolliert?", richtig: "nachtest",
       optionen: [

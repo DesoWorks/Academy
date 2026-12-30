@@ -170,14 +170,14 @@
       { id: "geloest", text: "Vollständig gelöst. Am Tresen kann niemand mehr etwas mitlesen.", richtig: false,
         erklaerung: "In den ersten 5 Minuten bleibt die Liste lesbar, und der Bildschirm steht weiter seitlich. Ein Restrisiko bleibt." },
       { id: "wirksam", text: "Wirksam für L5: Nach 5 Minuten ist gesperrt, Fortsetzen nur mit Kennwort. Restrisiko: In den ersten 5 Minuten bleibt die Liste lesbar, die Ausrichtung ist offen. Beim Verlassen sperre ich weiter selbst mit Windows-Taste und L.", richtig: true,
-        erklaerung: "Die Prüfung belegt die Wirkung mit beiden Messpunkten und benennt, was die Maßnahme nicht abdeckt." },
+        erklaerung: "Der Messpunkt nach 5 Minuten zeigt, dass die Sperre spätestens zur Höchstfrist greift. Die Bewertung benennt auch das Restrisiko." },
       { id: "ungeprueft", text: "Eine Einstellung muss man nicht testen. Was eingestellt ist, wirkt.", richtig: false,
         erklaerung: "L7 verlangt eine Wirkungsprüfung. Eine Einstellung kann an der falschen Stelle gesetzt oder überschrieben worden sein." }
     ]},
     { id: "dokumentation", braucht: "umsetzung", frage: "Dokumentiere und melde: Welche Nachricht geht an die ausbildende Person?", optionen: [
       { id: "kurz", text: "„Erledigt.“", richtig: false,
         erklaerung: "L7 verlangt Dokumentation, Prüfergebnis und Restrisiko. „Erledigt“ lässt alles offen." },
-      { id: "vollstaendig", text: "„TRESEN-01: Sperre heute von 15 auf 5 Minuten mit Kennwort umgestellt, wie freigegeben. Test: nach 4 Minuten offen, nach 6 Minuten gesperrt mit Kennwortabfrage. Restrisiko: erste 5 Minuten. Offen: Ausrichtung, Empfehlung an die Werkstattleitung. Bis dahin sperre ich beim Verlassen selbst.“", richtig: true,
+      { id: "vollstaendig", text: "„TRESEN-01: Sperre heute von 15 auf 5 Minuten mit Kennwort umgestellt, wie freigegeben. Test: nach 4 Minuten offen, nach 5 und 6 Minuten gesperrt mit Kennwortabfrage. Restrisiko: erste 5 Minuten. Offen: Ausrichtung, Empfehlung an die Werkstattleitung. Bis dahin sperre ich beim Verlassen selbst.“", richtig: true,
         erklaerung: "Die Meldung nennt Änderung, Freigabe, Prüfergebnis, Restrisiko und den offenen Punkt. Sie enthält kein Kennwort." },
       { id: "kennwort", text: "„Sperre umgestellt. Zum Testen habe ich das Kennwort von TRESEN-01 hier notiert, damit du es nachprüfen kannst.“", richtig: false,
         erklaerung: "Kennwörter gehören nie in eine Meldung. Die Prüfung belegst du mit dem Testergebnis, nicht mit Zugangsdaten." }
@@ -233,12 +233,12 @@
     return { richtig: option.richtig, text: (option.richtig ? "Richtig. " : "Nicht richtig. ") + option.erklaerung };
   }
 
-  /* Simulierter Wirkungstest an TRESEN-01 mit der eigenen Einstellung. Zwei Messpunkte: 4 und 6 Minuten ohne Eingabe. */
+  /* Simulierter Wirkungstest an TRESEN-01 mit der eigenen Einstellung. Drei Messpunkte: 4, 5 und 6 Minuten ohne Eingabe. */
   function wirkungsTest(einstellung) {
     einstellung = einstellung || {};
     var grenze = Number(einstellung.sperre_min);
     var kennwort = einstellung.kennwort === "ja";
-    var zeilen = [4, 6].map(function (minuten) {
+    var zeilen = [4, 5, 6].map(function (minuten) {
       var gesperrt = grenze > 0 && minuten >= grenze;
       return "Test: " + minuten + " Minuten ohne Eingabe – Bildschirm " +
         (gesperrt ? "gesperrt, Fortsetzen " + (kennwort ? "nur mit Kennwort" : "ohne Kennwort") : "offen, Liste lesbar") + ".";

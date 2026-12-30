@@ -102,7 +102,8 @@
       $("anschluss-status").textContent = "Zuordnung geändert. Erneut prüfen; die Begründung bleibt bis zur richtigen Zuordnung gesperrt.";
     });
   });
-  $("anschluss-begruendung").addEventListener("input", function () { s.begruendung = $("anschluss-begruendung").value.slice(0, 3000); save(); });
+  /* Geänderte Begründung macht eine angezeigte Auswertung ungültig, analog zu einer geänderten Auswahl. */
+  $("anschluss-begruendung").addEventListener("input", function () { s.begruendung = $("anschluss-begruendung").value.slice(0, 3000); $("anschluss-ergebnis").hidden = true; save(); });
   $("anschluss-pruefen").addEventListener("click", function () {
     s.port = $("anschluss-port").value; s.gateway = $("anschluss-gateway").value; save();
     var r = pruefen(s), e = frage(FEHLERFRAGE, s.fehler);

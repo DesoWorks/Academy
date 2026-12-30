@@ -97,8 +97,8 @@
     ], "Rot heißt: nicht mehr haltbar, eine Entscheidung ist nötig."),
     f("k18", "lf12b-aenderung", "Auf welche vier Größen wird ein Änderungswunsch geprüft?", "vier", [
       ["vier", "Leistung, Zeit, Kosten und Risiko."],
-      ["stimmung", "Stimmung, Aufwand, Farbe und Marke."],
-      ["preis", "Nur auf den Preis."]
+      ["stimmung", "Leistung, Zeit, Kosten und Kundenzufriedenheit."],
+      ["preis", "Materialkosten, Personalkosten, Lieferzeit und Risiko."]
     ], "Leistung, Zeit, Kosten und Risiko zeigen, was eine Änderung bewirkt."),
     f("k19", "lf12b-test", "Für eine Muss-Anforderung gibt es keinen Testfall. Wie gilt sie?", "ungeprueft", [
       ["erfuellt", "Als erfüllt, wenn sich niemand beschwert."],
@@ -117,8 +117,8 @@
     ], "Nach einer Behebung wird erneut getestet, erst dann zählt das Ergebnis."),
     f("k22", "lf12b-uebergabe", "Woran erkennt man eine gute Betriebsdokumentation?", "uebernahme", [
       ["uebernahme", "Eine andere Fachkraft kann mit ihr den Betrieb übernehmen."],
-      ["lang", "Sie hat möglichst viele Seiten."],
-      ["passwoerter", "Sie enthält alle Passwörter im Klartext."]
+      ["lang", "Sie beschreibt den Aufbau im Detail und verweist bei Störungen auf den Projektleiter."],
+      ["passwoerter", "Sie nennt die Sicherungszeiten und den Speicherort, die Wiederherstellung erklärt der Administrator bei Bedarf."]
     ], "Die Dokumentation befähigt andere, den Betrieb fortzuführen."),
     f("k23", "lf12b-uebergabe", "Die Abnahme erfolgt mit Mängelliste. Was steht zu jedem Mangel darin?", "frist", [
       ["frist", "Eine Beschreibung und eine Frist zur Behebung."],

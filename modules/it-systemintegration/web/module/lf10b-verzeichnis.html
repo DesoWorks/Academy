@@ -56,14 +56,14 @@
         <li>Eine Person meldet sich mit einem Konto an jedem angeschlossenen Rechner an.</li>
         <li>Organisationseinheiten ordnen Objekte. Gruppen vergeben Rechte. Beides wird nicht vermischt.</li>
         <li>Richtlinien legen Einstellungen für ganze Bereiche fest und werden nach unten vererbt.</li>
-        <li>Ohne funktionierende Namensauflösung und gleiche Uhrzeit gelingt keine Anmeldung.</li>
+        <li>Bei einer neuen Online-Anmeldung an der Domäne kommt es auf die interne Namensauflösung und die zulässige Zeitabweichung an.</li>
       </ul>
       <aside class="hinweis-box"><strong>Fiktiver Hinweis:</strong> Weserkontor, Nordlicht IT-Service und alle Namen sind erfunden. Es wird kein Verzeichnis eingerichtet und kein Konto angelegt.</aside>
       <button class="knopf knopf-haupt" data-next="theorie">Weiter zur Theorie</button>
     </section>
     <section id="theorie" class="abschnitt" hidden>
       <h2>Von lokalen Konten zum zentralen Verzeichnis</h2>
-      <p>Ohne Verzeichnisdienst hat jeder Rechner seine eigenen Konten. Wer an fünf Rechnern arbeitet, braucht fünf Konten. Verlässt jemand die Firma, müssen alle fünf gefunden und gesperrt werden. Ein Verzeichnisdienst löst das: Konten liegen zentral auf einem oder mehreren Verzeichnisservern. Angeschlossene Rechner fragen bei der Anmeldung dort nach.</p>
+      <p>Ohne Verzeichnisdienst hat jeder Rechner seine eigenen Konten. Wer an fünf Rechnern arbeitet, braucht fünf Konten. Verlässt jemand die Firma, müssen alle fünf gefunden und gesperrt werden. Ein Verzeichnisdienst löst das: Konten liegen zentral auf einem oder mehreren Verzeichnisservern. Angeschlossene Rechner fragen bei der Online-Anmeldung dort nach.</p>
       <div class="steps">
         <article class="step"><h3>Objekt</h3><p>Alles, was das Verzeichnis kennt: Benutzerkonten, Gruppen, Rechner, Drucker.</p></article>
         <article class="step"><h3>Organisationseinheit</h3><p>Ein Ordner im Verzeichnis. Sie bildet die Struktur der Firma ab, zum Beispiel Standort oder Abteilung, und dient als Ziel für Richtlinien und Verwaltungsaufgaben.</p></article>
@@ -80,7 +80,8 @@
         </tbody>
       </table></div>
       <p><strong>Vererbung:</strong> Eine Richtlinie an einer übergeordneten Einheit wirkt auch in allen untergeordneten Einheiten. Wer eine Einstellung nur für einen Teil braucht, verknüpft sie dort und nicht ganz oben.</p>
-      <p><strong>Voraussetzungen:</strong> Rechner finden den Verzeichnisserver über die interne Namensauflösung. Tragen sie einen fremden Namensserver ein, finden sie das Verzeichnis nicht. Außerdem vergleicht die Anmeldung Zeitstempel. Weichen die Uhren um mehr als wenige Minuten ab, schlägt sie fehl. Das ist ein Grund für den Zeitabgleich aus der Lektion zu den Anforderungen.</p>
+      <p><strong>Online-Anmeldung an der Domäne:</strong> Der Rechner findet den Verzeichnisserver über die interne Namensauflösung (DNS). Bei der Authentifizierung mit Kerberos prüft der Server Zeitstempel. Die Uhren müssen nicht exakt gleich gehen. Ihre Abweichung darf aber den in der Richtlinie festgelegten Grenzwert nicht überschreiten.</p>
+      <p><strong>Lokale Anmeldung ohne Verbindung:</strong> Wer sich an diesem Rechner schon erfolgreich an der Domäne angemeldet hat, kann sich bei entsprechender Richtlinie auch mit zwischengespeicherten Anmeldedaten anmelden. Der Rechner prüft die Daten lokal. Eine neue Online-Authentifizierung an der Domäne findet dabei nicht statt.</p>
       <p><strong>Lebenszyklus eines Kontos:</strong> anlegen, einer Organisationseinheit zuordnen, in Gruppen aufnehmen, bei Aufgabenwechsel Gruppen wechseln, beim Austritt sofort deaktivieren. Gelöscht wird erst, wenn geklärt ist, was mit den Daten der Person geschieht.</p>
       <div class="knopf-reihe"><button class="knopf" data-next="start">Zurück</button><button class="knopf knopf-haupt" data-next="case">Weiter zum Praxisbeispiel</button></div>
     </section>
@@ -115,7 +116,7 @@
     </section>
     <section id="finish" class="abschnitt" hidden>
       <h2>Das nimmst du mit</h2>
-      <ul><li>Ein Konto, zentral verwaltet, gilt an allen angeschlossenen Rechnern.</li><li>Organisationseinheiten ordnen und tragen Richtlinien, Gruppen tragen Rechte.</li><li>Richtlinien wirken nach unten in alle Untereinheiten.</li><li>Interne Namensauflösung und gleiche Uhrzeit sind Voraussetzung.</li><li>Austritt: sofort deaktivieren, löschen erst nach Klärung der Daten.</li></ul>
+      <ul><li>Ein Konto, zentral verwaltet, gilt an allen angeschlossenen Rechnern.</li><li>Organisationseinheiten ordnen und tragen Richtlinien, Gruppen tragen Rechte.</li><li>Richtlinien wirken nach unten in alle Untereinheiten.</li><li>Online mit Kerberos: interne Namensauflösung und zulässige Zeitabweichung beachten. Eine lokale Anmeldung mit zwischengespeicherten Anmeldedaten belegt keine Verbindung zur Domäne.</li><li>Austritt: sofort deaktivieren, löschen erst nach Klärung der Daten.</li></ul>
       <p id="done" aria-live="polite"></p>
       <div class="knopf-reihe"><button class="knopf" data-next="exercise">Übung wiederholen</button><a class="knopf knopf-haupt" href="lf10b-fernwartung.html">Weiter: Server aus der Ferne verwalten</a><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button></div>
     </section>

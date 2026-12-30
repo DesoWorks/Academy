@@ -325,8 +325,8 @@
     },
     {
       "path": "web/js/lf12b-kontrolle.js",
-      "sha256": "7b99257e33eee83e4e36838655283fd60d30c892fdbd79ea349aeea497a83948",
-      "size": 17239
+      "sha256": "28bd93e3fb0e2bf1e0dc4a600bd1a1d800c7df86a0aa9e5ed59a9b29bc2a6220",
+      "size": 17411
     },
     {
       "path": "web/js/lf12b-lektionen.js",
@@ -340,7 +340,7 @@
     },
     {
       "path": "web/js/lf12b-reihenfolge.js",
-      "sha256": "cc83596cd9ca8eb99e6d4f4fa67a4839247796efbcbb4056d8aa8b15115dd6d5",
+      "sha256": "a1b93a46f79de18acb398f8cfe1cee6775d728287db4ba34fbf08d9cb6a1cf80",
       "size": 16849
     },
     {
@@ -350,8 +350,8 @@
     },
     {
       "path": "web/js/lf2-angebote.js",
-      "sha256": "dabcf023630636627d3aa32eda0baca9a6897871fb84a82da47a910888d92285",
-      "size": 14303
+      "sha256": "e2569274d05b3f7501b66b239d04b3b33aeedbb520b776a9b41e0b7087cba19f",
+      "size": 14423
     },
     {
       "path": "web/js/lf2-auswertung.js",
@@ -390,8 +390,8 @@
     },
     {
       "path": "web/js/lf2-lernziel.js",
-      "sha256": "46a51cd02fe4028b594a9c2b089c33f77abfd499e164e1683a041cbb7a593d32",
-      "size": 12276
+      "sha256": "0e18759e7b241eb8e9f60c71fea1c6ea70c7e0d4c7c56ed852950e343030786a",
+      "size": 12306
     },
     {
       "path": "web/js/lf2-sichere-auswahl.js",
@@ -400,8 +400,8 @@
     },
     {
       "path": "web/js/lf2-technische-daten.js",
-      "sha256": "9eb0cb8b4b6c1341e20a6ae5c20705123415e17ad29d4e7e25af3a609285fc76",
-      "size": 17711
+      "sha256": "7a51273d7bbe90dc717755d403485efa411e26af79be6675b2d52d8aef58ebd2",
+      "size": 17793
     },
     {
       "path": "web/js/lf2-uebergabe.js",
@@ -450,8 +450,8 @@
     },
     {
       "path": "web/js/lf3-diagnose-labor.js",
-      "sha256": "cf695b7a4b1da4e1b0ae5eb465aee7de6fcfd43803f6cfb5c137d385cddebef1",
-      "size": 14788
+      "sha256": "453009dfe1967c894931e33dd5de45827e82c6d17785e6d61cb70483b3498540",
+      "size": 15005
     },
     {
       "path": "web/js/lf3-dns.js",
@@ -465,8 +465,8 @@
     },
     {
       "path": "web/js/lf3-integrationskonzept-kern.js",
-      "sha256": "f61bfd2237a139c3be0bbe5ab8605e9cb6d5458ec5497af6a70262f8d0cb75b3",
-      "size": 13861
+      "sha256": "a88f541bfcc05865a283fb0058faaf089194e0f4ea27950bc47529b01b9949ec",
+      "size": 14098
     },
     {
       "path": "web/js/lf3-integrationskonzept.js",
@@ -500,8 +500,8 @@
     },
     {
       "path": "web/js/lf4-leitlinie-kern.js",
-      "sha256": "d179e8adbb6ca378ed0c07dfe9ebaa80f922575314de2c1383d6f075ae015e07",
-      "size": 23579
+      "sha256": "ba8a59321781256d4d8f6a9793473370f3b5e7415f06a8b9663b3a10c566d38b",
+      "size": 23622
     },
     {
       "path": "web/js/lf4-leitlinie.js",
@@ -820,8 +820,8 @@
     },
     {
       "path": "web/js/lf9-anschluss.js",
-      "sha256": "9fd5bc323b4d8b231c7180a2631a104a63539772f053c9ee26161a4f613050b1",
-      "size": 11017
+      "sha256": "549f59762715d5a471f2807c8916df81f90c418ef5a6a45a79053831b4a004dd",
+      "size": 11168
     },
     {
       "path": "web/js/lf9-dienste.js",
@@ -855,8 +855,8 @@
     },
     {
       "path": "web/js/lf9-praxis.js",
-      "sha256": "579b46c47dc85946814950f74dcc53973b25f17edb96d34bbbbd02f2111c2e02",
-      "size": 14230
+      "sha256": "d266d6f0988a90a1dbdd5d8407a9592fa9e3f7e20c6f204f4dd932089d5cf299",
+      "size": 14383
     },
     {
       "path": "web/js/lf9-schutz.js",
@@ -1095,8 +1095,8 @@
     },
     {
       "path": "web/module/lf10b-verzeichnis.html",
-      "sha256": "c8847133b2c6cf45303d22eea0e13ab4257686bec5aef61d24f7abad01035799",
-      "size": 11164
+      "sha256": "c96669211cceeb4a5dbc2a365f377b8e41391cf0fdcfd72b1c58b4e96b8cffd2",
+      "size": 11643
     },
     {
       "path": "web/module/lf10b-virtualisierung.html",
@@ -1230,18 +1230,18 @@
     },
     {
       "path": "web/module/lf2-angebot.html",
-      "sha256": "64c9a92b6fe1840fc065b0666a4b66b4e3a248340c0da4aa40e431eb3869296d",
-      "size": 21477
+      "sha256": "c47b0d1db90335af6579803b8324f7eaa34cadd16bc45c283bf9a7dc7d75f954",
+      "size": 21553
     },
     {
       "path": "web/module/lf2-angebote.html",
-      "sha256": "14ef88dd09250ad194510d87558a93453895c040477e9f2c24f7238b888e1062",
-      "size": 19207
+      "sha256": "16b08b65655e8d400ff4614135b0e956a803d8ca6eea8e1e6f38ec1a158b97a4",
+      "size": 19318
     },
     {
       "path": "web/module/lf2-auswertung.html",
-      "sha256": "22a323b9efcbf1c4f51a5b1a4f831144c16d04262d664f3ca032980c708e83e1",
-      "size": 8512
+      "sha256": "3d80b2ae8da9e5aeb25edb0bbae4e87f5a159f3280fe10eb3c0fd6e91f8c0ebe",
+      "size": 8560
     },
     {
       "path": "web/module/lf2-beschaffung.html",
@@ -1520,8 +1520,8 @@
     },
     {
       "path": "web/module/lf6-gespraech.html",
-      "sha256": "13d29ca9d3760de25563615411f6207333d90d2a0b5adfc481532e7c5981badf",
-      "size": 7187
+      "sha256": "2d28a50c02449e28edf37d32b450084ded3b67b585f8ec5f6109901796765c32",
+      "size": 7388
     },
     {
       "path": "web/module/lf6-kontakt.html",
@@ -1675,8 +1675,8 @@
     },
     {
       "path": "web/module/lf9-infrastruktur.html",
-      "sha256": "96bb43fe86eb286008d9a7a766c05f6dae26f23a5d0f557c581b09d637db40a6",
-      "size": 16120
+      "sha256": "5b47ae965047cfcc73fcfa1ad774dc12919627f053151d24fd499dfc806ec291",
+      "size": 16279
     },
     {
       "path": "web/module/lf9-ist.html",

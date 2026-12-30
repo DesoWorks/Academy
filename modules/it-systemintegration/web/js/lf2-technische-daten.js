@@ -13,11 +13,11 @@
         { id: "verloetet", label: "Der Speicher ist fest verlötet und kann nicht erweitert werden.", feedback: "Das wäre die Aussage „not expandable“ wie bei System B. Bei System A steht das Gegenteil." }
       ] },
     { id: "q2", correct: "brisa",
-      prompt: "Pflichtkriterien des Empfangsplatzes: mindestens zwei Bildschirmanschlüsse und mindestens 16 GB Arbeitsspeicher. Welches System erfüllt beide?",
+      prompt: "Technische Mindestvorgaben der Vorauswahl: mindestens zwei Bildschirmanschlüsse und mindestens 16 GB Arbeitsspeicher. Welches System erfüllt beide?",
       options: [
-        { id: "kern", label: "System B (Kern T7), weil es mit 180 W die höchste Spitzenleistung nennt.", feedback: "Die Leistungsaufnahme ist keine Leistungsfähigkeit und gehört nicht zu den Pflichtkriterien. System B hat nur 1 Bildschirmanschluss und 8 GB." },
-        { id: "keines", label: "Keines der beiden Systeme.", feedback: "System A nennt 3 Videoausgänge und 16 GB Speicher und erfüllt damit beide Pflichtkriterien." },
-        { id: "brisa", label: "System A (Brisa M5): 3 Videoausgänge und 16 GB. System B verfehlt beide Kriterien.", feedback: "Richtig. System B hat nur 1 × HDMI und 8 GB und scheidet bei den Pflichtkriterien aus." }
+        { id: "kern", label: "System B (Kern T7), weil es mit 180 W die höchste Spitzenleistung nennt.", feedback: "Die Leistungsaufnahme ist keine Leistungsfähigkeit und gehört nicht zu den technischen Mindestvorgaben der Vorauswahl. System B hat nur 1 Bildschirmanschluss und 8 GB." },
+        { id: "keines", label: "Keines der beiden Systeme.", feedback: "System A nennt 3 Videoausgänge und 16 GB Speicher und erfüllt damit beide technischen Mindestvorgaben der Vorauswahl." },
+        { id: "brisa", label: "System A (Brisa M5): 3 Videoausgänge und 16 GB. System B verfehlt beide Kriterien.", feedback: "Richtig. System B hat nur 1 × HDMI und 8 GB und scheidet an den technischen Mindestvorgaben der Vorauswahl aus." }
       ] },
     { id: "q3", correct: "typisch",
       prompt: "Du willst den Stromverbrauch im normalen Büroalltag vergleichen. Welche Angabe im Datenblatt ist dafür am besten geeignet?",

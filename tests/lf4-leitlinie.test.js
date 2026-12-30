@@ -56,7 +56,8 @@ test("Handlung 2: freigegebene Maßnahme selbst umsetzen, Wirkung prüfen, refle
   const t = K.wirkungsTest(RICHTIG.umsetzung);
   assert.equal(t.wirksam, true);
   assert.match(t.zeilen[0], /4 Minuten.*offen/);
-  assert.match(t.zeilen[1], /6 Minuten.*gesperrt.*nur mit Kennwort/);
+  assert.match(t.zeilen[1], /5 Minuten.*gesperrt.*nur mit Kennwort/);
+  assert.match(t.zeilen[2], /6 Minuten.*gesperrt.*nur mit Kennwort/);
   assert.equal(K.wirkungsTest({ sperre_min: "15", kennwort: "ja" }).wirksam, false);
   assert.equal(K.wirkungsTest({ sperre_min: "5", kennwort: "nein" }).wirksam, false);
   for (const id of ["wirkung", "dokumentation", "reflexion"]) {

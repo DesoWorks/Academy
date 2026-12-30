@@ -262,6 +262,7 @@
           ergebnis.appendChild(el("p", null, muster.weg));
         }
       }
+      ergebnis.appendChild(el("p", null, "Vergleiche die Auswertung mit deinem eigenen Ablauf. Welche Prüfung würdest du beim nächsten Mal vorziehen? Welchen unnötigen Schritt könntest du dir dadurch sparen?"));
       wurzel.appendChild(ergebnis);
     }
 

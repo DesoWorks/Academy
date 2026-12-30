@@ -92,7 +92,7 @@
       prompt: "Nordlicht berichtet der Praxis das Ergebnis mit den ursprünglichen Gewichten (A 41, B 38, C 38 Punkte). Welche Rückmeldung ist am besten?",
       options: [
         { id: "nurpreis", label: "C empfehlen, weil C mit 765 Euro am billigsten ist und das Budget der Praxis schont.", feedback: "Der Preis von 765 Euro ist unvollständig. Mit Filter und Einrichtung sind es etwa 895 Euro, und der Service ist schwach. Der günstigste Angebotspreis ist nicht automatisch das beste Angebot." },
-        { id: "empfehlung", label: "A empfehlen (41 Punkte), B als Servicestärke und C als schnellste Option nennen; die Praxis entscheidet.", feedback: "Richtig. Die Empfehlung ist begründet, die Stärken der anderen Angebote sind sichtbar, und die Entscheidung bleibt bei der Kundschaft." },
+        { id: "empfehlung", label: "A empfehlen (41 Punkte), B als Servicestärke und C als schnellste Lieferung der angebotenen Teile nennen; die Praxis entscheidet.", feedback: "Richtig. Die Empfehlung ist begründet, die Stärken der anderen Angebote sind sichtbar, und die Entscheidung bleibt bei der Kundschaft. Die 2 Werktage von C gelten nur für die angebotenen Teile, nicht für Zukauf und Einrichtung." },
         { id: "nurzahl", label: "Nur die Punkte nennen (A 41, B 38, C 38), weil Zahlen für sich sprechen und kurz sind.", feedback: "Ohne Kriterien, Gewichte und Rechenweg kann die Praxis die Zahlen nicht prüfen. Der Vergleich gehört mit dazu." }
       ] }
   ];

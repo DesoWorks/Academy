@@ -17,7 +17,7 @@
   var GESPRAECH = [
     { id: "g1", text: "Ab März sitzen zwei technische Zeichner in Raum 3. Sie öffnen täglich große Projektdateien, oft mehrere Gigabyte, direkt vom Dateiserver im Büro-Segment.", art: "muss" },
     { id: "g2", text: "Die Rechner laufen an rund 220 Arbeitstagen etwa 8 Stunden. Nachts und am Wochenende sind sie ausgeschaltet.", art: "rahmen" },
-    { id: "g3", text: "Besucher sollen in Raum 3 ins Internet kommen, aber nicht an unsere Projektdaten.", art: "muss" },
+    { id: "g3", text: "Besucher sollen in Raum 3 ins Internet kommen, aber keinen Zugang zum Büro-Segment mit unseren Projektdaten erhalten.", art: "muss" },
     { id: "g4", text: "Über vier Jahre sollen die Rechner so wenig wie möglich kosten, Anschaffung und Strom zusammen. Liegt der Unterschied unter 50 Euro je Gerät, nehmen wir die Variante mit dem geringeren Energiebedarf.", art: "muss" },
     { id: "g5", text: "Schön wäre es, wenn die Geräte weiß sind.", art: "wunsch" },
     { id: "g6", text: "Mein Neffe meint, wir sollten gleich alles auf Glasfaser umstellen.", art: "keine" },
@@ -85,8 +85,8 @@
     "netz:repeater": "Netzkomponente: Ein Repeater verbessert keine Kabelanbindung und kostet zusätzlich Strom.",
     "netz:minischalter": "Netzkomponente: Zwei Dosen für zwei Geräte reichen. Ein zusätzliches Gerät ist ungeplant und braucht Strom.",
     "vergabe:statisch": "Adressvergabe: Das Büro-Segment vergibt per DHCP. Ohne Zuweisung keine statische Adresse.",
-    "gaeste:dose": "Besucher: Die Dosen liegen im Büro-Segment. Besucher kämen so an die Projektdaten (Aussage 3).",
-    "gaeste:intern": "Besucher: Das Firmen-WLAN liegt im Büro-Segment. Besucher kämen so an die Projektdaten (Aussage 3)."
+    "gaeste:dose": "Besucher: Über die LAN-Dose gelangen Besucher ins Büro-Segment. Das verletzt die geforderte Netztrennung (Aussage 3). Ob sie Projektdateien lesen dürfen, hängt von den Zugriffsrechten ab.",
+    "gaeste:intern": "Besucher: Das Firmen-WLAN gibt Besuchern Zugang zum Büro-Segment. Das verletzt die geforderte Netztrennung (Aussage 3). Ein erreichbarer Dateiserver allein bedeutet noch kein Leserecht für Projektdateien."
   };
 
   function pruefeKonzept(werte) {

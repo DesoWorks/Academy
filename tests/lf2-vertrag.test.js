@@ -37,7 +37,7 @@ test("Beschaffung: Seite übt Angebot, Annahme und abweichende Bestätigung", ()
   assert.match(html, /keine Rechtsauskunft/);
 });
 
-test("Technische Daten: q1 bis q4 unverändert, Quellenwahl als eigene Fassung 1", () => {
+test("Technische Daten: q1 bis q4 unverändert, Quellenwahl als eigene Fassung 2", () => {
   const api = load("lf2-technische-daten.js", "LF2_TECHNISCHE_DATEN");
   assert.deepEqual(JSON.parse(JSON.stringify(api.QUESTIONS.map((q) => [q.id, q.correct]))), [
     ["q1", "erweiterbar"], ["q2", "brisa"], ["q3", "typisch"], ["q4", "einsenden"]
