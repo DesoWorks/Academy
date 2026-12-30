@@ -875,13 +875,13 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "9f7a1d949d0b777f524b4dfc41313b52a61f62c5fb7a3e878947423a081d76e0",
-      "size": 57848
+      "sha256": "58a353a495307fd7ee28c93a640b6e6122d0d393d29ec9234c9193c768c03e1d",
+      "size": 56853
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "6c34a27a3def7d8ceafd9f0c21b04dafb3396e965b5c8319e9ad12dc41d5aa96",
-      "size": 38283
+      "sha256": "fc1ad112dbdf012ef45cb65373b8c5324c35680a181647f960beb8e367be500d",
+      "size": 38446
     },
     {
       "path": "web/js/netzmaske.js",
