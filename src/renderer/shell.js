@@ -17,7 +17,7 @@
     { id: "home", label: "Startseite", href: "/home.html", group: "lernen", icon: "home" },
     { id: "areas", label: "Meine Lernbereiche", href: "/module.html", group: "lernen", icon: "areas" },
     { id: "catalog", label: "Modul-Katalog", href: "/catalog.html", group: "lernen", icon: "catalog" },
-    { id: "ki", label: "KI-Lernassistent", href: "/ki.html", group: "entwicklung", icon: "ki" },
+    { id: "ki", label: "KI-Lernassistent", href: "/ki.html", group: "system", icon: "ki" },
     { id: "settings", label: "Einstellungen", href: "/settings.html", group: "system", icon: "settings" },
     { id: "verwaltung", label: "Daten und Updates", href: "/verwaltung.html", group: "system", icon: "verwaltung" },
     { id: "backup", label: "Datensicherung", href: "/verwaltung.html#sicherung", group: "system", icon: "backup" },
@@ -157,8 +157,7 @@
     var groups = [];
     NAV_GROUPS.forEach(function (group) {
       var entries = NAV.filter(function (entry) {
-        // Ohne echten Anbieter kein KI-Button und kein Fokusziel. Die Simulation zählt nicht.
-        return entry.group === group.id && entry.id !== "ki";
+        return entry.group === group.id;
       });
       if (!entries.length) return;
       groups.push(navGroup(group.id, group.title, entries));

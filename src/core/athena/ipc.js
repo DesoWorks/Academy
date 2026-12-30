@@ -64,12 +64,12 @@ function antwortenSauber(roh) {
 }
 
 function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
-  const vorschauGewuenscht = process.env.ACADEMY_ATHENA_VORSCHAU === "1";
+  const eingabe = optionen || {};
+  const vorschauGewuenscht = eingabe.vorschau === true || process.env.ACADEMY_ATHENA_VORSCHAU === "1";
   const dienst = kern || erstelleKern(vorschauGewuenscht
     ? { anbieter: erstelleTestadapter({ dynamisch: true }), vorschau: true }
     : undefined);
-  const eingabe = optionen || {};
-  const packaged = eingabe.packaged === false ? false : true;
+  const packaged = eingabe.packaged === true ? true : eingabe.packaged === false ? false : undefined;
   let speicher = eingabe.speicher || null;
   let laeuft = false;
   let aktiv = null;

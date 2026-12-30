@@ -41,7 +41,7 @@ function buildMenu(win, fullscreen) {
     {
       label: "Lernen",
       submenu: [
-        { label: "KI-Lernassistent (vorgesehen)", enabled: false }
+        entry("KI-Lernassistent", "ki")
       ]
     },
     {

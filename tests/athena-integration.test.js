@@ -115,13 +115,20 @@ test("Keine Fremdwahl, keine Zugangsdaten, lokales Abmelden auch bei Transportfe
   assert.equal((await ruf("live-konten")).konten.length, 1);
 });
 
-test("Dev-Tor und Hauptframe bleiben für alle Kontokanäle Pflicht", async t => {
-  flag(t, "ACADEMY_ATHENA_LIVE");
-  const { handlers, event } = aufbau(erstelleTestadapter(), { packaged: true });
+test("Fremder Frame bleibt gesperrt, das Paket kommt nur bis zum Hinweis", async t => {
+  const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), "athena-paket-"));
+  t.after(() => fs.rmSync(wurzel, { force: true, recursive: true }));
+  const speicher = erstelleSpeicher({ wurzel, schirm: { schuetzen: s => s, entsperren: s => s }, rechte: false });
+  const { handlers, event } = aufbau(erstelleTestadapter(), { packaged: true, speicher });
   for (const [name, fn] of Object.entries(handlers)) {
     assert.equal((await fn({ senderFrame: { url: event.senderFrame.url, parent: {} } })).code, "forbidden", name);
-    if (name.startsWith("academy:ki-live-")) assert.equal((await fn(event, a)).ok, false, name);
   }
+  const hinweis = await handlers["academy:ki-live-hinweis"](event);
+  assert.equal(hinweis.ok, true);
+  const start = await handlers["academy:ki-live-start"](event);
+  assert.equal(start.ok, false);
+  assert.equal(start.code, "datenschutz-offen");
+  assert.notEqual(start.netz, true);
 });
 
 for (const phase of ["models", "responses"]) {

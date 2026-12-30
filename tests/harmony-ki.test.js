@@ -169,7 +169,10 @@ test("KI-Kern wird eingehängt, die Shell zeigt den Button nicht", () => {
   assert.equal(host.includes("ki-kern.js"), false);
   assert.match(protocol, /ki-kern\.js/);
   const shell = fs.readFileSync(path.join(__dirname, "..", "src", "renderer", "shell.js"), "utf8");
-  assert.match(shell, /entry\.id !== "ki"/);
+  assert.doesNotMatch(shell, /entry\.id !== "ki"/);
+  assert.match(shell, /href: "\/ki\.html"/);
+  const settings = fs.readFileSync(path.join(__dirname, "..", "src", "renderer", "settings.html"), "utf8");
+  assert.match(settings, /href="\/ki\.html"/);
   const subnet = fs.readFileSync(path.join(__dirname, "..", "modules", "it-systemintegration", "web", "module", "subnetting.html"), "utf8");
   const labor = fs.readFileSync(path.join(__dirname, "..", "modules", "it-systemintegration", "web", "module", "ipv4-rechner.html"), "utf8");
   assert.match(subnet, /ki-seite\.js/);

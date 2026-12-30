@@ -138,7 +138,7 @@
             { id: "lf6-qualitaet", typ: "lektion", titel: "Den Bearbeitungsprozess reflektieren", beschreibung: "Einen fiktiven Bearbeitungsprozess auswerten und eine prüfbare Maßnahme zur Qualität vorschlagen.", page: "lf6-qualitaet", status: "verfuegbar", datei: "module/lf6-qualitaet.html" },
             { id: "lf6-kontrolle", typ: "lernzielkontrolle", titel: "LF6 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf6-kontrolle", status: "verfuegbar", datei: "module/lf6-kontrolle.html" }
           ] },
-        { id: "lf7", lernfeld: "Lernfeld 7", titel: "Cyber-physische Systeme ergänzen", status: "kommt-bald", abdeckung: "in-vorbereitung",
+        { id: "lf7", lernfeld: "Lernfeld 7", titel: "Cyber-physische Systeme ergänzen", status: "verfuegbar", abdeckung: "im-aufbau",
           unterthemen: [
             { id: "lf7-system", typ: "lektion", titel: "Ein cyber-physisches System erkennen", beschreibung: "Kundenauftrag, Sensor, Steuerung, Aktor und IT-System an einer fiktiven Raumklima-Station unterscheiden.", page: "lf7-system", status: "verfuegbar", datei: "module/lf7-system.html" },
             { id: "lf7-schnittstelle", typ: "lektion", titel: "Den Datenfluss an der Schnittstelle beschreiben", beschreibung: "Physische Größe, digitalen Messwert, Einheit, Zeitpunkt und vorgesehenen Nachrichtenaustausch unterscheiden.", page: "lf7-schnittstelle", status: "verfuegbar", datei: "module/lf7-schnittstelle.html" },
@@ -150,7 +150,7 @@
             { id: "lf7-sicherheit", typ: "lektion", titel: "Betriebssicherheit und Datensicherheit unterscheiden", beschreibung: "Sicheren Betrieb, Vertraulichkeit, Integrität und Verfügbarkeit am Lernmodell abgrenzen.", page: "lf7-sicherheit", status: "verfuegbar", datei: "module/lf7-sicherheit.html" },
             { id: "lf7-kontrolle", typ: "lernzielkontrolle", titel: "LF7 Lernzielkontrolle", beschreibung: "24 Fragen nur zu den acht neuen LF7-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf7-kontrolle", status: "verfuegbar", datei: "module/lf7-kontrolle.html" }
           ] },
-        { id: "lf8", lernfeld: "Lernfeld 8", titel: "Datenaustausch zwischen Systemen", status: "kommt-bald", abdeckung: "in-vorbereitung",
+        { id: "lf8", lernfeld: "Lernfeld 8", titel: "Datenaustausch zwischen Systemen", status: "verfuegbar", abdeckung: "im-aufbau",
           unterthemen: [
             { id: "lf8-quellen", typ: "lektion", titel: "Datenquellen und ihren Zweck unterscheiden", beschreibung: "Kasse und Schichttabelle als Quellen eines fiktiven Auftrags benennen und ihren Zweck beschreiben.", page: "lf8-quellen", status: "verfuegbar", datei: "module/lf8-quellen.html" },
             { id: "lf8-struktur", typ: "lektion", titel: "Struktur, Format und Zugriff einer Quelle beschreiben", beschreibung: "Felder, Format und Zugriff einer fiktiven Quelle beschreiben und fehlende Angaben sichtbar lassen.", page: "lf8-struktur", status: "verfuegbar", datei: "module/lf8-struktur.html" },
@@ -162,7 +162,7 @@
             { id: "lf8-reflexion", typ: "lektion", titel: "Werkzeug und Dokumentationsqualität beurteilen", beschreibung: "Das gewählte Werkzeug und die eigene Notiz an einem fiktiven Fall beurteilen.", page: "lf8-reflexion", status: "verfuegbar", datei: "module/lf8-reflexion.html" },
             { id: "lf8-kontrolle", typ: "lernzielkontrolle", titel: "LF8 Lernzielkontrolle", beschreibung: "24 Fragen zu den acht LF8-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf8-kontrolle", status: "verfuegbar", datei: "module/lf8-kontrolle.html" }
           ] },
-        { id: "lf9", lernfeld: "Lernfeld 9", titel: "Planung und Einrichtung von Netzwerken und Diensten", status: "kommt-bald", abdeckung: "in-vorbereitung",
+        { id: "lf9", lernfeld: "Lernfeld 9", titel: "Planung und Einrichtung von Netzwerken und Diensten", status: "verfuegbar", abdeckung: "im-aufbau",
           unterthemen: [
             { id: "lf9-anforderung", typ: "lektion", titel: "Anforderungen an das Netzwerk mit dem Kunden klären", beschreibung: "Anforderungen an das Netzwerk im fiktiven Kundenauftrag klären.", page: "lf9-anforderung", status: "verfuegbar", datei: "module/lf9-anforderung.html" },
             { id: "lf9-ist", typ: "lektion", titel: "Den vorhandenen Zustand beschreiben, ohne ihn zu verändern", beschreibung: "Den vorhandenen Zustand im fiktiven Beispiel beschreiben, ohne ihn zu verändern.", page: "lf9-ist", status: "verfuegbar", datei: "module/lf9-ist.html" },

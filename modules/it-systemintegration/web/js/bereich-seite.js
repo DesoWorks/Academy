@@ -106,20 +106,6 @@
 
   function start() {
     var board = el("div", "start-dashboard");
-    if (window.UEBERSICHT_STATUS && window.UEBERSICHT_STATUS.abnahmeSetzen) {
-      var an = window.UEBERSICHT_STATUS.abnahmeAktiv();
-      var abnahme = el("section", "interne-abnahme");
-      abnahme.appendChild(el("h2", null, an ? "Interne Abnahme ist an" : "Interne Abnahme"));
-      abnahme.appendChild(el("p", null, "Keine Produktfreigabe. Vorhandene Lektionen werden nur auf diesem Gerät erreichbar. Lernfortschritt und Prüfungssperren bleiben."));
-      var schalter = el("button", "knopf", an ? "Interne Abnahme schließen" : "Interne Abnahme öffnen");
-      schalter.type = "button";
-      schalter.addEventListener("click", function () {
-        window.UEBERSICHT_STATUS.abnahmeSetzen(!an);
-        window.location.reload();
-      });
-      abnahme.appendChild(schalter);
-      ziel.appendChild(abnahme);
-    }
     var weiter = el("section", "start-spalte");
     weiter.setAttribute("aria-labelledby", "weiter-titel");
     var weiterTitel = el("h2", null, "Weiterlernen");
@@ -187,11 +173,6 @@
           var oeffnen = el("a", "start-feld-link", "Öffnen");
           oeffnen.href = hilfe.pfad(base, "lernfelder.html") + "#feld-" + field.id;
           li.appendChild(oeffnen);
-        } else if (window.UEBERSICHT_STATUS && window.UEBERSICHT_STATUS.abnahmeAktiv && window.UEBERSICHT_STATUS.abnahmeAktiv() &&
-            (field.unterthemen || []).some(function (lesson) { return window.UEBERSICHT_STATUS.lektionAbnahme(lesson, field); })) {
-          var intern = el("a", "start-feld-link", "Intern öffnen");
-          intern.href = hilfe.pfad(base, "lernfelder.html") + "#feld-" + field.id;
-          li.appendChild(intern);
         }
         liste.appendChild(li);
       });

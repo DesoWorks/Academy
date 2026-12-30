@@ -728,8 +728,8 @@
         },
         {
           "id": "lf7",
-          "title": "LF7: Cyber-physische Systeme ergänzen · In Vorbereitung",
-          "coverage": "in-vorbereitung",
+          "title": "LF7: Cyber-physische Systeme ergänzen · Im Aufbau",
+          "coverage": "im-aufbau",
           "assessmentStatus": "vorhanden",
           "blocks": [
             {
@@ -737,7 +737,7 @@
               "id": "lf7-system",
               "page": "module/lf7-system.html",
               "text": "Ein cyber-physisches System erkennen",
-              "available": false,
+              "available": true,
               "objective": "Kundenauftrag, Sensor, Steuerung, Aktor und IT-System an einer fiktiven Raumklima-Station unterscheiden."
             },
             {
@@ -745,7 +745,7 @@
               "id": "lf7-schnittstelle",
               "page": "module/lf7-schnittstelle.html",
               "text": "Den Datenfluss an der Schnittstelle beschreiben",
-              "available": false,
+              "available": true,
               "objective": "Physische Größe, digitalen Messwert, Einheit, Zeitpunkt und vorgesehenen Nachrichtenaustausch unterscheiden."
             },
             {
@@ -753,7 +753,7 @@
               "id": "lf7-fluesse",
               "page": "module/lf7-fluesse.html",
               "text": "Energiefluss, Stofffluss und Informationsfluss unterscheiden",
-              "available": false,
+              "available": true,
               "objective": "Energie, Materietransport und Information im fiktiven Funktionsplan getrennt betrachten."
             },
             {
@@ -761,7 +761,7 @@
               "id": "lf7-auswahl",
               "page": "module/lf7-auswahl.html",
               "text": "Kriterien für Energieversorgung, Hardware und Software aufstellen",
-              "available": false,
+              "available": true,
               "objective": "Versorgung, Sensor, Schnittstellen, Bibliotheken und Protokolle nach belegten Kriterien vergleichen, ohne einen Kauf."
             },
             {
@@ -769,7 +769,7 @@
               "id": "lf7-unterlage",
               "page": "module/lf7-unterlage.html",
               "text": "Eine technische Unterlage lesen und eine fehlende Angabe erkennen",
-              "available": false,
+              "available": true,
               "objective": "Fiktiven Auszug lesen, fehlende Genauigkeit erkennen und die eigene technische Notiz nachvollziehbar ergänzen."
             },
             {
@@ -777,7 +777,7 @@
               "id": "lf7-zusammenfuehren",
               "page": "module/lf7-zusammenfuehren.html",
               "text": "Komponenten funktional zusammenführen",
-              "available": false,
+              "available": true,
               "objective": "Quelle, Ziel und Aufgabe von Funktionspfeilen benennen, ohne echte Komponenten anzuschließen."
             },
             {
@@ -785,7 +785,7 @@
               "id": "lf7-pruefung",
               "page": "module/lf7-pruefung.html",
               "text": "Funktion, Messwert und Energiebedarf prüfen",
-              "available": false,
+              "available": true,
               "objective": "Fiktive Testfälle, Betriebswerte und Energiebedarf auswerten; Abweichungen und nächste Schritte protokollieren."
             },
             {
@@ -793,7 +793,7 @@
               "id": "lf7-sicherheit",
               "page": "module/lf7-sicherheit.html",
               "text": "Betriebssicherheit und Datensicherheit unterscheiden",
-              "available": false,
+              "available": true,
               "objective": "Sicheren Betrieb, Vertraulichkeit, Integrität und Verfügbarkeit am Lernmodell abgrenzen."
             },
             {
@@ -801,14 +801,14 @@
               "id": "lf7-kontrolle",
               "page": "module/lf7-kontrolle.html",
               "text": "LF7 Lernzielkontrolle",
-              "available": false
+              "available": true
             }
           ]
         },
         {
           "id": "lf8",
-          "title": "LF8: Datenaustausch zwischen Systemen · In Vorbereitung",
-          "coverage": "in-vorbereitung",
+          "title": "LF8: Datenaustausch zwischen Systemen · Im Aufbau",
+          "coverage": "im-aufbau",
           "assessmentStatus": "vorhanden",
           "blocks": [
             {
@@ -816,7 +816,7 @@
               "id": "lf8-quellen",
               "page": "module/lf8-quellen.html",
               "text": "Datenquellen und ihren Zweck unterscheiden",
-              "available": false,
+              "available": true,
               "objective": "Kasse und Schichttabelle als Quellen eines fiktiven Auftrags benennen und ihren Zweck beschreiben."
             },
             {
@@ -824,7 +824,7 @@
               "id": "lf8-struktur",
               "page": "module/lf8-struktur.html",
               "text": "Struktur, Format und Zugriff einer Quelle beschreiben",
-              "available": false,
+              "available": true,
               "objective": "Felder, Format und Zugriff einer fiktiven Quelle beschreiben und fehlende Angaben sichtbar lassen."
             },
             {
@@ -832,7 +832,7 @@
               "id": "lf8-recht",
               "page": "module/lf8-recht.html",
               "text": "Rechtliche Grenze und Zugriffszweck klären",
-              "available": false,
+              "available": true,
               "objective": "Zugriffszweck und Personenbezug an einem fiktiven Fall klären; offene Rechtsfragen werden gestellt, nicht erfunden."
             },
             {
@@ -840,7 +840,7 @@
               "id": "lf8-auswahl",
               "page": "module/lf8-auswahl.html",
               "text": "Quellen nach Auftrag auswählen, nicht nach Gewohnheit",
-              "available": false,
+              "available": true,
               "objective": "Quellen nach Feld, Format und Zugriff zum Auftrag wählen und eine Ablehnung begründen."
             },
             {
@@ -848,7 +848,7 @@
               "id": "lf8-konzept",
               "page": "module/lf8-konzept.html",
               "text": "Ein Bereitstellungskonzept mit Schutzbedarf skizzieren",
-              "available": false,
+              "available": true,
               "objective": "Empfänger, Aktualisierung und Schutzbedarf als Papierskizze festhalten, ohne etwas einzurichten."
             },
             {
@@ -856,7 +856,7 @@
               "id": "lf8-aufbereiten",
               "page": "module/lf8-aufbereiten.html",
               "text": "Daten für die Übersicht aufbereiten, ohne sie zu verfälschen",
-              "available": false,
+              "available": true,
               "objective": "Schreibweise und Darstellung anpassen, fehlende Werte als fehlend zeigen und Regeln nennen."
             },
             {
@@ -864,7 +864,7 @@
               "id": "lf8-uebergabe",
               "page": "module/lf8-uebergabe.html",
               "text": "Übergabe und Dokumentation vorbereiten",
-              "available": false,
+              "available": true,
               "objective": "Quellen, Zweck, Regeln und offene Fragen in einer nachvollziehbaren Notiz übergeben."
             },
             {
@@ -872,7 +872,7 @@
               "id": "lf8-reflexion",
               "page": "module/lf8-reflexion.html",
               "text": "Werkzeug und Dokumentationsqualität beurteilen",
-              "available": false,
+              "available": true,
               "objective": "Das gewählte Werkzeug und die eigene Notiz an einem fiktiven Fall beurteilen."
             },
             {
@@ -880,14 +880,14 @@
               "id": "lf8-kontrolle",
               "page": "module/lf8-kontrolle.html",
               "text": "LF8 Lernzielkontrolle",
-              "available": false
+              "available": true
             }
           ]
         },
         {
           "id": "lf9",
-          "title": "LF9: Planung und Einrichtung von Netzwerken und Diensten · In Vorbereitung",
-          "coverage": "in-vorbereitung",
+          "title": "LF9: Planung und Einrichtung von Netzwerken und Diensten · Im Aufbau",
+          "coverage": "im-aufbau",
           "assessmentStatus": "vorhanden",
           "blocks": [
             {
@@ -895,7 +895,7 @@
               "id": "lf9-anforderung",
               "page": "module/lf9-anforderung.html",
               "text": "Anforderungen an das Netzwerk mit dem Kunden klären",
-              "available": false,
+              "available": true,
               "objective": "Anforderungen an das Netzwerk im fiktiven Kundenauftrag klären."
             },
             {
@@ -903,7 +903,7 @@
               "id": "lf9-ist",
               "page": "module/lf9-ist.html",
               "text": "Den vorhandenen Zustand beschreiben, ohne ihn zu verändern",
-              "available": false,
+              "available": true,
               "objective": "Den vorhandenen Zustand im fiktiven Beispiel beschreiben, ohne ihn zu verändern."
             },
             {
@@ -911,7 +911,7 @@
               "id": "lf9-dienste",
               "page": "module/lf9-dienste.html",
               "text": "Benötigte Dienste vom Kundenauftrag ableiten",
-              "available": false,
+              "available": true,
               "objective": "Benötigte Dienste aus dem fiktiven Kundenauftrag ableiten."
             },
             {
@@ -919,7 +919,7 @@
               "id": "lf9-infrastruktur",
               "page": "module/lf9-infrastruktur.html",
               "text": "Infrastruktur skizzieren: Trennung, Weg und Grenze",
-              "available": false,
+              "available": true,
               "objective": "Trennung, Weg und Grenze der fiktiven Infrastruktur auf Papier skizzieren."
             },
             {
@@ -927,7 +927,7 @@
               "id": "lf9-eignung",
               "page": "module/lf9-eignung.html",
               "text": "Technische, wirtschaftliche und nachhaltige Eignung vergleichen",
-              "available": false,
+              "available": true,
               "objective": "Die technische, wirtschaftliche und nachhaltige Eignung der fiktiven Planung vergleichen."
             },
             {
@@ -935,7 +935,7 @@
               "id": "lf9-standard",
               "page": "module/lf9-standard.html",
               "text": "Einen Standard und eine Funktionsprüfung festlegen",
-              "available": false,
+              "available": true,
               "objective": "Einen Standard und eine Funktionsprüfung für die fiktive Planung festlegen."
             },
             {
@@ -943,7 +943,7 @@
               "id": "lf9-schutz",
               "page": "module/lf9-schutz.html",
               "text": "Datenschutz und Datensicherheit am geplanten Dienst beurteilen",
-              "available": false,
+              "available": true,
               "objective": "Datenschutz und Datensicherheit am fiktiv geplanten Dienst beurteilen."
             },
             {
@@ -951,7 +951,7 @@
               "id": "lf9-zukunft",
               "page": "module/lf9-zukunft.html",
               "text": "Kundenzufriedenheit und Zukunftsfähigkeit der Planung beurteilen",
-              "available": false,
+              "available": true,
               "objective": "Kundenzufriedenheit und Zukunftsfähigkeit der fiktiven Planung beurteilen."
             },
             {
@@ -959,7 +959,7 @@
               "id": "lf9-kontrolle",
               "page": "module/lf9-kontrolle.html",
               "text": "LF9 Lernzielkontrolle",
-              "available": false
+              "available": true
             }
           ]
         }

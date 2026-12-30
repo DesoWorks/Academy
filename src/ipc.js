@@ -86,7 +86,8 @@ function registerIpc(options) {
       const kurs = kurse.get(event.senderFrame);
       return kurs && kurs.modul === id ? kurs : null;
     },
-    packaged: options.packaged === false ? false : true,
+    packaged: options.packaged === true ? true : options.packaged === false ? false : undefined,
+    vorschau: /-dev\./.test(String(options.versions && options.versions.desktop || "")) || process.env.ACADEMY_ATHENA_VORSCHAU === "1",
     shell: options.shell
   });
   const fs = require("node:fs");

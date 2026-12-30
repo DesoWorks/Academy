@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/bereich-seite.js",
-      "sha256": "ed30de3f196a492cc05261947308341c83b1c35dd30fcd131ea1bae3978e202e",
-      "size": 20899
+      "sha256": "79ffbe906b59cfb4beceaf5fde5b94d62d50461186931d686aec02d0d6402945",
+      "size": 19625
     },
     {
       "path": "web/js/bwl-werkstatt.js",
@@ -195,8 +195,8 @@
     },
     {
       "path": "web/js/interne-abnahme.js",
-      "sha256": "d045e1a11a4e8e5ba38bce3a12f0d17aa40fafb3c3058d3ac35c3d9957c468e6",
-      "size": 1174
+      "sha256": "ea61a2d3f71a8c25ad40df5392de5bae2bb0acb0ffc00dc5463fad51d4881300",
+      "size": 184
     },
     {
       "path": "web/js/ipv4-rechner.js",
@@ -205,8 +205,8 @@
     },
     {
       "path": "web/js/katalog-hilfe.js",
-      "sha256": "4b173fb09a65bb2842843348c929e8f98a9e950124feec7a08358e26560a6dc5",
-      "size": 5917
+      "sha256": "de39ee18086f3615780c80f1b18869a6275167a4aab54ee375d7f5eac0667cf2",
+      "size": 5763
     },
     {
       "path": "web/js/ki-seite.js",
@@ -880,13 +880,13 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "58a353a495307fd7ee28c93a640b6e6122d0d393d29ec9234c9193c768c03e1d",
-      "size": 56853
+      "sha256": "2e6f610246e1725458ba24cfa5f97ce3bec2c2865e81080ae97a0a22bed1cace",
+      "size": 56835
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "5353fe6e306f262c8ad7a52e54558e9f0227d1237cdd31a74b9821f534b52899",
-      "size": 39204
+      "sha256": "6c34a27a3def7d8ceafd9f0c21b04dafb3396e965b5c8319e9ad12dc41d5aa96",
+      "size": 38283
     },
     {
       "path": "web/js/netzmaske.js",
@@ -930,8 +930,8 @@
     },
     {
       "path": "web/js/startseite.js",
-      "sha256": "f3e649ed03473e5094614759854565d76379ea84d518246ebd26586d360ee940",
-      "size": 12637
+      "sha256": "082d07b59748ad5e56927e4e1f64a873f95799cbc59af210044894f4952383b3",
+      "size": 11303
     },
     {
       "path": "web/js/subnetting.js",
@@ -940,7 +940,7 @@
     },
     {
       "path": "web/js/version.js",
-      "sha256": "b1f47e44a69f41ee86185fe0008f95ff51054b7fad9da0cea6194e39893a2df6",
+      "sha256": "9b1878e6f7371c021a9450bda646a258abaa4fef7a6da045b86da6ec210ee5e5",
       "size": 1200
     },
     {

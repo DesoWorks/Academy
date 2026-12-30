@@ -105,7 +105,7 @@
       if (action === "verwaltung") {
         window.location.href = "/verwaltung.html";
       }
-      var pages = { home: "/home.html", areas: "/module.html", catalog: "/catalog.html", settings: "/settings.html", about: "/about.html" };
+      var pages = { home: "/home.html", areas: "/module.html", catalog: "/catalog.html", settings: "/settings.html", ki: "/ki.html", about: "/about.html" };
       if (Object.prototype.hasOwnProperty.call(pages, action)) {
         window.location.href = pages[action];
       }

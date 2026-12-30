@@ -238,13 +238,13 @@ test("Fortschritt: bestandener Altstand ohne Fassung bleibt bestanden, Fassung 2
   assert.equal(L.abgeschlossen("lf9-kontrolle"), false);
 });
 
-test("Katalog und Lektionen unverändert: kommt-bald, available:false, acht Lektionen, Glossar", () => {
+test("Katalog und Lektionen: regulär offen, acht Lektionen, Glossar", () => {
   const kurs = JSON.parse(fs.readFileSync(path.join(WEB, "..", "content", "course.json"), "utf8"));
   const lf9 = kurs.sections.flatMap((s) => s.lessons).find((l) => l.id === "lf9");
   assert.equal(lf9.blocks.length, 9);
-  assert.ok(lf9.blocks.every((b) => b.available === false));
+  assert.ok(lf9.blocks.every((b) => b.available === true));
   assert.equal(lf9.blocks.filter((b) => b.type === "lerninhalt").length, 8);
-  assert.match(read("js", "module-daten.js"), /id: "lf9", lernfeld: "Lernfeld 9",[^\n]*status: "kommt-bald"/);
+  assert.match(read("js", "module-daten.js"), /id: "lf9", lernfeld: "Lernfeld 9",[^\n]*status: "verfuegbar"/);
   const html = read("module", "lf9-infrastruktur.html");
   assert.match(html, /glossar-daten\.js/);
   assert.match(html, /id="goals"/);

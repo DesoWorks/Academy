@@ -58,10 +58,14 @@ function token(key, extra) {
   }, extra || {}), key, { alg: "RS256", kid: "test-1" });
 }
 
-test("Das Dev-Tor bleibt ohne Flagge und im Paket geschlossen", () => {
+test("Das Paket öffnet nur den Nutzerweg, unbekannte Umgebung und Sperre bleiben zu", () => {
   assert.equal(liveTor({}, false).erlaubt, false);
-  assert.equal(liveTor({ ACADEMY_ATHENA_LIVE: "1" }, true).erlaubt, false);
   assert.equal(liveTor({ ACADEMY_ATHENA_LIVE: "1" }, undefined).erlaubt, false);
+  assert.equal(liveTor({ ACADEMY_ATHENA_LIVE: "0" }, true).erlaubt, false);
+  const paket = liveTor({}, true);
+  assert.equal(paket.erlaubt, true);
+  assert.equal(paket.automatisch, false);
+  assert.equal(paket.netz, false);
   assert.equal(liveTor({ ACADEMY_ATHENA_LIVE: "1" }, false).erlaubt, true);
   assert.equal(liveTor({ ACADEMY_ATHENA_LIVE: "1" }, false).automatisch, false);
 });
@@ -317,7 +321,7 @@ test("Unbekannter Paketstatus öffnet die IPC-Anmeldung nicht", async () => {
   const vorher = process.env.ACADEMY_ATHENA_LIVE;
   process.env.ACADEMY_ATHENA_LIVE = "1";
   try {
-    for (const wert of [undefined, null, "false", 0, true]) {
+    for (const wert of [undefined, null, "false", 0]) {
       const handlers = {};
       registerAthenaIpc({ handle(name, fn) { handlers[name] = fn; } }, () => true, null, { packaged: wert });
       const start = await handlers["academy:ki-live-start"]({});
@@ -331,12 +335,16 @@ test("Unbekannter Paketstatus öffnet die IPC-Anmeldung nicht", async () => {
   }
 });
 
-test("Die IPC-Anmeldung bleibt ohne Dev-Tor geschlossen", async () => {
+test("Die Paket-Anmeldung stoppt am Datenschutzhinweis und öffnet keinen Browser", async (t) => {
+  const wurzel = fs.mkdtempSync(path.join(os.tmpdir(), "athena-paket-"));
+  t.after(() => fs.rmSync(wurzel, { force: true, recursive: true }));
+  const speicher = erstelleSpeicher({ wurzel, schirm: schirm(), rechte: false });
   const handlers = {};
-  registerAthenaIpc({ handle(name, fn) { handlers[name] = fn; } }, () => true);
+  registerAthenaIpc({ handle(name, fn) { handlers[name] = fn; } }, () => true, null, { packaged: true, speicher });
   const start = await handlers["academy:ki-live-start"]({});
   assert.equal(start.ok, false);
-  assert.equal(start.netz, false);
+  assert.equal(start.code, "datenschutz-offen");
+  assert.notEqual(start.netz, true);
   assert.equal(handlers["academy:ki-verbinden"]({}).code, "nicht-zulaessig");
 });
 

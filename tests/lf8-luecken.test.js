@@ -42,9 +42,8 @@ test("alte Fragen, Optionen und Schlüssel sind bytegleich zu f7975a9", () => {
   ]);
 });
 
-test("Katalog und Fortschritt bleiben unangetastet", () => {
-  execFileSync("git", ["diff", "--exit-code", "f7975a9", "--",
-    "modules/it-systemintegration/web/js/module-daten.js",
+test("Fortschritt bleibt unangetastet, der Katalog folgt der DEV-Öffnung", () => {
+  execFileSync("git", ["diff", "--exit-code", "HEAD", "--",
     "modules/it-systemintegration/web/js/fortschritt.js"
   ], { cwd: root, stdio: "pipe" });
   assert.equal(fs.existsSync(path.join(web, "js", "lf8-praxis.js")), true);

@@ -149,11 +149,12 @@ test("Fehlen eindeutige Lernziele, bleibt der Satz statisch gekennzeichnet", asy
   assert.doesNotMatch(JSON.stringify(kern.letzterAuftrag()), /Doppelt/);
 });
 
-test("Sichtbare Statushinweise behaupten weder Planung noch offene Live-Nutzung", () => {
+test("Sichtbare Statushinweise behaupten weder Planung noch eine Anmeldung durch die Academy", () => {
   for (const page of ["about", "home", "ki"]) {
     const html = fs.readFileSync(path.join(__dirname, "..", "src", "renderer", page + ".html"), "utf8");
-    assert.match(html, /kontrollierten Entwicklungsumgebung/);
-    assert.match(html, /Live-Zugang ist nicht allgemein freigegeben/);
-    assert.doesNotMatch(html, /KI-Lernassistent ist geplant|Kein Anbieter eingerichtet/);
+    assert.match(html, /offizielle Anmeldung/);
+    assert.match(html, /meldet dich nicht an/);
+    assert.match(html, /Testadapter/);
+    assert.doesNotMatch(html, /KI-Lernassistent ist geplant|Kein Anbieter eingerichtet|Live-Zugang ist nicht allgemein freigegeben/);
   }
 });
