@@ -1,6 +1,6 @@
 {
-  "commit": "",
-  "builtAt": "",
+  "commit": "8ff86f9",
+  "builtAt": "2026-12-30T19:39:55.433Z",
   "channel": "dev",
-  "note": "Wird vor jedem Build überschrieben. Kein Updatepaket."
+  "note": "Kein Release. Lokaler Entwicklungsbuild."
 }
