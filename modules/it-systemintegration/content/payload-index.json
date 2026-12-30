@@ -120,8 +120,8 @@
     },
     {
       "path": "web/css/styles.css",
-      "sha256": "cb9d6ddd5e49ff72fbf382fb0b0020dc791088e761cb2d14069b1199166a9d6f",
-      "size": 27848
+      "sha256": "0858a423db6c0f1dbb12937799dcaa04927a6f6f9a749847cb432b7f963af469",
+      "size": 28127
     },
     {
       "path": "web/css/windows-werkzeugkiste.css",
@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/bereich-seite.js",
-      "sha256": "79ffbe906b59cfb4beceaf5fde5b94d62d50461186931d686aec02d0d6402945",
-      "size": 19625
+      "sha256": "ed30de3f196a492cc05261947308341c83b1c35dd30fcd131ea1bae3978e202e",
+      "size": 20899
     },
     {
       "path": "web/js/bwl-werkstatt.js",
@@ -200,8 +200,8 @@
     },
     {
       "path": "web/js/katalog-hilfe.js",
-      "sha256": "de39ee18086f3615780c80f1b18869a6275167a4aab54ee375d7f5eac0667cf2",
-      "size": 5763
+      "sha256": "4b173fb09a65bb2842843348c929e8f98a9e950124feec7a08358e26560a6dc5",
+      "size": 5917
     },
     {
       "path": "web/js/ki-seite.js",
@@ -275,8 +275,8 @@
     },
     {
       "path": "web/js/lf10b-dienst.js",
-      "sha256": "f4e7767ce679728b5e4fc91d6f803832a35689fd443c2edd1b226d66c0a53f16",
-      "size": 11334
+      "sha256": "944367732812457edc12a097cf91c88e196e8792a9caeece80fac83615ae1a50",
+      "size": 11463
     },
     {
       "path": "web/js/lf10b-kontrolle.js",
@@ -285,8 +285,8 @@
     },
     {
       "path": "web/js/lf10b-lektion.js",
-      "sha256": "0a28d53ecd038c0a595fbd267fb71611f50faf900acdc3d5bd986c519bf1bfb2",
-      "size": 7675
+      "sha256": "5c9449cad6c9518195179956d9f588c07bf50336d7804dde42b4037d3ad2fb30",
+      "size": 7833
     },
     {
       "path": "web/js/lf10b-lektionen.js",
@@ -315,13 +315,13 @@
     },
     {
       "path": "web/js/lf11b-lektionen.js",
-      "sha256": "a6017c08aca7174b66636361b7bf4e31b24a9a8289a00ac0d7094ed81776d48b",
-      "size": 65261
+      "sha256": "d5b2cda837ac04ecd58a62ebc804532a3cb8a9a9bf1ffc2991587ce65dc3cbdd",
+      "size": 65381
     },
     {
       "path": "web/js/lf11b-stoerung.js",
-      "sha256": "114b54209ae69526ec25f30a0ca9d034ca6e62433b1a70701ff970ae6c830dc7",
-      "size": 13117
+      "sha256": "79f70277023f16f74e602052ab7711ffa1290fdf82799a058ec90e1ba6302242",
+      "size": 13245
     },
     {
       "path": "web/js/lf12b-kontrolle.js",
@@ -330,8 +330,8 @@
     },
     {
       "path": "web/js/lf12b-lektionen.js",
-      "sha256": "bc289b2a1909c41c189f80027013512fb3a2c5e6a9fc64db800bda065eb49ccb",
-      "size": 48639
+      "sha256": "fc0f14869905dd50c2fbb958ae9103c533dd5237d842230bf9ec1f879e461ee4",
+      "size": 48759
     },
     {
       "path": "web/js/lf12b-projektwerkstatt.js",
@@ -340,8 +340,8 @@
     },
     {
       "path": "web/js/lf12b-reihenfolge.js",
-      "sha256": "a1b93a46f79de18acb398f8cfe1cee6775d728287db4ba34fbf08d9cb6a1cf80",
-      "size": 16849
+      "sha256": "1745a2940c383796109d7281f80f14cbf129a0c20359b74576e09562718dc748",
+      "size": 16970
     },
     {
       "path": "web/js/lf2-angebot.js",
@@ -875,13 +875,13 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "58a353a495307fd7ee28c93a640b6e6122d0d393d29ec9234c9193c768c03e1d",
-      "size": 56853
+      "sha256": "9f7a1d949d0b777f524b4dfc41313b52a61f62c5fb7a3e878947423a081d76e0",
+      "size": 57848
     },
     {
       "path": "web/js/navigation.js",
-      "sha256": "cdca7ecaeda2218d1485a98fb4c7f90b0acdb58c2777b8171ee946c241825b5c",
-      "size": 34542
+      "sha256": "6c34a27a3def7d8ceafd9f0c21b04dafb3396e965b5c8319e9ad12dc41d5aa96",
+      "size": 38283
     },
     {
       "path": "web/js/netzmaske.js",
@@ -925,8 +925,8 @@
     },
     {
       "path": "web/js/startseite.js",
-      "sha256": "082d07b59748ad5e56927e4e1f64a873f95799cbc59af210044894f4952383b3",
-      "size": 11303
+      "sha256": "f3e649ed03473e5094614759854565d76379ea84d518246ebd26586d360ee940",
+      "size": 12637
     },
     {
       "path": "web/js/subnetting.js",
@@ -935,7 +935,7 @@
     },
     {
       "path": "web/js/version.js",
-      "sha256": "acf1a8a35f1b78b03c9c235f76abaaa58856261cd46b437815c6405fed9f3222",
+      "sha256": "b1f47e44a69f41ee86185fe0008f95ff51054b7fad9da0cea6194e39893a2df6",
       "size": 1200
     },
     {
