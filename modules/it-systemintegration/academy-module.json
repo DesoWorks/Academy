@@ -8,7 +8,7 @@
     "id": "publisher.desoworks",
     "name": "DesoWorks"
   },
-  "version": "1.0.19",
+  "version": "1.0.20",
   "license": "GPL-3.0-only; Lerntexte zusaetzlich CC-BY-SA-4.0",
   "language": "de",
   "core": ">=0.3.0 <0.4.0",
@@ -17,7 +17,7 @@
     "content.read",
     "progress.write"
   ],
-  "sizeBytes": 117927,
+  "sizeBytes": 118035,
   "subject": "IT-Systemintegration",
   "audience": "Ausbildung",
   "status": "private",

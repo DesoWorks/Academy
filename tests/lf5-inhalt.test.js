@@ -21,8 +21,8 @@ vm.runInNewContext(lesen("js/lf5-lernziel.js"), daten);
 vm.runInNewContext(lesen("js/lf5-lernziel-rest.js"), daten);
 const fragen = daten.LF5_LERNZIEL.FRAGEN;
 
-test("LF5 bleibt im Aufbau: jedes Kursziel hat eine beschriftete Praxisaufgabe mit Lösung und Hilfen", () => {
-  assert.equal(lf5.coverage, "im-aufbau");
+test("LF5 ist inhaltlich fertig: jedes Kursziel hat eine beschriftete Praxisaufgabe mit Lösung und Hilfen", () => {
+  assert.equal(lf5.coverage, "inhaltlich");
   assert.equal(lektionen.length, 11);
   assert.deepEqual(lektionen.map(b => b.id).sort(), Object.keys(muster).map(k => "lf5-" + k).sort());
   for (const b of lektionen) {

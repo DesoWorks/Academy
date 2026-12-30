@@ -185,7 +185,7 @@ test("Keine Server-, Netz- oder Zugangsdatenanbindung in den neuen Skripten", ()
 test("Katalog: bestehende Lektion bleibt, neue Einträge vollständig, Werkstatt isoliert, Feld bleibt im Aufbau", () => {
   const k = katalog();
   const lf10b = k.MODULE_DATEN.flatMap((j) => j.module).find((m) => m.id === "lf10b");
-  assert.equal(lf10b.abdeckung, "im-aufbau");
+  assert.equal(lf10b.abdeckung, "inhaltlich");
   const ids = lf10b.unterthemen.map((u) => u.id);
   assert.deepEqual(ids, [...ALLE_LEKTIONEN, "lf10b-werkstatt", "lf10b-kontrolle"]);
   for (const u of lf10b.unterthemen) {

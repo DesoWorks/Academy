@@ -168,6 +168,10 @@ function erstelleSpeicher(opts) {
       return angenommen(hinweisLesen(), fassung());
     },
     hinweisAnnehmen(version, am) {
+      if (version === "") {
+        fs.rmSync(hinweisDatei, { force: true });
+        return { ok: true, widerrufen: true };
+      }
       if (version !== fassung()) return { ok: false, code: "hinweis-veraltet" };
       fs.mkdirSync(wurzel, { recursive: true });
       fs.writeFileSync(hinweisDatei, JSON.stringify({ version, am: am || new Date().toISOString() }));

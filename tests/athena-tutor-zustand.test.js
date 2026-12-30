@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { oeffneTutor, erstelleTutorZustand } = require("../src/renderer/athena-tutor");
+const { oeffneTutor, erstelleTutorZustand, tasteSendet, liesFensterstand } = require("../src/renderer/athena-tutor");
 
 function dokument() {
   const knoten = new Map();
@@ -86,7 +86,7 @@ test("Abbrechen verwirft die laufende Antwort, der Chat bleibt ohne Scheinantwor
   const f = oeffneTutor(doc, { modus: "test", texte, fragen: () => warte.versprechen });
   const laden = finde(f.element, "academy-tutor-laden");
   const abbrechen = knopf(f.element, "Abbrechen");
-  const fragen = knopf(f.element, "Fragen");
+  const fragen = knopf(f.element, "Senden");
   assert.equal(laden.hidden, true);
   assert.equal(abbrechen.disabled, true);
   const lauf = f.fragen("Was ist DHCP?");
@@ -169,4 +169,120 @@ test("Die Tutorfläche schreibt kein Gespräch auf Platte und kennt keine Live-A
   for (const verboten of ["require(", "localStorage", "sessionStorage", "indexedDB", "writeFile", "kiLiveStart", "kiLiveAnnehmen"]) {
     assert.equal(quelle.includes(verboten), false, verboten);
   }
+});
+
+/* DEV.20: Chatfenster-Verhalten. */
+
+// Neue Ansicht im selben Fenster: neues Dokument, aber derselbe defaultView mit window.name.
+function ansichtImSelbenFenster(view) {
+  const doc = dokument();
+  doc.defaultView = view;
+  return doc;
+}
+
+test("DEV.20: Enter sendet, Shift+Enter und Komposition senden nicht", () => {
+  assert.equal(tasteSendet({ key: "Enter" }), true);
+  assert.equal(tasteSendet({ key: "Enter", shiftKey: true }), false);
+  assert.equal(tasteSendet({ key: "Enter", ctrlKey: true }), false);
+  assert.equal(tasteSendet({ key: "Enter", isComposing: true }), false);
+  assert.equal(tasteSendet({ key: "Enter", keyCode: 229 }), false);
+  assert.equal(tasteSendet({ key: "a" }), false);
+  assert.equal(tasteSendet(null), false);
+});
+
+test("DEV.20: Senden-Knopf schickt die Eingabe und leert sie", async () => {
+  const texte = [];
+  const f = oeffneTutor(dokument(), { modus: "test", texte, fragen: async (t) => ({ ok: true, test: true, text: "Antwort " + t }) });
+  const eingabe = finde(f.element, "academy-tutor-eingabe");
+  eingabe.value = "Was ist ein Subnetz?";
+  knopf(f.element, "Senden").onclick();
+  await new Promise((r) => setImmediate(r));
+  assert.equal(eingabe.value, "");
+  assert.deepEqual(texte.map((t) => t.rolle), ["lernende", "tutor"]);
+  assert.equal(texte[0].text, "Was ist ein Subnetz?");
+});
+
+test("DEV.20: Startposition rechts unten, im Viewport und frei von Back-to-top", () => {
+  const f = oeffneTutor(dokument(), { modus: "test", texte: [] });
+  const s = f.fensterstand();
+  assert.ok(s.left + s.width <= 1280, "rechts im Viewport");
+  assert.ok(s.left > 640, "rechte Hälfte");
+  assert.ok(s.top + s.height <= 800 - 80, "Freizone für Back-to-top unten rechts");
+  assert.equal(s.zustand, "offen");
+});
+
+test("DEV.20: Position, Größe und Zustand überleben den Seitenwechsel", () => {
+  const view = { innerWidth: 1280, innerHeight: 800 };
+  const erste = oeffneTutor(ansichtImSelbenFenster(view), { modus: "test", texte: [] });
+  erste.bewegen(300, 120);
+  erste.groesse(420, 360);
+  const zweite = oeffneTutor(ansichtImSelbenFenster(view), { modus: "test", texte: [] });
+  assert.deepEqual(zweite.fensterstand(), { left: 300, top: 120, width: 420, height: 360, zustand: "offen" });
+
+  zweite.minimieren();
+  const dritte = oeffneTutor(ansichtImSelbenFenster(view), { modus: "test", texte: [] });
+  assert.equal(dritte.element["aria-expanded"], "false", "minimiert bleibt minimiert");
+  assert.equal(dritte.fensterstand().zustand, "minimiert");
+
+  dritte.schliessen();
+  const doc = ansichtImSelbenFenster(view);
+  const vierte = oeffneTutor(doc, { modus: "test", texte: [] });
+  assert.equal(vierte.offen, false, "geschlossen bleibt geschlossen");
+  assert.equal(doc.getElementById("academy-tutor"), null, "Navigation öffnet nicht neu");
+  assert.notEqual(doc.getElementById("academy-tutor-ruf"), null, "Wiederaufruf bleibt erreichbar");
+
+  const bewusst = oeffneTutor(doc, { modus: "test", texte: [], oeffnen: true });
+  assert.equal(bewusst.offen, true);
+  assert.equal(bewusst.fensterstand().left, 300, "bewusstes Öffnen behält die Position");
+  assert.equal(liesFensterstand(view).zustand, "offen");
+});
+
+test("DEV.20: Neuaufbau im selben Dokument reißt ein minimiertes Fenster nicht auf und behält den Entwurf", () => {
+  const doc = dokument();
+  const f = oeffneTutor(doc, { modus: "test", texte: [] });
+  finde(f.element, "academy-tutor-eingabe").value = "halb getippt";
+  f.minimieren();
+  const neu = oeffneTutor(doc, { modus: "test", texte: [] });
+  assert.equal(neu.element["aria-expanded"], "false");
+  assert.equal(finde(neu.element, "academy-tutor-eingabe").value, "halb getippt");
+});
+
+test("DEV.20: Fremder Inhalt in window.name wird weder gelesen noch überschrieben", () => {
+  const view = { innerWidth: 1280, innerHeight: 800, name: "fremd" };
+  const f = oeffneTutor(ansichtImSelbenFenster(view), { modus: "test", texte: [] });
+  f.bewegen(10, 10);
+  assert.equal(view.name, "fremd");
+  assert.equal(liesFensterstand({ name: "academy-tutor:v1:{kaputt" }), null);
+});
+
+test("DEV.20: Testkennzeichnung nur im Modus test, Modell und Verbindung nur wenn geliefert", () => {
+  const test1 = oeffneTutor(dokument(), { modus: "test", texte: [] });
+  assert.equal(test1.element.textContent.includes("Testadapter. Kein ChatGPT."), true);
+  const echt = oeffneTutor(dokument(), { modus: "echt", texte: [] });
+  assert.equal(echt.element.textContent.includes("Testadapter"), false);
+  const status = finde(echt.element, "academy-tutor-status");
+  assert.equal(status.hidden, true, "ohne Angabe nichts erfunden");
+  echt.setzeStatus({ modell: "Modell A", verbindung: "verbunden" });
+  assert.equal(status.hidden, false);
+  assert.equal(status.textContent, "Modell A · verbunden");
+  assert.equal(oeffneTutor(dokument(), { modus: "live" }).offen, false, "kein dritter Modus");
+});
+
+test("DEV.20: Fehler, Abbruch und Laden stehen als Text, Fehlercode bleibt sichtbar", async () => {
+  const f = oeffneTutor(dokument(), { modus: "echt", texte: [],
+    fragen: async () => ({ ok: false, code: "kontingent", meldung: "Kontingent laut Dienst erschöpft" }) });
+  await f.fragen("x");
+  const fehler = finde(f.element, "academy-tutor-fehler").textContent;
+  assert.match(fehler, /Fehler:/);
+  assert.match(fehler, /Code: kontingent/);
+  assert.match(fehler, /Kontingent laut Dienst erschöpft/);
+
+  const warte = offen();
+  const g = oeffneTutor(dokument(), { modus: "echt", texte: [], fragen: () => warte.versprechen });
+  const lauf = g.fragen("y");
+  assert.equal(finde(g.element, "academy-tutor-laden").textContent, "Antwort wird geladen.");
+  g.abbrechen();
+  assert.match(finde(g.element, "academy-tutor-meldung").textContent, /abgebrochen/);
+  warte.freigeben({ ok: true, text: "spät" });
+  assert.equal((await lauf).code, "verworfen");
 });

@@ -128,6 +128,18 @@ function erstelleKern(options) {
     });
   }
 
+  // Derselbe Abbruch- und Prüfungsschutz wie beim lokalen Tutor. Nur vollständige
+  // Live-Paare merken, niemals Fehlermeldungen, Verbindungstests oder Testantworten.
+  function liveFrage(text, senden) {
+    return anfragen(signal => senden(signal, sitzung.lesen(false).verlauf), antwort => {
+      if (!antwort?.ok) return antwort;
+      if (antwort.test !== false || !antwort.text?.trim()) return { ok: false, code: "anbieter" };
+      sitzung.anhaengen("lernende", text);
+      sitzung.anhaengen("tutor", antwort.text);
+      return antwort;
+    });
+  }
+
   async function vorbereiten(anfrage) {
     if (!sitzung.offen()) return { ok: false, code: "sitzung-ende" };
     if (!istZulaessig(anbieter)) return { ok: false, code: "kein-anbieter", statisch: true };
@@ -273,6 +285,12 @@ function erstelleKern(options) {
       return eligibility.verbindungStarten();
     },
     tutor,
+    liveFrage,
+    kontoZuruecksetzen() {
+      abbrechen();
+      // Auch bei aktiver Prüfung darf nichts ins nächste Konto übernommen werden.
+      sitzung.neuerChat();
+    },
     vorbereiten,
     kontrolleStarten,
     abschliessen,

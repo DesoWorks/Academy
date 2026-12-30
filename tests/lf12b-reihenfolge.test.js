@@ -101,7 +101,7 @@ test("Katalog, Seite und Fortschritt passen zusammen, LF12b bleibt im Aufbau", (
   const felder = sandbox.MODULE_DATEN.flatMap((j) => j.module);
   const lf12b = felder.find((m) => m.id === "lf12b");
   assert.equal(lf12b.status, "verfuegbar");
-  assert.equal(lf12b.abdeckung, "im-aufbau");
+  assert.equal(lf12b.abdeckung, "inhaltlich");
   assert.notEqual(lf12b.abdeckung, "verfuegbar");
   const eintrag = lf12b.unterthemen.filter((u) => u.id === "lf12b-reihenfolge");
   assert.equal(eintrag.length, 1);

@@ -880,8 +880,8 @@
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "2e6f610246e1725458ba24cfa5f97ce3bec2c2865e81080ae97a0a22bed1cace",
-      "size": 56835
+      "sha256": "f40677d68c75c18644a733e9273c0dcefeef0e5d61713b82cca1e836ef0e706b",
+      "size": 57135
     },
     {
       "path": "web/js/navigation.js",
@@ -940,7 +940,7 @@
     },
     {
       "path": "web/js/version.js",
-      "sha256": "9b1878e6f7371c021a9450bda646a258abaa4fef7a6da045b86da6ec210ee5e5",
+      "sha256": "348e51a04971fc6ddbc12f33127bc1cfe001633eaa5e03a897ef88ad47534864",
       "size": 1200
     },
     {
@@ -1125,8 +1125,8 @@
     },
     {
       "path": "web/module/lf11b-kontrolle.html",
-      "sha256": "1e1cae07a9c4b4b5359565bbc6c8c2c733ebeb414207982639890ec34d148f32",
-      "size": 4778
+      "sha256": "00030a4fd100eae82a6ad7334f360c5aae378bf150d740498196154e78fb5176",
+      "size": 4748
     },
     {
       "path": "web/module/lf11b-netzsicherheit.html",
@@ -1200,8 +1200,8 @@
     },
     {
       "path": "web/module/lf12b-kontrolle.html",
-      "sha256": "9923e1e3de79d936813d275bcde3bd29824d8cef184b555fe831df7ded01b670",
-      "size": 4671
+      "sha256": "4c107b94c15936a58eb45c6bce74a000dbb46045221d6fea09397fa48c23e051",
+      "size": 4641
     },
     {
       "path": "web/module/lf12b-projektwerkstatt.html",

@@ -177,7 +177,7 @@ test("Katalog: LF11b hat zwölf Lektionen und Kontrolle, bleibt im Aufbau, Werks
   const s = katalog();
   const lf11b = s.MODULE_DATEN.flatMap((j) => j.module).find((m) => m.id === "lf11b");
   assert.equal(lf11b.status, "verfuegbar");
-  assert.equal(lf11b.abdeckung, "im-aufbau");
+  assert.equal(lf11b.abdeckung, "inhaltlich");
   assert.deepEqual(lf11b.unterthemen.map((u) => u.id), ALLE_LEKTIONEN.concat(["lf11b-kontrolle"]));
   for (const u of lf11b.unterthemen) {
     assert.equal(u.datei, "module/" + u.page + ".html", u.id);

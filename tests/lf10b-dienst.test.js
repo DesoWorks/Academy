@@ -62,7 +62,7 @@ test("Katalog, Seite und Fortschritt passen zusammen, LF10b bleibt im Aufbau", (
   const sandbox = {};
   new Function("window", fs.readFileSync(path.join(web, "js", "module-daten.js"), "utf8"))(sandbox);
   const lf10b = sandbox.MODULE_DATEN.flatMap((j) => j.module).find((m) => m.id === "lf10b");
-  assert.equal(lf10b.abdeckung, "im-aufbau");
+  assert.equal(lf10b.abdeckung, "inhaltlich");
   assert.notEqual(lf10b.abdeckung, "verfuegbar");
   const eintrag = lf10b.unterthemen.filter((u) => u.id === "lf10b-dienst");
   assert.equal(eintrag.length, 1);

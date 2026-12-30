@@ -206,7 +206,7 @@ function sanitizeCourse(raw) {
       lessons: Array.isArray(section.lessons) ? section.lessons.slice(0, 40).map((lesson) => ({
         id: asText(lesson.id, 80),
         title: asText(lesson.title, 160),
-        ...(["im-aufbau", "in-vorbereitung", "offen", "verfuegbar", "geplant"].includes(lesson.coverage) ? {
+        ...(["inhaltlich", "im-aufbau", "in-vorbereitung", "offen", "verfuegbar", "geplant"].includes(lesson.coverage) ? {
           coverage: lesson.coverage,
           assessmentStatus: lesson.assessmentStatus === "vorhanden" ? "vorhanden" : "offen"
         } : {}),

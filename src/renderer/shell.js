@@ -554,19 +554,35 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildNavigation);
   else buildNavigation();
 
-  function starteTutorVorschau() {
+  var tutorStand = 0;
+  function starteTutor() {
     var desktop = window.academyDesktop;
     if (!desktop || typeof desktop.kiStatus !== "function") return;
+    var stand = ++tutorStand;
     desktop.kiStatus().then(function (status) {
-      if (!status || status.vorschau !== true || status.echt === true) return;
+      if (stand !== tutorStand) return;
+      var echt = status?.echt === true;
+      if (echt || status?.vorschau !== true) document.getElementById("academy-kontrolle-ruf")?.remove();
+      if (echt ? !status.aktiv : status?.vorschau !== true) {
+        document.getElementById("academy-tutor")?.remove();
+        document.getElementById("academy-tutor-ruf")?.remove();
+        return;
+      }
       function oeffnen() {
-        if (!window.AcademyTutor) return;
-        var texte = window.__academyTutorTexte || (window.__academyTutorTexte = []);
+        if (stand !== tutorStand || !window.AcademyTutor) return;
+        var texte = [];
         function zeigen() {
+          if (stand !== tutorStand) return;
           window.AcademyTutor.oeffneTutor(document, {
-            modus: "test",
+            modus: echt ? "echt" : "test",
+            modell: status.model,
+            effort: status.effort,
+            verbindung: echt ? "Konto verbunden" : "Lokal",
             texte: texte,
-            fragen: function (text) { return desktop.kiFrage(text); },
+            fragen: function (text) {
+              if (!echt) return desktop.kiFrage(text);
+              return desktop.kiLiveTutor({ ...status.aktiv, frage: text });
+            },
             abbrechen: function () { return desktop.kiAbbrechen(); },
             neuerChat: function () {
               document.getElementById("academy-live")?.athenaAbbrechen?.();
@@ -595,8 +611,9 @@
     }).catch(function () {});
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", starteTutorVorschau);
-  else starteTutorVorschau();
+  window.addEventListener?.("academy-tutor-aktualisieren", starteTutor);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", starteTutor);
+  else starteTutor();
 
   // Lernzielkontrolle der Vorschau. Gleiche Bedingung wie der Testadapter, nie ohne Vorschau.
   function starteKontrolleVorschau() {
@@ -646,7 +663,7 @@
     var desktop = window.academyDesktop;
     if (!desktop || typeof desktop.kiStatus !== "function" || typeof desktop.kiLiveHinweis !== "function") return;
     desktop.kiStatus().then(function (status) {
-      if (!status || status.liveDev !== true || status.echt === true) return;
+      if (!status || status.liveDev !== true) return;
       function oeffnen() {
         if (!window.AcademyLive) return;
         window.AcademyLive.zeichne(document, desktop);

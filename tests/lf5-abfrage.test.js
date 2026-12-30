@@ -55,7 +55,7 @@ test("Katalog und Seite passen zusammen, Lernfeld 5 bleibt im Aufbau", () => {
   const sandbox = {};
   new Function("window", fs.readFileSync(path.join(web, "js", "module-daten.js"), "utf8"))(sandbox);
   const lf5 = sandbox.MODULE_DATEN.flatMap((j) => j.module).find((m) => m.id === "lf5");
-  assert.equal(lf5.abdeckung, "im-aufbau");
+  assert.equal(lf5.abdeckung, "inhaltlich");
   const eintrag = lf5.unterthemen.filter((u) => u.id === "lf5-abfrage");
   assert.equal(eintrag.length, 1);
   assert.equal(eintrag[0].datei, "module/lf5-abfrage.html");

@@ -71,6 +71,20 @@ function registerIpc(options) {
   const kurse = new WeakMap();
   const webkurse = new WeakMap();
   require("./core/athena/ipc").registerAthenaIpc(ipcMain, fromApp, null, {
+    webKontext(event) {
+      // Für statische Lektionen ohne v2-Angebot: nur der aktuell sichtbare Katalogeintrag.
+      const kurs = webkurse.get(event.senderFrame);
+      const seite = kurs && reportPage(event.senderFrame);
+      if (!seite || seite.modul !== kurs.modul) return null;
+      const pfad = seite.seite.split("#")[0].slice(1);
+      for (const feld of kurs.felder) {
+        const block = feld.blocks.find(b => b.available && b.page === pfad);
+        if (block?.type === "lerninhalt") return {
+          modul: kurs.modul, lernfeld: feld.id, lektion: block.text, lernziel: block.objective, modus: "lernen"
+        };
+      }
+      return null;
+    },
     webZiele(event) {
       const kurs = webkurse.get(event.senderFrame);
       if (!kurs) return undefined; // ältere Module ohne strukturierten Webkatalog
@@ -78,7 +92,7 @@ function registerIpc(options) {
       if (!seite || seite.modul !== kurs.modul) return null;
       const pfad = seite.seite.split("#")[0].slice(1);
       const feld = kurs.felder.find(f => f.blocks.some(b => b.type === "lernzielkontrolle" && b.page === pfad && b.available));
-      if (!feld || !["im-aufbau", "verfuegbar"].includes(feld.coverage)) return null;
+      if (!feld || !["im-aufbau", "verfuegbar", "inhaltlich"].includes(feld.coverage)) return null;
       return feld.blocks.filter(b => b.type === "lerninhalt" && b.available && b.objective && b.text && b.text.length <= 160)
         .map(b => ({ ziel: b.objective, titel: b.text }));
     },
@@ -87,7 +101,7 @@ function registerIpc(options) {
       return kurs && kurs.modul === id ? kurs : null;
     },
     packaged: options.packaged === true ? true : options.packaged === false ? false : undefined,
-    vorschau: /-dev\./.test(String(options.versions && options.versions.desktop || "")) || process.env.ACADEMY_ATHENA_VORSCHAU === "1",
+    vorschau: options.vorschau === true,
     shell: options.shell
   });
   const fs = require("node:fs");

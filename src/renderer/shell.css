@@ -646,53 +646,207 @@ body.modul-offen #ergebnis:empty { display: none; }
 .meldung-freigabe { display: flex; align-items: baseline; gap: 8px; margin: 8px 0; }
 .meldung-freigabe input { flex: none; margin: 0; width: 1em; height: 1em; font: inherit; accent-color: var(--akzent); }
 
-/* Lernassistent: fest schwebend, keine Maße am Modulrahmen, keine Animation. */
+/* Lernassistent: normales Chatfenster, fest schwebend, keine Maße am Modulrahmen, keine Animation.
+   Position und Größe setzt athena-tutor.js als Pixelwerte, abgeleitet aus rem und dem Viewport.
+   Rechts unten bleibt eine Freizone von 5rem für Back-to-top. */
 .academy-tutor {
   position: fixed;
   z-index: 40;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding: 12px;
-  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
   background: var(--flaeche);
   color: var(--text);
   border: 1px solid var(--rahmen);
   border-radius: 12px;
+  box-shadow: 0 0.5rem 1.5rem var(--tiefe);
 }
-.academy-tutor-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; cursor: move; }
-.academy-tutor-kopf h2 { margin: 0; font-size: 1rem; }
-.academy-tutor-hinweis { margin: 0; color: var(--text-gedaempft); }
-.academy-tutor-koerper { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; }
-.academy-tutor.ist-min .academy-tutor-koerper { display: none; }
-.academy-tutor-log { overflow: auto; flex: 1; }
+/* Minimiert: nur die Kopfleiste, die gespeicherte Höhe bleibt für das Wiederherstellen erhalten. */
+.academy-tutor.ist-min { height: auto !important; }
+.academy-tutor.ist-min .academy-tutor-koerper,
+.academy-tutor.ist-min .academy-tutor-griff,
+.academy-tutor.ist-min .rand-n,
+.academy-tutor.ist-min .rand-s,
+.academy-tutor.ist-min .rand-ne,
+.academy-tutor.ist-min .rand-nw,
+.academy-tutor.ist-min .rand-se,
+.academy-tutor.ist-min .rand-sw { display: none; }
+
+.academy-tutor-kopf {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  background: var(--signet);
+  border-bottom: 1px solid var(--rahmen);
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.academy-tutor.ist-min .academy-tutor-kopf { border-bottom: 0; }
+.academy-tutor-titelblock { flex: 1 1 auto; min-width: 0; }
+.academy-tutor-kopf h2 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.academy-tutor-hinweis,
+.academy-tutor-status {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-gedaempft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.academy-tutor-hinweis { font-weight: 600; }
+.academy-tutor-aktionen { display: flex; flex: none; gap: 0.25rem; }
+
+.academy-tutor-koerper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+.academy-tutor-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.25rem 0.125rem;
+}
+.academy-tutor-leer { margin: auto 0; color: var(--text-gedaempft); text-align: center; }
+/* Nutzer- und Tutornachricht: getrennt über Ausrichtung, Fläche, Rahmen und Absender, nicht nur Farbe. */
+.academy-tutor-nachricht {
+  max-width: 85%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rahmen);
+  border-radius: 12px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.academy-tutor-nachricht.ist-lernende {
+  align-self: flex-end;
+  background: var(--primaer-flaeche);
+  color: var(--primaer-text);
+  border-bottom-right-radius: 4px;
+}
+.academy-tutor-nachricht.ist-tutor {
+  align-self: flex-start;
+  background: var(--hintergrund);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+.academy-tutor-absender { display: block; font-size: 0.75rem; font-weight: 600; }
+
+.academy-tutor-ladezeile { display: flex; align-items: center; gap: 0.5rem; }
 .academy-tutor-laden,
-.academy-tutor-fehler { margin: 0; }
-.academy-tutor-laden { color: var(--text-gedaempft); }
-.academy-tutor-fehler { border-left: 3px solid var(--farbe-fokus); padding-left: 8px; }
-.academy-tutor-knopf:disabled { opacity: 0.5; cursor: not-allowed; }
+.academy-tutor-meldung,
+.academy-tutor-fehler { margin: 0; font-size: 0.875rem; }
+.academy-tutor-laden,
+.academy-tutor-meldung { color: var(--text-gedaempft); }
+.academy-tutor-laden { flex: 1 1 auto; font-style: italic; }
+.academy-tutor-fehler {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--rahmen);
+  border-left: 3px solid var(--fehler);
+  border-radius: 6px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.academy-tutor-laden[hidden],
+.academy-tutor-meldung[hidden],
+.academy-tutor-fehler[hidden],
+.academy-tutor-status[hidden],
+.academy-tutor-knopf[hidden] { display: none; }
+
+.academy-tutor-eingabezeile { display: flex; align-items: flex-end; gap: 0.5rem; }
 .academy-tutor-eingabe {
-  width: 100%;
-  min-height: 4.5rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.5rem;
+  max-height: 8rem;
+  resize: vertical;
   box-sizing: border-box;
+  padding: 0.5rem;
   font: inherit;
   color: var(--text);
   background: var(--hintergrund);
   border: 1px solid var(--rahmen);
   border-radius: 8px;
 }
+
 .academy-tutor-knopf,
-.academy-tutor-ruf,
-.academy-tutor-griff {
+.academy-tutor-ruf {
   font: inherit;
   color: var(--text);
   background: var(--signet);
   border: 1px solid var(--rahmen);
   border-radius: 8px;
   min-height: 2.25rem;
-  padding: 4px 10px;
+  padding: 0.25rem 0.625rem;
+  cursor: pointer;
 }
-.academy-tutor-ruf { position: fixed; right: 16px; bottom: 16px; z-index: 40; }
+.academy-tutor-knopf:hover:not(:disabled),
+.academy-tutor-ruf:hover { background: var(--hover-flaeche); border-color: var(--hover-rahmen); }
+.academy-tutor-knopf:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Kompakte Fensterknöpfe: gleiche Fläche, Name über aria-label und title. */
+.academy-tutor-fensterknopf {
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  line-height: 1;
+  font-size: 0.9rem;
+}
+.academy-tutor-senden {
+  background: var(--primaer-flaeche);
+  color: var(--primaer-text);
+  border-color: var(--primaer-flaeche);
+  font-weight: 600;
+}
+.academy-tutor-senden:hover:not(:disabled) { background: var(--primaer-flaeche); border-color: var(--hover-rahmen); }
+/* Wiederaufruf nach dem Schließen: oberhalb der Back-to-top-Freizone. */
+.academy-tutor-ruf {
+  position: fixed;
+  right: 1rem;
+  bottom: 5rem;
+  z-index: 40;
+  box-shadow: 0 0.25rem 0.75rem var(--tiefe);
+}
+
+/* Größenänderung über Ränder und Ecken. Die Ecke rechts unten ist zusätzlich ein Tastaturgriff. */
+.academy-tutor-rand { position: absolute; z-index: 1; touch-action: none; }
+.academy-tutor-rand.rand-n { top: 0; left: 0.75rem; right: 0.75rem; height: 0.375rem; cursor: ns-resize; }
+.academy-tutor-rand.rand-s { bottom: 0; left: 0.75rem; right: 0.75rem; height: 0.375rem; cursor: ns-resize; }
+.academy-tutor-rand.rand-e { top: 0.75rem; bottom: 0.75rem; right: 0; width: 0.375rem; cursor: ew-resize; }
+.academy-tutor-rand.rand-w { top: 0.75rem; bottom: 0.75rem; left: 0; width: 0.375rem; cursor: ew-resize; }
+.academy-tutor-rand.rand-ne { top: 0; right: 0; width: 0.75rem; height: 0.75rem; cursor: nesw-resize; }
+.academy-tutor-rand.rand-nw { top: 0; left: 0; width: 0.75rem; height: 0.75rem; cursor: nwse-resize; }
+.academy-tutor-rand.rand-se { bottom: 0; right: 0; width: 0.75rem; height: 0.75rem; cursor: nwse-resize; }
+.academy-tutor-rand.rand-sw { bottom: 0; left: 0; width: 0.75rem; height: 0.75rem; cursor: nesw-resize; }
+.academy-tutor-griff {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  border-bottom-right-radius: 12px;
+  background: linear-gradient(135deg, transparent 50%, var(--rahmen) 50%);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+/* Während des Ziehens fangen iframes keine Zeigerereignisse ab und Text wird nicht markiert. */
+html.academy-tutor-zieht,
+html.academy-tutor-zieht * { user-select: none; }
+html.academy-tutor-zieht iframe { pointer-events: none; }
 .academy-tutor :focus-visible { outline: 3px solid var(--farbe-fokus); outline-offset: 2px; }
 
 /* Lernzielkontrolle: eigene Fläche, keine Lösung im Dokument. */

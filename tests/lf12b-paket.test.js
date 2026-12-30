@@ -258,7 +258,7 @@ test("LF12b-Katalog: acht Lektionen und Kontrolle, Feld bleibt im Aufbau, Werkst
   const s = katalog();
   const lf12b = s.MODULE_DATEN.flatMap((j) => j.module).find((m) => m.id === "lf12b");
   assert.equal(lf12b.status, "verfuegbar");
-  assert.equal(lf12b.abdeckung, "im-aufbau");
+  assert.equal(lf12b.abdeckung, "inhaltlich");
   assert.deepEqual(lf12b.unterthemen.map((u) => u.id), ALLE_LEKTIONEN.concat(["lf12b-kontrolle"]));
   for (const u of lf12b.unterthemen) {
     assert.equal(u.datei, "module/" + u.page + ".html", u.id);

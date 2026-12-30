@@ -113,7 +113,7 @@ function zeichne(document, desktop) {
   const kasten = document.createElement("input");
   kasten.type = "checkbox";
   zustimmung.appendChild(kasten);
-  zustimmung.appendChild(document.createTextNode(" Hinweis gelesen"));
+  zustimmung.appendChild(document.createTextNode(" Ich stimme der beschriebenen Datenübermittlung zu."));
   const knopf = document.createElement("button");
   knopf.type = "button";
   knopf.textContent = "Continue with ChatGPT";
@@ -182,6 +182,11 @@ function zeichne(document, desktop) {
   let wechsel = false;
   const konten = erstelleKontoZustand();
 
+  function tutorAktualisieren() {
+    const fenster = document.defaultView;
+    if (fenster?.dispatchEvent) fenster.dispatchEvent(new fenster.Event("academy-tutor-aktualisieren"));
+  }
+
   function option(select, wert, label) {
     const eintrag = document.createElement("option");
     eintrag.value = wert;
@@ -239,6 +244,7 @@ function zeichne(document, desktop) {
     if (!desktop.kiLiveEinstellung) return;
     desktop.kiLiveEinstellung(wahl()).then(antwort => {
       if (!antwort?.ok) meldung("Auswahl nicht gespeichert.");
+      else tutorAktualisieren();
     }).catch(() => meldung("Auswahl nicht gespeichert."));
   }
 
@@ -257,7 +263,9 @@ function zeichne(document, desktop) {
     }
     version = hinweis.version;
     text.textContent = hinweis.text;
-    zustand.textContent = "Lies den Hinweis vor der Anmeldung oder dem Verbindungstest.";
+    kasten.checked = hinweis.angenommen === true;
+    zustand.textContent = kasten.checked ? "Aktueller Datenschutzhinweis bestätigt." : "Bitte bestätige den aktuellen Datenschutzhinweis vor der Nutzung.";
+    kontenZeichnen();
     return kontenLaden().then(() => host.appendChild(flaeche));
   }).catch(function () {
     flaeche.remove();
@@ -316,13 +324,26 @@ function zeichne(document, desktop) {
       }
       konten.kontenUebernehmen([{ ...antwort, client_id: ziel.clientId }]);
       konten.aktivSetzen(wert);
+      tutorAktualisieren();
       zustand.textContent = "Konto gewechselt. Es wurde nichts gesendet.";
     } catch { meldung("Kontowechsel fehlgeschlagen."); }
     finally { wechseln(false); }
   });
 
   kasten.addEventListener("change", function () {
-    if (!kasten.checked) abbrechen();
+    const zustimmung = kasten.checked;
+    if (!zustimmung) abbrechen();
+    if (version) {
+      desktop.kiLiveAnnehmen(zustimmung ? version : "").then(function (antwort) {
+        if (!antwort?.ok) throw new Error();
+        zustand.textContent = zustimmung ? "Aktueller Datenschutzhinweis bestätigt." : "Zustimmung widerrufen.";
+        tutorAktualisieren();
+      }).catch(function () {
+        kasten.checked = !zustimmung;
+        meldung("Die Änderung der Zustimmung konnte nicht gespeichert werden.");
+        kontenZeichnen();
+      });
+    }
     kontenZeichnen();
   });
 
@@ -332,6 +353,7 @@ function zeichne(document, desktop) {
     wechseln(true);
     desktop.kiLiveAbmelden(ziel).then(function (ende) {
       const stand = konten.abgemeldet(ende);
+      if (stand.ok) tutorAktualisieren();
       zustand.textContent = stand.ok ? "Abgemeldet, Zuordnung bleibt" : "Abmeldung nicht abgeschlossen";
       meldung(stand.ok ? (ende.widerruf === "bestaetigt" ? "Widerruf bestätigt." : "Lokale Abmeldung. Widerruf nicht bestätigt.") : "Abmeldung nicht abgeschlossen: " + stand.code);
       kontenZeichnen();
@@ -346,7 +368,7 @@ function zeichne(document, desktop) {
     wechseln(true);
     try {
       const ende = await desktop.kiLiveEntfernen(ziel);
-      if (ende?.ok) konten.entfernen();
+      if (ende?.ok) { konten.entfernen(); tutorAktualisieren(); }
       zustand.textContent = ende?.ok ? "Zuordnung entfernt." : "Entfernen abgelehnt.";
     } catch { meldung("Entfernen fehlgeschlagen."); }
     finally { wechseln(false); }
@@ -366,7 +388,7 @@ function zeichne(document, desktop) {
     }).then(function (antwort) {
       if (nummer !== lauf) return;
       if (!antwort || antwort.ok !== true) {
-        meldung((antwort && antwort.code) || "Keine Antwort.");
+        meldung(antwort?.message || antwort?.code || "Keine Antwort.");
         return;
       }
       const zahlen = antwort.nutzung ? " Token (kein Plankontingent): Eingabe " + (antwort.nutzung.input_tokens ?? "–") +
@@ -409,6 +431,7 @@ function zeichne(document, desktop) {
         return kontenLaden();
       }
       konten.anmeldungErfolgt(ergebnis);
+      tutorAktualisieren();
       zustand.textContent = ergebnis.plan ? "Verbunden, Plan-Nutzung erlaubt" : "Verbunden, Plan-Nutzung fehlt";
       meldung(ergebnis.plan ? "Angemeldet. Du kannst jetzt die Verbindung testen." : "Angemeldet, Plan-Nutzung fehlt.");
       kontenZeichnen();

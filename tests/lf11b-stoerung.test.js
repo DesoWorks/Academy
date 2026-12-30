@@ -85,7 +85,7 @@ test("Katalog, Seite und Fortschritt passen zusammen, LF11b bleibt im Aufbau", (
   const felder = sandbox.MODULE_DATEN.flatMap((j) => j.module);
   const lf11b = felder.find((m) => m.id === "lf11b");
   assert.equal(lf11b.status, "verfuegbar");
-  assert.equal(lf11b.abdeckung, "im-aufbau");
+  assert.equal(lf11b.abdeckung, "inhaltlich");
   assert.notEqual(lf11b.abdeckung, "verfuegbar");
   const eintrag = lf11b.unterthemen.filter((u) => u.id === "lf11b-stoerung");
   assert.equal(eintrag.length, 1);
@@ -95,7 +95,7 @@ test("Katalog, Seite und Fortschritt passen zusammen, LF11b bleibt im Aufbau", (
   assert.equal(sandbox.LEKTION_ART(eintrag[0]), "Mit Übung");
   const lf12b = felder.find((m) => m.id === "lf12b");
   assert.equal(lf12b.status, "verfuegbar");
-  assert.equal(lf12b.abdeckung, "im-aufbau");
+  assert.equal(lf12b.abdeckung, "inhaltlich");
 
   const html = fs.readFileSync(path.join(web, "module", "lf11b-stoerung.html"), "utf8");
   assert.match(html, /data-page="lf11b-stoerung"/);

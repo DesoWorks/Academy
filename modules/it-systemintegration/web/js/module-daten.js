@@ -30,7 +30,7 @@
       jahr: 1,
       titel: "1. Ausbildungsjahr",
       module: [
-        { id: "lf1", lernfeld: "Lernfeld 1", titel: "Ausbildungsbetrieb und berufliche Rolle", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf1", lernfeld: "Lernfeld 1", titel: "Ausbildungsbetrieb und berufliche Rolle", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf1-betrieb-aufgaben", typ: "lektion", titel: "Dein Ausbildungsbetrieb und deine Aufgaben", beschreibung: "Betrieb, Abteilung und Team unterscheiden; Aufgaben und Ansprechpersonen einordnen.", page: "lf1-ausbildungsbetrieb", status: "verfuegbar", datei: "module/lf1-ausbildungsbetrieb.html" },
             { id: "lf1-leitbild-ziele", typ: "lektion", titel: "Woran orientiert sich ein Betrieb?", beschreibung: "Ökonomische, ökologische und soziale Ziele sowie das Leitbild unterscheiden.", page: "lf1-leitbild", status: "verfuegbar", datei: "module/lf1-leitbild.html" },
@@ -44,7 +44,7 @@
             { id: "lf1-reflexion", typ: "lektion", titel: "Rolle und eigenes Handeln reflektieren", beschreibung: "Eine fiktive berufliche Situation auswerten und einen nächsten Entwicklungsschritt benennen.", page: "lf1-reflexion", status: "verfuegbar", datei: "module/lf1-reflexion.html" },
             { id: "lf1-lernziel", typ: "lernzielkontrolle", titel: "LF1 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf1-lernziel", status: "verfuegbar", datei: "module/lf1-lernziel.html" }
           ] },
-        { id: "lf2", lernfeld: "Lernfeld 2", titel: "Arbeitsplätze nach Kundenwunsch ausstatten", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf2", lernfeld: "Lernfeld 2", titel: "Arbeitsplätze nach Kundenwunsch ausstatten", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf2-kundenbedarf", typ: "lektion", titel: "Kundenbedarf verstehen", beschreibung: "Fiktiven Auftrag in Wünsche, Anforderungen und offene Rückfragen gliedern.", page: "lf2-kundenbedarf", status: "verfuegbar", datei: "module/lf2-kundenbedarf.html" },
             { id: "lf2-kriterien", typ: "lektion", titel: "Anforderungen in Kriterien übersetzen", beschreibung: "Pflicht- und Wunschkriterien aus dem Bedarf ableiten.", page: "lf2-kriterien", status: "verfuegbar", datei: "module/lf2-kriterien.html" },
@@ -68,7 +68,7 @@
             { id: "lf2-praxisfall", typ: "lektion", titel: "Praxisfall: Ein zweiter Bildschirm für Platz 3", beschreibung: "Für die Praxis am Park eine Entscheidung begründen, einen Mangel protokollieren und die Nachprüfung auswerten.", page: "lf2-praxisfall", status: "verfuegbar", datei: "module/lf2-praxisfall.html", fortschritt: "isoliert" },
             { id: "lf2-lernziel", typ: "lernzielkontrolle", titel: "LF2 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf2-lernziel", status: "verfuegbar", datei: "module/lf2-lernziel.html" }
           ] },
-        { id: "lf3", lernfeld: "Lernfeld 3", titel: "Netzwerkgrundlagen und Client-Anbindung", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf3", lernfeld: "Lernfeld 3", titel: "Netzwerkgrundlagen und Client-Anbindung", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf3-osi", typ: "lektion", titel: "Das ISO/OSI-Modell: sieben Schichten", beschreibung: "Eine Anfrage von Mira-01 zum Wiki durch die sieben Schichten verfolgen und OSI mit TCP/IP vergleichen.", page: "lf3-osi", status: "verfuegbar", datei: "module/lf3-osi.html", fortschritt: "isoliert" },
             { id: "lf3-ethernet-mac-arp", typ: "lektion", titel: "Ethernet, MAC und ARP: Wer bekommt den Rahmen?", beschreibung: "Mit Mira-01 Ethernet-Rahmen lesen und per ARP die MAC-Adresse des Wikis oder des Gateways ermitteln.", page: "lf3-ethernet-mac-arp", status: "verfuegbar", datei: "module/lf3-ethernet-mac-arp.html", fortschritt: "isoliert" },
@@ -91,7 +91,7 @@
             { id: "lf3-abnahme", typ: "lektion", titel: "Lernfeld 3: Lektionsabnahme", beschreibung: "Ausfüllbare Abnahme für vorhandene Lernfeld-3-Lektionen. Gleiche Kriterien wie die LF2-Abnahme, Ergebnis bleibt lokal im Browser.", page: "lf3-abnahme", status: "verfuegbar", datei: "module/lf3-abnahme.html", fortschritt: "isoliert" },
             { id: "lf3-lernziel", typ: "lernzielkontrolle", titel: "LF3 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf3-lernziel", status: "verfuegbar", datei: "module/lf3-lernziel.html" },
           ] },
-        { id: "lf4", lernfeld: "Lernfeld 4", titel: "Schutzbedarf und Grundlagen der IT-Sicherheit", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf4", lernfeld: "Lernfeld 4", titel: "Schutzbedarf und Grundlagen der IT-Sicherheit", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf4-schutzbedarf", typ: "lektion", titel: "Schutzbedarf erkennen", beschreibung: "Hohen, mittleren und niedrigen Schutzbedarf an fiktiven Beispielen unterscheiden.", page: "lf4-schutzbedarf", status: "verfuegbar", datei: "module/lf4-schutzbedarf.html" },
             { id: "lf4-schutzziele", typ: "lektion", titel: "Schutzziele unterscheiden", beschreibung: "Vertraulichkeit, Integrität und Verfügbarkeit an fiktiven Beispielen unterscheiden.", page: "lf4-schutzziele", status: "verfuegbar", datei: "module/lf4-schutzziele.html" },
@@ -102,7 +102,7 @@
             { id: "lf4-vorfall", typ: "lektion", titel: "Einen Vorfall beobachten und melden", beschreibung: "Beobachtung, Meldung und offenen Stand trennen, ohne Ursache zu behaupten.", page: "lf4-vorfall", status: "verfuegbar", datei: "module/lf4-vorfall.html" },
             { id: "lf4-lernziel", typ: "lernzielkontrolle", titel: "LF4 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf4-lernziel", status: "verfuegbar", datei: "module/lf4-lernziel.html" }
           ] },
-        { id: "lf5", lernfeld: "Lernfeld 5", titel: "Programmiergrundlagen und Datenverwaltung", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf5", lernfeld: "Lernfeld 5", titel: "Programmiergrundlagen und Datenverwaltung", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf5-anweisung", typ: "lektion", titel: "Anweisung und Daten unterscheiden", beschreibung: "An einer fiktiven Übungskarte Anweisung und Daten trennen.", page: "lf5-anweisung", status: "verfuegbar", datei: "module/lf5-anweisung.html" },
             { id: "lf5-werte", typ: "lektion", titel: "Einfache Werte lesen", beschreibung: "Text, ganze Zahl und Ja oder Nein an einer fiktiven Karte unterscheiden.", page: "lf5-werte", status: "verfuegbar", datei: "module/lf5-werte.html" },
@@ -123,7 +123,7 @@
       jahr: 2,
       titel: "2. Ausbildungsjahr",
       module: [
-        { id: "lf6", lernfeld: "Lernfeld 6", titel: "Support und Bearbeitung von Servicefällen", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf6", lernfeld: "Lernfeld 6", titel: "Support und Bearbeitung von Servicefällen", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf6-anfrage", typ: "lektion", titel: "Eine Serviceanfrage einordnen", beschreibung: "Eine fiktive Anfrage notieren, ohne die Ursache festzulegen.", page: "lf6-anfrage", status: "verfuegbar", datei: "module/lf6-anfrage.html" },
             { id: "lf6-fragen", typ: "lektion", titel: "Die Störung enger fassen", beschreibung: "Eine fiktive Serviceanfrage durch sichere Rückfragen eingrenzen.", page: "lf6-fragen", status: "verfuegbar", datei: "module/lf6-fragen.html" },
@@ -138,7 +138,7 @@
             { id: "lf6-qualitaet", typ: "lektion", titel: "Den Bearbeitungsprozess reflektieren", beschreibung: "Einen fiktiven Bearbeitungsprozess auswerten und eine prüfbare Maßnahme zur Qualität vorschlagen.", page: "lf6-qualitaet", status: "verfuegbar", datei: "module/lf6-qualitaet.html" },
             { id: "lf6-kontrolle", typ: "lernzielkontrolle", titel: "LF6 Lernzielkontrolle", beschreibung: "24 Fragen zu den vorhandenen Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf6-kontrolle", status: "verfuegbar", datei: "module/lf6-kontrolle.html" }
           ] },
-        { id: "lf7", lernfeld: "Lernfeld 7", titel: "Cyber-physische Systeme ergänzen", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf7", lernfeld: "Lernfeld 7", titel: "Cyber-physische Systeme ergänzen", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf7-system", typ: "lektion", titel: "Ein cyber-physisches System erkennen", beschreibung: "Kundenauftrag, Sensor, Steuerung, Aktor und IT-System an einer fiktiven Raumklima-Station unterscheiden.", page: "lf7-system", status: "verfuegbar", datei: "module/lf7-system.html" },
             { id: "lf7-schnittstelle", typ: "lektion", titel: "Den Datenfluss an der Schnittstelle beschreiben", beschreibung: "Physische Größe, digitalen Messwert, Einheit, Zeitpunkt und vorgesehenen Nachrichtenaustausch unterscheiden.", page: "lf7-schnittstelle", status: "verfuegbar", datei: "module/lf7-schnittstelle.html" },
@@ -150,7 +150,7 @@
             { id: "lf7-sicherheit", typ: "lektion", titel: "Betriebssicherheit und Datensicherheit unterscheiden", beschreibung: "Sicheren Betrieb, Vertraulichkeit, Integrität und Verfügbarkeit am Lernmodell abgrenzen.", page: "lf7-sicherheit", status: "verfuegbar", datei: "module/lf7-sicherheit.html" },
             { id: "lf7-kontrolle", typ: "lernzielkontrolle", titel: "LF7 Lernzielkontrolle", beschreibung: "24 Fragen nur zu den acht neuen LF7-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf7-kontrolle", status: "verfuegbar", datei: "module/lf7-kontrolle.html" }
           ] },
-        { id: "lf8", lernfeld: "Lernfeld 8", titel: "Datenaustausch zwischen Systemen", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf8", lernfeld: "Lernfeld 8", titel: "Datenaustausch zwischen Systemen", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf8-quellen", typ: "lektion", titel: "Datenquellen und ihren Zweck unterscheiden", beschreibung: "Kasse und Schichttabelle als Quellen eines fiktiven Auftrags benennen und ihren Zweck beschreiben.", page: "lf8-quellen", status: "verfuegbar", datei: "module/lf8-quellen.html" },
             { id: "lf8-struktur", typ: "lektion", titel: "Struktur, Format und Zugriff einer Quelle beschreiben", beschreibung: "Felder, Format und Zugriff einer fiktiven Quelle beschreiben und fehlende Angaben sichtbar lassen.", page: "lf8-struktur", status: "verfuegbar", datei: "module/lf8-struktur.html" },
@@ -162,7 +162,7 @@
             { id: "lf8-reflexion", typ: "lektion", titel: "Werkzeug und Dokumentationsqualität beurteilen", beschreibung: "Das gewählte Werkzeug und die eigene Notiz an einem fiktiven Fall beurteilen.", page: "lf8-reflexion", status: "verfuegbar", datei: "module/lf8-reflexion.html" },
             { id: "lf8-kontrolle", typ: "lernzielkontrolle", titel: "LF8 Lernzielkontrolle", beschreibung: "24 Fragen zu den acht LF8-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf8-kontrolle", status: "verfuegbar", datei: "module/lf8-kontrolle.html" }
           ] },
-        { id: "lf9", lernfeld: "Lernfeld 9", titel: "Planung und Einrichtung von Netzwerken und Diensten", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf9", lernfeld: "Lernfeld 9", titel: "Planung und Einrichtung von Netzwerken und Diensten", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf9-anforderung", typ: "lektion", titel: "Anforderungen an das Netzwerk mit dem Kunden klären", beschreibung: "Anforderungen an das Netzwerk im fiktiven Kundenauftrag klären.", page: "lf9-anforderung", status: "verfuegbar", datei: "module/lf9-anforderung.html" },
             { id: "lf9-ist", typ: "lektion", titel: "Den vorhandenen Zustand beschreiben, ohne ihn zu verändern", beschreibung: "Den vorhandenen Zustand im fiktiven Beispiel beschreiben, ohne ihn zu verändern.", page: "lf9-ist", status: "verfuegbar", datei: "module/lf9-ist.html" },
@@ -180,7 +180,7 @@
       jahr: 3,
       titel: "3. Ausbildungsjahr",
       module: [
-        { id: "lf10b", lernfeld: "Lernfeld 10b", titel: "Serveradministration und Automatisierung", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf10b", lernfeld: "Lernfeld 10b", titel: "Serveradministration und Automatisierung", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf10b-dienst", typ: "lektion", titel: "Einen Dienst prüfen und den Prüfschritt automatisieren", beschreibung: "Auf einem fiktiven Übungsserver einen auffälligen Dienst erkennen und eine lesende Prüfschleife einordnen.", page: "lf10b-dienst", status: "verfuegbar", datei: "module/lf10b-dienst.html" },
             { id: "lf10b-anforderung", typ: "lektion", titel: "Anforderungen an Serverdienste analysieren", beschreibung: "Aussagen eines fiktiven Kundenauftrags einordnen und den passenden Diensten zuordnen. Abhängige Dienste begründet ergänzen.", page: "lf10b-anforderung", status: "verfuegbar", datei: "module/lf10b-anforderung.html" },
@@ -196,7 +196,7 @@
             { id: "lf10b-werkstatt", typ: "lektion", titel: "Serverwerkstatt", beschreibung: "Wirksame Rechte, Wiederherstellungsketten und Schwellwerte lokal ausprobieren. Zählt nicht zum Fortschritt und nicht zur Lernzielkontrolle.", page: "lf10b-werkstatt", status: "verfuegbar", datei: "module/lf10b-werkstatt.html", fortschritt: "isoliert" },
             { id: "lf10b-kontrolle", typ: "lernzielkontrolle", titel: "LF10b Lernzielkontrolle", beschreibung: "33 Fragen zu den elf LF10b-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf10b-kontrolle", status: "verfuegbar", datei: "module/lf10b-kontrolle.html" }
           ] },
-        { id: "lf11b", lernfeld: "Lernfeld 11b", titel: "Sicherer Betrieb vernetzter IT-Systeme", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf11b", lernfeld: "Lernfeld 11b", titel: "Sicherer Betrieb vernetzter IT-Systeme", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf11b-stoerung", typ: "lektion", titel: "Eine Störung einordnen, ohne etwas zu verändern", beschreibung: "An einem fiktiven Buchungsportal Art, Auswirkung, Dringlichkeit und Priorität einer Störung bestimmen und Beobachtung von Vermutung trennen.", page: "lf11b-stoerung", status: "verfuegbar", datei: "module/lf11b-stoerung.html" },
             { id: "lf11b-ueberwachung", typ: "lektion", titel: "Systeme überwachen und Schwellwerte begründen", beschreibung: "Kennzahlen eines fiktiven Buchungsservers mit Warn- und Kritischgrenzen einordnen und eine Alarmflut vermeiden.", page: "lf11b-ueberwachung", status: "verfuegbar", datei: "module/lf11b-ueberwachung.html" },
@@ -212,7 +212,7 @@
             { id: "lf11b-dokumentation", typ: "lektion", titel: "Den Betrieb dokumentieren und übergeben", beschreibung: "Bestandteile einer Betriebsdokumentation kennen, Zugangsdaten heraushalten und eine Übergabe mit offenen Punkten prüfen.", page: "lf11b-dokumentation", status: "verfuegbar", datei: "module/lf11b-dokumentation.html" },
             { id: "lf11b-kontrolle", typ: "lernzielkontrolle", titel: "LF11b Lernzielkontrolle", beschreibung: "36 Fragen zu den zwölf LF11b-Lektionen. Nach der Abgabe gesperrt. Zurücksetzen nur mit dem Passwort der Lernzielkontrolle.", page: "lf11b-kontrolle", status: "verfuegbar", datei: "module/lf11b-kontrolle.html" }
           ] },
-        { id: "lf12b", lernfeld: "Lernfeld 12b", titel: "Planung und Umsetzung eines Systemintegrationsprojekts", status: "verfuegbar", abdeckung: "im-aufbau",
+        { id: "lf12b", lernfeld: "Lernfeld 12b", titel: "Planung und Umsetzung eines Systemintegrationsprojekts", status: "verfuegbar", abdeckung: "inhaltlich",
           unterthemen: [
             { id: "lf12b-reihenfolge", typ: "lektion", titel: "Ein Projekt begründet ordnen, ohne etwas auszuführen", beschreibung: "Die Schritte eines fiktiven Systemintegrationsprojekts nach ihren Voraussetzungen ordnen und die Reihenfolge begründen.", page: "lf12b-reihenfolge", status: "verfuegbar", datei: "module/lf12b-reihenfolge.html" },
             { id: "lf12b-anforderungen", typ: "lektion", titel: "Anforderungen aufnehmen und prüfbar formulieren", beschreibung: "Lastenheft und Pflichtenheft unterscheiden, Anforderungen als Muss, Soll oder Kann einstufen und mit Grenzwert prüfbar machen.", page: "lf12b-anforderungen", status: "verfuegbar", datei: "module/lf12b-anforderungen.html" },
@@ -229,6 +229,10 @@
   ];
 
   var ABDECKUNG = {
+    "inhaltlich": {
+      label: "Inhaltlich fertig",
+      hinweis: "Die Lerninhalte dieses Lernfelds sind fachlich abgeschlossen und bearbeitbar. Das ist keine Produktfreigabe."
+    },
     "verfuegbar": {
       label: "Verfügbar",
       hinweis: "Dieses Lernfeld kann geöffnet und bearbeitet werden. Das allein sagt nicht, dass der berufliche Lernfeldumfang vollständig ist."
@@ -249,7 +253,8 @@
 
   function abdeckungVon(field) {
     if (field && ABDECKUNG[field.abdeckung]) return field.abdeckung;
-    if (field && field.status === "verfuegbar") return "im-aufbau";
+    // Ohne ausdrückliche Abdeckung gilt ein offenes Feld nur als verfügbar, nicht als im Aufbau.
+    if (field && field.status === "verfuegbar") return "verfuegbar";
     return field && field.unterthemen && field.unterthemen.length ? "in-vorbereitung" : "geplant";
   }
   function statusInfo(field) {

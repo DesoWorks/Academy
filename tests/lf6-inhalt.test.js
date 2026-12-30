@@ -150,9 +150,9 @@ test("LF6-Kontrolle: Rückmeldung doppelt kein Richtig", () => {
   assert.match(h, /<p id="alter-versuch" hidden>/);
 });
 
-test("LF6 bleibt im Aufbau", () => {
+test("LF6 ist inhaltlich fertig", () => {
   const daten = fs.readFileSync(path.join(web, "js/module-daten.js"), "utf8");
   const zeile = daten.split(/\r?\n/).find((z) => /id: "lf6"/.test(z));
   assert.ok(zeile, "LF6-Eintrag gefunden");
-  assert.match(zeile, /abdeckung: "im-aufbau"/);
+  assert.match(zeile, /abdeckung: "inhaltlich"/);
 });
