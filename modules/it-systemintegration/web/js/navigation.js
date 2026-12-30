@@ -4,6 +4,9 @@
   var body = document.body;
   var page = body.getAttribute("data-page") || "overview";
   var base = body.getAttribute("data-base") || "";
+  if (window.UEBERSICHT_STATUS && !window.UEBERSICHT_STATUS.lektionAbnahme) {
+    document.write('<script src="' + base + 'js/interne-abnahme.js"></script>');
+  }
   var hilfe = window.KATALOG_HILFE;
   var aktuelle = hilfe ? hilfe.findeSeite(page) : null;
 
