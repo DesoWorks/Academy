@@ -183,12 +183,14 @@ test("Labor und Übersicht führen keine System- oder Netzwerkaufrufe aus", () =
   assert.doesNotThrow(() => new Function(fs.readFileSync(path.join(WEB, "js", "navigation.js"), "utf8")));
 });
 
-test("HARMONY hebt Modul 1.0.21 und Paket 0.3.1-dev.21, Core bleibt 0.3.0", () => {
+test("HARMONY hebt Modul 1.0.22 und Paket 0.3.1-dev.22, Core bleibt 0.3.0", () => {
   const paket = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"), "utf8"));
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", "it-systemintegration", "academy-module.json"), "utf8"));
   const version = fs.readFileSync(path.join(__dirname, "..", "src", "core", "version.js"), "utf8");
-  assert.equal(paket.version, "0.3.1-dev.21");
-  assert.equal(manifest.version, "1.0.21");
+  assert.equal(paket.version, "0.3.1-dev.22");
+  assert.equal(manifest.version, "1.0.22");
+  assert.equal(manifest.name, "Fachinformatiker – Fachrichtung Systemintegration");
+  assert.equal(manifest.id, "desoworks.it-systemintegration");
   assert.match(version, /CORE_VERSION = "0\.3\.0"/);
 });
 

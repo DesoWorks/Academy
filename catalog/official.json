@@ -6,8 +6,8 @@
   "modules": [
     {
       "id": "desoworks.it-systemintegration",
-      "name": "IT-Systemintegration",
-      "description": "Die bestehende IT-Ausbildung mit Themenübersicht, Lernfeldern, Laboren und Werkzeugen.",
+      "name": "Fachinformatiker – Fachrichtung Systemintegration",
+      "description": "Aktueller Lernstand der Fachrichtung Systemintegration: zwölf Lernfelder, Übungen und Lernzielkontrollen. Die Speicherkennung bleibt aus Kompatibilitätsgründen bestehen, damit vorhandene Lernstände beim Update erhalten bleiben.",
       "publisher": "DesoWorks",
       "trust": "private",
       "distribution": "local",
@@ -16,20 +16,9 @@
       "price": null
     },
     {
-      "id": "desoworks.fachinformatiker-systemintegration",
-      "name": "Fachinformatiker – Fachrichtung Systemintegration",
-      "description": "Neuauflage der Ausbildung, lokaler Schnitt 0.1.0 mit Lernfeld 1 und der Fallmappe Nordlicht Service GmbH.",
-      "publisher": "DesoWorks",
-      "trust": "private",
-      "distribution": "local",
-      "localPackage": "modules/fachinformatiker-systemintegration",
-      "reviewState": "first-party",
-      "price": null
-    },
-    {
       "id": "desoworks.fi-anwendungsentwicklung",
-      "name": "Fachinformatiker – Anwendungsentwicklung",
-      "description": "Geplantes eigenständiges Lernmodul für die Fachrichtung Anwendungsentwicklung. Noch nicht verfügbar.",
+      "name": "Fachinformatiker – Fachrichtung Anwendungsentwicklung",
+      "description": "Geplanter Ausbildungspfad. Noch kein Lernpaket.",
       "publisher": "DesoWorks",
       "trust": "private",
       "distribution": "planned",
@@ -39,8 +28,8 @@
     },
     {
       "id": "desoworks.fi-daten-prozessanalyse",
-      "name": "Fachinformatiker – Daten- und Prozessanalyse",
-      "description": "Geplantes eigenständiges Lernmodul für die Fachrichtung Daten- und Prozessanalyse. Noch nicht verfügbar.",
+      "name": "Fachinformatiker – Fachrichtung Daten- und Prozessanalyse",
+      "description": "Geplanter Ausbildungspfad. Noch kein Lernpaket.",
       "publisher": "DesoWorks",
       "trust": "private",
       "distribution": "planned",
@@ -50,8 +39,8 @@
     },
     {
       "id": "desoworks.fi-digitale-vernetzung",
-      "name": "Fachinformatiker – Digitale Vernetzung",
-      "description": "Geplantes eigenständiges Lernmodul für die Fachrichtung Digitale Vernetzung. Noch nicht verfügbar.",
+      "name": "Fachinformatiker – Fachrichtung Digitale Vernetzung",
+      "description": "Geplanter Ausbildungspfad. Noch kein Lernpaket.",
       "publisher": "DesoWorks",
       "trust": "private",
       "distribution": "planned",
@@ -61,23 +50,13 @@
     },
     {
       "id": "desoworks.verwaltungsausbildung",
-      "name": "Verwaltungsausbildung",
-      "description": "Geplantes eigenständiges Lernmodul. Noch nicht verfügbar.",
+      "name": "Verwaltungsfachangestellte",
+      "description": "Geplanter Ausbildungspfad. Noch kein Lernpaket.",
       "publisher": "DesoWorks",
       "trust": "private",
       "distribution": "planned",
       "reviewState": "planned",
       "availability": "planned",
-      "price": null
-    },
-    {
-      "id": "example.local.wissen-weitergeben",
-      "name": "Wissen weitergeben",
-      "publisher": "DesoWorks",
-      "trust": "private",
-      "distribution": "manual",
-      "localPackage": "modules/wissen-weitergeben",
-      "reviewState": "sample",
       "price": null
     }
   ]

@@ -2,13 +2,13 @@
   "format": "desoworks.academy.module",
   "formatVersion": 1,
   "id": "desoworks.it-systemintegration",
-  "name": "IT-Systemintegration",
-  "description": "Die bestehende IT-Ausbildung als installierbares Lernmodul. Themenübersicht, Lernfelder, Labore und Werkzeuge bleiben erhalten.",
+  "name": "Fachinformatiker – Fachrichtung Systemintegration",
+  "description": "Aktueller Lernstand der Fachrichtung Systemintegration. Die Modulkennung bleibt, damit vorhandene Lernstände beim Update erhalten bleiben.",
   "publisher": {
     "id": "publisher.desoworks",
     "name": "DesoWorks"
   },
-  "version": "1.0.21",
+  "version": "1.0.22",
   "license": "GPL-3.0-only; Lerntexte zusaetzlich CC-BY-SA-4.0",
   "language": "de",
   "core": ">=0.3.0 <0.4.0",
@@ -17,8 +17,8 @@
     "content.read",
     "progress.write"
   ],
-  "sizeBytes": 117784,
-  "subject": "IT-Systemintegration",
+  "sizeBytes": 117815,
+  "subject": "Fachinformatiker Systemintegration",
   "audience": "Ausbildung",
   "status": "private",
   "review": {

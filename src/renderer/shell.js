@@ -388,7 +388,12 @@
 
   function visibleModules(response) {
     var installed = response && response.installed ? response.installed : [];
-    return installed.filter(function (entry) { return entry && entry.state !== "uninstalled"; });
+    return installed.filter(function (entry) {
+      if (!entry || entry.state === "uninstalled") return false;
+      // Der kleine LF1-Schnitt bleibt auf der Platte für Classroom, erscheint aber nicht als zweites Modul.
+      if (entry.id === "desoworks.fachinformatiker-systemintegration") return false;
+      return true;
+    });
   }
 
   function stateLabel(state) {

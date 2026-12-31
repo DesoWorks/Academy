@@ -98,29 +98,29 @@ test("Der Index-Generator meldet keine Abweichung (--check)", () => {
   assert.equal(lauf.status, 0, lauf.stdout + lauf.stderr);
 });
 
-test("Katalog führt das neue Modul zusätzlich, die vorhandenen Einträge bleiben", () => {
+test("DEV.22-Katalog zeigt den aktuellen FISI-Stand unter dem offiziellen Namen, nicht als zweites Modul", () => {
   const katalog = readJson(path.join(ROOT, "catalog", "official.json"));
   const ids = katalog.modules.map((m) => m.id);
-  assert.ok(ids.includes("desoworks.it-systemintegration"));
-  assert.ok(ids.includes("example.local.wissen-weitergeben"));
-  const neu = katalog.modules.find((m) => m.id === NEW_ID);
-  assert.ok(neu);
-  assert.equal(neu.localPackage, "modules/fachinformatiker-systemintegration");
-  assert.equal(neu.trust, "private");
-  assert.equal(new Set(ids).size, ids.length);
-  const alt = katalog.modules.find((m) => m.id === "desoworks.it-systemintegration");
-  assert.equal(alt.localPackage, "modules/it-systemintegration");
+  assert.deepEqual(ids, [
+    "desoworks.it-systemintegration",
+    "desoworks.fi-anwendungsentwicklung",
+    "desoworks.fi-daten-prozessanalyse",
+    "desoworks.fi-digitale-vernetzung",
+    "desoworks.verwaltungsausbildung"
+  ]);
+  assert.equal(katalog.modules[0].name, "Fachinformatiker – Fachrichtung Systemintegration");
+  assert.equal(katalog.modules[0].localPackage, "modules/it-systemintegration");
+  assert.equal(ids.includes(NEW_ID), false);
+  assert.equal(ids.includes("example.local.wissen-weitergeben"), false);
 });
 
-test("Altmodul und Beispielmodul bleiben unberührt", () => {
-  const status = execFileSync("git", ["status", "--porcelain", "--", "modules/it-systemintegration", "modules/wissen-weitergeben"], { cwd: ROOT, encoding: "utf8" });
-  assert.equal(status.trim(), "", "Altmodul oder Beispielmodul wurde angefasst:\n" + status);
+test("LF1-Schnitt und Beispielmodul bleiben als Dateien erhalten und werden nicht gelöscht", () => {
+  const status = execFileSync("git", ["status", "--porcelain", "--", "modules/fachinformatiker-systemintegration", "modules/wissen-weitergeben"], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(status.trim(), "", "Schnitt oder Beispielmodul wurde angefasst:\n" + status);
   const altManifest = readJson(path.join(ROOT, "modules", "it-systemintegration", "academy-module.json"));
   assert.equal(altManifest.id, "desoworks.it-systemintegration");
-  // Für die Isolation zählt der eingecheckte Stand; die Zielversion prüft knowledge-pilot.
-  const eingecheckt = JSON.parse(execFileSync("git", ["show", "HEAD:modules/it-systemintegration/academy-module.json"], { cwd: ROOT, encoding: "utf8" }));
-  spec.validateManifest(eingecheckt);
-  assert.equal(altManifest.version, eingecheckt.version);
+  assert.equal(altManifest.name, "Fachinformatiker – Fachrichtung Systemintegration");
+  spec.validateManifest(altManifest);
 });
 
 /* ---------- Seite und Styles ---------- */

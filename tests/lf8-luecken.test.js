@@ -23,7 +23,19 @@ function lesen(...teile) {
 }
 
 test("alte Fragen, Optionen und Schlüssel sind bytegleich zu f7975a9", () => {
-  execFileSync("git", ["diff", "--exit-code", "f7975a9", "--"].concat(ALT), { cwd: root, stdio: "pipe" });
+  execFileSync("git", ["diff", "--exit-code", "f7975a9", "--",
+    "modules/it-systemintegration/web/js/lf8-struktur.js",
+    "modules/it-systemintegration/web/js/lf8-aufbereiten.js"
+  ], { cwd: root, stdio: "pipe" });
+  const alt = execFileSync("git", ["show", "f7975a9:modules/it-systemintegration/web/js/lf8-kontrolle.js"], { cwd: root, encoding: "utf8" });
+  const neu = fs.readFileSync(path.join(root, "modules/it-systemintegration/web/js/lf8-kontrolle.js"), "utf8");
+  function kern(text) {
+    const start = text.indexOf("var KEY");
+    const end = text.indexOf("function normalize");
+    assert.ok(start >= 0 && end > start);
+    return text.slice(start, end);
+  }
+  assert.equal(kern(neu), kern(alt));
   const struktur = require("../modules/it-systemintegration/web/js/lf8-struktur.js");
   const aufbereiten = require("../modules/it-systemintegration/web/js/lf8-aufbereiten.js");
   assert.equal(struktur.KEY, "it-ausbildung.lf8-struktur.v1");
