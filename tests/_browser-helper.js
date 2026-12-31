@@ -6,6 +6,7 @@ const os = require("node:os");
 const path = require("node:path");
 const http = require("node:http");
 const { spawn } = require("node:child_process");
+const spur = require("./temp-spur");
 
 const WEB = path.join(__dirname, "..", "modules", "it-systemintegration", "web");
 const FIXTURES = path.join(__dirname, "fixtures", "horizon-mischung");
@@ -41,14 +42,14 @@ async function starte() {
   const exe = chromePfad();
   if (!exe) return null;
   const { s, port } = await server();
-  const profil = fs.mkdtempSync(path.join(os.tmpdir(), "academy-ux-chrome-"));
-  const proc = spawn(exe, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--remote-debugging-port=0", "--user-data-dir=" + profil, "about:blank"], { stdio: "ignore" });
+  const profil = spur.anlegen("academy-ux-chrome-");
+  const proc = spawn(exe, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--remote-debugging-port=0", "--user-data-dir=" + profil, "about:blank"], { stdio: "ignore", env: spur.umgebung(profil) });
   let dtPort = 0;
   for (let i = 0; i < 100 && !dtPort; i++) {
     await new Promise((r) => setTimeout(r, 100));
     try { dtPort = Number(fs.readFileSync(path.join(profil, "DevToolsActivePort"), "utf8").split(/\r?\n/)[0]); } catch (e) { /* noch nicht bereit */ }
   }
-  if (!dtPort) { proc.kill(); s.close(); throw new Error("Chrome-DevTools nicht erreichbar"); }
+  if (!dtPort) { proc.kill(); s.close(); spur.aufraeumen(profil); throw new Error("Chrome-DevTools nicht erreichbar"); }
   const ziele = await (await fetch("http://127.0.0.1:" + dtPort + "/json")).json();
   const seite = ziele.find((z) => z.type === "page");
   const ws = new WebSocket(seite.webSocketDebuggerUrl);
@@ -94,7 +95,7 @@ async function starte() {
       proc.kill();
       s.close();
       await new Promise((r) => setTimeout(r, 300));
-      try { fs.rmSync(profil, { recursive: true, force: true }); } catch (e) { /* Profil noch gesperrt: im Temp-Ordner belassen */ }
+      spur.aufraeumen(profil);
     }
   };
   return api;

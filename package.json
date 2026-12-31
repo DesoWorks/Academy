@@ -9,7 +9,7 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node --test tests/*.test.js",
+    "test": "node scripts/test-mit-spur.js",
     "dist:dir": "node scripts/release-gate.js --local && electron-builder --win dir",
     "dist:nsis": "node scripts/release-gate.js --local && electron-builder --win nsis",
     "dist:release": "node scripts/release-gate.js --release"
