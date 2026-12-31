@@ -11,6 +11,7 @@ const { JWKS } = require("./jwks");
 const { idTokenGegenJwks } = require("./jwks");
 const { fehlerEinordnen } = require("./fehler");
 const { vorbereiten, senden } = require("./inferenz");
+const { warteAufRotation } = require("./zugriff");
 
 const ENTDECKUNG = "https://auth.openai.com/.well-known/openid-configuration";
 const WARTEZEIT = 10 * 60 * 1000;
@@ -94,6 +95,7 @@ async function abschluss(anfrage, transport, speicher, erwartung) {
   if (erwartung.ziel && (clientId !== erwartung.ziel.clientId || geprueft.claims.sub !== erwartung.ziel.subject)) {
     return { ok: false, code: "identitaet-abweichend" };
   }
+  await warteAufRotation(speicher, clientId, geprueft.claims.sub);
   const vorhanden = await speicher.lesen(clientId, geprueft.claims.sub);
   if (vorhanden && vorhanden.subject && vorhanden.subject !== geprueft.claims.sub) {
     return { ok: false, code: "identitaet-abweichend" };
@@ -110,6 +112,7 @@ async function abschluss(anfrage, transport, speicher, erwartung) {
     refresh_token: token.refresh_token || "",
     token_type: token.token_type || "Bearer",
     expires_in: token.expires_in,
+    earliest_refresh_at: token.earliest_refresh_at,
     expires_at: new Date((erwartung.jetzt || Date.now()) + (Number(token.expires_in) || 0) * 1000).toISOString(),
     scopes,
     plan: scopes.includes(reg.PLAN),
@@ -228,6 +231,7 @@ async function widerrufen(satz, transport) {
 async function abmelden(speicher, clientId, subject, transport, env, packaged) {
   const tor = liveTor(env, packaged);
   if (!tor.erlaubt) return { ok: false, code: tor.code, netz: false };
+  await warteAufRotation(speicher, clientId, subject);
   const satz = await speicher.lesen(clientId, subject);
   if (!satz) return { ok: false, code: "kein-konto" };
   let widerruf = { bestaetigt: false, code: "nicht-versucht" };
@@ -247,6 +251,7 @@ async function abmelden(speicher, clientId, subject, transport, env, packaged) {
 async function tutorNachAnmeldung(speicher, clientId, subject, transport, env, packaged, auftrag = {}) {
   const tor = liveTor(env, packaged);
   if (!tor.erlaubt) return { ok: false, code: tor.code, gesendet: false, netz: false };
+  if (!speicher.hinweisGueltig()) return { ok: false, code: "datenschutz-offen", gesendet: false, netz: false };
   const satz = await speicher.lesen(clientId, subject);
   auftrag.signal?.throwIfAborted();
   if (satz && (satz.client_id !== clientId || satz.subject !== subject)) return { ok: false, code: "identitaet-abweichend", gesendet: false };
@@ -254,7 +259,7 @@ async function tutorNachAnmeldung(speicher, clientId, subject, transport, env, p
   if (!bereit.ok) return bereit;
   if (typeof transport !== "function") return Object.assign(bereit, { gesendet: false });
   const wahl = auftrag.wahl || (typeof speicher.einstellungLesen === "function" ? speicher.einstellungLesen() : {});
-  return senden(satz, transport, wahl, auftrag);
+  return senden(satz, transport, wahl, { ...auftrag, speicher });
 }
 
 module.exports = {

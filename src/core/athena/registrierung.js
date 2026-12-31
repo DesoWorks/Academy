@@ -136,6 +136,45 @@ async function tauschen(anfrage, transport) {
   return { ok: true, token: antwort.body };
 }
 
+const ENDGUELTIG = new Set(["invalid_grant", "invalid_refresh_token", "token_expired",
+  "refresh_token_expired", "refresh_token_invalidated", "refresh_token_reused"]);
+
+// Die API liefert Unix-Zeit; auch ISO-Zeit aus lokalen Datensätzen akzeptieren.
+function zeitpunkt(wert) {
+  if (wert == null || wert === "") return NaN;
+  const zahl = Number(wert);
+  return Number.isFinite(zahl) ? (zahl < 1e12 ? zahl * 1000 : zahl) : Date.parse(wert);
+}
+
+async function erneuern(anfrage, transport) {
+  const { clientId, refresh_token, earliest_refresh_at } = anfrage || {};
+  if (typeof transport !== "function") return { ok: false, code: "live-gesperrt" };
+  if (typeof clientId !== "string" || !clientId || /\s/.test(clientId) || clientId === EINSTIEG) {
+    return { ok: false, code: "einstieg-nicht-tauschen" };
+  }
+  if (typeof refresh_token !== "string" || !refresh_token) return { ok: false, code: "kein-token" };
+  if (earliest_refresh_at && !(zeitpunkt(earliest_refresh_at) <= Date.now())) {
+    return { ok: false, code: "erneuerung-zu-frueh" };
+  }
+  let antwort;
+  try {
+    antwort = await transport({ url: TOKEN, method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ grant_type: "refresh_token", client_id: clientId, refresh_token, resource: RESOURCE }).toString()
+    });
+  } catch { return { ok: false, code: "nicht-erreichbar" }; }
+  const { status, body } = antwort || {};
+  if (status === 200 && !body?.error && typeof body?.access_token === "string" && body.access_token.trim()) {
+    if (body.client_id && body.client_id !== clientId) return { ok: false, code: "client-abweichend" };
+    return { ok: true, token: body };
+  }
+  if (status >= 400 && status < 500 && status !== 429 &&
+      [body?.error, body?.error?.code, body?.error?.type, body?.code].some(code => ENDGUELTIG.has(code))) {
+    return { ok: false, code: "anmelden-erneut", status };
+  }
+  return { ok: false, code: !status ? "nicht-erreichbar" : status === 429 ? "anfragelimit" : "voruebergehend", status };
+}
+
 function idTokenPruefen(token, erwartung, schluessel) {
   const teile = String(token || "").split(".");
   if (teile.length !== 3 || !schluessel) return { ok: false, code: "signatur-fehlt" };
@@ -203,6 +242,8 @@ module.exports = {
   authorizeUrl,
   callbackPruefen,
   tauschen,
+  erneuern,
+  zeitpunkt,
   idTokenPruefen,
   datensatz,
   liveStarten

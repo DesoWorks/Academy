@@ -47,7 +47,8 @@ async function dev(t, transport) {
   flag(t, "ACADEMY_ATHENA_LIVE");
   const speicher = lager(t);
   for (const ziel of [a, b]) await speicher.sichern({ client_id: ziel.clientId, subject: ziel.subject,
-    plan: true, access_token: "nur-test", refresh_token: "lokal-test", id_token: "testwert" });
+    plan: true, expires_at: new Date(Date.now() + 3600000).toISOString(),
+    access_token: "nur-test", refresh_token: "lokal-test", id_token: "testwert" });
   return { ...aufbau(erstelleTestadapter(), { speicher, transport, packaged: false }), speicher };
 }
 

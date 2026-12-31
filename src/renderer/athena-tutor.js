@@ -112,6 +112,26 @@ function hinweisText(code) {
   return Object.prototype.hasOwnProperty.call(HINWEISTEXTE, code) ? HINWEISTEXTE[code] : "";
 }
 
+/* DEV.22: Anzeigewerte ohne Platzhalter. Nur echte, nicht leere Zeichenketten werden gezeigt;
+   undefined, null, Objekte und deren Textformen fallen weg, statt als Text zu erscheinen. */
+const PLATZHALTER = /^(undefined|null|nan|\[object [a-z]+\])$/i;
+function anzeigeText(wert, laenge) {
+  if (typeof wert !== "string") return "";
+  const text = wert.trim();
+  if (!text || PLATZHALTER.test(text)) return "";
+  return typeof laenge === "number" ? text.slice(0, laenge) : text;
+}
+
+/* Fehlerzeile: fehlende Teile werden weggelassen, nie als leeres "Code: " gezeigt. */
+function fehlerZeile(code, detail) {
+  const kennung = anzeigeText(code, 80);
+  const zusatz = anzeigeText(detail, 200);
+  let zeile = "Fehler: " + (kennung ? fehlerText(kennung) : "Anfrage nicht abgeschlossen.");
+  if (kennung) zeile += " Code: " + kennung;
+  if (zusatz) zeile += ". " + zusatz;
+  return zeile;
+}
+
 const PAUSENTEXT = "Der Lernassistent pausiert während der Lernzielkontrolle. " +
   "Dein bisheriger Chat bleibt erhalten und ist nach der Kontrolle wieder da.";
 
@@ -506,8 +526,8 @@ function oeffneTutor(document, optionen) {
   aktionen.className = "academy-tutor-aktionen";
   kopf.appendChild(aktionen);
 
-  let anzeigeModell = typeof optionen.modell === "string" ? optionen.modell.slice(0, 60) : "";
-  let anzeigeVerbindung = typeof optionen.verbindung === "string" ? optionen.verbindung.slice(0, 60) : "";
+  let anzeigeModell = anzeigeText(optionen.modell, 60);
+  let anzeigeVerbindung = anzeigeText(optionen.verbindung, 60);
   function zeichneStatus() {
     const teile = [anzeigeModell, anzeigeVerbindung].filter(Boolean);
     statuszeile.hidden = teile.length === 0;
@@ -626,9 +646,7 @@ function oeffneTutor(document, optionen) {
     hinweisAnzeige.hidden = !hinweis;
     hinweisAnzeige.textContent = hinweis;
     fehlerAnzeige.hidden = pausiert || !echterFehler;
-    fehlerAnzeige.textContent = echterFehler
-      ? "Fehler: " + fehlerText(stand.fehler) + " Code: " + stand.fehler + (fehlerDetail ? ". " + fehlerDetail : "")
-      : "";
+    fehlerAnzeige.textContent = echterFehler ? fehlerZeile(stand.fehler, fehlerDetail) : "";
     senden.disabled = stand.laedt || chatwechsel || pausiert;
     if (neuKnopf) neuKnopf.disabled = chatwechsel || pausiert;
     flaeche.setAttribute("aria-busy", stand.laedt ? "true" : "false");
@@ -755,8 +773,8 @@ function oeffneTutor(document, optionen) {
       return { left: geom.x, top: geom.y, width: geom.b, height: geom.h, zustand: fensterZustand };
     },
     setzeStatus(angaben) {
-      if (angaben && typeof angaben.modell === "string") anzeigeModell = angaben.modell.slice(0, 60);
-      if (angaben && typeof angaben.verbindung === "string") anzeigeVerbindung = angaben.verbindung.slice(0, 60);
+      if (angaben && typeof angaben.modell === "string") anzeigeModell = anzeigeText(angaben.modell, 60);
+      if (angaben && typeof angaben.verbindung === "string") anzeigeVerbindung = anzeigeText(angaben.verbindung, 60);
       zeichneStatus();
       return { modell: anzeigeModell, verbindung: anzeigeVerbindung };
     },

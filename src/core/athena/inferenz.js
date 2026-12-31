@@ -7,6 +7,7 @@ const { idsAusAntwort, waehlen } = require("./modelle");
 const { messwerte } = require("./nutzung");
 const { fehlerEinordnen } = require("./fehler");
 const { gesperrtDurchModul } = require("./vertrag");
+const { zugriff } = require("./zugriff");
 
 const ENDPUNKT = "https://api.openai.com/v1/responses";
 const MODELLE = "https://api.openai.com/v1/models";
@@ -94,15 +95,25 @@ function nutzungAus(usage) {
   return messwerte({ usage }).nutzung;
 }
 
-async function senden(konto, transport, wahl, { signal, lernauftrag } = {}) {
+async function senden(konto, transport, wahl, { signal, lernauftrag, speicher } = {}) {
   signal?.throwIfAborted();
   const bereit = vorbereiten(konto, lernauftrag);
   if (!bereit.ok) return bereit;
 
   if (typeof transport !== "function") return { ok: false, code: "live-gesperrt", gesendet: false };
-  async function abrufen(anfrage) {
-    try { return await transport(anfrage); }
-    catch (error) {
+  async function abrufen(anfrage, nach401 = false) {
+    signal?.throwIfAborted();
+    const stand = await zugriff(speicher, konto, transport, signal, nach401);
+    signal?.throwIfAborted();
+    if (!stand.ok) return { fehler: stand, bereitsGesendet: nach401 };
+    if (speicher && !speicher.hinweisGueltig()) return { fehler: { ok: false, code: "datenschutz-offen" }, bereitsGesendet: nach401 };
+    konto = stand.konto;
+    const headers = { ...anfrage.headers, authorization: "Bearer " + konto.access_token };
+    try {
+      const ergebnis = await transport({ ...anfrage, headers });
+      if (!nach401 && ergebnis?.status === 401 && konto.refresh_token) return abrufen(anfrage, true);
+      return ergebnis;
+    } catch (error) {
       signal?.throwIfAborted();
       return { status: 0, code: error?.code || "nicht-erreichbar" };
     }
@@ -111,9 +122,10 @@ async function senden(konto, transport, wahl, { signal, lernauftrag } = {}) {
     signal,
     url: MODELLE,
     method: "GET",
-    headers: { authorization: "Bearer " + konto.access_token, accept: "application/json" }
+    headers: { accept: "application/json" }
   });
   signal?.throwIfAborted();
+  if (katalog?.fehler) return { ...katalog.fehler, gesendet: false };
   if (!katalog || katalog.status !== 200 || katalog.body?.error) {
     return { ...fehlerEinordnen(katalog), gesendet: false };
   }
@@ -134,7 +146,6 @@ async function senden(konto, transport, wahl, { signal, lernauftrag } = {}) {
     url: ENDPUNKT,
     method: "POST",
     headers: {
-      authorization: "Bearer " + konto.access_token,
       "content-type": "application/json",
       accept: "text/event-stream"
     },
@@ -142,6 +153,7 @@ async function senden(konto, transport, wahl, { signal, lernauftrag } = {}) {
     grenze: 2000000
   });
   signal?.throwIfAborted();
+  if (antwort?.fehler) return { ...antwort.fehler, gesendet: antwort.bereitsGesendet === true };
   if (!antwort || antwort.status !== 200 || antwort.body?.error) {
     return { ...fehlerEinordnen(antwort), gesendet: true };
   }

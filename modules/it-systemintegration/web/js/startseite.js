@@ -1,7 +1,9 @@
 /* Baut die kompakte Themenübersicht aus dem zentralen MODULE_DATEN-Katalog. */
 (function () {
   "use strict";
-  var STORAGE_KEY = "it-ausbildung.uebersicht-aufklappzustand.v1";
+  /* DEV.22: v2 speichert nur bewusst vom Nutzer geänderte Aufklappzustände.
+     Der alte Schlüssel v1 enthielt automatisch mitgespeicherte Vorgaben (Jahr 1 offen) und wird nicht mehr gelesen. */
+  var STORAGE_KEY = "it-ausbildung.uebersicht-aufklappzustand.v2";
   var RETURN_KEY = "it-ausbildung.uebersicht-letztes-lernfeld.v1";
 
   function erzeuge(tag, klasse, text) {
@@ -28,6 +30,26 @@
     return lessons.filter(function (lesson) {
       return lesson.fortschritt !== "isoliert" && isAvailable(lesson, field) && window.LERNFORTSCHRITT && window.LERNFORTSCHRITT.abgeschlossen(lesson.id);
     }).length;
+  }
+  /* Nenner des Fortschrittsbalkens: dieselben zählbaren Lektionen wie completionCount, ohne Abschlussprüfung. */
+  function countableCount(lessons, field) {
+    return lessons.filter(function (lesson) {
+      return lesson.fortschritt !== "isoliert" && isAvailable(lesson, field);
+    }).length;
+  }
+  function progressText(done, total) {
+    return done + " von " + total + " Lektionen";
+  }
+  /* Kleiner Fortschrittsbalken je Lernfeld: natives progress mit Wert und Maximum plus Text, nicht nur Farbe. */
+  function makeProgress(field, done, total) {
+    var wrap = erzeuge("span", "overview-field-progress");
+    var bar = erzeuge("progress", "overview-field-progress-bar");
+    bar.max = total;
+    bar.value = done;
+    bar.setAttribute("aria-label", "Fortschritt " + (field.lernfeld ? field.lernfeld + " " : "") + field.titel + ": " + progressText(done, total) + " abgeschlossen");
+    wrap.appendChild(bar);
+    wrap.appendChild(erzeuge("span", "overview-field-progress-text", progressText(done, total)));
+    return wrap;
   }
   function coverage(field) {
     return window.UEBERSICHT_STATUS
@@ -60,20 +82,29 @@
     }
     return li;
   }
-  function configureDisclosure(details, summary, state, key, defaultOpen, forceOpen) {
+  /* override: true/false erzwingt den Startzustand nur für diesen Seitenaufbau (Rückkehr aus einer Lektion),
+     ohne ihn zu speichern. Gespeichert wird erst eine Änderung durch den Nutzer. */
+  function configureDisclosure(details, summary, state, key, defaultOpen, override) {
     var saved = state[key];
-    details.open = forceOpen || (typeof saved === "boolean" ? saved : defaultOpen);
-    function update() {
-      state[key] = details.open;
+    var start = typeof override === "boolean" ? override : (typeof saved === "boolean" ? saved : defaultOpen);
+    /* Programmatisches Öffnen löst genau ein asynchrones toggle-Ereignis aus; das ist keine Nutzerentscheidung. */
+    var ignoreFirst = start === true;
+    details.open = start;
+    function label() {
       summary.setAttribute("aria-expanded", String(details.open));
       summary.setAttribute("aria-label", summary.dataset.baseLabel + (details.open ? " – schließen" : " – öffnen"));
-      saveState(state);
     }
     summary.dataset.baseLabel = summary.textContent.trim();
-    update();
-    details.addEventListener("toggle", update);
+    label();
+    details.addEventListener("toggle", function () {
+      label();
+      if (ignoreFirst && details.open === start) { ignoreFirst = false; return; }
+      ignoreFirst = false;
+      state[key] = details.open;
+      saveState(state);
+    });
   }
-  function makeField(field, year, state, forceOpen) {
+  function makeField(field, year, state, override) {
     var details = erzeuge("details", "overview-field");
     details.dataset.fieldId = field.id;
     details.id = "feld-" + field.id;
@@ -87,6 +118,8 @@
       ? window.UEBERSICHT_STATUS.feldzeile(field, completed)
       : info.label;
     summary.appendChild(erzeuge("span", "overview-field-count", status));
+    var countable = countableCount(lessons, field);
+    if (countable > 0) summary.appendChild(makeProgress(field, completed, countable));
     details.dataset.coverage = info.key;
     details.dataset.access = info.offen ? "offen" : "gesperrt";
     details.appendChild(summary);
@@ -102,20 +135,28 @@
     if (coverage(field).hinweis) {
       details.appendChild(erzeuge("p", "overview-coverage-hint", coverage(field).hinweis));
     }
-    configureDisclosure(details, summary, state, "field:" + field.id, false, !!forceOpen);
+    configureDisclosure(details, summary, state, "field:" + field.id, false, override);
     return details;
   }
-  function makeYear(year, state, forceField) {
+  function visibleFields(year) {
+    return (year.module || []).filter(function (field) { return field.typ !== "werkzeug" && field.id !== "computer-grundlagen"; });
+  }
+  /* returnField: Lernfeld der Rückkehr oder "". Bei Rückkehr öffnet nur dessen Jahr, alle anderen Jahre
+     starten für diesen Aufbau geschlossen. Ohne Rückkehr gilt der gespeicherte Zustand, sonst geschlossen. */
+  function makeYear(year, state, returnField) {
     var details = erzeuge("details", "overview-year");
     details.dataset.yearId = String(year.jahr);
     details.id = "jahr-" + year.jahr;
     var summary = erzeuge("summary", "overview-year-summary", year.titel);
     details.appendChild(summary);
     var list = erzeuge("div", "overview-fields");
-    (year.module || []).filter(function (field) { return field.typ !== "werkzeug" && field.id !== "computer-grundlagen"; })
-      .forEach(function (field) { list.appendChild(makeField(field, year, state, forceField === field.id)); });
+    var fields = visibleFields(year);
+    var containsReturn = !!returnField && fields.some(function (field) { return field.id === returnField; });
+    fields.forEach(function (field) {
+      list.appendChild(makeField(field, year, state, containsReturn && field.id === returnField ? true : null));
+    });
     details.appendChild(list);
-    configureDisclosure(details, summary, state, "year:" + year.jahr, year.jahr === 1, !!forceField);
+    configureDisclosure(details, summary, state, "year:" + year.jahr, false, returnField ? containsReturn : null);
     return details;
   }
   function makeEntry(entry) {
@@ -128,7 +169,7 @@
   /* Feldzähler ohne Neuladen nachführen: dieselbe Zählung wie beim Aufbau (completionCount/feldzeile). */
   function aktualisiereFeldzaehler() {
     var target = document.getElementById("jahre");
-    if (!target || !window.UEBERSICHT_STATUS) return;
+    if (!target) return;
     var fields = {};
     (window.MODULE_DATEN || []).forEach(function (year) {
       (year.module || []).forEach(function (field) { fields[field.id] = field; });
@@ -137,7 +178,13 @@
       var field = fields[details.dataset.fieldId];
       var count = details.querySelector(".overview-field-count");
       if (!field || !count) return;
-      count.textContent = window.UEBERSICHT_STATUS.feldzeile(field, completionCount(allLessons(field), field));
+      var done = completionCount(allLessons(field), field);
+      if (window.UEBERSICHT_STATUS) count.textContent = window.UEBERSICHT_STATUS.feldzeile(field, completionCount(allLessons(field), field));
+      var progress = details.querySelector(".overview-field-progress");
+      if (progress) {
+        var total = countableCount(allLessons(field), field);
+        progress.replaceWith(makeProgress(field, done, total));
+      }
       /* Zugänglicher Name muss dem sichtbaren Zähler folgen, sonst widerspricht aria-label dem Lernstand. */
       var summary = count.closest("summary");
       if (summary) {
@@ -157,6 +204,10 @@
     var state = readState();
     var returningField = "";
     try { returningField = sessionStorage.getItem(RETURN_KEY) || ""; } catch (_) {}
+    /* Rückkehr gilt nur, wenn das genannte Feld in der Übersicht wirklich vorkommt. */
+    if (returningField && !years.some(function (year) {
+      return visibleFields(year).some(function (field) { return field.id === returningField; });
+    })) returningField = "";
     var entry = window.MODULE_EINSTIEG || [];
     if (entry.length) {
       var section = erzeuge("section", "overview-entry");
@@ -165,12 +216,7 @@
       var list = erzeuge("ul", "modul-liste"); entry.forEach(function (m) { list.appendChild(makeEntry(m)); }); section.appendChild(list); target.appendChild(section);
     }
     years.forEach(function (year) {
-      var detail = makeYear(year, state, returningField);
-      if (returningField) {
-        var hasField = detail.querySelector('[data-field-id="' + returningField.replace(/"/g, "") + '"]');
-        if (hasField) { detail.open = true; hasField.open = true; }
-      }
-      target.appendChild(detail);
+      target.appendChild(makeYear(year, state, returningField));
     });
     if (window.UEBERSICHT_STATUS) {
       var verwendet = {};

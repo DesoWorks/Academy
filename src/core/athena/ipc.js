@@ -11,6 +11,7 @@ const { erstelleTransport } = require("./transport");
 const live = require("./live");
 const { liste, waehlen } = require("./modelle");
 const { tutorFehler } = require("./fehler");
+const { warteAufRotation } = require("./zugriff");
 
 // Fester Vorschaukontext. Der Renderer bestimmt weder Modul noch Rechte der Kontrolle.
 const KONTROLLE_KONTEXT = {
@@ -105,6 +106,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
         if (![clientId, subject].every(w => typeof w === "string" && /^[^\s\x00-\x1f]{1,255}$/.test(w))) {
           return { ok: false, code: "konto-unbekannt" };
         }
+        await warteAufRotation(kontenSpeicher(), clientId, subject);
         const satz = await kontenSpeicher().lesen(clientId, subject);
         if (!satz || satz.client_id !== clientId || satz.subject !== subject) return { ok: false, code: "konto-unbekannt" };
         const ergebnis = await aktion({ clientId, subject }, satz);
@@ -383,6 +385,7 @@ function registerAthenaIpc(ipcMain, fromApp, kern, optionen) {
       return { ...antwort, lokal: gemerkt?.ok === true };
     }
     const antwort = await (probe ? dienst.anfragen(senden) : dienst.liveFrage(frage, senden));
+    if (antwort?.code === "anmelden-erneut" && istAktiv(ziel)) kontoSetzen(aktiv, false, false);
     return antwort?.ok ? antwort : tutorFehler(antwort);
   });
   ipcMain.handle("academy:ki-live-modelle", async (event) => {

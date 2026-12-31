@@ -108,7 +108,7 @@ function zeichne(document, desktop) {
   const titel = document.createElement("h2");
   titel.id = "academy-konto-titel";
   titel.textContent = "ChatGPT-Konto (Entwicklung)";
-  const text = document.createElement("p");
+  const text = document.createElement("div");
   const zustimmung = document.createElement("label");
   const kasten = document.createElement("input");
   kasten.type = "checkbox";
@@ -176,6 +176,7 @@ function zeichne(document, desktop) {
   flaeche.appendChild(log);
 
   let version = "";
+  let bestaetigung = Promise.resolve(false);
   let katalog = [];
   let gesendet = false;
   let lauf = 0;
@@ -197,7 +198,9 @@ function zeichne(document, desktop) {
   function kontenZeichnen() {
     const ansicht = konten.ansicht();
     anmeldungZeile.textContent = ansicht.anmeldung;
-    kontoZeile.textContent = ansicht.konto;
+    kontoZeile.textContent = !ansicht.aktiv && ansicht.konten.length
+      ? "Wähle dein gespeichertes Konto aus. Für eine gültige Sitzung brauchst du keine neue Anmeldung."
+      : ansicht.konto;
     kontoListe.replaceChildren();
     option(kontoListe, "", ansicht.konten.length ? "Konto wählen" : "Keine Konten gespeichert");
     ansicht.konten.forEach(function (eintrag) { option(kontoListe, eintrag.wert, eintrag.label); });
@@ -262,8 +265,21 @@ function zeichne(document, desktop) {
       return;
     }
     version = hinweis.version;
-    text.textContent = hinweis.text;
+    if (Array.isArray(hinweis.abschnitte) && hinweis.abschnitte.length) {
+      for (const abschnitt of hinweis.abschnitte) {
+        const block = document.createElement("section");
+        block.className = "athena-hinweis-block";
+        const kopf = document.createElement("h3");
+        kopf.textContent = abschnitt.titel;
+        const absatz = document.createElement("p");
+        absatz.textContent = abschnitt.text;
+        block.appendChild(kopf);
+        block.appendChild(absatz);
+        text.appendChild(block);
+      }
+    } else text.textContent = hinweis.text;
     kasten.checked = hinweis.angenommen === true;
+    bestaetigung = Promise.resolve(kasten.checked);
     zustand.textContent = kasten.checked ? "Aktueller Datenschutzhinweis bestätigt." : "Bitte bestätige den aktuellen Datenschutzhinweis vor der Nutzung.";
     kontenZeichnen();
     return kontenLaden().then(() => host.appendChild(flaeche));
@@ -334,14 +350,16 @@ function zeichne(document, desktop) {
     const zustimmung = kasten.checked;
     if (!zustimmung) abbrechen();
     if (version) {
-      desktop.kiLiveAnnehmen(zustimmung ? version : "").then(function (antwort) {
+      bestaetigung = desktop.kiLiveAnnehmen(zustimmung ? version : "").then(function (antwort) {
         if (!antwort?.ok) throw new Error();
         zustand.textContent = zustimmung ? "Aktueller Datenschutzhinweis bestätigt." : "Zustimmung widerrufen.";
         tutorAktualisieren();
+        return zustimmung;
       }).catch(function () {
         kasten.checked = !zustimmung;
         meldung("Die Änderung der Zustimmung konnte nicht gespeichert werden.");
         kontenZeichnen();
+        return !zustimmung;
       });
     }
     kontenZeichnen();
@@ -382,13 +400,17 @@ function zeichne(document, desktop) {
     kontenZeichnen();
     meldung("Antwort wird geladen.");
     const auftrag = { ...ziel, wahl: wahl(), verbindungstest: true };
-    desktop.kiLiveAnnehmen(version).then(function (annahme) {
-      if (nummer !== lauf || !kasten.checked || !annahme?.ok) return { ok: false, code: "Hinweis nicht bestätigt." };
+    bestaetigung.then(function (angenommen) {
+      if (nummer !== lauf || !kasten.checked || !angenommen) return { ok: false, code: "Hinweis nicht bestätigt." };
       return desktop.kiLiveTutor(auftrag);
     }).then(function (antwort) {
       if (nummer !== lauf) return;
       if (!antwort || antwort.ok !== true) {
         meldung(antwort?.message || antwort?.code || "Keine Antwort.");
+        if (antwort?.code === "anmelden-erneut") {
+          tutorAktualisieren();
+          return kontenLaden();
+        }
         return;
       }
       const zahlen = antwort.nutzung ? " Token (kein Plankontingent): Eingabe " + (antwort.nutzung.input_tokens ?? "–") +
@@ -411,8 +433,8 @@ function zeichne(document, desktop) {
   function anmelden(ziel) {
     if (wechsel || !kasten.checked) return;
     wechseln(true);
-    desktop.kiLiveAnnehmen(version).then(function (annahme) {
-      if (!kasten.checked || !annahme || annahme.ok !== true) {
+    bestaetigung.then(function (angenommen) {
+      if (!kasten.checked || !angenommen) {
         meldung("Der Hinweis ist nicht bestätigt.");
         knopf.disabled = false;
         return null;

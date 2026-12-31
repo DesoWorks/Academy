@@ -130,3 +130,46 @@ test("Browser: keine Vorwegnahme über Beispiel oder Übung, danach Auswahl, Sol
     assert.deepEqual(b.fehler, []);
   } finally { await b.beenden(); }
 });
+
+test("Hafenblick: Auswahl bleibt neutral, nur geprüfte Antworten erhalten Farbe und Text", {
+  skip: browser.chromePfad() ? false : "Kein lokaler Chrome oder Edge"
+}, async () => {
+  const b = await browser.starte();
+  const klick = selector => b.auswerten(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  const markierungen = () => b.auswerten(`Array.from(document.querySelectorAll('#questions [data-feedback-state]'), label => ({
+    name: label.querySelector('input').name,
+    gewaehlt: label.querySelector('input').checked,
+    status: label.dataset.feedbackState,
+    text: getComputedStyle(label, '::after').content,
+    farbe: getComputedStyle(label).backgroundColor
+  }))`);
+  try {
+    await b.gehe("module/lf9-anforderung.html");
+    await klick('[data-step="case"]');
+    for (const wert of ["ort", "spitze", "zugriff", "tageszahl"]) await klick(`#rueckfragen input[value="${wert}"]`);
+    assert.equal(await b.auswerten("document.querySelectorAll('#rueckfragen [data-feedback-state]').length"), 0);
+    await klick("#fragen-stellen");
+    assert.equal(await b.auswerten("document.querySelector('#gespraech-notiz').hidden"), false);
+    for (const wert of Object.values(soll)) await klick(`#kriterien input[value="${wert}"]`);
+    assert.equal(await b.auswerten("document.querySelectorAll('#kriterien [data-feedback-state]').length"), 0);
+    await klick("#soll-pruefen");
+    await klick("#zur-uebung");
+    await klick('#questions input[name="q1"][value="trennung"]');
+    await klick('#questions input[name="q2"]:not([value="zehn"])');
+    assert.deepEqual(await markierungen(), []);
+    await klick("#check");
+    const feedback = await markierungen();
+    assert.equal(feedback.length, 2);
+    assert.ok(feedback.every(m => m.gewaehlt));
+    const richtig = feedback.find(m => m.name === "q1");
+    const falsch = feedback.find(m => m.name === "q2");
+    assert.equal(richtig.status, "richtig");
+    assert.equal(falsch.status, "falsch");
+    assert.match(richtig.text, /Richtig gewählt/);
+    assert.match(falsch.text, /Nicht richtig/);
+    assert.notEqual(richtig.farbe, falsch.farbe);
+    await klick('#questions input[name="q2"][value="zehn"]');
+    assert.deepEqual(await markierungen(), []);
+    assert.deepEqual(b.fehler, []);
+  } finally { await b.beenden(); }
+});

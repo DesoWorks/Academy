@@ -200,3 +200,24 @@ test("Reasoning-Wechsel bleibt erhalten; Abbruch unterdrückt die verspätete De
   assert.equal(konto.value, kontoSchluessel(LISTE[0].client_id, LISTE[0].subject));
   assert.match(text(element), /Kontowechsel abgelehnt/);
 });
+
+test("DEV.22 gliedert den Hinweis und bestätigt ihn nicht erneut beim Verbindungstest", async () => {
+  const { hinweis } = require("../src/core/athena/datenschutz");
+  const { liste } = require("../src/core/athena/modelle");
+  const aufrufe = [];
+  const desktop = {
+    kiLiveHinweis: async () => ({ ...hinweis(), ok: true, angenommen: true }),
+    kiLiveKonten: async () => ({ ok: true, konten: LISTE, aktiv: { clientId: LISTE[0].client_id, subject: LISTE[0].subject } }),
+    kiLiveModelle: async () => ({ ok: true, modelle: liste() }),
+    kiLiveAnnehmen: async () => { aufrufe.push("Annahme"); return { ok: true }; },
+    kiLiveTutor: async () => { aufrufe.push("Test"); return { ok: true, text: "OK" }; }
+  };
+  const { element } = zeichne(dokument(), desktop);
+  await warten();
+  const bloecke = alle(element).filter(k => k.className === "athena-hinweis-block");
+  assert.deepEqual(bloecke.map(k => k.children.map(e => [e.tagName, e.textContent])),
+    hinweis().abschnitte.map(a => [["h3", a.titel], ["p", a.text]]));
+  alle(element).find(k => k.textContent === "Verbindung testen").ausloesen("click");
+  await warten();
+  assert.deepEqual(aufrufe, ["Test"]);
+});

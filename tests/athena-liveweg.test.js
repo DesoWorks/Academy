@@ -8,7 +8,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { registerAthenaIpc } = require("../src/core/athena/ipc");
 const { registerIpc, fromApp } = require("../src/ipc");
-const { fassung, angenommen } = require("../src/core/athena/datenschutz");
+const { fassung, angenommen, DATENFLUSS_ID } = require("../src/core/athena/datenschutz");
 const { uebernimmVerlauf } = require("../src/renderer/athena-tutor");
 const a = { clientId: "client-test", subject: "person-a" };
 const b = { ...a, subject: "person-b" };
@@ -28,8 +28,12 @@ async function aufbau(t, fehler, vorschau = false) {
   let auswahl = {};
   const speicher = {
     bereit: Promise.resolve(true),
-    hinweisGueltig: () => angenommen(eintrag, fassung()),
-    hinweisAnnehmen(version) { eintrag = { version, am: "heute" }; return { ok: version === fassung() || !version }; },
+    hinweisGueltig: () => angenommen(eintrag),
+    hinweisAnnehmen(version) {
+      if (version && version !== fassung()) return { ok: false };
+      eintrag = version ? { version, datenfluss: DATENFLUSS_ID, am: "heute" } : null;
+      return { ok: true };
+    },
     async lesen(client_id, subject) { return { client_id, subject, plan: true, access_token: "attrappe-" + subject }; },
     einstellungLesen: () => auswahl,
     async einstellungSetzen(wert) { auswahl = wert; return { ok: true }; },

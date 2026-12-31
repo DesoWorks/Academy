@@ -286,3 +286,21 @@ test("DEV.20: Fehler, Abbruch und Laden stehen als Text, Fehlercode bleibt sicht
   warte.freigeben({ ok: true, text: "spät" });
   assert.equal((await lauf).code, "verworfen");
 });
+
+test("DEV.22: Statuszeile und Fehler zeigen keine Platzhalter", async () => {
+  const echt = oeffneTutor(dokument(), { modus: "echt", texte: [], modell: "undefined", verbindung: "  " });
+  const status = finde(echt.element, "academy-tutor-status");
+  assert.equal(status.hidden, true, "undefined und Leerraum sind keine Angaben");
+  echt.setzeStatus({ modell: "null", verbindung: "[object Object]" });
+  assert.equal(status.hidden, true);
+  echt.setzeStatus({ modell: "Modell B" });
+  assert.equal(status.textContent, "Modell B", "fehlende Verbindung wird weggelassen, kein leeres Trennzeichen");
+
+  const f = oeffneTutor(dokument(), { modus: "echt", texte: [],
+    fragen: async () => ({ ok: false, code: { art: "x" }, meldung: "undefined" }) });
+  await f.fragen("x");
+  const fehler = finde(f.element, "academy-tutor-fehler").textContent;
+  assert.match(fehler, /^Fehler: /);
+  assert.equal(/undefined|null|\[object /.test(fehler), false, fehler);
+  assert.equal(/Code: $|Code: \./.test(fehler), false, "kein leerer Code");
+});

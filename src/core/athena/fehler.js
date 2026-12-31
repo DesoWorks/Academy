@@ -26,6 +26,8 @@ const TEXTE = {
   "gesperrt": "Während der Lernzielkontrolle ist der Lernassistent gesperrt.",
   "verworfen": "Die Anfrage wurde abgebrochen.",
   "konto-inaktiv": "Wähle in den Einstellungen ein angemeldetes Konto aus.",
+  "anmelden-erneut": "Die Sitzung ist abgelaufen. Melde das verknüpfte Konto in den Einstellungen erneut an.",
+  "erneuerung-zu-frueh": "Der Zugriff lässt sich noch nicht erneuern. Bitte versuche es später erneut.",
   "datenschutz-offen": "Bestätige zuerst den aktuellen Datenschutzhinweis.",
   "frage-ungueltig": "Sende genau eine Lernfrage mit 1 bis 400 Zeichen oder starte den Verbindungstest separat.",
   "anbieter": "Der Anbieter hat die Anfrage nicht erfolgreich beantwortet."

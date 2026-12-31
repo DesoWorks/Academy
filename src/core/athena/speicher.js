@@ -7,7 +7,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
-const { fassung, angenommen } = require("./datenschutz");
+const { fassung, angenommen, DATENFLUSS_ID } = require("./datenschutz");
 const { bekannt, waehlen, liste: katalogListe } = require("./modelle");
 
 const GEHEIM = ["access_token", "refresh_token", "id_token"];
@@ -165,7 +165,7 @@ function erstelleSpeicher(opts) {
     wurzel,
     bereit,
     hinweisGueltig() {
-      return angenommen(hinweisLesen(), fassung());
+      return angenommen(hinweisLesen());
     },
     hinweisAnnehmen(version, am) {
       if (version === "") {
@@ -174,7 +174,7 @@ function erstelleSpeicher(opts) {
       }
       if (version !== fassung()) return { ok: false, code: "hinweis-veraltet" };
       fs.mkdirSync(wurzel, { recursive: true });
-      fs.writeFileSync(hinweisDatei, JSON.stringify({ version, am: am || new Date().toISOString() }));
+      fs.writeFileSync(hinweisDatei, JSON.stringify({ version, datenfluss: DATENFLUSS_ID, am: am || new Date().toISOString() }));
       return { ok: true, version };
     },
     hostId() {
