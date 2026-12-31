@@ -12,7 +12,7 @@ const spur = require("./temp-spur");
 const mkdtempSync = fs.mkdtempSync;
 fs.mkdtempSync = function (prefix, options) {
   const dir = mkdtempSync.call(fs, prefix, options);
-  spur.merken(dir);
+  try { spur.merken(dir); } catch (fehler) { /* Die Spur darf einen Fachtest nicht abbrechen. */ }
   return dir;
 };
 
@@ -20,7 +20,7 @@ if (fs.promises && fs.promises.mkdtemp) {
   const mkdtemp = fs.promises.mkdtemp;
   fs.promises.mkdtemp = function (prefix, options) {
     return mkdtemp.call(fs.promises, prefix, options).then((dir) => {
-      spur.merken(dir);
+      try { spur.merken(dir); } catch (fehler) { /* Die Spur darf einen Fachtest nicht abbrechen. */ }
       return dir;
     });
   };

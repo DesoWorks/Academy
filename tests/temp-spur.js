@@ -51,9 +51,15 @@ function lesen(datei) {
 }
 
 function schreiben(datei, wert) {
-  const tmp = datei + ".tmp";
+  const tmp = datei + "." + process.pid + "." + Math.random().toString(16).slice(2) + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(wert));
-  fs.renameSync(tmp, datei);
+  try {
+    if (fs.existsSync(datei)) fs.rmSync(datei, { force: true });
+    fs.renameSync(tmp, datei);
+  } catch (fehler) {
+    fs.copyFileSync(tmp, datei);
+    fs.rmSync(tmp, { force: true });
+  }
 }
 
 function merken(dir, pid) {
