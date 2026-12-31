@@ -22,7 +22,30 @@
     });
   }
 
-  var api = { FRAGEN: FRAGEN, FRAGEN_V1: FRAGEN_V1, FASSUNG: FASSUNG, fragenFuer: fragenFuer, hinweisText: hinweisText, HASH: HASH, passwortPasst: passwortPasst };
+  /* DEV.22: Die Dateireihenfolge der Optionen folgt dem Block acbbaccba. Die Anzeige nutzt daher eine
+   * stabile Liste von Originalindizes aus Kontroll-ID und Frageindex. Keine Abhängigkeit von Antwort,
+   * Zeit, Besuch oder Speicher. buchstabe, value, ID und Vergleich bleiben am Originalindex. */
+  var ID = "lf6-kontrolle";
+  function mischen(n, rnd) {
+    var order = [], i, j, t;
+    for (i = 0; i < n; i++) order.push(i);
+    for (i = n - 1; i > 0; i--) { j = Math.min(i, Math.floor(rnd() * (i + 1))); t = order[i]; order[i] = order[j]; order[j] = t; }
+    return order;
+  }
+  function stabileAnordnung(kennung, n) {
+    var h = 2166136261 >>> 0, i, text = String(kennung);
+    for (i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return mischen(n, function () {
+      h = (h + 0x6D2B79F5) >>> 0;
+      var t = h;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    });
+  }
+  function anordnungFuer(index, n) { return stabileAnordnung(ID + "/" + index, n); }
+
+  var api = { ID: ID, FRAGEN: FRAGEN, FRAGEN_V1: FRAGEN_V1, FASSUNG: FASSUNG, fragenFuer: fragenFuer, hinweisText: hinweisText, HASH: HASH, passwortPasst: passwortPasst, stabileAnordnung: stabileAnordnung, anordnungFuer: anordnungFuer };
   global.LF6_KONTROLLE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!global.document) return;
@@ -90,7 +113,8 @@
       var legende = doc.createElement("legend");
       legende.textContent = (index + 1) + ". " + frage.text;
       feld.appendChild(legende);
-      frage.optionen.forEach(function (option, optionIndex) {
+      anordnungFuer(index, frage.optionen.length).forEach(function (optionIndex) {
+        var option = frage.optionen[optionIndex];
         var id = "f" + index + buchstabe(optionIndex);
         var label = doc.createElement("label");
         label.className = "quiz-option";

@@ -42,7 +42,7 @@
     FRAGEN.forEach(function (q, index) { if (["a", "b", "c"].indexOf(answers[index]) === -1) empty++; else if (answers[index] === q.richtig) correct++; });
     return { correct: correct, empty: empty, wrong: FRAGEN.length - correct - empty, allCorrect: correct === FRAGEN.length };
   }
-  /* Nur die sichtbare Reihenfolge wird gemischt (Fisher-Yates, einmal je Seitenbesuch).
+  /* Nur die sichtbare Reihenfolge wird gemischt (Fisher-Yates).
    * Werte, IDs, Speicher und Arrayreihenfolge bleiben unverändert. */
   function mischen(n, rnd) {
     var order = [], i, j, t, r = rnd || (typeof g.LF8_ZUFALL === "function" ? g.LF8_ZUFALL : Math.random);
@@ -50,12 +50,26 @@
     for (i = n - 1; i > 0; i--) { j = Math.min(i, Math.floor(r() * (i + 1))); t = order[i]; order[i] = order[j]; order[j] = t; }
     return order;
   }
-  var api = { mischen: mischen, ID: "lf8-kontrolle", KEY: KEY, FRAGEN: FRAGEN, evaluate: evaluate, normalize: normalize };
+  /* DEV.22: Die Anzeige bleibt nach dem Neuladen gleich. Kennung aus Kontroll-ID und Frageindex,
+   * keine Abhängigkeit von Antwort, Zeit, Besuch oder Speicher. Jede Option genau einmal. */
+  function stabileAnordnung(kennung, n) {
+    var h = 2166136261 >>> 0, i, text = String(kennung);
+    for (i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return mischen(n, function () {
+      h = (h + 0x6D2B79F5) >>> 0;
+      var t = h;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    });
+  }
+  function anordnungFuer(index, n) { return stabileAnordnung("lf8-kontrolle/" + index, n); }
+  var api = { mischen: mischen, stabileAnordnung: stabileAnordnung, anordnungFuer: anordnungFuer, ID: "lf8-kontrolle", KEY: KEY, FRAGEN: FRAGEN, evaluate: evaluate, normalize: normalize };
   g.LF8_KONTROLLE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!g.document) return;
   var d = g.document, state = normalize();
-  var anordnung = FRAGEN.map(function (q) { return mischen(q.optionen.length); });
+  var anordnung = FRAGEN.map(function (q, index) { return anordnungFuer(index, q.optionen.length); });
   function $(id) { return d.getElementById(id); }
   function notify() { if (g.LERNFORTSCHRITT && g.LERNFORTSCHRITT.benachrichtigen) g.LERNFORTSCHRITT.benachrichtigen(); }
   function save() {

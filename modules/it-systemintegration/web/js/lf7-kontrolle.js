@@ -83,12 +83,27 @@
     }
     return order;
   }
-  var api = { ID: "lf7-kontrolle", KEY: KEY, FRAGEN: FRAGEN, FRAGEN_V1: FRAGEN_V1, evaluate: evaluate, normalize: normalize, mischen: mischen };
+  /* DEV.22: Nur Altversuche (Fassung 1, starre Folge abc) erhalten eine stabile Anzeige aus
+   * Kontroll-ID und Frageindex. Fassung 2 hat keine starre Folge und bleibt wie bisher. */
+  function stabileAnordnung(kennung, n) {
+    var h = 2166136261 >>> 0, i, text = String(kennung);
+    for (i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return mischen(n, function () {
+      h = (h + 0x6D2B79F5) >>> 0;
+      var t = h;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    });
+  }
+  function anordnungAltFuer(index, n) { return stabileAnordnung("lf7-kontrolle/" + index, n); }
+  var api = { ID: "lf7-kontrolle", KEY: KEY, FRAGEN: FRAGEN, FRAGEN_V1: FRAGEN_V1, evaluate: evaluate, normalize: normalize, mischen: mischen, stabileAnordnung: stabileAnordnung, anordnungAltFuer: anordnungAltFuer };
   g.LF7_KONTROLLE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (!g.document) return;
   var d = g.document, state = normalize(), aktiv, lesefehler = false;
   var anordnung = FRAGEN.map(function (q) { return mischen(q.optionen.length); });
+  var anordnungAlt = FRAGEN_V1.map(function (q, index) { return anordnungAltFuer(index, q.optionen.length); });
   function $(id) { return d.getElementById(id); }
   function notify() { if (g.LERNFORTSCHRITT && g.LERNFORTSCHRITT.benachrichtigen) g.LERNFORTSCHRITT.benachrichtigen(); }
   function save() {
@@ -110,7 +125,7 @@
     aktiv.forEach(function (q, index) {
       var field = d.createElement("fieldset"), legend = d.createElement("legend"); field.className = "frage";
       legend.textContent = (index + 1) + ". " + q.text; field.appendChild(legend);
-      anordnung[index].forEach(function (pos) {
+      (state.fassung === 2 ? anordnung : anordnungAlt)[index].forEach(function (pos) {
         var option = q.optionen[pos];
         var label = d.createElement("label"), input = d.createElement("input"), letter = String.fromCharCode(97 + pos);
         label.className = "quiz-option"; input.type = "radio"; input.name = "f" + index; input.value = letter; input.id = "f" + index + letter;
