@@ -35,6 +35,14 @@
     ],
     "extraResources": [
       {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "LICENSES",
+        "to": "LICENSES"
+      },
+      {
         "from": "modules",
         "to": "academy-modules"
       },
