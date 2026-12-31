@@ -13,12 +13,7 @@ function didaktik(modus, ausdruecklich) {
   return "erklaerung";
 }
 
-function gesperrtDurchModul(kontext) {
-  return kontext.modus === "pruefung"
-    || kontext.ort === "kontrolle"
-    || kontext.kontrolle === "vorbereitung"
-    || kontext.kontrolle === "laufend";
-}
+const { gesperrtDurchModul } = vertrag;
 
 function fuerAnbieter(kontext, zweck) {
   const kopie = Object.assign({}, kontext);
@@ -47,10 +42,11 @@ function erstelleKern(options) {
   const vorschau = Boolean(options && options.vorschau === true && istZulaessig(anbieter));
   let laufend = null;
   let modulKontext = null;
+  let ungueltigeKontrolle = false;
   let pruefungsseite = false;
 
   function gesperrt() {
-    return sperre.aktiv() || pruefungsseite || Boolean(modulKontext && gesperrtDurchModul(modulKontext));
+    return sperre.aktiv() || pruefungsseite || ungueltigeKontrolle || Boolean(modulKontext && gesperrtDurchModul(modulKontext));
   }
 
   function abbrechen() {
@@ -163,6 +159,7 @@ function erstelleKern(options) {
       delete vorbereitung.ergebnis;
       delete vorbereitung.fortschritt;
       delete vorbereitung.aufgabe;
+      for (const feld of ["inhalt", "ausschnitt", "abschnitt", "beispiele", "uebungshinweis"]) delete vorbereitung[feld];
       // Ausschließlich lokale Katalogdaten der Shell, kein Bestandteil des Anbieter-Payloads.
       roh = await anbieter.kontrollsatz(payload("kontrolle-vorbereitung", vorbereitung), anfrage.lernziele);
     } catch (error) {
@@ -248,7 +245,15 @@ function erstelleKern(options) {
       anfrage && anfrage.beobachtet,
       { tutorContext: true }
     );
-    if (!geprueft.ok) return geprueft;
+    if (!geprueft.ok) {
+      // Auch ein fehlerhaftes Prüfungsangebot darf keinen alten Lernkontext freigeben.
+      if (anfrage?.kontext && gesperrtDurchModul(anfrage.kontext)) {
+        angebotVergessen();
+        ungueltigeKontrolle = true;
+      }
+      return geprueft;
+    }
+    ungueltigeKontrolle = false;
     modulKontext = geprueft.wert;
     if (gesperrtDurchModul(modulKontext)) abbrechen();
     sitzung.kontextSetzen(geprueft.wert);
@@ -262,6 +267,7 @@ function erstelleKern(options) {
 
   function angebotVergessen() {
     abbrechen();
+    ungueltigeKontrolle = false;
     modulKontext = null;
     sitzung.kontextSetzen(null);
     return { ok: true, gehalten: false };

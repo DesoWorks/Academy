@@ -17,20 +17,41 @@ test("LF9: q1–q4 samt Lösungsschlüssel und abgeschlossener Lernleistung blei
   assert.equal(lektion.barWidth(alt), 100);
 });
 
-test("Kundenkarte: Erst vier passende Rückfragen liefern die Aussagen der Caféleitung", () => {
+test("Kundenkarte: Teilantworten und konkrete Lücken statt Alles-oder-nichts", () => {
   const fragenStellen = lektion.fragenStellen;
   assert.equal(fragenStellen([]).antworten.length, 0);
+  assert.equal(fragenStellen([]).bereit, false);
+  const luecke = { ort: /Wo /, last: /Wie viele Geräte/, grenze: /Obergrenze/, zugriff: /intern/ };
   for (const id of fragen) {
-    assert.equal(fragenStellen(fragen.filter(f => f !== id)).antworten.length, 0);
+    const teil = fragenStellen(fragen.filter(f => f !== id));
+    assert.equal(teil.bereit, false);
+    assert.equal(teil.antworten.length, 3);
+    assert.match(teil.hinweis, luecke[id]);
   }
-  for (const id of ["kauf", "kabel", "passwort", "tageszahl"]) {
+  const ohneLast = fragenStellen(["ort", "tageszahl", "grenze", "zugriff"]);
+  assert.equal(ohneLast.bereit, false);
+  assert.match(ohneLast.hinweis, /Wie viele Geräte/);
+  assert.doesNotMatch(ohneLast.antworten.join(" "), /zehn Geräte/i);
+  for (const id of ["kauf", "kabel", "passwort"]) {
     const versuch = fragenStellen([...fragen, id]);
-    assert.equal(versuch.antworten.length, 0);
-    assert.ok(versuch.hinweis);
+    assert.equal(versuch.bereit, false);
+    assert.equal(versuch.antworten.length, 4);
+    assert.match(versuch.hinweis, /Umsetzung/);
   }
-  const antworten = fragenStellen([...fragen].reverse()).antworten;
+});
+
+test("Kundenkarte: kombinierte Spitzenfrage oder ergänzende Tageszahl sind zulässig", () => {
+  const klassisch = lektion.fragenStellen([...fragen].reverse());
+  assert.equal(klassisch.bereit, true);
+  const antworten = klassisch.antworten;
+  assert.deepEqual(lektion.fragenStellen(["ort", "spitze", "zugriff"]), klassisch);
+  assert.deepEqual(lektion.fragenStellen([...fragen, "spitze"]), klassisch);
+  const zusatz = lektion.fragenStellen([...fragen, "tageszahl"]);
+  assert.equal(zusatz.bereit, true);
+  assert.equal(zusatz.antworten.length, 5);
+  assert.match(zusatz.hinweis, /Tageszahl/);
   assert.equal(antworten.length, 4);
-  for (const muster of [/Besprechungsraum/, /zehn Geräte gleichzeitig/i, /mindestens/i, /Kasse.*nicht erreichbar/]) {
+  for (const muster of [/Besprechungsraum/, /zehn Geräte gleichzeitig/i, /Mindestkapazität/i, /Kasse.*nicht erreichbar/]) {
     assert.match(antworten.join(" "), muster);
   }
 });
@@ -61,15 +82,29 @@ test("Browser: keine Vorwegnahme über Beispiel oder Übung, danach Auswahl, Sol
     assert.doesNotMatch(await text(), verdeckt);
     const stand = `localStorage.getItem('${lektion.KEY}')`;
     const vorher = await b.auswerten(stand);
-    for (const wert of [...fragen, "kauf"]) await klick(`#rueckfragen input[value="${wert}"]`);
+    const frage = wert => klick(`#rueckfragen input[value="${wert}"]`);
+    await frage("ort");
     await klick("#fragen-stellen");
-    assert.doesNotMatch(await text(), verdeckt);
-    await klick('#rueckfragen input[value="kauf"]');
-    assert.doesNotMatch(await text(), verdeckt);
+    assert.match(await text(), /Besprechungsraum/);
+    assert.match(await text(), /Noch offen/);
+    assert.doesNotMatch(await text(), /zehn Geräte|Kasse|Dein Gesprächsprotokoll/i);
+    for (const wert of ["spitze", "zugriff", "kauf"]) await frage(wert);
     await klick("#fragen-stellen");
+    assert.match(await text(), /Umsetzung/);
+    assert.doesNotMatch(await text(), /Dein Gesprächsprotokoll/);
+    await frage("kauf");
+    await klick("#fragen-stellen");
+    assert.equal(await b.auswerten("document.querySelectorAll('#aussagen li').length"), 4);
+    assert.match(await text(), /Dein Gesprächsprotokoll/);
+    await klick("#gespraech-neu");
+    assert.doesNotMatch(await text(), verdeckt);
+    for (const wert of [...fragen, "tageszahl"]) await frage(wert);
+    await klick("#fragen-stellen");
+    assert.match(await text(), /Tageszahl/);
     assert.match(await text(), /Besprechungsraum/);
     assert.doesNotMatch(await text(), /Samira fragt/);
     await klick("#soll-pruefen");
+    assert.match(await text(), /Ergänze im Protokoll: Nutzungsort, Auslastung, Kapazität, Zugriffsgrenze/);
     assert.doesNotMatch(await text(), /Samira fragt/);
     for (const wert of Object.values(falsch)) await klick(`#kriterien input[value="${wert}"]`);
     await klick("#soll-pruefen");
@@ -84,6 +119,12 @@ test("Browser: keine Vorwegnahme über Beispiel oder Übung, danach Auswahl, Sol
     assert.equal(await b.auswerten(stand), vorher);
     await b.auswerten(`localStorage.setItem('${lektion.KEY}', JSON.stringify(${JSON.stringify(alt)}))`);
     await b.gehe("module/lf9-anforderung.html");
+    assert.match(await text(), /Alle Antworten richtig/);
+    await klick('[data-step="case"]');
+    for (const wert of fragen) await frage(wert);
+    await klick("#fragen-stellen");
+    await klick("#gespraech-neu");
+    await klick('[data-step="exercise"]');
     assert.match(await text(), /Alle Antworten richtig/);
     assert.equal(await b.auswerten("document.querySelectorAll('#questions input:checked').length"), 4);
     assert.deepEqual(b.fehler, []);

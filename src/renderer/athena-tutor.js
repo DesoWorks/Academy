@@ -9,7 +9,12 @@
    Fensterzustand über Seitenwechsel: Jede Shell-Ansicht ist ein eigenes Dokument unter demselben
    Ursprung. Position, Größe und Zustand (offen, minimiert, geschlossen) liegen deshalb in
    window.name mit eigenem Präfix. Das übersteht die Navigation im selben Fenster, liegt nur im
-   Speicher des Renderers und enthält ausschließlich Geometrie und Zustand, nie Chattext. */
+   Speicher des Renderers und enthält ausschließlich Geometrie und Zustand, nie Chattext.
+
+   DEV.21: Kopfzeile mit Inline-SVG-Icons, Kopieren für Antworten und Codeblöcke, Darstellungshaken
+   rendereTutorMarkdown, Pause während einer Lernzielkontrolle. Die Pause ist nur die Oberfläche.
+   Die technische Prüfungssperre liegt unverändert im Kern und greift dort vor jedem Senden.
+   Diese Datei erzeugt kein HTML aus Text und führt keine Inhalte aus. */
 
 function zeichneTutor(document, status) {
   const alt = document.getElementById("academy-tutor");
@@ -89,6 +94,26 @@ const FEHLERTEXTE = {
 function fehlerText(code) {
   return FEHLERTEXTE[code] || "Anfrage nicht abgeschlossen (" + code + ").";
 }
+
+/* Normale Anwendungszustände. Sie erscheinen als ruhiger Hinweis ohne Fehlercode und ohne
+   Alarmrolle. "gesperrt" ist kein Hinweis, sondern schaltet die Pause der Oberfläche ein. */
+const HINWEISTEXTE = {
+  "kein-anbieter": "Der Lernassistent ist gerade nicht verbunden.",
+  "konto-inaktiv": "Wähle in den Einstellungen ein angemeldetes Konto aus, um Fragen zu stellen.",
+  "datenschutz-offen": "Bestätige in den Einstellungen zuerst den Datenschutzhinweis.",
+  "nicht-erreichbar": "Keine Verbindung zum Dienst. Prüfe die Internetverbindung und sende die Frage erneut.",
+  "offline": "Keine Verbindung zum Dienst. Prüfe die Internetverbindung und sende die Frage erneut.",
+  "voruebergehend": "Der Dienst ist gerade nicht erreichbar. Versuche es in einigen Minuten erneut.",
+  "sitzung-ende": "Diese Sitzung ist beendet. Starte einen neuen Chat.",
+  "live-gesperrt": "Der Lernassistent ist in dieser Ausgabe nicht freigeschaltet."
+};
+
+function hinweisText(code) {
+  return Object.prototype.hasOwnProperty.call(HINWEISTEXTE, code) ? HINWEISTEXTE[code] : "";
+}
+
+const PAUSENTEXT = "Der Lernassistent pausiert während der Lernzielkontrolle. " +
+  "Dein bisheriger Chat bleibt erhalten und ist nach der Kontrolle wieder da.";
 
 /* Enter sendet, Shift+Enter bricht die Zeile um. Während einer Eingabemethoden-Komposition
    und mit Strg, Alt oder Meta sendet Enter nicht. */
@@ -207,16 +232,87 @@ function wurzelKlasse(document, name, an) {
   else wurzel.classList.remove(name);
 }
 
+/* Icons als Inline-SVG über createElementNS. Keine externen Dateien, kein HTML aus Zeichenketten.
+   Ohne SVG-Unterstützung (Testdokument) bleibt der Knopf über aria-label und title benannt. */
+const SVG_NS = "http://www.w3.org/2000/svg";
+const ICONS = {
+  neu: ["M4 5.5h16v10.5H10l-4.5 3.5V16H4z", "M12 8.25v5", "M9.5 10.75h5"],
+  minimieren: ["M6 12h12"],
+  wiederherstellen: ["M6.5 6.5h11v11h-11z"],
+  schliessen: ["M7 7l10 10", "M17 7L7 17"],
+  kopieren: ["M9 9h10v10H9z", "M5 15V5h10"]
+};
+
+function svgElement(document, name) {
+  if (typeof document.createElementNS !== "function") return null;
+  try {
+    return document.createElementNS(SVG_NS, name);
+  } catch (_fehler) {
+    return null;
+  }
+}
+
+function icon(document, name) {
+  const svg = svgElement(document, "svg");
+  if (!svg) return null;
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "academy-tutor-icon");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  for (const d of ICONS[name] || []) {
+    const pfad = svgElement(document, "path");
+    if (!pfad) continue;
+    pfad.setAttribute("d", d);
+    svg.appendChild(pfad);
+  }
+  return svg;
+}
+
+/* Vorläufige ATHENA-Eule. Platzhalter bis zur endgültigen Fassung von Leonardo.
+   Silhouette in currentColor, Augen und Schnabel in der Fensterfläche, lesbar ab 16 px. */
+function eule(document, id) {
+  const svg = svgElement(document, "svg");
+  if (!svg) return null;
+  if (id) svg.setAttribute("id", id);
+  svg.setAttribute("viewBox", "0 0 32 32");
+  svg.setAttribute("class", "athena-eule");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const teile = [
+    ["path", { class: "eule-koerper", d: "M7.5 9.5 L9.5 4 L13 7.6 Q16 6.8 19 7.6 L22.5 4 L24.5 9.5 Q26.6 13.6 25.8 19.4 Q24.6 27.6 16 28 Q7.4 27.6 6.2 19.4 Q5.4 13.6 7.5 9.5 Z" }],
+    ["circle", { class: "eule-auge", cx: "12", cy: "14.5", r: "3.6" }],
+    ["circle", { class: "eule-auge", cx: "20", cy: "14.5", r: "3.6" }],
+    ["circle", { class: "eule-pupille", cx: "12", cy: "14.8", r: "1.5" }],
+    ["circle", { class: "eule-pupille", cx: "20", cy: "14.8", r: "1.5" }],
+    ["path", { class: "eule-auge", d: "M14.6 18.6 L16 21 L17.4 18.6 Z" }],
+    ["path", { class: "eule-feder", d: "M12 23.2 Q16 25.4 20 23.2" }]
+  ];
+  for (const [art, werte] of teile) {
+    const teil = svgElement(document, art);
+    if (!teil) continue;
+    for (const schluessel of Object.keys(werte)) teil.setAttribute(schluessel, werte[schluessel]);
+    svg.appendChild(teil);
+  }
+  return svg;
+}
+
+function leeren(el) {
+  if (typeof el.replaceChildren === "function") el.replaceChildren();
+  else el.textContent = "";
+}
+
 let groesseBeobachter = null;
 
 function oeffneTutor(document, optionen) {
   const modus = optionen && optionen.modus;
   if (modus !== "test" && modus !== "echt") return { offen: false, sichtbar: false };
   const alt = document.getElementById("academy-tutor");
-  // Ein Neuaufbau im selben Dokument (zum Beispiel neuer Lernkontext) behält den Entwurf.
+  // Ein Neuaufbau im selben Dokument (zum Beispiel neuer Lernkontext) behält den Entwurf und die Pause.
   const entwurf = alt && typeof alt.athenaEntwurf === "function" ? String(alt.athenaEntwurf() || "") : "";
+  const altePause = alt && typeof alt.athenaPausiert === "function" ? alt.athenaPausiert() === true : false;
   if (alt && alt.remove) alt.remove();
   const ruf = document.getElementById("academy-tutor-ruf");
+  const rufPause = ruf && typeof ruf.athenaPausiert === "function" ? ruf.athenaPausiert() === true : false;
   if (ruf && ruf.remove) ruf.remove();
 
   const fenster = document.defaultView || { innerWidth: 1280, innerHeight: 800 };
@@ -264,8 +360,20 @@ function oeffneTutor(document, optionen) {
   let fensterZustand = gespeichert ? gespeichert.zustand : "offen";
   if (optionen.oeffnen === true) fensterZustand = "offen";
 
+  /* Pause der Oberfläche während einer Lernzielkontrolle. Quelle: Aufrufer (Kernstatus gesperrt),
+     ein früherer Aufbau im selben Dokument oder eine Sperrantwort des Kerns. */
+  // Ein ausdrücklich gelieferter Wert (Kernstatus) hat Vorrang vor der geerbten Pause.
+  let pausiert = typeof optionen.pausiert === "boolean" ? optionen.pausiert : (altePause || rufPause);
+  let zustandVorPause = pausiert ? fensterZustand : null;
+
   function merken() {
     schreibeFensterstand(fenster, { x: geom.x, y: geom.y, b: geom.b, h: geom.h, zustand: fensterZustand });
+  }
+
+  function spaeter(fn, ms) {
+    const planer = typeof fenster.setTimeout === "function" ? fenster.setTimeout.bind(fenster)
+      : (typeof setTimeout === "function" ? setTimeout : null);
+    if (planer) planer(fn, ms);
   }
 
   const flaeche = document.createElement("section");
@@ -299,10 +407,84 @@ function oeffneTutor(document, optionen) {
     return button;
   }
 
-  /* Kopf: Titel, kompakte Statuszeile, drei kompakte Fensterknöpfe. Ziehfläche zum Verschieben. */
+  /* Kompakter Fensterknopf: nur Icon, Name über aria-label und title. */
+  function iconKnopf(name, iconName, aktion) {
+    const button = knopf("", aktion, "academy-tutor-knopf academy-tutor-fensterknopf", name);
+    const bild = icon(document, iconName);
+    if (bild) button.appendChild(bild);
+    return button;
+  }
+
+  function setzeIcon(button, iconName) {
+    leeren(button);
+    const bild = icon(document, iconName);
+    if (bild) button.appendChild(bild);
+  }
+
+  /* Zwischenablage: zuerst die Clipboard-API, sonst die klassische Auswahlkopie. */
+  function kopiereAlt(text) {
+    try {
+      if (typeof document.execCommand !== "function" || !document.body) return false;
+      const feld = document.createElement("textarea");
+      feld.value = text;
+      feld.setAttribute("readonly", "");
+      feld.setAttribute("aria-hidden", "true");
+      feld.style.position = "fixed";
+      feld.style.left = "-9999px";
+      feld.style.opacity = "0";
+      document.body.appendChild(feld);
+      if (typeof feld.select === "function") feld.select();
+      const ok = document.execCommand("copy") === true;
+      if (feld.remove) feld.remove();
+      return ok;
+    } catch (_fehler) {
+      return false;
+    }
+  }
+
+  function kopiere(text) {
+    const nav = fenster && fenster.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === "function") {
+      try {
+        return Promise.resolve(nav.clipboard.writeText(text)).then(() => true, () => kopiereAlt(text));
+      } catch (_fehler) {
+        return Promise.resolve(kopiereAlt(text));
+      }
+    }
+    return Promise.resolve(kopiereAlt(text));
+  }
+
+  function kopierKnopf(quelle, name) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "academy-tutor-kopieren";
+    button.setAttribute("aria-label", name);
+    button.setAttribute("title", name);
+    const bild = icon(document, "kopieren");
+    if (bild) button.appendChild(bild);
+    const beschriftung = document.createElement("span");
+    beschriftung.className = "academy-tutor-kopieren-text";
+    beschriftung.textContent = "Kopieren";
+    button.appendChild(beschriftung);
+    button.onclick = function () {
+      return kopiere(String(quelle() || "")).then(function (ok) {
+        beschriftung.textContent = ok ? "Kopiert" : "Nicht kopiert";
+        spaeter(function () { beschriftung.textContent = "Kopieren"; }, 1600);
+        return ok;
+      });
+    };
+    return button;
+  }
+
+  /* Kopf: Eule, Titel, kompakte Statuszeile, drei Fensterknöpfe. Ziehfläche zum Verschieben. */
   const kopf = document.createElement("header");
   kopf.className = "academy-tutor-kopf";
   kopf.setAttribute("title", "Zum Verschieben ziehen");
+  const kopfEule = eule(document, "");
+  if (kopfEule) {
+    kopfEule.setAttribute("class", "athena-eule academy-tutor-kopf-eule");
+    kopf.appendChild(kopfEule);
+  }
   const titelblock = document.createElement("div");
   titelblock.className = "academy-tutor-titelblock";
   const titel = document.createElement("h2");
@@ -338,10 +520,24 @@ function oeffneTutor(document, optionen) {
   log.className = "academy-tutor-log";
   log.setAttribute("role", "log");
   log.setAttribute("aria-live", "polite");
+  log.setAttribute("aria-label", "Chatverlauf");
   log.setAttribute("tabindex", "0");
   const leer = document.createElement("p");
   leer.className = "academy-tutor-leer";
   leer.textContent = "Stelle eine Frage zum aktuellen Lernstoff.";
+
+  const pauseAnzeige = document.createElement("div");
+  pauseAnzeige.className = "academy-tutor-pause";
+  pauseAnzeige.setAttribute("role", "status");
+  pauseAnzeige.hidden = true;
+  const pauseTitel = document.createElement("p");
+  pauseTitel.className = "academy-tutor-pause-titel";
+  pauseTitel.textContent = "Pause während der Lernzielkontrolle";
+  const pauseText = document.createElement("p");
+  pauseText.className = "academy-tutor-pause-text";
+  pauseText.textContent = PAUSENTEXT;
+  pauseAnzeige.appendChild(pauseTitel);
+  pauseAnzeige.appendChild(pauseText);
 
   const eingabe = document.createElement("textarea");
   eingabe.className = "academy-tutor-eingabe";
@@ -370,13 +566,14 @@ function oeffneTutor(document, optionen) {
   fehlerAnzeige.hidden = true;
 
   function fokusEingabe() {
+    if (eingabe.disabled) return;
     if (typeof eingabe.focus === "function") {
       try { eingabe.focus({ preventScroll: true }); } catch (_fehler) { /* kein Fokus möglich */ }
     }
   }
 
   function sendeEingabe() {
-    if (chatwechsel || zustand.lesen().laedt) return;
+    if (pausiert || chatwechsel || zustand.lesen().laedt) return;
     const text = String(eingabe.value || "");
     if (!text.trim()) {
       fokusEingabe();
@@ -387,8 +584,17 @@ function oeffneTutor(document, optionen) {
     fokusEingabe();
   }
 
+  /* Tastatur der Eingabe. Als eigene Funktion, damit sie ohne Browser prüfbar ist. */
+  function eingabeTaste(event) {
+    if (!tasteSendet(event)) return false;
+    if (event.preventDefault) event.preventDefault();
+    sendeEingabe();
+    return true;
+  }
+
   const senden = knopf("Senden", sendeEingabe, "academy-tutor-knopf academy-tutor-senden");
-  const abbrechen = knopf("Abbrechen", function () { api.abbrechen(); fokusEingabe(); });
+  const abbrechen = knopf("Abbrechen", function () { api.abbrechen(); fokusEingabe(); },
+    "academy-tutor-knopf academy-tutor-abbrechen", "Antwort abbrechen");
   abbrechen.disabled = true;
   abbrechen.hidden = true;
   ladezeile.appendChild(ladeAnzeige);
@@ -400,55 +606,101 @@ function oeffneTutor(document, optionen) {
   eingabezeile.appendChild(senden);
 
   koerper.appendChild(log);
+  koerper.appendChild(pauseAnzeige);
   koerper.appendChild(ladezeile);
   koerper.appendChild(hinweisAnzeige);
   koerper.appendChild(fehlerAnzeige);
   koerper.appendChild(eingabezeile);
 
+  let neuKnopf = null;
+
   function zeichneZustand() {
     const stand = zustand.lesen();
+    const hinweisCode = stand.fehler ? hinweisText(stand.fehler) : "";
+    const echterFehler = stand.fehler && !hinweisCode && stand.fehler !== "gesperrt";
     ladeAnzeige.hidden = !stand.laedt;
     ladeAnzeige.textContent = stand.laedt ? "Antwort wird geladen." : "";
     abbrechen.hidden = !stand.laedt;
     abbrechen.disabled = !stand.laedt;
-    hinweisAnzeige.hidden = !abgebrochen;
-    hinweisAnzeige.textContent = abgebrochen ? "Anfrage abgebrochen. Es wurde keine Antwort übernommen." : "";
-    fehlerAnzeige.hidden = !stand.fehler;
-    fehlerAnzeige.textContent = stand.fehler
+    const hinweis = pausiert ? "" : (abgebrochen ? "Antwort abgebrochen. Du kannst die Frage erneut senden." : hinweisCode);
+    hinweisAnzeige.hidden = !hinweis;
+    hinweisAnzeige.textContent = hinweis;
+    fehlerAnzeige.hidden = pausiert || !echterFehler;
+    fehlerAnzeige.textContent = echterFehler
       ? "Fehler: " + fehlerText(stand.fehler) + " Code: " + stand.fehler + (fehlerDetail ? ". " + fehlerDetail : "")
       : "";
-    senden.disabled = stand.laedt || chatwechsel;
+    senden.disabled = stand.laedt || chatwechsel || pausiert;
+    if (neuKnopf) neuKnopf.disabled = chatwechsel || pausiert;
     flaeche.setAttribute("aria-busy", stand.laedt ? "true" : "false");
+  }
+
+  /* Während der Pause bleibt der Verlauf im Zustand (texte), wird aber nicht angezeigt. */
+  function zeichnePause() {
+    log.hidden = pausiert;
+    log.setAttribute("aria-hidden", pausiert ? "true" : "false");
+    log.setAttribute("tabindex", pausiert ? "-1" : "0");
+    pauseAnzeige.hidden = !pausiert;
+    eingabe.disabled = pausiert;
+    eingabe.setAttribute("aria-disabled", pausiert ? "true" : "false");
+    flaeche.setAttribute("data-pausiert", pausiert ? "true" : "false");
   }
 
   function zeigeRuf() {
     const wieder = document.createElement("button");
     wieder.id = "academy-tutor-ruf";
     wieder.type = "button";
-    wieder.className = "academy-tutor-ruf";
-    wieder.textContent = modus === "test" ? "Lernassistent, Testadapter" : "Lernassistent";
+    wieder.className = "academy-tutor-ruf athena-ruf";
+    const name = modus === "test" ? "Lernassistent öffnen, Testadapter" : "Lernassistent öffnen";
+    wieder.setAttribute("aria-label", name);
+    wieder.setAttribute("title", name);
+    const bild = eule(document, "athena-eule");
+    if (bild) wieder.appendChild(bild);
+    const beschriftung = document.createElement("span");
+    beschriftung.className = "academy-tutor-unsichtbar";
+    beschriftung.textContent = modus === "test" ? "Lernassistent, Testadapter" : "Lernassistent";
+    wieder.appendChild(beschriftung);
+    // Auch geschlossen nimmt der Ruf die Pause entgegen, damit ein Wiederöffnen sie kennt.
+    wieder.athenaPausiert = () => pausiert;
+    wieder.athenaPause = function (an) {
+      pausiert = an === true;
+      return { pausiert };
+    };
     wieder.onclick = function () {
-      const neu = oeffneTutor(document, Object.assign({}, optionen, { oeffnen: true }));
+      const neu = oeffneTutor(document, Object.assign({}, optionen, { oeffnen: true, pausiert: pausiert }));
       if (neu && typeof neu.fokus === "function") neu.fokus();
     };
     document.body.appendChild(wieder);
     return wieder;
   }
 
-  const minKnopf = knopf("–", function () {
+  const minKnopf = iconKnopf("Minimieren", "minimieren", function () {
     if (flaeche.getAttribute("aria-expanded") === "false") {
       api.wiederherstellen();
       fokusEingabe();
     } else {
       api.minimieren();
     }
-  }, "academy-tutor-knopf academy-tutor-fensterknopf", "Minimieren");
+  });
 
   function setzeMinKnopf(minimiert) {
     const name = minimiert ? "Wiederherstellen" : "Minimieren";
-    minKnopf.textContent = minimiert ? "▢" : "–";
+    setzeIcon(minKnopf, minimiert ? "wiederherstellen" : "minimieren");
     minKnopf.setAttribute("aria-label", name);
     minKnopf.setAttribute("title", name);
+  }
+
+  function verlaufNachholen() {
+    if (texte.length || typeof optionen.verlaufHolen !== "function") return;
+    let anfrage;
+    try {
+      anfrage = Promise.resolve(optionen.verlaufHolen());
+    } catch (_fehler) {
+      return;
+    }
+    anfrage.then(function (antwort) {
+      if (pausiert || texte.length) return;
+      if (uebernimmVerlauf(texte, antwort).ok) zeichneLog();
+    }).catch(function () { /* Verlauf bleibt leer, kein Hinweis nötig */ });
   }
 
   const api = {
@@ -511,6 +763,40 @@ function oeffneTutor(document, optionen) {
     zustand() {
       return zustand.lesen();
     },
+    taste(event) {
+      return eingabeTaste(event);
+    },
+    pausiert() {
+      return pausiert;
+    },
+    /* Lernzielkontrolle beginnt: Eingabe und Senden sofort aus, laufende Anfrage verworfen,
+       Verlauf bleibt im Speicher, wird aber nicht gezeigt. Der Fensterzustand wird gemerkt. */
+    pausieren() {
+      if (pausiert) return { pausiert: true };
+      pausiert = true;
+      zustandVorPause = api.offen ? fensterZustand : null;
+      if (zustand.lesen().laedt) {
+        api.abbrechen();
+        abgebrochen = false;
+      }
+      zeichnePause();
+      zeichneZustand();
+      return { pausiert: true };
+    },
+    /* Kontrolle beendet: vorheriger Fensterzustand und Chat kommen zurück. Ob wirklich wieder
+       gefragt werden darf, entscheidet weiterhin der Kern bei jeder Anfrage. */
+    fortsetzen() {
+      if (!pausiert) return { pausiert: false };
+      pausiert = false;
+      if (api.offen && zustandVorPause === "minimiert") api.minimieren();
+      else if (api.offen && zustandVorPause === "offen" && fensterZustand === "minimiert") api.wiederherstellen();
+      zustandVorPause = null;
+      zeichnePause();
+      zeichneLog();
+      zeichneZustand();
+      verlaufNachholen();
+      return { pausiert: false };
+    },
     abbrechen() {
       const ergebnis = zustand.abbrechen();
       if (ergebnis.ok) {
@@ -521,6 +807,7 @@ function oeffneTutor(document, optionen) {
       return ergebnis;
     },
     async neuerChat() {
+      if (pausiert) return { ok: false, code: "gesperrt" };
       if (chatwechsel) return { ok: false, code: "laeuft" };
       chatwechsel = true;
       abgebrochen = false;
@@ -544,6 +831,9 @@ function oeffneTutor(document, optionen) {
       }
     },
     async fragen(text) {
+      // Oberflächenseitige Pause: während der Kontrolle verlässt keine Frage den Renderer.
+      // Die Sperre des Kerns bleibt davon unabhängig die maßgebliche Prüfung.
+      if (pausiert) return { ok: false, code: "gesperrt" };
       if (chatwechsel) return { ok: false, code: "laeuft" };
       const sauber = String(text || "").trim();
       if (!sauber) return { ok: false, code: "leer" };
@@ -552,7 +842,8 @@ function oeffneTutor(document, optionen) {
       const lauf = start.lauf;
       abgebrochen = false;
       fehlerDetail = "";
-      texte.push({ rolle: "lernende", text: sauber });
+      const frageEintrag = { rolle: "lernende", text: sauber };
+      texte.push(frageEintrag);
       zeichneLog();
       zeichneZustand();
       if (typeof optionen.fragen !== "function") {
@@ -573,8 +864,17 @@ function oeffneTutor(document, optionen) {
         const code = antwort && antwort.ok !== true && antwort.code ? antwort.code
           : (antwort && antwort.ok === true ? "unbrauchbar" : "anbieter");
         // Eine vom Dienst gelieferte Klartextmeldung wird gekürzt mit angezeigt, sonst nur der Code.
-        fehlerDetail = antwort && typeof antwort.meldung === "string" ? antwort.meldung.slice(0, 200) : "";
+        // Normale Zustände zeigen nur den eigenen Hinweis, nie die technische Meldung.
+        fehlerDetail = !hinweisText(code) && antwort && typeof antwort.meldung === "string" ? antwort.meldung.slice(0, 200) : "";
         zustand.fehlschlag(lauf, code);
+        if (code === "gesperrt") {
+          // Der Kern hat abgelehnt: die unbeantwortete Frage nicht im Chat stehen lassen.
+          const stelle = texte.lastIndexOf(frageEintrag);
+          if (stelle >= 0) texte.splice(stelle, 1);
+          eingabe.value = eingabe.value || sauber;
+          zeichneLog();
+          api.pausieren();
+        }
         zeichneZustand();
         return { ok: false, code: code };
       }
@@ -586,12 +886,12 @@ function oeffneTutor(document, optionen) {
     }
   };
 
-  aktionen.appendChild(knopf("Neu", function () {
+  neuKnopf = iconKnopf("Neuer Chat", "neu", function () {
     api.neuerChat().then(function () { fokusEingabe(); });
-  }, "academy-tutor-knopf academy-tutor-fensterknopf", "Neuer Chat"));
+  });
+  aktionen.appendChild(neuKnopf);
   aktionen.appendChild(minKnopf);
-  aktionen.appendChild(knopf("×", function () { api.schliessen(); },
-    "academy-tutor-knopf academy-tutor-fensterknopf", "Schließen"));
+  aktionen.appendChild(iconKnopf("Schließen", "schliessen", function () { api.schliessen(); }));
   flaeche.appendChild(kopf);
   flaeche.appendChild(koerper);
 
@@ -615,8 +915,83 @@ function oeffneTutor(document, optionen) {
 
   flaeche.athenaAbbrechen = () => api.abbrechen();
   flaeche.athenaEntwurf = () => eingabe.value;
+  flaeche.athenaPausiert = () => pausiert;
+  flaeche.athenaPause = function (an) {
+    return an === true ? api.pausieren() : api.fortsetzen();
+  };
+
+  /* Darstellung einer Tutorantwort. Gibt es eine globale Funktion rendereTutorMarkdown
+     (TERMINUS, athena-markdown.js), wird ihr DOM-Knoten eingesetzt. Ein String wird nie als
+     HTML eingesetzt, sondern als Text. Ohne Funktion bleibt es Text mit Zeilenumbrüchen. */
+  function markdownKnoten(text) {
+    const global = typeof globalThis !== "undefined" ? globalThis : null;
+    const fn = (global && global.rendereTutorMarkdown) || (fenster && fenster.rendereTutorMarkdown);
+    if (typeof fn !== "function") return null;
+    try {
+      const ergebnis = fn(text, document);
+      if (ergebnis && typeof ergebnis === "object" && typeof ergebnis.nodeType === "number") return ergebnis;
+    } catch (_fehler) { /* Rückfall auf Text */ }
+    return null;
+  }
+
+  /* Codeblöcke im gerenderten Inhalt bekommen einen eigenen Kopierknopf. */
+  function codeKnoepfe(behaelter) {
+    if (typeof behaelter.querySelectorAll !== "function") return;
+    let bloecke;
+    try {
+      bloecke = Array.from(behaelter.querySelectorAll("pre"));
+    } catch (_fehler) {
+      return;
+    }
+    for (const pre of bloecke) {
+      const eltern = pre.parentNode;
+      if (!eltern || typeof eltern.insertBefore !== "function") continue;
+      const huelle = document.createElement("div");
+      huelle.className = "academy-tutor-code";
+      eltern.insertBefore(huelle, pre);
+      huelle.appendChild(pre);
+      const code = (typeof pre.querySelector === "function" && pre.querySelector("code")) || pre;
+      huelle.appendChild(kopierKnopf(() => code.textContent || "", "Code kopieren"));
+    }
+  }
+
+  function zeichneLog() {
+    leeren(log);
+    if (!texte.length) log.appendChild(leer);
+    for (const eintrag of texte) {
+      const lernende = eintrag.rolle === "lernende";
+      const zeile = document.createElement("div");
+      zeile.className = "academy-tutor-nachricht " + (lernende ? "ist-lernende" : "ist-tutor");
+      const absender = document.createElement("span");
+      absender.className = "academy-tutor-absender";
+      absender.textContent = lernende ? "Du" : (modus === "test" ? "Testadapter" : "Lernassistent");
+      zeile.appendChild(absender);
+      const inhalt = document.createElement("div");
+      const knoten = lernende ? null : markdownKnoten(eintrag.text);
+      if (knoten) {
+        inhalt.className = "academy-tutor-text ist-markdown";
+        inhalt.appendChild(knoten);
+        codeKnoepfe(inhalt);
+      } else {
+        inhalt.className = lernende ? "academy-tutor-text" : "academy-tutor-text ist-klartext";
+        inhalt.textContent = eintrag.text;
+      }
+      zeile.appendChild(inhalt);
+      if (!lernende) {
+        const werkzeuge = document.createElement("div");
+        werkzeuge.className = "academy-tutor-werkzeuge";
+        const text = eintrag.text;
+        werkzeuge.appendChild(kopierKnopf(() => text, "Antwort kopieren"));
+        zeile.appendChild(werkzeuge);
+      }
+      log.appendChild(zeile);
+    }
+    if (typeof log.scrollHeight === "number") log.scrollTop = log.scrollHeight;
+  }
+
   zeichneStatus();
   zeichneLog();
+  zeichnePause();
   zeichneZustand();
 
   /* Ziehen: Pointer-Capture hält die Bewegung auch über dem Modul-iframe fest. Zusätzlich
@@ -691,11 +1066,7 @@ function oeffneTutor(document, optionen) {
       if (event.shiftKey) api.bewegen(geom.x + t[0] * schritt, geom.y + t[1] * schritt);
       else api.groesse(geom.b + t[0] * schritt, geom.h + t[1] * schritt);
     });
-    eingabe.addEventListener("keydown", function (event) {
-      if (!tasteSendet(event)) return;
-      if (event.preventDefault) event.preventDefault();
-      sendeEingabe();
-    });
+    eingabe.addEventListener("keydown", eingabeTaste);
   }
 
   // Fensterwechsel der Größe oder der Skalierung: Rechteck bleibt im Viewport.
@@ -708,27 +1079,6 @@ function oeffneTutor(document, optionen) {
       anwenden();
     };
     fenster.addEventListener("resize", groesseBeobachter);
-  }
-
-  function zeichneLog() {
-    if (log.replaceChildren) log.replaceChildren();
-    else log.textContent = "";
-    if (!texte.length) log.appendChild(leer);
-    for (const eintrag of texte) {
-      const lernende = eintrag.rolle === "lernende";
-      const zeile = document.createElement("div");
-      zeile.className = "academy-tutor-nachricht " + (lernende ? "ist-lernende" : "ist-tutor");
-      const absender = document.createElement("span");
-      absender.className = "academy-tutor-absender";
-      absender.textContent = lernende ? "Du: " : (modus === "test" ? "Testadapter: " : "Tutor: ");
-      const inhalt = document.createElement("span");
-      inhalt.className = "academy-tutor-text";
-      inhalt.textContent = eintrag.text;
-      zeile.appendChild(absender);
-      zeile.appendChild(inhalt);
-      log.appendChild(zeile);
-    }
-    if (typeof log.scrollHeight === "number") log.scrollTop = log.scrollHeight;
   }
 
   // Gespeicherter Zustand gilt auch nach dem Seitenwechsel. Navigation öffnet nichts neu.

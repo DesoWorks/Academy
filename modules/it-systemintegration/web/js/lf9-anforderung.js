@@ -39,20 +39,35 @@
       soll: "raum", wahl: { raum: "Den Gästezugang im Besprechungsraum prüfen.", theke: "Den Gästezugang nur an der Theke prüfen." } },
     { id: "last", titel: "Auslastung", antwort: "Manche bringen Laptop und Handy mit. Bei unseren Treffen sind das zehn Geräte gleichzeitig.",
       soll: "gleichzeitig", wahl: { gleichzeitig: "Zehn Endgeräte nutzen den Zugang gleichzeitig.", tag: "Zehn Gäste nutzen den Zugang über den Tag verteilt." } },
-    { id: "grenze", titel: "Kapazität", antwort: "Mindestens so viele müssen wir versorgen können. Wenn noch jemand dazukommt, müssen Sie niemanden abweisen.",
+    { id: "grenze", titel: "Kapazität", antwort: "Wir brauchen eine Mindestkapazität, keine feste Obergrenze. Weitere Geräte müssen Sie nicht abweisen.",
       soll: "minimum", wahl: { minimum: "Mindestens zehn Geräte versorgen. Eine Sperre für das elfte ist nicht gefordert.", maximum: "Höchstens zehn Geräte zulassen. Das elfte muss abgewiesen werden." } },
     { id: "zugriff", titel: "Zugriffsgrenze", antwort: "Unsere Kasse an der Theke darf für Gäste nicht erreichbar sein, auch nicht zum Nachsehen.",
       soll: "gesperrt", wahl: { gesperrt: "Bei funktionierendem Gästezugang bleibt der Weg vom Gästenetz zur Kasse gesperrt.", lesen: "Vom Gästenetz aus ist nur lesender Zugriff auf die Kasse möglich." } }
   ];
   function fragenStellen(auswahl) {
-    if (auswahl.indexOf("tageszahl") !== -1) return { antworten: [], hinweis: "Die Besucherzahl pro Tag sagt wenig über die Spitzenlast. Was müsstest du dafür erfragen?" };
-    if (auswahl.some(function (id) { return ["kauf", "kabel", "passwort"].indexOf(id) !== -1; })) {
-      return { antworten: [], hinweis: "Gerätekauf, Kabel und Passwort betreffen schon die Umsetzung. Frage zuerst, was der Zugang leisten soll." };
+    var gefragt = new Set(auswahl), antworten = [], offen = [], hinweise = [];
+    if (gefragt.has("spitze")) {
+      gefragt.add("last");
+      gefragt.add("grenze");
     }
-    if (auswahl.length !== punkte.length || punkte.some(function (p) { return auswahl.indexOf(p.id) === -1; })) {
-      return { antworten: [], hinweis: "Wähle vier verschiedene Fragen zum Bedarf der Gäste und zu den Grenzen des Zugangs." };
+    if (gefragt.has("tageszahl")) {
+      antworten.push("Das schwankt von Tag zu Tag. Viele Gäste kommen nur kurz auf einen Kaffee vorbei.");
+      hinweise.push("Die Tageszahl hilft, den Betrieb einzuschätzen. Sie sagt nicht, wie viele Geräte gleichzeitig online sind.");
     }
-    return { antworten: punkte.map(function (p) { return p.antwort; }) };
+    var nachfragen = {
+      ort: "Wo wird der Zugang gebraucht?",
+      last: "Wie viele Geräte sind gleichzeitig online?",
+      grenze: "Geht es um eine Mindestkapazität oder eine feste Obergrenze?",
+      zugriff: "Welche Zugriffe auf interne Geräte sind erlaubt?"
+    };
+    punkte.forEach(function (p) {
+      if (gefragt.has(p.id)) antworten.push(p.antwort);
+      else offen.push(nachfragen[p.id]);
+    });
+    if (offen.length) hinweise.push("Noch offen: " + offen.join(" "));
+    var vorgriff = ["kauf", "kabel", "passwort"].some(function (id) { return gefragt.has(id); });
+    if (vorgriff) hinweise.push("Routerbestellung, Kabelwahl und Passwort gehören zur Umsetzung. Nimm diese Fragen für das Erstgespräch aus der Auswahl.");
+    return { antworten: antworten, hinweis: hinweise.join(" "), bereit: !offen.length && !vorgriff };
   }
   function vergleichen(notiz) {
     return punkte.filter(function (p) { return notiz[p.id] !== p.soll; }).map(function (p) { return p.id; });
@@ -93,13 +108,19 @@
       label.appendChild(d.createTextNode(p.wahl[input.value]));
     });
   }
-  $("rueckfragen").addEventListener("change", function () { $("fragen-hinweis").textContent = ""; });
+  $("rueckfragen").addEventListener("change", function (event) {
+    $("fragen-hinweis").textContent = "";
+    if (!event.target.checked) $("gespraech-aussagen").hidden = true;
+  });
   $("fragen-stellen").addEventListener("click", function () {
     var auswahl = Array.from(d.querySelectorAll("#rueckfragen input:checked"), function (input) { return input.value; });
     var gespraech = fragenStellen(auswahl);
-    $("fragen-hinweis").textContent = gespraech.hinweis || "";
-    if (!gespraech.antworten.length) return;
+    $("fragen-hinweis").textContent = gespraech.hinweis;
+    $("aussagen").textContent = "";
+    $("gespraech-aussagen").hidden = !gespraech.antworten.length;
     gespraech.antworten.forEach(function (satz) { zeile($("aussagen"), "li", "„" + satz + "“"); });
+    if (!gespraech.bereit) return;
+    $("kriterien").textContent = "";
     punkte.forEach(kriterium);
     $("gespraech-start").hidden = true;
     $("gespraech-notiz").hidden = false;
@@ -110,7 +131,8 @@
     var notiz = {}, ergebnis = $("soll-ergebnis");
     d.querySelectorAll("#kriterien input:checked").forEach(function (input) { notiz[input.name.slice("kriterium-".length)] = input.value; });
     if (Object.keys(notiz).length !== punkte.length) {
-      ergebnis.textContent = "Wähle für alle vier Punkte einen Eintrag, bevor du vergleichst.";
+      var fehlt = punkte.filter(function (p) { return !notiz[p.id]; });
+      ergebnis.textContent = "Ergänze im Protokoll: " + fehlt.map(function (p) { return p.titel; }).join(", ") + ".";
       return;
     }
     var fehler = vergleichen(notiz);
@@ -125,11 +147,13 @@
   });
   $("gespraech-neu").addEventListener("click", function () {
     d.querySelectorAll("#rueckfragen input").forEach(function (input) { input.checked = false; });
-    ["aussagen", "kriterien", "soll-ergebnis"].forEach(function (id) { $(id).textContent = ""; });
+    ["aussagen", "kriterien", "soll-ergebnis", "fragen-hinweis"].forEach(function (id) { $(id).textContent = ""; });
+    $("gespraech-aussagen").hidden = true;
     $("gespraech-notiz").hidden = true;
     $("theory").hidden = true;
     $("gespraech-start").hidden = false;
-    uebungZeigen(false);
+    // Eine Wiederholung des Beispiels sperrt keine bereits begonnene Übung.
+    uebungZeigen(!!d.querySelector("#questions input:checked") || !$("result").hidden);
     d.querySelector("#rueckfragen input").focus();
   });
 })(typeof window !== "undefined" ? window : globalThis);

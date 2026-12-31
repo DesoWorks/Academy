@@ -24,7 +24,7 @@
       "lessons": [
         {
           "id": "lf1",
-          "title": "LF1: Ausbildungsbetrieb und berufliche Rolle · Inhaltlich fertig",
+          "title": "LF1: Ausbildungsbetrieb und berufliche Rolle",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -119,7 +119,7 @@
         },
         {
           "id": "lf2",
-          "title": "LF2: Arbeitsplätze nach Kundenwunsch ausstatten · Inhaltlich fertig",
+          "title": "LF2: Arbeitsplätze nach Kundenwunsch ausstatten",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -294,7 +294,7 @@
         },
         {
           "id": "lf3",
-          "title": "LF3: Netzwerkgrundlagen und Client-Anbindung · Inhaltlich fertig",
+          "title": "LF3: Netzwerkgrundlagen und Client-Anbindung",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -445,7 +445,7 @@
         },
         {
           "id": "lf4",
-          "title": "LF4: Schutzbedarf und Grundlagen der IT-Sicherheit · Inhaltlich fertig",
+          "title": "LF4: Schutzbedarf und Grundlagen der IT-Sicherheit",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -516,7 +516,7 @@
         },
         {
           "id": "lf5",
-          "title": "LF5: Programmiergrundlagen und Datenverwaltung · Inhaltlich fertig",
+          "title": "LF5: Programmiergrundlagen und Datenverwaltung",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -625,7 +625,7 @@
       "lessons": [
         {
           "id": "lf6",
-          "title": "LF6: Support und Bearbeitung von Servicefällen · Inhaltlich fertig",
+          "title": "LF6: Support und Bearbeitung von Servicefällen",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -728,7 +728,7 @@
         },
         {
           "id": "lf7",
-          "title": "LF7: Cyber-physische Systeme ergänzen · Inhaltlich fertig",
+          "title": "LF7: Cyber-physische Systeme ergänzen",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -807,7 +807,7 @@
         },
         {
           "id": "lf8",
-          "title": "LF8: Datenaustausch zwischen Systemen · Inhaltlich fertig",
+          "title": "LF8: Datenaustausch zwischen Systemen",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -886,7 +886,7 @@
         },
         {
           "id": "lf9",
-          "title": "LF9: Planung und Einrichtung von Netzwerken und Diensten · Inhaltlich fertig",
+          "title": "LF9: Planung und Einrichtung von Netzwerken und Diensten",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -971,7 +971,7 @@
       "lessons": [
         {
           "id": "lf10b",
-          "title": "LF10b: Serveradministration und Automatisierung · Inhaltlich fertig",
+          "title": "LF10b: Serveradministration und Automatisierung",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -1082,7 +1082,7 @@
         },
         {
           "id": "lf11b",
-          "title": "LF11b: Sicherer Betrieb vernetzter IT-Systeme · Inhaltlich fertig",
+          "title": "LF11b: Sicherer Betrieb vernetzter IT-Systeme",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [
@@ -1193,7 +1193,7 @@
         },
         {
           "id": "lf12b",
-          "title": "LF12b: Planung und Umsetzung eines Systemintegrationsprojekts · Inhaltlich fertig",
+          "title": "LF12b: Planung und Umsetzung eines Systemintegrationsprojekts",
           "coverage": "inhaltlich",
           "assessmentStatus": "vorhanden",
           "blocks": [

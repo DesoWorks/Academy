@@ -125,26 +125,28 @@ test("unbekannte oder nicht untersuchte Befunde werden abgewiesen", () => {
 test("KF-01 trennt Abdeckung und Zugriff und schaltet nichts frei", () => {
   const status = katalog.UEBERSICHT_STATUS;
   assert.deepEqual(Object.keys(status.abdeckung), ["inhaltlich", "verfuegbar", "im-aufbau", "in-vorbereitung", "geplant"]);
-  assert.match(status.abdeckung.inhaltlich.hinweis, /keine Produktfreigabe/);
+  assert.equal(status.abdeckung.inhaltlich.label, "");
+  assert.equal(status.abdeckung.inhaltlich.hinweis, "");
+  assert.match(status.abdeckung.inhaltlich.intern, /Keine Produktfreigabe/);
   for (const id of ["lf1", "lf2", "lf3", "lf4", "lf5", "lf6", "lf7", "lf8", "lf9"]) {
     assert.equal(feld(id).status, "verfuegbar", id);
     assert.equal(feld(id).abdeckung, "inhaltlich", id);
     assert.equal(status.statusInfo(feld(id)).offen, true, id);
-    assert.equal(status.feldzeile(feld(id), 3), "Inhaltlich fertig · 3 abgeschlossen", id);
+    assert.equal(status.feldzeile(feld(id), 3), "3 abgeschlossen", id);
     assert.equal(status.lektionOffen(feld(id).unterthemen[0], feld(id)), true, id);
   }
   /* LF10b bis LF12b sind inhaltlich fertig. Das ist keine Produktfreigabe. */
   assert.equal(feld("lf10b").status, "verfuegbar");
   assert.equal(feld("lf10b").abdeckung, "inhaltlich");
-  assert.equal(status.feldzeile(feld("lf10b"), 0), "Inhaltlich fertig · 0 abgeschlossen");
+  assert.equal(status.feldzeile(feld("lf10b"), 0), "0 abgeschlossen");
   assert.equal(feld("lf11b").status, "verfuegbar");
   assert.equal(feld("lf11b").abdeckung, "inhaltlich");
-  assert.equal(status.feldzeile(feld("lf11b"), 0), "Inhaltlich fertig · 0 abgeschlossen");
+  assert.equal(status.feldzeile(feld("lf11b"), 0), "0 abgeschlossen");
   assert.equal(feld("lf12b").status, "verfuegbar");
   assert.equal(feld("lf12b").abdeckung, "inhaltlich");
   assert.equal(feld("lf12b").unterthemen.length, 9);
   assert.equal(feld("lf12b").unterthemen.at(-1).typ, "lernzielkontrolle");
-  assert.equal(status.feldzeile(feld("lf12b"), 0), "Inhaltlich fertig · 0 abgeschlossen");
+  assert.equal(status.feldzeile(feld("lf12b"), 0), "0 abgeschlossen");
   assert.equal(felder().some((eintrag) => eintrag.abdeckung === "verfuegbar"), false);
   assert.equal(felder().some((eintrag) => eintrag.abdeckung === "im-aufbau"), false);
 });
@@ -181,12 +183,12 @@ test("Labor und Übersicht führen keine System- oder Netzwerkaufrufe aus", () =
   assert.doesNotThrow(() => new Function(fs.readFileSync(path.join(WEB, "js", "navigation.js"), "utf8")));
 });
 
-test("HARMONY hebt Modul 1.0.20 und Paket 0.3.1-dev.20, Core bleibt 0.3.0", () => {
+test("HARMONY hebt Modul 1.0.21 und Paket 0.3.1-dev.21, Core bleibt 0.3.0", () => {
   const paket = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "package.json"), "utf8"));
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "modules", "it-systemintegration", "academy-module.json"), "utf8"));
   const version = fs.readFileSync(path.join(__dirname, "..", "src", "core", "version.js"), "utf8");
-  assert.equal(paket.version, "0.3.1-dev.20");
-  assert.equal(manifest.version, "1.0.20");
+  assert.equal(paket.version, "0.3.1-dev.21");
+  assert.equal(manifest.version, "1.0.21");
   assert.match(version, /CORE_VERSION = "0\.3\.0"/);
 });
 

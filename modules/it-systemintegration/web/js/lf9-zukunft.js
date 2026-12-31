@@ -8,7 +8,7 @@
     theory: [
       ["Zufriedenheit", "Die Caféleitung ist im Beispiel zufrieden, wenn Gäste im Besprechungsraum ankommen, die Kasse getrennt bleibt und die Notiz das nachvollziehbar sagt. Ein zusätzliches Gerät, das niemand gefordert hat, erhöht die Zufriedenheit nicht."],
       ["Zukunft", "Zukunftsfähig heißt hier: die Grenze und die Mindestkapazität sind so notiert, dass eine spätere Änderung sichtbar wird. Es heißt nicht, schon heute Geräte für hundert Gäste einzuplanen. Zehn gleichzeitige Endgeräte bleiben die vereinbarte Planungskapazität."],
-      ["Keine Abnahme", "Diese Beurteilung gibt das Lernfeld nicht frei. Lernfeld 9 bleibt im Katalog auf In Kürze, bis Dennis es ausdrücklich freigibt. Die Planung ist eine Übung, kein beauftragter Umbau."],
+      ["Übung, kein Auftrag", "Die Planung ist eine Übung, kein beauftragter Umbau. Zufriedenheit wird an der erfüllten Anforderung gemessen."],
     ],
     questions: [
       { id: "q1", prompt: "Wann gilt die Caféleitung im Beispiel als zufrieden?", correct: "drei", options: [

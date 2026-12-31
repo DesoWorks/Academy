@@ -171,4 +171,71 @@
     werkzeug: werkzeug,
     einstieg: einstieg
   };
+
+  // Das Modul kennt seine Lektionsstruktur. Die Shell erhält nur v2-Daten, keinen DOM-Zugriff.
+  function lernkontext() {
+    var doc = global.document;
+    var row = findeDatei(global.location.pathname.replace(/^\//, ""));
+    if (!row || row.lesson.typ !== "lektion" || row.lesson.status !== "verfuegbar" ||
+        row.lesson.page !== doc.body.getAttribute("data-page")) return;
+    var haupt = doc.querySelector("main");
+    if (!haupt) return;
+    var letzter = "";
+    var frage = null;
+
+    function kurz(wert, max) {
+      return String(wert || "").replace(/\s+/g, " ").trim().slice(0, max);
+    }
+    function lesen(knoten, max) {
+      if (!knoten || knoten.closest("[hidden], [aria-hidden=true], [aria-live], .result, [contenteditable]") ||
+          knoten.querySelector("[hidden], [aria-hidden=true], [aria-live], input, select, textarea, button, [contenteditable], script, style")) return "";
+      return kurz(knoten.textContent, max);
+    }
+    function anbieten() {
+      var teil = haupt.querySelector(":scope > section.abschnitt:not([hidden])");
+      var ueben = teil && teil.id === "exercise";
+      var angebot = {
+        version: "v2", modul: global.location.hostname, seitenId: row.lesson.id,
+        modus: ueben ? "ueben" : "lernen", lernfeld: kurz(row.field.id, 120),
+        lektion: kurz(row.lesson.titel, 120)
+      };
+      var ziel = kurz(row.lesson.beschreibung, 120);
+      if (ziel) angebot.lernziel = ziel;
+      var titel = teil && lesen(teil.querySelector(":scope > h2"), 120);
+      if (titel) angebot.abschnitt = titel;
+      if (ueben) {
+        // Nur der angeklickte Aufgabenstamm, keine Antworten, Auswertung oder Eingaben.
+        var hinweis = lesen(teil.querySelector(":scope > p:first-of-type"), 240);
+        if (hinweis) angebot.uebungshinweis = hinweis;
+        var stamm = frage && teil.contains(frage) && lesen(frage.querySelector(":scope > legend"), 400);
+        if (stamm) angebot.ausschnitt = stamm;
+      } else {
+        frage = null;
+        if (teil && ["start", "case", "finish"].includes(teil.id)) {
+          var texte = Array.from(teil.querySelectorAll(":scope > p:not([id]), :scope > #theory > p, :scope > ul > li"))
+            .map(function (node) { return lesen(node, 400); }).filter(Boolean);
+          if (texte.length) angebot.ausschnitt = kurz(texte.join(" "), 400);
+          var beispiele = Array.from(teil.querySelectorAll(":scope > .steps > article > p, :scope > .beispiel > p, :scope > .dora > li"))
+            .map(function (node) { return lesen(node, 160); }).filter(Boolean).slice(0, 2);
+          if (beispiele.length) angebot.beispiele = beispiele;
+        }
+      }
+      var stand = JSON.stringify(angebot);
+      if (stand === letzter) return;
+      letzter = stand;
+      global.parent.postMessage({ typ: "academy-modulvertrag", vertrag: angebot }, "academy://app");
+    }
+    haupt.addEventListener("focusin", function (event) {
+      var feld = event.target.closest("#exercise #questions > fieldset");
+      if (feld && feld !== frage) { frage = feld; anbieten(); }
+    });
+    var wechsel = new global.MutationObserver(anbieten);
+    wechsel.observe(haupt, { subtree: true, attributes: true, attributeFilter: ["hidden"], childList: true });
+    global.addEventListener("pageshow", function () { letzter = ""; anbieten(); });
+    anbieten();
+  }
+  if (global.location && global.location.protocol === "academy:" && global.parent && global.parent !== global && global.document) {
+    if (global.document.readyState === "loading") global.document.addEventListener("DOMContentLoaded", lernkontext, { once: true });
+    else lernkontext();
+  }
 })(typeof window !== "undefined" ? window : globalThis);

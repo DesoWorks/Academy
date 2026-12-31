@@ -230,8 +230,9 @@
 
   var ABDECKUNG = {
     "inhaltlich": {
-      label: "Inhaltlich fertig",
-      hinweis: "Die Lerninhalte dieses Lernfelds sind fachlich abgeschlossen und bearbeitbar. Das ist keine Produktfreigabe."
+      label: "",
+      hinweis: "",
+      intern: "Fachlich abgeschlossen. Keine Produktfreigabe. Nicht in der Lernoberfläche anzeigen."
     },
     "verfuegbar": {
       label: "Verfügbar",
@@ -271,6 +272,7 @@
   }
   function feldzeile(field, abgeschlossen) {
     var info = statusInfo(field);
+    if (info.offen && !info.label) return abgeschlossen + " abgeschlossen";
     if (info.offen) return info.label + " · " + abgeschlossen + " abgeschlossen";
     if (info.key === "in-vorbereitung") return info.label + " · nicht freigegeben";
     return info.label + " · noch keine Lerninhalte";

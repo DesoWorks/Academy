@@ -1,6 +1,6 @@
 # ATHENA – Modulvertrag v2
 
-Stand: 27.12.2026. Academy-seitig fertig. Keine Produktfreigabe. Keine Live-Anbindung.
+Stand: 31.12.2026. DEV.21. Keine Produktfreigabe. Zum Liveweg siehe [DEV21-KONTEXT](DEV21-KONTEXT.md).
 
 Der Vertrag liegt in `src/core/athena/vertrag.js`. Unbekannte Versionen werden abgewiesen. Es gibt kein stilles Herabstufen auf v1. Der bisherige lokale Vertrag v1 bleibt in `src/renderer/ki-kern.js` für die vorhandenen Referenzen. Laborfelder wie Präfix und Basis gehören nicht in den Core.
 
@@ -15,6 +15,7 @@ Der Vertrag liegt in `src/core/athena/vertrag.js`. Unbekannte Versionen werden a
 ## Optionale Nutzdaten
 
 - Lernfeld, Lektion, Lernziel, Inhalt, Ausschnitt, Begriffe
+- Neu in DEV.21: `abschnitt` (120 Zeichen), `beispiele` (bis zu zwei Texte à 160 Zeichen) und `uebungshinweis` (240 Zeichen). Im Liveweg hat `ausschnitt` Vorrang vor `inhalt`; der Hinweis gehört zum Modus `ueben`. Jedes Angebot ersetzt seinen Vorgänger vollständig.
 - Aufgabe als begrenzter Text
 - Fortschritt als ganze Zahl von 0 bis 100
 - Ort: `theorie`, `werkstatt` oder `kontrolle`
@@ -47,4 +48,4 @@ Das Modul vergibt keine Rechte und keine Aktionen. Die Shell setzt ausschließli
 
 Der Classroom-Port bleibt an die bestehende Systemintegrations-Herkunft gebunden. Er ist nicht dieser Vertrag.
 
-Die Live-Anmeldung bleibt geschlossen.
+Module können weder die Live-Anmeldung noch das Senden einer Frage auslösen.

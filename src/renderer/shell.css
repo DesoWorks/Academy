@@ -701,6 +701,18 @@ body.modul-offen #ergebnis:empty { display: none; }
 }
 .academy-tutor-hinweis { font-weight: 600; }
 .academy-tutor-aktionen { display: flex; flex: none; gap: 0.25rem; }
+/* DEV.21: kompakte Kopfzeile mit Eule und Icon-Knöpfen. */
+.academy-tutor-kopf-eule { flex: none; width: 1.5rem; height: 1.5rem; color: var(--akzent); }
+.academy-tutor-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
 
 .academy-tutor-koerper {
   display: flex;
@@ -714,20 +726,42 @@ body.modul-offen #ergebnis:empty { display: none; }
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.25rem 0.125rem;
+  gap: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.125rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rahmen) transparent;
 }
+.academy-tutor-log[hidden] { display: none; }
+/* Schlanke Scrollleisten für Chromium (Electron). */
+.academy-tutor-log::-webkit-scrollbar,
+.academy-tutor pre::-webkit-scrollbar,
+.academy-tutor-eingabe::-webkit-scrollbar { width: 8px; height: 8px; }
+.academy-tutor-log::-webkit-scrollbar-track,
+.academy-tutor pre::-webkit-scrollbar-track,
+.academy-tutor-eingabe::-webkit-scrollbar-track { background: transparent; }
+.academy-tutor-log::-webkit-scrollbar-thumb,
+.academy-tutor pre::-webkit-scrollbar-thumb,
+.academy-tutor-eingabe::-webkit-scrollbar-thumb {
+  background: var(--rahmen);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.academy-tutor-log::-webkit-scrollbar-thumb:hover { background-color: var(--text-gedaempft); }
 .academy-tutor-leer { margin: auto 0; color: var(--text-gedaempft); text-align: center; }
 /* Nutzer- und Tutornachricht: getrennt über Ausrichtung, Fläche, Rahmen und Absender, nicht nur Farbe. */
 .academy-tutor-nachricht {
-  max-width: 85%;
-  padding: 0.5rem 0.75rem;
+  max-width: 88%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem 0.375rem;
   border: 1px solid var(--rahmen);
   border-radius: 12px;
-  line-height: 1.4;
-  white-space: pre-wrap;
+  font-size: 0.94rem;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .academy-tutor-nachricht.ist-lernende {
@@ -738,13 +772,103 @@ body.modul-offen #ergebnis:empty { display: none; }
 }
 .academy-tutor-nachricht.ist-tutor {
   align-self: flex-start;
+  width: 88%;
   background: var(--hintergrund);
   color: var(--text);
   border-bottom-left-radius: 4px;
 }
-.academy-tutor-absender { display: block; font-size: 0.75rem; font-weight: 600; }
+.academy-tutor-absender { display: block; margin-bottom: 0.125rem; font-size: 0.75rem; font-weight: 600; opacity: 0.85; }
+/* Klartext behält Zeilenumbrüche. Gerenderter Inhalt bestimmt seine Abstände selbst. */
+.academy-tutor-text.ist-klartext { white-space: pre-wrap; }
+.academy-tutor-text.ist-markdown > :first-child { margin-top: 0; }
+.academy-tutor-text.ist-markdown > :last-child { margin-bottom: 0; }
+.academy-tutor-text :where(p, ul, ol, table, h1, h2, h3, h4) { margin: 0.375rem 0; }
+.academy-tutor-text :where(h1, h2, h3, h4) { font-size: 1rem; line-height: 1.3; }
+.academy-tutor-text :where(ul, ol) { padding-left: 1.25rem; }
+.academy-tutor-text table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.875rem; }
+.academy-tutor-text :where(th, td) { padding: 0.25rem 0.5rem; border: 1px solid var(--rahmen); text-align: left; vertical-align: top; }
+.academy-tutor-text code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.875em;
+  padding: 0.05rem 0.25rem;
+  border-radius: 4px;
+  background: var(--flaeche);
+  border: 1px solid var(--rahmen);
+}
+/* Codeblöcke und Schaubilder: Monospace, Abstände bleiben, horizontal scrollbar statt Umbruch. */
+.academy-tutor-code { position: relative; margin: 0.5rem 0; }
+.academy-tutor-text pre {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  padding-top: 2rem;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  tab-size: 4;
+  background: var(--flaeche);
+  border: 1px solid var(--rahmen);
+  border-radius: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rahmen) transparent;
+}
+.academy-tutor-text pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+.academy-tutor-code > .academy-tutor-kopieren { position: absolute; top: 0.25rem; right: 0.25rem; }
+
+/* Kopierknöpfe: dezent, auf Hover und Fokus deutlich. */
+.academy-tutor-werkzeuge { display: flex; justify-content: flex-end; margin-top: 0.25rem; }
+.academy-tutor-kopieren {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.75rem;
+  padding: 0.125rem 0.5rem;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--text-gedaempft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.academy-tutor-kopieren .academy-tutor-icon { width: 0.875rem; height: 0.875rem; }
+.academy-tutor-kopieren:hover,
+.academy-tutor-kopieren:focus-visible { color: var(--text); background: var(--hover-flaeche); border-color: var(--rahmen); }
+.academy-tutor-code > .academy-tutor-kopieren { background: var(--flaeche); border-color: var(--rahmen); }
+
+/* Pause während der Lernzielkontrolle: ruhiger Hinweis statt Verlauf. */
+.academy-tutor-pause {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 1rem;
+  text-align: center;
+  border: 1px dashed var(--rahmen);
+  border-radius: 10px;
+  background: var(--hintergrund);
+}
+.academy-tutor-pause[hidden] { display: none; }
+.academy-tutor-pause-titel { margin: 0; font-weight: 600; }
+.academy-tutor-pause-text { margin: 0; font-size: 0.875rem; color: var(--text-gedaempft); line-height: 1.45; }
+.academy-tutor-eingabe:disabled { opacity: 0.6; cursor: not-allowed; }
+.academy-tutor-unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .academy-tutor-ladezeile { display: flex; align-items: center; gap: 0.5rem; }
+.academy-tutor-ladezeile:has(> [hidden]:first-child):has(> [hidden]:last-child) { display: none; }
 .academy-tutor-laden,
 .academy-tutor-meldung,
 .academy-tutor-fehler { margin: 0; font-size: 0.875rem; }
@@ -797,11 +921,23 @@ body.modul-offen #ergebnis:empty { display: none; }
 .academy-tutor-knopf:disabled { opacity: 0.5; cursor: not-allowed; }
 /* Kompakte Fensterknöpfe: gleiche Fläche, Name über aria-label und title. */
 .academy-tutor-fensterknopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
   min-width: 2rem;
   min-height: 2rem;
-  padding: 0 0.5rem;
+  height: 2rem;
+  padding: 0;
   line-height: 1;
   font-size: 0.9rem;
+  color: var(--text-gedaempft);
+  background: transparent;
+  border-color: transparent;
+}
+.academy-tutor-fensterknopf:hover:not(:disabled),
+.academy-tutor-fensterknopf:focus-visible { color: var(--text); }
+.academy-tutor-abbrechen { min-height: 1.875rem; padding: 0.125rem 0.625rem; font-size: 0.875rem; }
 }
 .academy-tutor-senden {
   background: var(--primaer-flaeche);
@@ -810,14 +946,37 @@ body.modul-offen #ergebnis:empty { display: none; }
   font-weight: 600;
 }
 .academy-tutor-senden:hover:not(:disabled) { background: var(--primaer-flaeche); border-color: var(--hover-rahmen); }
-/* Wiederaufruf nach dem Schließen: oberhalb der Back-to-top-Freizone. */
+/* Wiederaufruf nach dem Schließen: runde ATHENA-Schaltfläche in der Formensprache von Back-to-top
+   (2,9 rem, Akzentrand, Fläche). Back-to-top endet bei 3,8 rem, der Ruf beginnt bei 5 rem. */
 .academy-tutor-ruf {
   position: fixed;
-  right: 1rem;
+  right: max(0.9rem, env(safe-area-inset-right));
   bottom: 5rem;
   z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  min-height: 0;
+  padding: 0;
+  color: var(--akzent);
+  background: var(--flaeche);
+  border: 2px solid var(--akzent);
+  border-radius: 50%;
   box-shadow: 0 0.25rem 0.75rem var(--tiefe);
 }
+.academy-tutor-ruf:hover { color: var(--akzent); }
+.academy-tutor-ruf:focus-visible { outline: 3px solid var(--farbe-fokus); outline-offset: 2px; }
+/* Eule: Silhouette in currentColor, Augen und Schnabel in der Fläche. Hell und dunkel über Tokens. */
+.athena-eule { display: block; width: 1.75rem; height: 1.75rem; }
+.athena-eule .eule-koerper { fill: currentColor; }
+.athena-eule .eule-auge { fill: var(--flaeche); }
+.athena-eule .eule-pupille { fill: currentColor; }
+.athena-eule .eule-feder { fill: none; stroke: var(--flaeche); stroke-width: 1.4; stroke-linecap: round; }
+.academy-tutor-kopf .athena-eule .eule-auge,
+.academy-tutor-kopf .athena-eule .eule-feder { fill: var(--signet); }
+.academy-tutor-kopf .athena-eule .eule-feder { fill: none; stroke: var(--signet); }
 
 /* Größenänderung über Ränder und Ecken. Die Ecke rechts unten ist zusätzlich ein Tastaturgriff. */
 .academy-tutor-rand { position: absolute; z-index: 1; touch-action: none; }

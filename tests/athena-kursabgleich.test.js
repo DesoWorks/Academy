@@ -154,7 +154,7 @@ test("Sichtbare Statushinweise behaupten weder Planung noch eine Anmeldung durch
     const html = fs.readFileSync(path.join(__dirname, "..", "src", "renderer", page + ".html"), "utf8");
     assert.match(html, /offizielle Anmeldung/);
     assert.match(html, /meldet dich nicht an/);
-    assert.match(html, /Testadapter/);
+    assert.doesNotMatch(html, /Testadapter/);
     assert.doesNotMatch(html, /KI-Lernassistent ist geplant|Kein Anbieter eingerichtet|Live-Zugang ist nicht allgemein freigegeben/);
   }
 });

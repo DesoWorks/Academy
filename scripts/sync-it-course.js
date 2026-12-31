@@ -54,7 +54,7 @@ function sections(data = catalog(), files = pages()) {
       const control = blocks.some(b => b.type === "lernzielkontrolle");
       const label = id.replace(/^lf/, "LF");
       return {
-        id, title: `${label}${field ? ": " + field.titel : ""} · ${content ? info.label : "offen"}${control ? "" : " · Lernzielkontrolle offen"}`,
+        id, title: `${label}${field ? ": " + field.titel : ""}${content ? (info.label ? " · " + info.label : "") : " · offen"}${control ? "" : " · Lernzielkontrolle offen"}`,
         coverage: content ? info.key : "offen", assessmentStatus: control ? "vorhanden" : "offen", blocks
       };
     })

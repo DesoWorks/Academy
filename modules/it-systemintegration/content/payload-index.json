@@ -160,8 +160,8 @@
     },
     {
       "path": "web/js/bereich-seite.js",
-      "sha256": "79ffbe906b59cfb4beceaf5fde5b94d62d50461186931d686aec02d0d6402945",
-      "size": 19625
+      "sha256": "0cb550875c7cf1310d315b1b3c672876ec62a8b8bec96a250a7f19bce6f15150",
+      "size": 19464
     },
     {
       "path": "web/js/bwl-werkstatt.js",
@@ -205,8 +205,8 @@
     },
     {
       "path": "web/js/katalog-hilfe.js",
-      "sha256": "de39ee18086f3615780c80f1b18869a6275167a4aab54ee375d7f5eac0667cf2",
-      "size": 5763
+      "sha256": "664ea00b352f33c79d3d3d8167836eee3ca4274cc775318b4181121d5f327bde",
+      "size": 9396
     },
     {
       "path": "web/js/ki-seite.js",
@@ -805,8 +805,8 @@
     },
     {
       "path": "web/js/lf8-reflexion.js",
-      "sha256": "76a953a2ed8765cd48fdc5631baab3ce5355b0fb3c86faddf9c5cbc1c47fad56",
-      "size": 4478
+      "sha256": "94df0bbbcc4ec1c9698824ae0d57de0300e1fa1ee6caeecf4a57354e0f6721b3",
+      "size": 4417
     },
     {
       "path": "web/js/lf8-struktur.js",
@@ -820,8 +820,8 @@
     },
     {
       "path": "web/js/lf9-anforderung.js",
-      "sha256": "d8a44088547fa1770d8d94c49666b6dcf99b4aa9b85f4adfc0f3f4828d90c517",
-      "size": 10276
+      "sha256": "ba7a478020ed35b8cfadc3ed3be2f35d6e30922122e2595ba0186960f3c8a119",
+      "size": 11318
     },
     {
       "path": "web/js/lf9-anschluss.js",
@@ -875,13 +875,13 @@
     },
     {
       "path": "web/js/lf9-zukunft.js",
-      "sha256": "4adc9f0b54567ebadf6b75288776cdc15b82a32b6ca3f9b811a00427d2a20848",
-      "size": 4548
+      "sha256": "1d5af784a72278fa7e4dacb33f6273bdee092defbebd49c99c5a21690174f18d",
+      "size": 4484
     },
     {
       "path": "web/js/module-daten.js",
-      "sha256": "f40677d68c75c18644a733e9273c0dcefeef0e5d61713b82cca1e836ef0e706b",
-      "size": 57135
+      "sha256": "2812ea06842dec0b894160be669c8dc607a06b86a5c0393aabdef492aa5540af",
+      "size": 57189
     },
     {
       "path": "web/js/navigation.js",
@@ -930,8 +930,8 @@
     },
     {
       "path": "web/js/startseite.js",
-      "sha256": "082d07b59748ad5e56927e4e1f64a873f95799cbc59af210044894f4952383b3",
-      "size": 11303
+      "sha256": "43198621ce2c91491fbb54be092880848f8c6ca0577518f551c9b28cb4e0168c",
+      "size": 11654
     },
     {
       "path": "web/js/subnetting.js",
@@ -940,7 +940,7 @@
     },
     {
       "path": "web/js/version.js",
-      "sha256": "348e51a04971fc6ddbc12f33127bc1cfe001633eaa5e03a897ef88ad47534864",
+      "sha256": "dc2682812689fa5023c5f9d62710cf745560042237e66f39aab9e6d347b6d258",
       "size": 1200
     },
     {
@@ -1070,8 +1070,8 @@
     },
     {
       "path": "web/module/lf10b-kontrolle.html",
-      "sha256": "45b6644e2d621f52a3ff1112a94497aef62bcc96cbca89cb94f8ed9728130ca9",
-      "size": 4852
+      "sha256": "dd0934860cf3be66f504042b9b7a43f785fbfaf99b3f0091316cf7dfabd3af28",
+      "size": 4742
     },
     {
       "path": "web/module/lf10b-rechte.html",
@@ -1125,8 +1125,8 @@
     },
     {
       "path": "web/module/lf11b-kontrolle.html",
-      "sha256": "00030a4fd100eae82a6ad7334f360c5aae378bf150d740498196154e78fb5176",
-      "size": 4748
+      "sha256": "1e9dad45d065cd349fef469273d0270c1db367a3a7183b872ca7f3d1a2ed929d",
+      "size": 4668
     },
     {
       "path": "web/module/lf11b-netzsicherheit.html",
@@ -1200,8 +1200,8 @@
     },
     {
       "path": "web/module/lf12b-kontrolle.html",
-      "sha256": "4c107b94c15936a58eb45c6bce74a000dbb46045221d6fea09397fa48c23e051",
-      "size": 4641
+      "sha256": "ec022ba5df8aae81159bf026ec1d50186e6a1fe0dce7e6a831080e71c7fdbe12",
+      "size": 4561
     },
     {
       "path": "web/module/lf12b-projektwerkstatt.html",
@@ -1575,138 +1575,138 @@
     },
     {
       "path": "web/module/lf7-auswahl.html",
-      "sha256": "bdc6a63a7053734dde7e1fb31b706d4c4c957def788618ce0dafc2d5325ac75b",
-      "size": 6418
+      "sha256": "c17112a0feafb86af55b4eb6f2e9dd9ede77f2833450bcd59c20141153f36cb7",
+      "size": 6312
     },
     {
       "path": "web/module/lf7-fluesse.html",
-      "sha256": "5a031c34b68307fcb191d13b55af6a4a5cda78092020ad20150d6bf855d90b40",
-      "size": 6400
+      "sha256": "418a8faab8e0ea9d8727ae531831a3bdd4f28e0a0f863967ecf45fbfe9c431af",
+      "size": 6294
     },
     {
       "path": "web/module/lf7-kontrolle.html",
-      "sha256": "4620dd3a1ebf7ac2d57cc56dd1728167064a46eacab0acd5567450d6c1a2f9f7",
-      "size": 4824
+      "sha256": "8bc74bb68f140b911e383731a69e75174fab837555a8897f8b295178baec5f26",
+      "size": 4718
     },
     {
       "path": "web/module/lf7-pruefung.html",
-      "sha256": "f247f728908877b3b73d3e8bc46f9b4f20b8ba7e6653d92fd4e65249b46b5555",
-      "size": 13692
+      "sha256": "d338ecc99de3180d7669d8570ea6b82bdd57199843d1fd7180c25c242cba19bc",
+      "size": 13586
     },
     {
       "path": "web/module/lf7-schnittstelle.html",
-      "sha256": "3b0653504cda9104c166119e98dbf7d89e6e7457d6dcaef73eaa827c2d8e29b8",
-      "size": 6373
+      "sha256": "4eec8b45293045ff198270d54e8471f2017b739f60ead6a921a83a17b7e156f4",
+      "size": 6267
     },
     {
       "path": "web/module/lf7-sicherheit.html",
-      "sha256": "09daf3e654261f81d443f2638c869085dcb9d3b60604839900c878feee1d936b",
-      "size": 6382
+      "sha256": "bf649b0e9f3d664f9158f3bc8133f60f854125d780c0464d8ec2a54faeadee7e",
+      "size": 6276
     },
     {
       "path": "web/module/lf7-system.html",
-      "sha256": "b2613f5c35d9433ce9fae9bd840f9b42f9e79fd6c77264d15d4459628840e1cc",
-      "size": 6326
+      "sha256": "591db759a1117541c5f7d17cd5e60019ba93bb0769326f37c60f900269044c80",
+      "size": 6220
     },
     {
       "path": "web/module/lf7-unterlage.html",
-      "sha256": "58fbe2cda8f17e73f56cdb9c878671f8459f1a4a260469ebc1374d44d8280fda",
-      "size": 6419
+      "sha256": "798dcce79f8c70f7f792ad23a9cbcb14fa2a6ca1f167a4e2f2be4d76fe0ece54",
+      "size": 6313
     },
     {
       "path": "web/module/lf7-zusammenfuehren.html",
-      "sha256": "71c9f3e09464d6350f91eef6d327735cddc0f14f86e6d72b4433b134ee3849aa",
-      "size": 10578
+      "sha256": "97245d51cd276f83d95331f6c55f3afcf94d94c5d1705ab659420695ba9404f8",
+      "size": 10472
     },
     {
       "path": "web/module/lf8-aufbereiten.html",
-      "sha256": "dd18d701ae728968b423fd17af8c16311184ff5223bb4e559cdf0ca77fefe20f",
-      "size": 16479
+      "sha256": "7130298c51520755beb92e8d1c903f81410e9578bf61e328ba3923fd9a18d42b",
+      "size": 16373
     },
     {
       "path": "web/module/lf8-auswahl.html",
-      "sha256": "a91899e134dfea5da81764aa451a193460b5dc417e7f7ceb2fa24ae5810599c3",
-      "size": 6335
+      "sha256": "6243f33315d25105126fc1b0d5090a8ec6f71a9b022b31db7cb872bccac6a010",
+      "size": 6229
     },
     {
       "path": "web/module/lf8-kontrolle.html",
-      "sha256": "798cc69cc7bb2af7d43556f882c11d2f480fc55217f005b39afbb5352739b46e",
-      "size": 4612
+      "sha256": "52651570c586f02a879263d09f816f12ed7affe588909c2353e5fb7d4ef2c6dd",
+      "size": 4506
     },
     {
       "path": "web/module/lf8-konzept.html",
-      "sha256": "0ec352db5702265482b1c79b354aefbaee9618a05e68a7aa7ce0182714c9f07d",
-      "size": 6340
+      "sha256": "f583d8fb10665d052cd69419cec18119cc3b07e19fe46807026458cacbaa788c",
+      "size": 6234
     },
     {
       "path": "web/module/lf8-quellen.html",
-      "sha256": "cd6372b117fb24e89cad1d2eb6aa6de0c851898bcb9ff3b6a234d5374d2d9b83",
-      "size": 6301
+      "sha256": "3f3a3ed0cd94850c79c9bc2bbbca0fe580b380e9cb46a65cec28f3e9357151bf",
+      "size": 6195
     },
     {
       "path": "web/module/lf8-recht.html",
-      "sha256": "b5dfec7bc3dc1933afcf4eba853bb02d33ecbe425454805bb127b1d101da66f8",
-      "size": 6305
+      "sha256": "d34fb722a7cb195bc6723ac6df663f7c77410332690ad5ed01e028525c3d86b1",
+      "size": 6199
     },
     {
       "path": "web/module/lf8-reflexion.html",
-      "sha256": "fa1031989e23c74330cfe22bd2368b48c6963b25710c114743af58662bc67afc",
-      "size": 6684
+      "sha256": "f672789769bf260104a0a777f1068e8e6691f755c472618b7c0df89c529a0691",
+      "size": 6578
     },
     {
       "path": "web/module/lf8-struktur.html",
-      "sha256": "73164774b21239d3dd94389a146db609a81a9f4550bbdd8a34dd2b410c6a559f",
-      "size": 11785
+      "sha256": "85abcf505102ffc9c047f6cb60c1987658a72c436a1474eb86274f2462d4974a",
+      "size": 11679
     },
     {
       "path": "web/module/lf8-uebergabe.html",
-      "sha256": "7f393f0d8d8b69a2d9a88ec3270f81480a6125c4f5247a7110cdc175180a3100",
-      "size": 6607
+      "sha256": "afbc6dcf25c08ab1913f8e9bf4428a1e2840129b7963819cc0b51b860e234fcd",
+      "size": 6501
     },
     {
       "path": "web/module/lf9-anforderung.html",
-      "sha256": "4861922ed5a66439910ca50f3167c493bfc7edd25ac5b88f49c2deecb55c843e",
-      "size": 9032
+      "sha256": "bf5be47c197d19aad506ad95eb6d0a75b3c3566219f5798a38f206d6305a2507",
+      "size": 9233
     },
     {
       "path": "web/module/lf9-dienste.html",
-      "sha256": "c904e5b4ea9f0e1377a4f808ca6255ab9a878d8721ed17935b0077eb3ddb553c",
-      "size": 6653
+      "sha256": "ed48ebc4a2a0374137136212dee95535fe68c5abd0d77293e8fd5190e32cbad9",
+      "size": 6547
     },
     {
       "path": "web/module/lf9-eignung.html",
-      "sha256": "af9fcdbaa1eed94180894c2db855f8e567fe4529797ed5fab3022e1371ebe05a",
-      "size": 6753
+      "sha256": "46a7ae3395f4dd23b99b68b40ddadc841645a877e92037b14b6d07b6ff12b423",
+      "size": 6647
     },
     {
       "path": "web/module/lf9-infrastruktur.html",
-      "sha256": "5b47ae965047cfcc73fcfa1ad774dc12919627f053151d24fd499dfc806ec291",
-      "size": 16279
+      "sha256": "760ae99b65f8dd4251d6c3561dfa662c7aff68bef6d05ebe2ab6941a63ea5363",
+      "size": 16173
     },
     {
       "path": "web/module/lf9-ist.html",
-      "sha256": "8392a213be6bfd0f3f999cf3f69aa527abc2aa248216b156e08e347209ff7555",
-      "size": 6406
+      "sha256": "2e88deaffb1329bcf5324010f07ed8d902d4e14ebf4118edbd3b6083bbfbbede",
+      "size": 6300
     },
     {
       "path": "web/module/lf9-kontrolle.html",
-      "sha256": "1a2b61abe455ddfb33940a147e78578ef8186d38f27935a43421dc242d703dde",
-      "size": 4612
+      "sha256": "efbd952e3bfe7b7599a86371fd6420fd833c363b54233451dd08c703d31b7b16",
+      "size": 4506
     },
     {
       "path": "web/module/lf9-schutz.html",
-      "sha256": "95731cd3f26458d2853e2114696722ce09c5c1c3f1e2e08bb1c708df13fccd7e",
-      "size": 6423
+      "sha256": "f2551b2db6929a944cff1d9a063b8ad15da554f8a4c604c6a0ad4b097879bec9",
+      "size": 6317
     },
     {
       "path": "web/module/lf9-standard.html",
-      "sha256": "e1af4993618294d8616ff50856c84bbb155b7db5cb5ef48a7e44f1a6b2a1766f",
-      "size": 14043
+      "sha256": "c8ef7f339d3a640dc766e3f09591361969f246558f42fc48dc59f4a35cd8ed6a",
+      "size": 13937
     },
     {
       "path": "web/module/lf9-zukunft.html",
-      "sha256": "06e66f3a1460d0ded906d9839516de56c071117875972dc5c02705cdec39cf09",
-      "size": 6732
+      "sha256": "8a98a7a176fc643520bcefd96e9891cae09118c9e9ee49a8f78d0b390568f86b",
+      "size": 6626
     },
     {
       "path": "web/module/netzmaske.html",

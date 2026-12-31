@@ -90,9 +90,9 @@
     return a;
   }
 
-  function zaehler(done, total, name) {
+  function zaehler(done, total) {
     var wrap = el("div", "bereich-zaehler");
-    var text = done + " von " + total + " Lektionen in " + name + " geschafft.";
+    var text = done + " von " + total + " Lektionen abgeschlossen.";
     wrap.appendChild(el("p", null, text));
     var meter = el("span", "bereich-meter");
     meter.setAttribute("role", "img");
@@ -142,8 +142,7 @@
     var standTitel = el("h2", null, "Lernfortschritt");
     standTitel.id = "stand-titel";
     stand.appendChild(standTitel);
-    stand.appendChild(zaehler(geschafft, zaehlbar.length, "den freigegebenen Lektionen"));
-    stand.appendChild(el("p", "bereich-hinweis", "Das ist dein Lernstand. Der Entwicklungsstatus der Lernfelder steht darunter und ist etwas anderes."));
+    stand.appendChild(zaehler(geschafft, zaehlbar.length));
     board.appendChild(stand);
     ziel.appendChild(board);
 
@@ -161,9 +160,11 @@
         var info = window.UEBERSICHT_STATUS ? window.UEBERSICHT_STATUS.statusInfo(field) : { key: "geplant", label: "Geplant", offen: false };
         var li = el("li", "start-feld");
         li.appendChild(el("span", "start-feld-name", field.lernfeld || field.titel));
-        var dev = el("span", "start-feld-status", info.label);
-        dev.setAttribute("data-status", info.key || "geplant");
-        li.appendChild(dev);
+        if (info.label) {
+          var dev = el("span", "start-feld-status", info.label);
+          dev.setAttribute("data-status", info.key || "geplant");
+          li.appendChild(dev);
+        }
         if (info.offen) {
           var imFeld = hilfe.lektionen().filter(function (item) {
             return item.field.id === field.id && item.lesson.typ === "lektion" && item.lesson.fortschritt !== "isoliert" && hilfe.offen(item.lesson, item.field);

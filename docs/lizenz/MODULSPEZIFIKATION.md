@@ -39,4 +39,6 @@ Pflicht: `version` ist `v2`. `modul` und `seitenId` nennen die beobachtete Insta
 
 Optional: Lernfeld, Lektion, Lernziel, Inhalt, Ausschnitt, Begriffe, Aufgabe, Fortschritt von 0 bis 100, Ort `theorie`, `werkstatt` oder `kontrolle`, Kontrollzustand `keine`, `vorbereitung`, `laufend` oder `abgeschlossen`, Ergebnis nach Abschluss als `{ richtig, von: 10 }`, Fachrahmen mit Zielen, Quellen und Hinweis, deklarative Werkstattfelder, lesende Fähigkeiten mit Kennung, Version `1` und Verfügbarkeit.
 
+Für den aktuellen Lernschritt: `lektion`, `lernziel` und optional `abschnitt` (je höchstens 120 Zeichen), `ausschnitt` oder `inhalt` (je höchstens 400 Zeichen), `beispiele` (Liste mit bis zu zwei Texten von je höchstens 160 Zeichen) und `uebungshinweis` (höchstens 240 Zeichen, für `ueben`). Keine Lösungsdaten. Bei Wechsel des Lernschritts ersetzt ein vollständiges v2-Angebot das vorige.
+
 `aktionen` ist leer. Diese Beschreibung führt keine Aktion aus und vergibt kein Recht.

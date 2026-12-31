@@ -9,6 +9,7 @@ const FREMDE = ["system", "anweisung", "prompt", "url", "token", "rechte", "rahm
 const FELDER = [
   "version", "modul", "seitenId", "modus", "jahr", "lernfeld", "lektion", "lernziel",
   "inhalt", "begriffe", "didaktik", "zielIds", "ausschnitt", "werkstatt", "aufgabe",
+  "abschnitt", "beispiele", "uebungshinweis",
   "fortschritt", "ort", "kontrolle", "ergebnis", "fachrahmen", "faehigkeiten", "aktionen"
 ];
 const ID = /^[a-z0-9][a-z0-9.-]{0,79}$/;
@@ -127,11 +128,21 @@ function pruefe(roh, beobachtet, rechte) {
     if (!Number.isInteger(roh.jahr) || roh.jahr < 1 || roh.jahr > 4) return fehler("jahr");
     kontext.jahr = roh.jahr;
   }
-  for (const feld of ["lernfeld", "lektion", "lernziel"]) {
+  for (const feld of ["lernfeld", "lektion", "lernziel", "abschnitt"]) {
     if (!Object.hasOwn(roh, feld)) continue;
     const wert = text(roh[feld], 120);
     if (!wert) return fehler(feld);
     kontext[feld] = wert;
+  }
+  if (Object.hasOwn(roh, "beispiele")) {
+    if (!Array.isArray(roh.beispiele) || roh.beispiele.length > 2) return fehler("beispiele");
+    kontext.beispiele = Array.from(roh.beispiele, beispiel => text(beispiel, 160));
+    if (kontext.beispiele.some(beispiel => !beispiel)) return fehler("beispiele");
+  }
+  if (Object.hasOwn(roh, "uebungshinweis")) {
+    const hinweis = text(roh.uebungshinweis, 240);
+    if (!hinweis) return fehler("uebungshinweis");
+    kontext.uebungshinweis = hinweis;
   }
   if (Object.hasOwn(roh, "inhalt")) {
     const inhalt = text(roh.inhalt, 400);
@@ -203,4 +214,9 @@ function pruefe(roh, beobachtet, rechte) {
   return { ok: true, wert: kontext };
 }
 
-module.exports = { VERSION, FELDER, pruefe };
+function gesperrtDurchModul(kontext) {
+  return kontext.modus === "pruefung" || kontext.ort === "kontrolle"
+    || kontext.kontrolle === "vorbereitung" || kontext.kontrolle === "laufend";
+}
+
+module.exports = { VERSION, FELDER, pruefe, gesperrtDurchModul };

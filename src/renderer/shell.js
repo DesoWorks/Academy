@@ -579,6 +579,9 @@
             effort: status.effort,
             verbindung: echt ? "Konto verbunden" : "Lokal",
             texte: texte,
+            // DEV.21: Pause der Oberfläche nach dem Kernstatus. Die Kernsperre bleibt maßgeblich.
+            pausiert: status?.gesperrt === true,
+            verlaufHolen: typeof desktop.kiVerlauf === "function" ? function () { return desktop.kiVerlauf(); } : undefined,
             fragen: function (text) {
               if (!echt) return desktop.kiFrage(text);
               return desktop.kiLiveTutor({ ...status.aktiv, frage: text });
@@ -604,10 +607,18 @@
         oeffnen();
         return;
       }
-      var script = document.createElement("script");
-      script.src = "/athena-tutor.js";
-      script.onload = oeffnen;
-      document.head.appendChild(script);
+      function tutorLaden() {
+        if (stand !== tutorStand) return;
+        var script = document.createElement("script");
+        script.src = "/athena-tutor.js";
+        script.onload = oeffnen;
+        document.head.appendChild(script);
+      }
+      var markdown = document.createElement("script");
+      markdown.src = "/athena-markdown.js";
+      markdown.onload = tutorLaden;
+      markdown.onerror = tutorLaden;
+      document.head.appendChild(markdown);
     }).catch(function () {});
   }
 

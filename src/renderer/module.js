@@ -41,12 +41,25 @@
 
   if (window.AcademyModulvertrag) {
     window.AcademyModulvertrag.beobachte(window, rahmenJetzt, function (anfrage) {
-      if (anfrage.kontext.modus === "pruefung" || anfrage.kontext.ort === "kontrolle" || ["vorbereitung", "laufend"].includes(anfrage.kontext.kontrolle)) {
+      var kontrolle = anfrage.kontext.modus === "pruefung" || anfrage.kontext.ort === "kontrolle" || ["vorbereitung", "laufend"].includes(anfrage.kontext.kontrolle);
+      if (kontrolle) {
         document.getElementById("academy-tutor")?.athenaAbbrechen?.();
         document.getElementById("academy-live")?.athenaAbbrechen?.();
+        // DEV.21: Oberfläche sofort pausieren. Die maßgebliche Sperre bleibt die des Kerns.
+        tutorPause(true);
       }
-      if (api && typeof api.kiAngebot === "function") api.kiAngebot(anfrage).catch(function () {});
+      if (api && typeof api.kiAngebot === "function") {
+        api.kiAngebot(anfrage).then(function (antwort) {
+          // Aufheben nur, wenn der Kern ausdrücklich nicht mehr sperrt.
+          if (antwort && antwort.ok === true && typeof antwort.gesperrt === "boolean") tutorPause(antwort.gesperrt);
+        }).catch(function () {});
+      }
     });
+  }
+
+  function tutorPause(an) {
+    var ziel = document.getElementById("academy-tutor") || document.getElementById("academy-tutor-ruf");
+    if (ziel && typeof ziel.athenaPause === "function") ziel.athenaPause(an === true);
   }
 
   function renderList(result) {

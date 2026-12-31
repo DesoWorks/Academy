@@ -8,7 +8,7 @@
     theory: [
       ["Werkzeug", "Für diese Skizze reichen Papier und die erfundenen Beispielzeilen aus der Lektion zum Aufbereiten. Ein Datenbankserver wäre für diese wenigen Zeilen unnötig und würde eine Einrichtung vortäuschen. Samira begründet die Wahl mit der Aufgabe, nicht mit dem, was sie zuletzt benutzt hat."],
       ["Qualität der Notiz", "Eine gute Notiz nennt Quelle, Stand, Regel und offene Frage. Eine schlechte Notiz sagt nur fertig oder sieht gut aus. Samira prüft, ob eine andere Person die Ablehnung der Lieferantenliste ohne Nachfrage versteht."],
-      ["Was die Reflexion nicht ist", "Die Reflexion ist keine Abnahme des Felds und keine Freigabe. Sie zeigt, was an der eigenen Notiz noch fehlt. Lernfeld 8 bleibt im Katalog auf In Kürze, bis das ganze Feld geprüft ist."],
+      ["Was die Reflexion nicht ist", "Die Reflexion prüft die eigene Notiz, nicht ein echtes System. Sie zeigt, was an Quelle, Regel und offener Frage noch fehlt."],
     ],
     questions: [
       { id: "q1", prompt: "Welches Werkzeug passt zu dieser Skizze?", correct: "papier", options: [

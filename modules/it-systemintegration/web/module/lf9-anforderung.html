@@ -47,25 +47,28 @@
       <h2>Kundenkarte: Hafenblick Café</h2>
       <p class="hinweis-box"><strong>Caféleitung:</strong> „Unsere Gäste fragen immer öfter nach Internet. Können Sie uns dabei helfen?“</p>
       <div id="gespraech-start">
-        <p>Du führst das Gespräch. Wähle vier Rückfragen, mit denen du den Bedarf klärst, bevor du eine Lösung vorschlägst.</p>
+        <p>Was brauchen die Gäste? Stelle eine oder mehrere Rückfragen. Lass bereits gestellte Fragen angekreuzt und hake nach, bis du den Auftrag beschreiben kannst. Die Technik wählst du erst später.</p>
         <fieldset class="frage"><legend>Was fragst du die Caféleitung?</legend>
           <div class="opts" id="rueckfragen">
             <label class="opt"><input type="checkbox" value="ort">Wo möchten Ihre Gäste den Zugang nutzen?</label>
             <label class="opt"><input type="checkbox" value="kauf">Welchen Router sollen wir gleich bestellen?</label>
             <label class="opt"><input type="checkbox" value="tageszahl">Wie viele Gäste besuchen das Café pro Tag?</label>
             <label class="opt"><input type="checkbox" value="last">Wie viele Geräte sollen zur selben Zeit online sein können?</label>
-            <label class="opt"><input type="checkbox" value="grenze">Was bedeutet diese Zahl für Sie: Muss das Netz so viele Geräte schaffen oder weitere abweisen?</label>
+            <label class="opt"><input type="checkbox" value="grenze">Sollen wir eine feste Obergrenze für die Zahl der verbundenen Geräte einhalten?</label>
             <label class="opt"><input type="checkbox" value="kabel">Welches Kabel sollen wir verlegen?</label>
+            <label class="opt"><input type="checkbox" value="spitze">Wie viele Geräte müssen wir in Stoßzeiten gleichzeitig versorgen? Was soll passieren, wenn noch eines dazukommt?</label>
             <label class="opt"><input type="checkbox" value="zugriff">Welche internen Geräte dürfen Gäste erreichen und welche nicht?</label>
             <label class="opt"><input type="checkbox" value="passwort">Welches Passwort sollen wir für die Gäste festlegen?</label>
           </div>
         </fieldset>
         <button id="fragen-stellen" class="knopf knopf-haupt">Rückfragen stellen</button>
-        <p id="fragen-hinweis" role="status"></p>
       </div>
-      <div id="gespraech-notiz" hidden>
+      <div id="gespraech-aussagen" hidden>
         <h3 id="gespraech-antwort" tabindex="-1">Die Caféleitung antwortet</h3>
         <ul id="aussagen"></ul>
+      </div>
+      <p id="fragen-hinweis" role="status"></p>
+      <div id="gespraech-notiz" hidden>
         <h3>Dein Gesprächsprotokoll</h3>
         <p>Halte für jeden Punkt fest, was du später prüfen willst. Vergleiche deine vier Einträge mit dem Auftrag.</p>
         <div id="kriterien" class="opts"></div>
@@ -94,7 +97,6 @@
     <section id="finish" class="abschnitt" tabindex="-1" hidden>
       <h2>Das nimmst du mit</h2><ul id="takeaways"></ul><p id="done" aria-live="polite"></p>
       <button class="knopf" data-next="exercise">Übung wiederholen</button><button class="knopf knopf-warn" id="reset-all">Fortschritt zurücksetzen</button>
-      <p>Lernfeld 9 bleibt im Katalog bis zur Prüfung und Freigabe des ganzen Felds „In Kürze“.</p>
       <nav aria-label="Lektionen in Lernfeld 9"><ul>
         <li><a href="lf9-anforderung.html">1 · Anforderungen an das Netzwerk mit dem Kunden klären</a></li>
         <li><a href="lf9-ist.html">2 · Den vorhandenen Zustand beschreiben, ohne ihn zu verändern</a></li>

@@ -1,0 +1,239 @@
+diff --git a/modules/it-systemintegration/web/module/lf9-anforderung.html b/modules/it-systemintegration/web/module/lf9-anforderung.html
+--- a/modules/it-systemintegration/web/module/lf9-anforderung.html
++++ b/modules/it-systemintegration/web/module/lf9-anforderung.html
+@@ -47,26 +47,29 @@
+       <h2>Kundenkarte: Hafenblick Café</h2>
+       <p class="hinweis-box"><strong>Caféleitung:</strong> „Unsere Gäste fragen immer öfter nach Internet. Können Sie uns dabei helfen?“</p>
+       <div id="gespraech-start">
+-        <p>Du führst das Gespräch. Wähle vier Rückfragen, mit denen du den Bedarf klärst, bevor du eine Lösung vorschlägst.</p>
++        <p>Was brauchen die Gäste? Stelle eine oder mehrere Rückfragen. Lass bereits gestellte Fragen angekreuzt und hake nach, bis du den Auftrag beschreiben kannst. Die Technik wählst du erst später.</p>
+         <fieldset class="frage"><legend>Was fragst du die Caféleitung?</legend>
+           <div class="opts" id="rueckfragen">
+             <label class="opt"><input type="checkbox" value="ort">Wo möchten Ihre Gäste den Zugang nutzen?</label>
+             <label class="opt"><input type="checkbox" value="kauf">Welchen Router sollen wir gleich bestellen?</label>
+             <label class="opt"><input type="checkbox" value="tageszahl">Wie viele Gäste besuchen das Café pro Tag?</label>
+             <label class="opt"><input type="checkbox" value="last">Wie viele Geräte sollen zur selben Zeit online sein können?</label>
+-            <label class="opt"><input type="checkbox" value="grenze">Was bedeutet diese Zahl für Sie: Muss das Netz so viele Geräte schaffen oder weitere abweisen?</label>
++            <label class="opt"><input type="checkbox" value="grenze">Sollen wir eine feste Obergrenze für die Zahl der verbundenen Geräte einhalten?</label>
+             <label class="opt"><input type="checkbox" value="kabel">Welches Kabel sollen wir verlegen?</label>
++            <label class="opt"><input type="checkbox" value="spitze">Wie viele Geräte müssen wir in Stoßzeiten gleichzeitig versorgen? Was soll passieren, wenn noch eines dazukommt?</label>
+             <label class="opt"><input type="checkbox" value="zugriff">Welche internen Geräte dürfen Gäste erreichen und welche nicht?</label>
+             <label class="opt"><input type="checkbox" value="passwort">Welches Passwort sollen wir für die Gäste festlegen?</label>
+           </div>
+         </fieldset>
+         <button id="fragen-stellen" class="knopf knopf-haupt">Rückfragen stellen</button>
+-        <p id="fragen-hinweis" role="status"></p>
+       </div>
+-      <div id="gespraech-notiz" hidden>
++      <div id="gespraech-aussagen" hidden>
+         <h3 id="gespraech-antwort" tabindex="-1">Die Caféleitung antwortet</h3>
+         <ul id="aussagen"></ul>
++      </div>
++      <p id="fragen-hinweis" role="status"></p>
++      <div id="gespraech-notiz" hidden>
+         <h3>Dein Gesprächsprotokoll</h3>
+         <p>Halte für jeden Punkt fest, was du später prüfen willst. Vergleiche deine vier Einträge mit dem Auftrag.</p>
+         <div id="kriterien" class="opts"></div>
+         <div class="knopf-reihe">
+diff --git a/modules/it-systemintegration/web/js/lf9-anforderung.js b/modules/it-systemintegration/web/js/lf9-anforderung.js
+--- a/modules/it-systemintegration/web/js/lf9-anforderung.js
++++ b/modules/it-systemintegration/web/js/lf9-anforderung.js
+@@ -39,7 +39,7 @@
+       soll: "raum", wahl: { raum: "Den Gästezugang im Besprechungsraum prüfen.", theke: "Den Gästezugang nur an der Theke prüfen." } },
+     { id: "last", titel: "Auslastung", antwort: "Manche bringen Laptop und Handy mit. Bei unseren Treffen sind das zehn Geräte gleichzeitig.",
+       soll: "gleichzeitig", wahl: { gleichzeitig: "Zehn Endgeräte nutzen den Zugang gleichzeitig.", tag: "Zehn Gäste nutzen den Zugang über den Tag verteilt." } },
+-    { id: "grenze", titel: "Kapazität", antwort: "Mindestens so viele müssen wir versorgen können. Wenn noch jemand dazukommt, müssen Sie niemanden abweisen.",
++    { id: "grenze", titel: "Kapazität", antwort: "Wir brauchen eine Mindestkapazität, keine feste Obergrenze. Weitere Geräte müssen Sie nicht abweisen.",
+       soll: "minimum", wahl: { minimum: "Mindestens zehn Geräte versorgen. Eine Sperre für das elfte ist nicht gefordert.", maximum: "Höchstens zehn Geräte zulassen. Das elfte muss abgewiesen werden." } },
+     { id: "zugriff", titel: "Zugriffsgrenze", antwort: "Unsere Kasse an der Theke darf für Gäste nicht erreichbar sein, auch nicht zum Nachsehen.",
+       soll: "gesperrt", wahl: { gesperrt: "Bei funktionierendem Gästezugang bleibt der Weg vom Gästenetz zur Kasse gesperrt.", lesen: "Vom Gästenetz aus ist nur lesender Zugriff auf die Kasse möglich." } }
+@@ -46,13 +46,28 @@
+   ];
+   function fragenStellen(auswahl) {
+-    if (auswahl.indexOf("tageszahl") !== -1) return { antworten: [], hinweis: "Die Besucherzahl pro Tag sagt wenig über die Spitzenlast. Was müsstest du dafür erfragen?" };
+-    if (auswahl.some(function (id) { return ["kauf", "kabel", "passwort"].indexOf(id) !== -1; })) {
+-      return { antworten: [], hinweis: "Gerätekauf, Kabel und Passwort betreffen schon die Umsetzung. Frage zuerst, was der Zugang leisten soll." };
+-    }
+-    if (auswahl.length !== punkte.length || punkte.some(function (p) { return auswahl.indexOf(p.id) === -1; })) {
+-      return { antworten: [], hinweis: "Wähle vier verschiedene Fragen zum Bedarf der Gäste und zu den Grenzen des Zugangs." };
+-    }
+-    return { antworten: punkte.map(function (p) { return p.antwort; }) };
++    var gefragt = new Set(auswahl), antworten = [], offen = [], hinweise = [];
++    if (gefragt.has("spitze")) {
++      gefragt.add("last");
++      gefragt.add("grenze");
++    }
++    if (gefragt.has("tageszahl")) {
++      antworten.push("Je nach Wochentag sind es etwa 40 bis 80 Gäste pro Tag. Viele kommen nur kurz auf einen Kaffee vorbei.");
++      hinweise.push("Die Tageszahl hilft, den Betrieb einzuschätzen. Sie sagt nicht, wie viele Geräte gleichzeitig online sind.");
++    }
++    var nachfragen = {
++      ort: "Wo wird der Zugang gebraucht?",
++      last: "Wie viele Geräte sind gleichzeitig online?",
++      grenze: "Geht es um eine Mindestkapazität oder eine feste Obergrenze?",
++      zugriff: "Welche Zugriffe auf interne Geräte sind erlaubt?"
++    };
++    punkte.forEach(function (p) {
++      if (gefragt.has(p.id)) antworten.push(p.antwort);
++      else offen.push(nachfragen[p.id]);
++    });
++    if (offen.length) hinweise.push("Noch offen: " + offen.join(" "));
++    var vorgriff = ["kauf", "kabel", "passwort"].some(function (id) { return gefragt.has(id); });
++    if (vorgriff) hinweise.push("Routerbestellung, Kabelwahl und Passwort gehören zur Umsetzung. Nimm diese Fragen für das Erstgespräch aus der Auswahl.");
++    return { antworten: antworten, hinweis: hinweise.join(" "), bereit: !offen.length && !vorgriff };
+   }
+   function vergleichen(notiz) {
+     return punkte.filter(function (p) { return notiz[p.id] !== p.soll; }).map(function (p) { return p.id; });
+@@ -93,15 +108,21 @@
+       label.appendChild(d.createTextNode(p.wahl[input.value]));
+     });
+   }
+-  $("rueckfragen").addEventListener("change", function () { $("fragen-hinweis").textContent = ""; });
++  $("rueckfragen").addEventListener("change", function (event) {
++    $("fragen-hinweis").textContent = "";
++    if (!event.target.checked) $("gespraech-aussagen").hidden = true;
++  });
+   $("fragen-stellen").addEventListener("click", function () {
+     var auswahl = Array.from(d.querySelectorAll("#rueckfragen input:checked"), function (input) { return input.value; });
+     var gespraech = fragenStellen(auswahl);
+-    $("fragen-hinweis").textContent = gespraech.hinweis || "";
+-    if (!gespraech.antworten.length) return;
++    $("fragen-hinweis").textContent = gespraech.hinweis;
++    $("aussagen").textContent = "";
++    $("gespraech-aussagen").hidden = !gespraech.antworten.length;
+     gespraech.antworten.forEach(function (satz) { zeile($("aussagen"), "li", "„" + satz + "“"); });
++    if (!gespraech.bereit) return;
++    $("kriterien").textContent = "";
+     punkte.forEach(kriterium);
+     $("gespraech-start").hidden = true;
+     $("gespraech-notiz").hidden = false;
+     $("gespraech-antwort").focus();
+   });
+@@ -110,9 +131,10 @@
+     var notiz = {}, ergebnis = $("soll-ergebnis");
+     d.querySelectorAll("#kriterien input:checked").forEach(function (input) { notiz[input.name.slice("kriterium-".length)] = input.value; });
+     if (Object.keys(notiz).length !== punkte.length) {
+-      ergebnis.textContent = "Wähle für alle vier Punkte einen Eintrag, bevor du vergleichst.";
++      var fehlt = punkte.filter(function (p) { return !notiz[p.id]; });
++      ergebnis.textContent = "Ergänze im Protokoll: " + fehlt.map(function (p) { return p.titel; }).join(", ") + ".";
+       return;
+     }
+     var fehler = vergleichen(notiz);
+     ergebnis.textContent = "";
+     zeile(ergebnis, "h3", "Sollvergleich: " + (punkte.length - fehler.length) + " von 4 richtig");
+@@ -125,10 +147,12 @@
+   });
+   $("gespraech-neu").addEventListener("click", function () {
+     d.querySelectorAll("#rueckfragen input").forEach(function (input) { input.checked = false; });
+-    ["aussagen", "kriterien", "soll-ergebnis"].forEach(function (id) { $(id).textContent = ""; });
++    ["aussagen", "kriterien", "soll-ergebnis", "fragen-hinweis"].forEach(function (id) { $(id).textContent = ""; });
++    $("gespraech-aussagen").hidden = true;
+     $("gespraech-notiz").hidden = true;
+     $("theory").hidden = true;
+     $("gespraech-start").hidden = false;
+-    uebungZeigen(false);
++    // Eine Wiederholung des Beispiels sperrt keine bereits begonnene Übung.
++    uebungZeigen(!!d.querySelector("#questions input:checked") || !$("result").hidden);
+     d.querySelector("#rueckfragen input").focus();
+   });
+diff --git a/tests/lf9-gespraech.test.js b/tests/lf9-gespraech.test.js
+--- a/tests/lf9-gespraech.test.js
++++ b/tests/lf9-gespraech.test.js
+@@ -17,19 +17,40 @@
+   assert.equal(lektion.barWidth(alt), 100);
+ });
+ 
+-test("Kundenkarte: Erst vier passende Rückfragen liefern die Aussagen der Caféleitung", () => {
++test("Kundenkarte: Teilantworten und konkrete Lücken statt Alles-oder-nichts", () => {
+   const fragenStellen = lektion.fragenStellen;
+   assert.equal(fragenStellen([]).antworten.length, 0);
++  assert.equal(fragenStellen([]).bereit, false);
++  const luecke = { ort: /Wo /, last: /Wie viele Geräte/, grenze: /Obergrenze/, zugriff: /intern/ };
+   for (const id of fragen) {
+-    assert.equal(fragenStellen(fragen.filter(f => f !== id)).antworten.length, 0);
++    const teil = fragenStellen(fragen.filter(f => f !== id));
++    assert.equal(teil.bereit, false);
++    assert.equal(teil.antworten.length, 3);
++    assert.match(teil.hinweis, luecke[id]);
+   }
+-  for (const id of ["kauf", "kabel", "passwort", "tageszahl"]) {
++  const ohneLast = fragenStellen(["ort", "tageszahl", "grenze", "zugriff"]);
++  assert.equal(ohneLast.bereit, false);
++  assert.match(ohneLast.hinweis, /Wie viele Geräte/);
++  assert.doesNotMatch(ohneLast.antworten.join(" "), /zehn Geräte/i);
++  for (const id of ["kauf", "kabel", "passwort"]) {
+     const versuch = fragenStellen([...fragen, id]);
+-    assert.equal(versuch.antworten.length, 0);
+-    assert.ok(versuch.hinweis);
++    assert.equal(versuch.bereit, false);
++    assert.equal(versuch.antworten.length, 4);
++    assert.match(versuch.hinweis, /Umsetzung/);
+   }
+-  const antworten = fragenStellen([...fragen].reverse()).antworten;
++});
++
++test("Kundenkarte: kombinierte Spitzenfrage oder ergänzende Tageszahl sind zulässig", () => {
++  const klassisch = lektion.fragenStellen([...fragen].reverse());
++  assert.equal(klassisch.bereit, true);
++  const antworten = klassisch.antworten;
++  assert.deepEqual(lektion.fragenStellen(["ort", "spitze", "zugriff"]), klassisch);
++  assert.deepEqual(lektion.fragenStellen([...fragen, "spitze"]), klassisch);
++  const zusatz = lektion.fragenStellen([...fragen, "tageszahl"]);
++  assert.equal(zusatz.bereit, true);
++  assert.deepEqual(zusatz.antworten.slice(1), antworten);
++  assert.match(zusatz.hinweis, /Tageszahl/);
+   assert.equal(antworten.length, 4);
+-  for (const muster of [/Besprechungsraum/, /zehn Geräte gleichzeitig/i, /mindestens/i, /Kasse.*nicht erreichbar/]) {
++  for (const muster of [/Besprechungsraum/, /zehn Geräte gleichzeitig/i, /Mindestkapazität/i, /Kasse.*nicht erreichbar/]) {
+     assert.match(antworten.join(" "), muster);
+   }
+@@ -61,17 +82,31 @@
+     assert.doesNotMatch(await text(), verdeckt);
+     const stand = `localStorage.getItem('${lektion.KEY}')`;
+     const vorher = await b.auswerten(stand);
+-    for (const wert of [...fragen, "kauf"]) await klick(`#rueckfragen input[value="${wert}"]`);
++    const frage = wert => klick(`#rueckfragen input[value="${wert}"]`);
++    await frage("ort");
+     await klick("#fragen-stellen");
+-    assert.doesNotMatch(await text(), verdeckt);
+-    await klick('#rueckfragen input[value="kauf"]');
+-    assert.doesNotMatch(await text(), verdeckt);
++    assert.match(await text(), /Besprechungsraum/);
++    assert.match(await text(), /Noch offen/);
++    assert.doesNotMatch(await text(), /zehn Geräte|Kasse|Dein Gesprächsprotokoll/i);
++    for (const wert of ["spitze", "zugriff", "kauf"]) await frage(wert);
++    await klick("#fragen-stellen");
++    assert.match(await text(), /Umsetzung/);
++    assert.doesNotMatch(await text(), /Dein Gesprächsprotokoll/);
++    await frage("kauf");
+     await klick("#fragen-stellen");
++    assert.equal(await b.auswerten("document.querySelectorAll('#aussagen li').length"), 4);
++    assert.match(await text(), /Dein Gesprächsprotokoll/);
++    await klick("#gespraech-neu");
++    assert.doesNotMatch(await text(), verdeckt);
++    for (const wert of [...fragen, "tageszahl"]) await frage(wert);
++    await klick("#fragen-stellen");
++    assert.match(await text(), /40 bis 80 Gäste pro Tag/);
+     assert.match(await text(), /Besprechungsraum/);
+     assert.doesNotMatch(await text(), /Samira fragt/);
+     await klick("#soll-pruefen");
++    assert.match(await text(), /Ergänze im Protokoll: Nutzungsort, Auslastung, Kapazität, Zugriffsgrenze/);
+     assert.doesNotMatch(await text(), /Samira fragt/);
+     for (const wert of Object.values(falsch)) await klick(`#kriterien input[value="${wert}"]`);
+     await klick("#soll-pruefen");
+     assert.match(await text(), /0 von 4/);
+     for (const wert of Object.values(soll)) await klick(`#kriterien input[value="${wert}"]`);
+@@ -85,7 +120,13 @@
+     await b.auswerten(`localStorage.setItem('${lektion.KEY}', JSON.stringify(${JSON.stringify(alt)}))`);
+     await b.gehe("module/lf9-anforderung.html");
+     assert.match(await text(), /Alle Antworten richtig/);
++    await klick('[data-step="case"]');
++    for (const wert of fragen) await frage(wert);
++    await klick("#fragen-stellen");
++    await klick("#gespraech-neu");
++    await klick('[data-step="exercise"]');
++    assert.match(await text(), /Alle Antworten richtig/);
+     assert.equal(await b.auswerten("document.querySelectorAll('#questions input:checked').length"), 4);
+     assert.deepEqual(b.fehler, []);
+   } finally { await b.beenden(); }
+ });

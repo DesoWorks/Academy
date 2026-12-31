@@ -99,8 +99,9 @@
       var plannedBox = erzeuge("p", "overview-planned", coverage(field).label + " · noch keine Lerninhalte");
       plannedBox.setAttribute("aria-disabled", "true"); details.appendChild(plannedBox);
     }
-    var hint = erzeuge("p", "overview-coverage-hint", coverage(field).hinweis);
-    details.appendChild(hint);
+    if (coverage(field).hinweis) {
+      details.appendChild(erzeuge("p", "overview-coverage-hint", coverage(field).hinweis));
+    }
     configureDisclosure(details, summary, state, "field:" + field.id, false, !!forceOpen);
     return details;
   }
@@ -172,20 +173,31 @@
       target.appendChild(detail);
     });
     if (window.UEBERSICHT_STATUS) {
-      var legend = erzeuge("details", "overview-legend");
-      var legendTitle = erzeuge("summary", null, "Was die Status bedeuten");
-      legend.appendChild(legendTitle);
-      legend.appendChild(erzeuge("p", null, "Noch nicht freigegebene Felder bleiben in der Reihe sichtbar. Starten kannst du sie noch nicht."));
+      var verwendet = {};
+      years.forEach(function (year) {
+        (year.module || []).forEach(function (field) {
+          verwendet[window.UEBERSICHT_STATUS.abdeckungVon(field)] = true;
+        });
+      });
       var definition = erzeuge("dl");
+      var zeilen = 0;
       Object.keys(window.UEBERSICHT_STATUS.abdeckung).forEach(function (key) {
+        if (!verwendet[key]) return;
         var item = window.UEBERSICHT_STATUS.abdeckung[key];
+        if (!item.label) return;
         var row = erzeuge("div");
         row.appendChild(erzeuge("dt", null, item.label));
         row.appendChild(erzeuge("dd", null, item.hinweis));
         definition.appendChild(row);
+        zeilen += 1;
       });
-      legend.appendChild(definition);
-      target.appendChild(legend);
+      if (zeilen) {
+        var legend = erzeuge("details", "overview-legend");
+        legend.appendChild(erzeuge("summary", null, "Was die Status bedeuten"));
+        legend.appendChild(erzeuge("p", null, "Noch nicht freigegebene Felder bleiben in der Reihe sichtbar. Starten kannst du sie noch nicht."));
+        legend.appendChild(definition);
+        target.appendChild(legend);
+      }
     }
     var tools = document.body.getAttribute("data-page") === "lernfelder" ? [] : (window.MODULE_TOOLS || []);
     if (tools.length) {
