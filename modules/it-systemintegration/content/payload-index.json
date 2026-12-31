@@ -115,8 +115,8 @@
     },
     {
       "path": "web/css/startseite.css",
-      "sha256": "d4c8b555a2dc7ec959fdca8496cf4dc90b6a37eef888abb25f2ce153d778e018",
-      "size": 6857
+      "sha256": "46d38af7743789ff29520b9974c7ba20230a9c7e33730387e316949a4d60034b",
+      "size": 8052
     },
     {
       "path": "web/css/styles.css",
@@ -930,8 +930,8 @@
     },
     {
       "path": "web/js/startseite.js",
-      "sha256": "43198621ce2c91491fbb54be092880848f8c6ca0577518f551c9b28cb4e0168c",
-      "size": 11654
+      "sha256": "c350689015d30a94b8802cf4c3ec5e500ca91367df85df6596f5e05bce23d4b3",
+      "size": 14365
     },
     {
       "path": "web/js/subnetting.js",

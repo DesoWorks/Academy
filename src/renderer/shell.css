@@ -974,9 +974,6 @@ body.modul-offen #ergebnis:empty { display: none; }
 /* Hover ohne Farbumkehr: die Eulenaugen nutzen die Fläche und blieben auf Akzentgrund sonst unsichtbar. */
 .academy-tutor-ruf:hover { color: var(--akzent); background: var(--hover-flaeche); border-color: var(--akzent); }
 .academy-tutor-ruf:focus-visible { outline: 3px solid var(--farbe-fokus); outline-offset: 3px; }
-@media (forced-colors: active) {
-  .academy-tutor-ruf { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
-}
 @media print { .academy-tutor-ruf { display: none; } }
 /* Eule: Silhouette in currentColor, Augen und Schnabel in der Fläche. Hell und dunkel über Tokens. */
 .athena-eule { display: block; width: 1.75rem; height: 1.75rem; }
